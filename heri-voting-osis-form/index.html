@@ -991,6 +991,51 @@
         align-items: center;
       }
     }
+
+    /* ===== Tema halaman utama: langit biru + aksen oranye ===== */
+    body { background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 45%, #F0F9FF 100%); background-attachment: fixed; }
+    .btn-primary { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+    .hero-wrap { display: grid; gap: 22px; margin-bottom: 20px; }
+    @media (min-width: 900px) { .hero-wrap { grid-template-columns: 1.25fr 1fr; align-items: start; } }
+    .hero-title { font-size: 2.6rem; line-height: 1.05; font-weight: 900; color: #1E40AF; text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #ffffff; margin: 6px 0 12px; }
+    .hero-title span { color: #F97316; }
+    .hero-ribbon { display: inline-block; background: #1D4ED8; color: #fff; font-weight: 800; padding: 7px 18px; transform: skewX(-8deg); border-radius: 6px; box-shadow: 0 4px 14px rgba(29,78,216,.35); }
+    .hero-slogan { font-style: italic; font-weight: 700; color: #1E3A8A; margin: 12px 0 16px; }
+    .countdown-card { background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 8px 24px rgba(15,23,42,.10); margin-bottom: 14px; }
+    .cd-label { font-weight: 800; color: #0F172A; margin-bottom: 10px; }
+    .cd-boxes { display: flex; align-items: stretch; gap: 8px; }
+    .cd-box { background: #E2E8F0; border-radius: 10px; padding: 8px 0 6px; min-width: 64px; text-align: center; }
+    .cd-box span { display: block; font-size: 1.5rem; font-weight: 900; color: #1E40AF; line-height: 1; }
+    .cd-box small { font-size: .68rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .cd-sep { align-self: center; font-weight: 900; color: #64748B; }
+    .cd-note { margin: 10px 0 0; font-size: .82rem; color: #64748B; }
+    .trust-pill { display: flex; flex-wrap: wrap; gap: 10px; background: rgba(255,255,255,.88); border-radius: 16px; padding: 12px 16px; box-shadow: 0 4px 14px rgba(15,23,42,.08); font-size: .8rem; font-weight: 700; color: #0F172A; justify-content: space-between; }
+    .trust-pill small { font-weight: 500; color: #475569; }
+    .login-card { border-radius: 20px; box-shadow: 0 12px 32px rgba(15,23,42,.14); }
+    .login-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .login-head-icon { font-size: 2rem; }
+    .login-head h2 { margin: 0; color: #1E40AF; font-size: 1.5rem; font-weight: 900; }
+    .login-head p { margin: 0; color: #64748B; font-size: .85rem; }
+    .login-tabs { display: flex; gap: 18px; border-bottom: 2px solid #E2E8F0; margin-bottom: 16px; }
+    .ltab { background: none; border: none; padding: 8px 2px; font-weight: 800; color: #64748B; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; font-size: .95rem; }
+    .ltab.active { color: #1D4ED8; border-bottom-color: #2563EB; }
+    .qc-grid { display: grid; gap: 12px; margin-bottom: 16px; }
+    @media (min-width: 700px) { .qc-grid { grid-template-columns: repeat(3, 1fr); } }
+    .qc-card { border-radius: 14px; padding: 16px; }
+    .qc-pct { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .qc-votes { font-weight: 800; color: #0F172A; margin: 4px 0; }
+    .qc-name { font-size: .9rem; font-weight: 600; color: #334155; margin-bottom: 10px; }
+    .participation-wrap { margin-bottom: 18px; }
+    .participation-head { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; font-weight: 700; color: #0F172A; margin-bottom: 6px; }
+    .bar-grad { background: linear-gradient(90deg, #2563EB, #059669) !important; }
+    .donut-section { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .donut-box { position: relative; width: 150px; height: 150px; flex-shrink: 0; }
+    .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .donut-center strong { font-size: 1.3rem; color: #0F172A; }
+    .donut-center small { color: #64748B; font-weight: 700; }
+    .donut-legend { display: grid; gap: 8px; font-size: .9rem; }
+    .donut-legend .lg-row { display: flex; align-items: center; gap: 8px; }
+    .donut-legend .lg-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -1048,11 +1093,6 @@
     <section id="view-voter" aria-labelledby="nav-voter">
       <!-- Step 1: Token/NISN Login -->
       <div id="voter-step-login">
-        <div class="hero-banner">
-          <h2>Gunakan Hak Pilih Anda</h2>
-          <p>Masukkan NISN atau token pemilih yang terdaftar untuk melihat profil calon Ketua OSIS dan memberikan satu suara.</p>
-        </div>
-
         <div id="voter-closed-alert" class="alert alert-danger hidden">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
@@ -1070,33 +1110,83 @@
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Masuk Bilik Suara</h2>
-              <p class="card-subtitle">Satu NISN/token hanya berlaku untuk satu kali pemilihan.</p>
+        <div class="hero-wrap">
+          <div class="hero-left">
+            <h2 class="hero-title">Pemilihan<br /><span>Ketua OSIS</span></h2>
+            <div class="hero-ribbon">Pemilihan Ketua OSIS Sekolah</div>
+            <p class="hero-slogan">Satu suara Anda menentukan masa depan OSIS.</p>
+            <div class="countdown-card">
+              <div class="cd-label">Voting Berakhir Dalam:</div>
+              <div class="cd-boxes" id="cd-boxes">
+                <div class="cd-box"><span id="cd-h">00</span><small>Jam</small></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><span id="cd-m">00</span><small>Menit</small></div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box"><span id="cd-s">00</span><small>Detik</small></div>
+              </div>
+              <p class="cd-note" id="cd-note">Panitia belum mengatur waktu penutupan.</p>
+            </div>
+            <div class="trust-pill">
+              <span>🛡️ Aman &amp; Terpercaya<br /><small>Satu NISN, Satu Suara</small></span>
+              <span>🔒 Rahasia<br /><small>Pilihan Anda Terjaga</small></span>
+              <span>⚡ Tercatat Langsung<br /><small>di Sheet Guru</small></span>
             </div>
           </div>
-          <form id="voter-login-form" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="voter-token-input">NISN / Token Pemilih</label>
-              <input
-                type="text"
-                id="voter-token-input"
-                class="input"
-                placeholder="Contoh: 0081234501"
-                autocomplete="off"
-                autocapitalize="characters"
-                spellcheck="false"
-                required
-              />
-              <p class="input-hint">Pastikan NISN atau token sesuai dengan daftar pemilih dari panitia.</p>
+
+          <div class="card login-card">
+            <div class="login-head">
+              <div class="login-head-icon" aria-hidden="true">🗳️</div>
+              <div>
+                <h2>E-Voting</h2>
+                <p>Pemilihan Ketua OSIS</p>
+              </div>
             </div>
-            <div id="voter-login-error" class="alert alert-danger hidden" role="alert"></div>
-            <button type="submit" id="voter-login-btn" class="btn btn-primary btn-block">
-              Lanjut ke Surat Suara
-            </button>
-          </form>
+            <div class="login-tabs">
+              <button type="button" id="ltab-siswa" class="ltab active">Login Siswa</button>
+              <button type="button" id="ltab-admin" class="ltab">Login Panitia</button>
+            </div>
+
+            <div id="lpanel-siswa">
+              <form id="voter-login-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="voter-token-input">NISN / Token Pemilih</label>
+                  <input
+                    type="text"
+                    id="voter-token-input"
+                    class="input"
+                    placeholder="Contoh: 0081234501"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="voter-kelas-select">Kelas</label>
+                  <select id="voter-kelas-select" class="input"></select>
+                  <p class="input-hint">Bila kelas Anda tercatat di daftar pemilih, pilihan kelas harus sesuai.</p>
+                </div>
+                <div id="voter-login-error" class="alert alert-danger hidden" role="alert"></div>
+                <button type="submit" id="voter-login-btn" class="btn btn-primary btn-block">
+                  Masuk
+                </button>
+              </form>
+            </div>
+
+            <div id="lpanel-admin" class="hidden">
+              <form id="landing-admin-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="landing-admin-pin">PIN Panitia</label>
+                  <input type="password" id="landing-admin-pin" class="input" inputmode="numeric" placeholder="PIN Panitia" autocomplete="off" />
+                </div>
+                <div id="landing-admin-error" class="alert alert-danger hidden" role="alert"></div>
+                <button type="submit" class="btn btn-primary btn-block">Masuk Dashboard Panitia</button>
+              </form>
+            </div>
+
+            <div class="divider"></div>
+            <button type="button" id="goto-results-btn" class="btn btn-secondary btn-block">📊 Live Quick Count</button>
+          </div>
         </div>
       </div>
 
@@ -1169,6 +1259,24 @@
           <div class="stat-label">Partisipasi Pemilih</div>
           <div class="stat-value" id="res-participation">0%</div>
           <div class="stat-sub" id="res-status-sub">Status: Dibuka</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hasil Perolehan Suara</h2>
+            <p class="card-subtitle">Ringkasan cepat per calon dari data lokal perangkat ini.</p>
+          </div>
+        </div>
+        <div id="qc-cards" class="qc-grid"></div>
+        <div class="participation-wrap">
+          <div class="participation-head"><span>Tingkat Partisipasi Pemilih</span><strong id="qc-participation-text">0% (0 dari 0)</strong></div>
+          <div class="bar-track"><div id="qc-participation-bar" class="bar-fill bar-grad" style="width:0%;"></div></div>
+        </div>
+        <div class="donut-section">
+          <div id="qc-donut" class="donut-box"></div>
+          <div id="qc-legend" class="donut-legend"></div>
         </div>
       </div>
 
@@ -1298,6 +1406,10 @@
                   <label class="form-label" for="voter-add-nisn">NISN / Token</label>
                   <input type="text" id="voter-add-nisn" class="input" placeholder="Contoh: 0081234506" required />
                 </div>
+                <div class="form-group">
+                  <label class="form-label" for="voter-add-kelas">Kelas (opsional)</label>
+                  <input type="text" id="voter-add-kelas" class="input" placeholder="Contoh: IX-A" />
+                </div>
               </div>
               <button type="submit" class="btn btn-primary btn-block">Tambah Pemilih</button>
             </form>
@@ -1307,7 +1419,7 @@
             <div class="card-header" style="margin-bottom:10px;">
               <div>
                 <h3 class="card-title" style="font-size:1rem;">Impor Pemilih dari CSV</h3>
-                <p class="card-subtitle">Format tiap baris: <code>nama,nisn</code> (baris header opsional).</p>
+                <p class="card-subtitle">Format tiap baris: <code>nama,nisn,kelas</code> (kolom kelas boleh dikosongkan; baris header opsional).</p>
               </div>
             </div>
             <div class="form-group">
@@ -1339,6 +1451,20 @@
 
         <!-- Admin Subtab: Pengaturan & Data -->
         <div id="admin-panel-settings" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Waktu Penutupan Voting</h2>
+                <p class="card-subtitle">Hitung mundur di halaman utama mengikuti waktu ini. Kosongkan lalu simpan untuk menonaktifkan.</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="voting-end-input">Tanggal &amp; Jam Penutupan</label>
+              <input type="datetime-local" id="voting-end-input" class="input" />
+            </div>
+            <button type="button" id="voting-end-save" class="btn btn-primary btn-block">Simpan Waktu Penutupan</button>
+          </div>
+
           <div class="card">
             <div class="card-header">
               <div>
@@ -1465,6 +1591,7 @@
         return {
           version: 1,
           votingOpen: true,
+          votingEndsAt: null,
           pin: DEFAULT_PIN_CODE,
           candidates: [
             {
@@ -1496,11 +1623,11 @@
             }
           ],
           voters: [
-            { id: "v-sample-1", name: "Andi Saputra (contoh)", nisn: "0081234501", voted: false, votedAt: null },
-            { id: "v-sample-2", name: "Siti Nurhaliza (contoh)", nisn: "0081234502", voted: false, votedAt: null },
-            { id: "v-sample-3", name: "Dimas Wijaya (contoh)", nisn: "0081234503", voted: false, votedAt: null },
-            { id: "v-sample-4", name: "Fitriani Rahma (contoh)", nisn: "0081234504", voted: false, votedAt: null },
-            { id: "v-sample-5", name: "Yoga Permana (contoh)", nisn: "0081234505", voted: false, votedAt: null }
+            { id: "v-sample-1", name: "Andi Saputra (contoh)", nisn: "0081234501", kelas: "IX-A", voted: false, votedAt: null },
+            { id: "v-sample-2", name: "Siti Nurhaliza (contoh)", nisn: "0081234502", kelas: "IX-A", voted: false, votedAt: null },
+            { id: "v-sample-3", name: "Dimas Wijaya (contoh)", nisn: "0081234503", kelas: "VIII-B", voted: false, votedAt: null },
+            { id: "v-sample-4", name: "Fitriani Rahma (contoh)", nisn: "0081234504", kelas: "VII-C", voted: false, votedAt: null },
+            { id: "v-sample-5", name: "Yoga Permana (contoh)", nisn: "0081234505", kelas: "IX-B", voted: false, votedAt: null }
           ]
         };
       }
@@ -1542,6 +1669,7 @@
         return {
           version: 1,
           votingOpen: typeof data.votingOpen === "boolean" ? data.votingOpen : true,
+          votingEndsAt: typeof data.votingEndsAt === "string" && data.votingEndsAt ? data.votingEndsAt : null,
           pin: typeof data.pin === "string" && data.pin.trim().length >= 4 ? data.pin.trim() : DEFAULT_PIN_CODE,
           candidates: data.candidates.map((c, idx) => ({
             id: String(c.id || uid("cand")),
@@ -1556,6 +1684,7 @@
             id: String(v.id || uid("voter")),
             name: String(v.name || "").trim(),
             nisn: normalizeToken(v.nisn || ""),
+            kelas: String(v.kelas || "").trim(),
             voted: Boolean(v.voted),
             votedAt: v.votedAt || null
           })).filter((v) => v.name && v.nisn)
@@ -1649,6 +1778,27 @@
       const voteResendBtn = document.getElementById("vote-resend-btn");
       const adminSheetLink = document.getElementById("admin-sheet-link");
       if (adminSheetLink) adminSheetLink.href = FORM_CONFIG.sheetUrl;
+      const voterKelasSelect = document.getElementById("voter-kelas-select");
+      const ltabSiswa = document.getElementById("ltab-siswa");
+      const ltabAdmin = document.getElementById("ltab-admin");
+      const lpanelSiswa = document.getElementById("lpanel-siswa");
+      const lpanelAdmin = document.getElementById("lpanel-admin");
+      const landingAdminForm = document.getElementById("landing-admin-form");
+      const landingAdminPin = document.getElementById("landing-admin-pin");
+      const landingAdminError = document.getElementById("landing-admin-error");
+      const gotoResultsBtn = document.getElementById("goto-results-btn");
+      const cdH = document.getElementById("cd-h");
+      const cdM = document.getElementById("cd-m");
+      const cdS = document.getElementById("cd-s");
+      const cdNote = document.getElementById("cd-note");
+      const votingEndInput = document.getElementById("voting-end-input");
+      const votingEndSave = document.getElementById("voting-end-save");
+      const qcCards = document.getElementById("qc-cards");
+      const qcDonut = document.getElementById("qc-donut");
+      const qcLegend = document.getElementById("qc-legend");
+      const qcParticipationText = document.getElementById("qc-participation-text");
+      const qcParticipationBar = document.getElementById("qc-participation-bar");
+      const voterAddKelas = document.getElementById("voter-add-kelas");
       const voteNextVoterBtn = document.getElementById("vote-next-voter-btn");
       const voteSeeResultsBtn = document.getElementById("vote-see-results-btn");
 
@@ -1803,7 +1953,7 @@
 
       // ==================== RENDER: VOTER ====================
       function renderVoter() {
-        const open = state.votingOpen;
+        const open = state.votingOpen && !isEnded();
         voterClosedAlert.classList.toggle("hidden", open);
         voterLoginBtn.disabled = !open;
         voterTokenInput.disabled = !open;
@@ -1814,6 +1964,11 @@
           voterLoginBtn.disabled = true;
           voterTokenInput.disabled = true;
         }
+
+        const kelasList = Array.from(new Set(state.voters.map((v) => v.kelas).filter(Boolean))).sort();
+        const kelasCur = voterKelasSelect.value;
+        voterKelasSelect.innerHTML = '<option value="">Pilih Kelas</option>' + kelasList.map((k) => '<option value="' + escapeHtml(k) + '">' + escapeHtml(k) + "</option>").join("");
+        if (kelasList.indexOf(kelasCur) !== -1) voterKelasSelect.value = kelasCur;
 
         if (activeVoterId) {
           const voter = state.voters.find((v) => v.id === activeVoterId);
@@ -1920,7 +2075,7 @@
           return;
         }
 
-        if (!state.votingOpen) {
+        if (!state.votingOpen || isEnded()) {
           voterLoginError.textContent = "Pemungutan suara sedang ditutup oleh panitia.";
           voterLoginError.classList.remove("hidden");
           return;
@@ -1936,6 +2091,12 @@
         const voter = state.voters.find((v) => normalizeToken(v.nisn) === token);
         if (!voter) {
           voterLoginError.textContent = "NISN / token tidak ditemukan dalam daftar pemilih.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        if (voter.kelas && voterKelasSelect.value !== voter.kelas) {
+          voterLoginError.textContent = "Kelas yang dipilih tidak sesuai dengan data pemilih untuk NISN ini.";
           voterLoginError.classList.remove("hidden");
           return;
         }
@@ -2074,6 +2235,76 @@
 
       voteResendBtn.addEventListener("click", () => kirimKeForm());
 
+      // ==================== HITUNG MUNDUR & TAB LOGIN ====================
+      function isEnded() {
+        return state.votingEndsAt ? Date.now() >= new Date(state.votingEndsAt).getTime() : false;
+      }
+
+      function tickCountdown() {
+        if (!state.votingEndsAt) {
+          cdH.textContent = "00"; cdM.textContent = "00"; cdS.textContent = "00";
+          cdNote.textContent = "Panitia belum mengatur waktu penutupan.";
+          return;
+        }
+        const diff = new Date(state.votingEndsAt).getTime() - Date.now();
+        if (diff <= 0) {
+          cdH.textContent = "00"; cdM.textContent = "00"; cdS.textContent = "00";
+          cdNote.textContent = "Voting telah berakhir. Terima kasih atas partisipasi Anda.";
+          if (!tickCountdown._ended) { tickCountdown._ended = true; renderVoter(); }
+          return;
+        }
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        cdH.textContent = String(h).padStart(2, "0");
+        cdM.textContent = String(m).padStart(2, "0");
+        cdS.textContent = String(s).padStart(2, "0");
+        cdNote.textContent = "Berakhir pada " + new Date(state.votingEndsAt).toLocaleString("id-ID") + ".";
+      }
+      setInterval(tickCountdown, 1000);
+
+      function setLoginTab(which) {
+        const siswa = which === "siswa";
+        ltabSiswa.classList.toggle("active", siswa);
+        ltabAdmin.classList.toggle("active", !siswa);
+        lpanelSiswa.classList.toggle("hidden", !siswa);
+        lpanelAdmin.classList.toggle("hidden", siswa);
+      }
+      ltabSiswa.addEventListener("click", () => setLoginTab("siswa"));
+      ltabAdmin.addEventListener("click", () => setLoginTab("admin"));
+      gotoResultsBtn.addEventListener("click", () => switchTab("results"));
+
+      landingAdminForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        landingAdminError.classList.add("hidden");
+        if (String(landingAdminPin.value || "").trim() === state.pin) {
+          adminUnlocked = true;
+          landingAdminPin.value = "";
+          switchTab("admin");
+          renderAdmin();
+          showToast("Mode Panitia dibuka.", "success");
+        } else {
+          landingAdminError.textContent = "PIN panitia salah. Silakan coba lagi.";
+          landingAdminError.classList.remove("hidden");
+        }
+      });
+
+      function toLocalInputValue(iso) {
+        const d = new Date(iso);
+        const pad = (n) => String(n).padStart(2, "0");
+        return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
+      votingEndSave.addEventListener("click", () => {
+        const val = votingEndInput.value;
+        state.votingEndsAt = val ? new Date(val).toISOString() : null;
+        saveState(state);
+        tickCountdown._ended = false;
+        tickCountdown();
+        renderAll();
+        showToast(val ? "Waktu penutupan disimpan." : "Waktu penutupan dinonaktifkan.", "success");
+      });
+
       voteNextVoterBtn.addEventListener("click", () => {
         voterStepDone.classList.add("hidden");
         voterLoginError.classList.add("hidden");
@@ -2100,6 +2331,40 @@
         resVoterFraction.textContent = votedCount + " dari " + totalVoters + " pemilih telah memilih";
         resParticipation.textContent = participationPct.toFixed(1) + "%";
         resStatusSub.textContent = "Status: " + (state.votingOpen ? "Pemungutan Dibuka" : "Pemungutan Ditutup");
+
+        // ===== Quick Count: kartu berwarna, partisipasi gradien, diagram donat =====
+        const QC_COLORS = ["#2563EB", "#F97316", "#059669", "#7C3AED", "#DB2777", "#0891B2"];
+        const QC_SOFT = ["#DBEAFE", "#FFEDD5", "#D1FAE5", "#EDE9FE", "#FCE7F3", "#CFFAFE"];
+        qcCards.innerHTML = candidates.length ? candidates.map((c, i) => {
+          const pct = totalVotes > 0 ? (c.votes / totalVotes) * 100 : 0;
+          return '<div class="qc-card" style="background:' + QC_SOFT[i % QC_SOFT.length] + ';">' +
+            '<div class="qc-pct" style="color:' + QC_COLORS[i % QC_COLORS.length] + ';">' + pct.toFixed(1) + '%</div>' +
+            '<div class="qc-votes">' + c.votes + ' Suara</div>' +
+            '<div class="qc-name">No. ' + escapeHtml(c.number) + ' — ' + escapeHtml(c.name) + '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(2) + '%;background:' + QC_COLORS[i % QC_COLORS.length] + ';"></div></div>' +
+          '</div>';
+        }).join("") : '<div class="empty-state">Belum ada calon untuk ditampilkan.</div>';
+        qcParticipationText.textContent = participationPct.toFixed(1) + "% (" + votedCount + " dari " + totalVoters + ")";
+        qcParticipationBar.style.width = participationPct.toFixed(2) + "%";
+        if (totalVotes > 0) {
+          const C = 2 * Math.PI * 52;
+          let acc = 0;
+          const segs = candidates.map((c, i) => {
+            if (c.votes === 0) return "";
+            const frac = c.votes / totalVotes;
+            const seg = '<circle cx="70" cy="70" r="52" fill="none" stroke="' + QC_COLORS[i % QC_COLORS.length] + '" stroke-width="22" stroke-dasharray="' + (frac * C).toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-acc * C).toFixed(2) + '" transform="rotate(-90 70 70)"></circle>';
+            acc += frac;
+            return seg;
+          }).join("");
+          qcDonut.innerHTML = '<svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="52" fill="none" stroke="#E2E8F0" stroke-width="22"></circle>' + segs + '</svg><div class="donut-center"><strong>' + totalVotes + '</strong><small>Suara</small></div>';
+          qcLegend.innerHTML = candidates.map((c, i) => {
+            const pct = (c.votes / totalVotes) * 100;
+            return '<div class="lg-row"><span class="lg-dot" style="background:' + QC_COLORS[i % QC_COLORS.length] + ';"></span><span>No. ' + escapeHtml(c.number) + ' — ' + escapeHtml(c.name) + '</span><strong>' + pct.toFixed(1) + '%</strong></div>';
+          }).join("");
+        } else {
+          qcDonut.innerHTML = '<div class="empty-state">Belum ada suara masuk.</div>';
+          qcLegend.innerHTML = "";
+        }
 
         if (candidates.length === 0) {
           resultsChartList.innerHTML = '<div class="empty-state">Belum ada calon untuk ditampilkan.</div>';
@@ -2377,6 +2642,7 @@
           id: uid("voter"),
           name,
           nisn,
+          kelas: voterAddKelas.value.trim(),
           voted: false,
           votedAt: null
         });
@@ -2449,6 +2715,7 @@
             id: uid("voter"),
             name,
             nisn,
+            kelas: cols.length > 2 ? cols[2].trim() : "",
             voted: false,
             votedAt: null
           });
@@ -2512,6 +2779,7 @@
         adminVotingBadge.className = "badge " + (open ? "badge-green" : "badge-red");
         toggleVotingBtn.textContent = open ? "Tutup Pemungutan Suara" : "Buka Pemungutan Suara";
         toggleVotingBtn.className = "btn " + (open ? "btn-danger-outline" : "btn-success");
+        votingEndInput.value = state.votingEndsAt ? toLocalInputValue(state.votingEndsAt) : "";
       }
 
       toggleVotingBtn.addEventListener("click", () => {
@@ -2689,6 +2957,7 @@
 
       // Initialize default candidate number & render
       resetCandidateForm();
+      tickCountdown();
       renderAll();
     })();
   </script>
