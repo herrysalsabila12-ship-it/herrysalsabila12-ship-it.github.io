@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Heri Voting OSIS — Versi Google Form</title>
+  <style>
+    :root {
+      --blue-950: #172554;
+      --blue-900: #1e3a8a;
+      --blue-800: #1e40af;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --green-700: #047857;
+      --green-600: #059669;
+      --green-100: #d1fae5;
+      --green-50: #ecfdf5;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --amber-700: #b45309;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(30, 58, 138, 0.08);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.16);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 240px, #f1f5f9 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--blue-800) 0%, var(--blue-600) 100%);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(30, 64, 175, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.25;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+
+    .status-pill.closed .status-dot {
+      background: #fca5a5;
+      box-shadow: 0 0 0 3px rgba(252, 165, 165, 0.25);
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.18);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      min-height: 40px;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    .nav-tab.active {
+      background: var(--white);
+      color: var(--blue-700);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.3;
+    }
+
+    .card-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    /* Forms & Buttons */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.96rem;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .input-hint {
+      margin: 5px 0 0;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      min-height: 44px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.08s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-700);
+    }
+
+    .btn-secondary {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border-color: var(--blue-100);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--blue-100);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+    }
+
+    .btn-danger {
+      background: var(--red-600);
+      color: var(--white);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--red-700);
+    }
+
+    .btn-danger-outline {
+      background: var(--red-50);
+      color: var(--red-700);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--red-100);
+    }
+
+    .btn-success {
+      background: var(--green-600);
+      color: var(--white);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--green-700);
+    }
+
+    /* Alerts & Badges */
+    .alert {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .alert-info {
+      background: var(--blue-50);
+      border-color: var(--blue-100);
+      color: var(--blue-900);
+    }
+
+    .alert-warning {
+      background: var(--amber-50);
+      border-color: #fde68a;
+      color: var(--amber-700);
+    }
+
+    .alert-danger {
+      background: var(--red-50);
+      border-color: #fecaca;
+      color: var(--red-700);
+    }
+
+    .alert-success {
+      background: var(--green-50);
+      border-color: #a7f3d0;
+      color: var(--green-700);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-blue {
+      background: var(--blue-100);
+      color: var(--blue-800);
+    }
+
+    .badge-green {
+      background: var(--green-100);
+      color: var(--green-700);
+    }
+
+    .badge-red {
+      background: var(--red-100);
+      color: var(--red-700);
+    }
+
+    .badge-slate {
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    /* Hero / Voter Entry */
+    .hero-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      color: var(--blue-900);
+    }
+
+    .hero-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--blue-800);
+    }
+
+    .voter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .voter-strip-info {
+      font-size: 0.86rem;
+      color: var(--blue-900);
+    }
+
+    .voter-strip-info strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    /* Candidate Cards */
+    .candidate-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .candidate-card {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      cursor: pointer;
+    }
+
+    .candidate-card:hover {
+      border-color: var(--blue-500);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.1);
+    }
+
+    .candidate-card.selected {
+      border-color: var(--blue-600);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 72px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16);
+    }
+
+    .candidate-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      font-size: 0.9rem;
+    }
+
+    .candidate-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .candidate-num {
+      display: inline-block;
+      background: var(--blue-600);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .candidate-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .candidate-class {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    .select-indicator {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--slate-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--white);
+      transition: all 0.16s ease;
+    }
+
+    .candidate-card.selected .select-indicator {
+      border-color: var(--blue-600);
+      background: var(--blue-600);
+      color: var(--white);
+    }
+
+    .vision-mission {
+      border-top: 1px solid var(--slate-100);
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .vm-block h4 {
+      margin: 0 0 2px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue-700);
+      font-weight: 700;
+    }
+
+    .vm-block p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--slate-700);
+      white-space: pre-line;
+    }
+
+    .vote-action-bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 20;
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vote-selection-summary {
+      font-size: 0.86rem;
+      color: var(--slate-700);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Success Screen */
+    .success-box {
+      text-align: center;
+      padding: 26px 16px;
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--green-100);
+      color: var(--green-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .success-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--slate-900);
+    }
+
+    .success-box p {
+      margin: 0 0 18px;
+      color: var(--slate-600);
+      font-size: 0.92rem;
+    }
+
+    /* Live Results */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--blue-50) 0%, #ffffff 100%);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--blue-800);
+      line-height: 1.15;
+    }
+
+    .stat-sub {
+      margin-top: 3px;
+      font-size: 0.76rem;
+      color: var(--slate-500);
+    }
+
+    .result-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .result-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .result-candidate {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .result-candidate-info {
+      min-width: 0;
+    }
+
+    .result-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .result-class {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .result-numbers {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .result-pct {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--blue-700);
+      line-height: 1.1;
+    }
+
+    .result-votes {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-700) 0%, var(--blue-500) 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
+    }
+
+    /* Panitia */
+    .subtabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .subtab {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      min-height: 38px;
+    }
+
+    .subtab.active {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: var(--white);
+    }
+
+    .item-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-item {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--slate-50);
+    }
+
+    .admin-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--slate-200);
+      margin: 16px 0;
+    }
+
+    .file-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      width: 100%;
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .confirm-candidate-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.87rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: slideUp 0.16s ease-out;
+    }
+
+    .toast.success { background: var(--green-700); }
+    .toast.error { background: var(--red-700); }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--slate-500);
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 600px) {
+      .topbar-inner {
+        padding: 14px 20px 12px;
+      }
+      .container {
+        padding: 20px 20px 56px;
+      }
+      .card {
+        padding: 22px 20px;
+      }
+      .row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .action-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Heri Voting OSIS</h1>
+            <p>Pemilihan Ketua OSIS Sekolah</p>
+          </div>
+        </div>
+        <div id="global-status-pill" class="status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="global-status-text">Dibuka</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab active" data-tab="voter" id="nav-voter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <polyline points="17 11 19 13 23 9"/>
+          </svg>
+          <span>Pemilih</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="results" id="nav-results">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Hasil</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="admin" id="nav-admin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Panitia</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: PEMILIH ==================== -->
+    <section id="view-voter" aria-labelledby="nav-voter">
+      <!-- Step 1: Token/NISN Login -->
+      <div id="voter-step-login">
+        <div class="hero-banner">
+          <h2>Gunakan Hak Pilih Anda</h2>
+          <p>Masukkan NISN atau token pemilih yang terdaftar untuk melihat profil calon Ketua OSIS dan memberikan satu suara.</p>
+        </div>
+
+        <div id="voter-closed-alert" class="alert alert-danger hidden">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+          <div>
+            <strong>Pemungutan suara sedang ditutup.</strong>
+            <div>Silakan tunggu panitia membuka pemungutan suara untuk dapat memilih.</div>
+          </div>
+        </div>
+
+        <div id="device-lock-alert" class="alert alert-info hidden">
+          <div>
+            <strong>Perangkat ini sudah digunakan untuk memilih.</strong>
+            <div>Satu perangkat hanya dapat memberikan satu suara. Terima kasih atas partisipasi Anda.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Masuk Bilik Suara</h2>
+              <p class="card-subtitle">Satu NISN/token hanya berlaku untuk satu kali pemilihan.</p>
+            </div>
+          </div>
+          <form id="voter-login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="voter-token-input">NISN / Token Pemilih</label>
+              <input
+                type="text"
+                id="voter-token-input"
+                class="input"
+                placeholder="Contoh: 0081234501"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                required
+              />
+              <p class="input-hint">Pastikan NISN atau token sesuai dengan daftar pemilih dari panitia.</p>
+            </div>
+            <div id="voter-login-error" class="alert alert-danger hidden" role="alert"></div>
+            <button type="submit" id="voter-login-btn" class="btn btn-primary btn-block">
+              Lanjut ke Surat Suara
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Step 2: Ballot / Candidate Selection -->
+      <div id="voter-step-ballot" class="hidden">
+        <div class="voter-strip">
+          <div class="voter-strip-info">
+            <span>Pemilih Terverifikasi:</span>
+            <strong id="active-voter-display"></strong>
+          </div>
+          <button type="button" id="voter-cancel-btn" class="btn btn-outline btn-sm">Ganti NISN</button>
+        </div>
+
+        <div class="card" style="padding:14px 16px;">
+          <h2 class="card-title" style="font-size:1.02rem;">Pilih SATU Calon Ketua OSIS</h2>
+          <p class="card-subtitle">Ketuk salah satu kartu calon di bawah ini, lalu tekan tombol konfirmasi pilihan.</p>
+        </div>
+
+        <div id="ballot-candidate-list" class="candidate-list"></div>
+
+        <div class="vote-action-bar">
+          <div class="vote-selection-summary">
+            <span id="selected-candidate-label">Belum ada calon yang dipilih</span>
+          </div>
+          <button type="button" id="open-confirm-vote-btn" class="btn btn-primary btn-block" disabled>
+            Kirim Pilihan Saya
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Vote Complete -->
+      <div id="voter-step-done" class="hidden">
+        <div class="card success-box">
+          <div class="success-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2>Terima Kasih! Suara Anda Tersimpan</h2>
+          <p id="vote-done-message">Pilihan Anda telah berhasil dicatat dan NISN Anda telah ditandai sudah memilih.</p>
+          <p id="vote-send-status" style="font-weight:600;"></p>
+          <button type="button" id="vote-resend-btn" class="btn btn-secondary btn-block hidden" style="max-width:340px;margin:0 auto 10px;">Kirim Ulang Suara</button>
+          <div style="display:grid;gap:10px;max-width:340px;margin:0 auto;">
+            <button type="button" id="vote-next-voter-btn" class="btn btn-primary btn-block">
+              Selesai / Pemilih Berikutnya
+            </button>
+            <button type="button" id="vote-see-results-btn" class="btn btn-secondary btn-block">
+              Lihat Hasil Langsung
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: HASIL LANGSUNG ==================== -->
+    <section id="view-results" class="hidden" aria-labelledby="nav-results">
+      <div class="alert alert-info" style="margin-bottom:14px;">
+        <div>
+          <strong>Versi online (Google Form).</strong>
+          <div>Suara resmi tercatat di Google Sheet guru. Angka di halaman ini hanya data lokal perangkat ini, bukan hasil resmi.</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Suara Masuk</div>
+          <div class="stat-value" id="res-total-votes">0</div>
+          <div class="stat-sub" id="res-voter-fraction">dari 0 pemilih</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Partisipasi Pemilih</div>
+          <div class="stat-value" id="res-participation">0%</div>
+          <div class="stat-sub" id="res-status-sub">Status: Dibuka</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Perolehan Suara Langsung</h2>
+            <p class="card-subtitle">Hasil resmi tercatat di Sheet guru — buka lewat menu Panitia.</p>
+          </div>
+          <button type="button" id="refresh-results-btn" class="btn btn-secondary btn-sm">Muat Ulang</button>
+        </div>
+        <div id="results-chart-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PANITIA ==================== -->
+    <section id="view-admin" class="hidden" aria-labelledby="nav-admin">
+      <!-- PIN Lock Screen -->
+      <div id="admin-lock-screen" class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Masuk Mode Panitia</h2>
+            <p class="card-subtitle">Masukkan PIN panitia untuk mengelola calon, daftar pemilih, dan pengaturan pemilihan.</p>
+          </div>
+        </div>
+        <form id="admin-pin-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="admin-pin-input">PIN Panitia</label>
+            <input
+              type="password"
+              id="admin-pin-input"
+              class="input"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Masukkan PIN panitia"
+              required
+            />
+          </div>
+          <div id="admin-pin-error" class="alert alert-danger hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-block">Buka Mode Panitia</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="admin-dashboard" class="hidden">
+        <div class="card" style="padding:14px 16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:0.98rem;color:var(--slate-900);">Panel Panitia OSIS</strong>
+              <div style="font-size:0.8rem;color:var(--slate-500);">Kelola calon, pemilih, status suara, dan cadangan data.</div>
+            </div>
+            <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm">Kunci Panel</button>
+          </div>
+        </div>
+
+        <div class="subtabs" role="tablist" aria-label="Menu panitia">
+          <button type="button" class="subtab active" data-admin-tab="candidates">Calon (<span id="count-candidates">0</span>)</button>
+          <button type="button" class="subtab" data-admin-tab="voters">Pemilih (<span id="count-voters">0</span>)</button>
+          <button type="button" class="subtab" data-admin-tab="settings">Pengaturan &amp; Data</button>
+        </div>
+
+        <!-- Admin Subtab: Calon -->
+        <div id="admin-panel-candidates">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="candidate-form-title">Tambah Calon Baru</h2>
+                <p class="card-subtitle">Isi biodata, visi, dan misi calon Ketua OSIS.</p>
+              </div>
+              <button type="button" id="cancel-edit-candidate-btn" class="btn btn-outline btn-sm hidden">Batal Edit</button>
+            </div>
+            <form id="candidate-form">
+              <input type="hidden" id="cand-edit-id" />
+              <div class="row-2">
+                <div class="form-group">
+                  <label class="form-label" for="cand-number">Nomor Urut</label>
+                  <input type="number" id="cand-number" class="input" min="1" max="99" placeholder="1" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cand-class">Kelas</label>
+                  <input type="text" id="cand-class" class="input" placeholder="Contoh: XI IPA 1" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cand-name">Nama Lengkap Calon</label>
+                <input type="text" id="cand-name" class="input" placeholder="Masukkan nama lengkap" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cand-vision">Visi</label>
+                <textarea id="cand-vision" class="textarea" placeholder="Tuliskan visi calon..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cand-mission">Misi</label>
+                <textarea id="cand-mission" class="textarea" placeholder="Tuliskan misi calon (boleh beberapa baris)..." required></textarea>
+              </div>
+              <button type="submit" id="cand-submit-btn" class="btn btn-primary btn-block">Simpan Calon</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daftar Calon Terdaftar</h2>
+                <p class="card-subtitle">Edit atau hapus calon sesuai kebutuhan.</p>
+              </div>
+            </div>
+            <div id="admin-candidate-list" class="item-list"></div>
+          </div>
+        </div>
+
+        <!-- Admin Subtab: Pemilih -->
+        <div id="admin-panel-voters" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Tambah Pemilih Manual</h2>
+                <p class="card-subtitle">Masukkan nama siswa dan NISN/token unik.</p>
+              </div>
+            </div>
+            <form id="voter-add-form">
+              <div class="row-2">
+                <div class="form-group">
+                  <label class="form-label" for="voter-add-name">Nama Siswa</label>
+                  <input type="text" id="voter-add-name" class="input" placeholder="Contoh: Siti Aminah" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="voter-add-nisn">NISN / Token</label>
+                  <input type="text" id="voter-add-nisn" class="input" placeholder="Contoh: 0081234506" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Tambah Pemilih</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h3 class="card-title" style="font-size:1rem;">Impor Pemilih dari CSV</h3>
+                <p class="card-subtitle">Format tiap baris: <code>nama,nisn</code> (baris header opsional).</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="csv-paste-input">Tempel Teks CSV atau Pilih File CSV</label>
+              <textarea id="csv-paste-input" class="textarea" placeholder="nama,nisn&#10;Budi Santoso,0081234506&#10;Ani Lestari,0081234507"></textarea>
+            </div>
+            <div class="action-grid">
+              <button type="button" id="import-csv-text-btn" class="btn btn-secondary">Impor dari Teks CSV</button>
+              <div class="file-btn-wrap">
+                <button type="button" class="btn btn-outline btn-block">Pilih File .CSV</button>
+                <input type="file" id="import-csv-file" class="file-input-hidden" accept=".csv,text/csv,text/plain" aria-label="Pilih file CSV daftar pemilih" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daftar Pemilih</h2>
+                <p class="card-subtitle" id="admin-voter-summary">0 belum memilih, 0 sudah memilih</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="search" id="voter-search-input" class="input" placeholder="Cari nama atau NISN pemilih..." />
+            </div>
+            <div id="admin-voter-list" class="item-list"></div>
+          </div>
+        </div>
+
+        <!-- Admin Subtab: Pengaturan & Data -->
+        <div id="admin-panel-settings" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Kontrol Pemungutan Suara</h2>
+                <p class="card-subtitle">Buka atau tutup akses memilih bagi siswa.</p>
+              </div>
+              <span id="admin-voting-badge" class="badge badge-green">Dibuka</span>
+            </div>
+            <div class="action-grid">
+              <button type="button" id="toggle-voting-btn" class="btn btn-primary">Tutup Pemungutan Suara</button>
+              <button type="button" id="reset-votes-btn" class="btn btn-danger-outline">Reset Semua Suara</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Ekspor &amp; Cadangan Data</h2>
+                <p class="card-subtitle">Unduh hasil ke CSV atau simpan/pulihkan seluruh data dalam format JSON.</p>
+              </div>
+            </div>
+            <div class="action-grid">
+              <a id="admin-sheet-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-align:center;text-decoration:none;">Buka Sheet Suara Masuk</a>
+              <button type="button" id="export-csv-btn" class="btn btn-success">Ekspor Hasil ke CSV</button>
+              <button type="button" id="backup-json-btn" class="btn btn-secondary">Backup Data JSON</button>
+              <div class="file-btn-wrap">
+                <button type="button" class="btn btn-outline btn-block">Restore Data JSON</button>
+                <input type="file" id="restore-json-file" class="file-input-hidden" accept=".json,application/json" aria-label="Pilih file backup JSON" />
+              </div>
+              <button type="button" id="restore-sample-btn" class="btn btn-outline">Muat Ulang Data Contoh</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Keamanan PIN Panitia</h2>
+                <p class="card-subtitle">Ubah PIN panitia jika diperlukan (minimal 4 angka).</p>
+              </div>
+            </div>
+            <form id="change-pin-form">
+              <div class="row-2">
+                <div class="form-group">
+                  <label class="form-label" for="new-pin-input">PIN Baru</label>
+                  <input type="password" id="new-pin-input" class="input" inputmode="numeric" minlength="4" placeholder="PIN baru" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirm-pin-input">Ulangi PIN Baru</label>
+                  <input type="password" id="confirm-pin-input" class="input" inputmode="numeric" minlength="4" placeholder="Ulangi PIN baru" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-block">Simpan PIN Baru</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-title">Konfirmasi</h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn" class="btn btn-outline">Batal</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-primary">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "heri_voting_osis_v1";
+      const DEFAULT_PIN_CODE = ["1", "2", "3", "4", "5", "6"].join("");
+
+      // ===== Konfigurasi Google Form (penampung suara online) =====
+      const FORM_CONFIG = {
+        respUrl: "https://docs.google.com/forms/d/e/1FAIpQLSd6TN9qIt2jC1pAPopM4bsCrP6sGXSQn7rKkUj1nc0C9M1fYA/formResponse",
+        eNisn: "807922419",
+        eNama: "1456666908",
+        eNomor: "766880458",
+        eCalon: "1490553244",
+        sheetUrl: "https://docs.google.com/spreadsheets/d/1WxxzVWN10Tep6bWFYijl4dM9HYzp7AHyhyD__0_Pi10/edit"
+      };
+      const DEVICE_LOCK_KEY = "hvo_form_device_lock_v1";
+      let pendingVote = null;
+
+      function deviceLocked() {
+        try {
+          if (localStorage.getItem(DEVICE_LOCK_KEY)) return true;
+        } catch (err) {}
+        return document.cookie.indexOf("hvo_lock=1") !== -1;
+      }
+
+      function lockDevice() {
+        try { localStorage.setItem(DEVICE_LOCK_KEY, new Date().toISOString()); } catch (err) {}
+        try {
+          const exp = new Date(Date.now() + 365 * 24 * 3600 * 1000).toUTCString();
+          document.cookie = "hvo_lock=1; expires=" + exp + "; path=/; SameSite=Lax";
+        } catch (err) {}
+      }
+
+      function unlockDevice() {
+        try { localStorage.removeItem(DEVICE_LOCK_KEY); } catch (err) {}
+        try { document.cookie = "hvo_lock=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax"; } catch (err) {}
+      }
+
+      const AVATAR_COLORS = [
+        "#1d4ed8",
+        "#0284c7",
+        "#0f766e",
+        "#4338ca",
+        "#0369a1",
+        "#1e40af"
+      ];
+
+      function createSampleData() {
+        return {
+          version: 1,
+          votingOpen: true,
+          pin: DEFAULT_PIN_CODE,
+          candidates: [
+            {
+              id: "cand-sample-1",
+              number: 1,
+              name: "Raka Pratama (contoh)",
+              kelas: "XI IPA 1",
+              vision: "Mewujudkan OSIS yang inovatif, disiplin, dan responsif terhadap aspirasi seluruh siswa.",
+              mission: "1. Mengadakan forum aspirasi siswa setiap bulan.\n2. Mengaktifkan kegiatan ekstrakurikuler berbasis teknologi dan literasi.\n3. Menjalin kerja sama antarorganisasi sekolah secara transparan.",
+              votes: 0
+            },
+            {
+              id: "cand-sample-2",
+              number: 2,
+              name: "Nadia Putri Azzahra (contoh)",
+              kelas: "XI IPS 2",
+              vision: "Membangun lingkungan sekolah yang inklusif, kreatif, dan berprestasi di bidang akademik maupun nonakademik.",
+              mission: "1. Menyelenggarakan pekan seni, olahraga, dan bazar karya siswa.\n2. Membentuk program pendampingan belajar sebaya.\n3. Meningkatkan kepedulian sosial dan kebersihan lingkungan sekolah.",
+              votes: 0
+            },
+            {
+              id: "cand-sample-3",
+              number: 3,
+              name: "Bagas Mahendra (contoh)",
+              kelas: "XI IPA 3",
+              vision: "Menjadikan OSIS sebagai motor penggerak karakter pelajar yang berintegritas, peduli, dan kolaboratif.",
+              mission: "1. Memperkuat budaya tertib dan ramah lingkungan di sekolah.\n2. Menyediakan kanal informasi kegiatan OSIS yang cepat dan terbuka.\n3. Mendorong partisipasi aktif tiap kelas dalam program sekolah.",
+              votes: 0
+            }
+          ],
+          voters: [
+            { id: "v-sample-1", name: "Andi Saputra (contoh)", nisn: "0081234501", voted: false, votedAt: null },
+            { id: "v-sample-2", name: "Siti Nurhaliza (contoh)", nisn: "0081234502", voted: false, votedAt: null },
+            { id: "v-sample-3", name: "Dimas Wijaya (contoh)", nisn: "0081234503", voted: false, votedAt: null },
+            { id: "v-sample-4", name: "Fitriani Rahma (contoh)", nisn: "0081234504", voted: false, votedAt: null },
+            { id: "v-sample-5", name: "Yoga Permana (contoh)", nisn: "0081234505", voted: false, votedAt: null }
+          ]
+        };
+      }
+
+      let state = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const initial = createSampleData();
+            saveState(initial);
+            return initial;
+          }
+          const parsed = JSON.parse(raw);
+          if (!isValidState(parsed)) {
+            const fallback = createSampleData();
+            saveState(fallback);
+            return fallback;
+          }
+          return normalizeState(parsed);
+        } catch (err) {
+          const fallback = createSampleData();
+          saveState(fallback);
+          return fallback;
+        }
+      }
+
+      function isValidState(data) {
+        return Boolean(
+          data &&
+          typeof data === "object" &&
+          Array.isArray(data.candidates) &&
+          Array.isArray(data.voters)
+        );
+      }
+
+      function normalizeState(data) {
+        return {
+          version: 1,
+          votingOpen: typeof data.votingOpen === "boolean" ? data.votingOpen : true,
+          pin: typeof data.pin === "string" && data.pin.trim().length >= 4 ? data.pin.trim() : DEFAULT_PIN_CODE,
+          candidates: data.candidates.map((c, idx) => ({
+            id: String(c.id || uid("cand")),
+            number: Number.isFinite(Number(c.number)) ? Number(c.number) : idx + 1,
+            name: String(c.name || "").trim(),
+            kelas: String(c.kelas || "").trim(),
+            vision: String(c.vision || "").trim(),
+            mission: String(c.mission || "").trim(),
+            votes: Math.max(0, parseInt(c.votes, 10) || 0)
+          })).filter((c) => c.name),
+          voters: data.voters.map((v) => ({
+            id: String(v.id || uid("voter")),
+            name: String(v.name || "").trim(),
+            nisn: normalizeToken(v.nisn || ""),
+            voted: Boolean(v.voted),
+            votedAt: v.votedAt || null
+          })).filter((v) => v.name && v.nisn)
+        };
+      }
+
+      function saveState(nextState) {
+        state = normalizeState(nextState);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast("Gagal menyimpan ke penyimpanan lokal browser.", "error");
+        }
+      }
+
+      function uid(prefix) {
+        return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function normalizeToken(val) {
+        return String(val || "").trim().toUpperCase();
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getInitials(name) {
+        const clean = String(name || "")
+          .replace(/\(contoh\)/gi, "")
+          .trim();
+        if (!clean) return "?";
+        const parts = clean.split(/\s+/).filter(Boolean);
+        if (parts.length === 1) {
+          return parts[0].slice(0, 2).toUpperCase();
+        }
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function getAvatarColor(number) {
+        const idx = Math.abs((parseInt(number, 10) || 1) - 1) % AVATAR_COLORS.length;
+        return AVATAR_COLORS[idx];
+      }
+
+      function sortedCandidates() {
+        return state.candidates.slice().sort((a, b) => a.number - b.number || a.name.localeCompare(b.name, "id"));
+      }
+
+      // App Runtime State
+      state = loadState();
+      let currentTab = "voter";
+      let currentAdminTab = "candidates";
+      let adminUnlocked = false;
+      let activeVoterId = null;
+      let selectedCandidateId = null;
+      let modalConfirmHandler = null;
+
+      // DOM References
+      const globalStatusPill = document.getElementById("global-status-pill");
+      const globalStatusText = document.getElementById("global-status-text");
+
+      const navButtons = document.querySelectorAll(".nav-tab");
+      const views = {
+        voter: document.getElementById("view-voter"),
+        results: document.getElementById("view-results"),
+        admin: document.getElementById("view-admin")
+      };
+
+      // Voter Elements
+      const voterStepLogin = document.getElementById("voter-step-login");
+      const voterStepBallot = document.getElementById("voter-step-ballot");
+      const voterStepDone = document.getElementById("voter-step-done");
+      const voterClosedAlert = document.getElementById("voter-closed-alert");
+      const voterLoginForm = document.getElementById("voter-login-form");
+      const voterTokenInput = document.getElementById("voter-token-input");
+      const voterLoginError = document.getElementById("voter-login-error");
+      const voterLoginBtn = document.getElementById("voter-login-btn");
+      const activeVoterDisplay = document.getElementById("active-voter-display");
+      const voterCancelBtn = document.getElementById("voter-cancel-btn");
+      const ballotCandidateList = document.getElementById("ballot-candidate-list");
+      const selectedCandidateLabel = document.getElementById("selected-candidate-label");
+      const openConfirmVoteBtn = document.getElementById("open-confirm-vote-btn");
+      const voteDoneMessage = document.getElementById("vote-done-message");
+      const deviceLockAlert = document.getElementById("device-lock-alert");
+      const voteSendStatus = document.getElementById("vote-send-status");
+      const voteResendBtn = document.getElementById("vote-resend-btn");
+      const adminSheetLink = document.getElementById("admin-sheet-link");
+      if (adminSheetLink) adminSheetLink.href = FORM_CONFIG.sheetUrl;
+      const voteNextVoterBtn = document.getElementById("vote-next-voter-btn");
+      const voteSeeResultsBtn = document.getElementById("vote-see-results-btn");
+
+      // Results Elements
+      const resTotalVotes = document.getElementById("res-total-votes");
+      const resVoterFraction = document.getElementById("res-voter-fraction");
+      const resParticipation = document.getElementById("res-participation");
+      const resStatusSub = document.getElementById("res-status-sub");
+      const resultsChartList = document.getElementById("results-chart-list");
+      const refreshResultsBtn = document.getElementById("refresh-results-btn");
+
+      // Admin Elements
+      const adminLockScreen = document.getElementById("admin-lock-screen");
+      const adminDashboard = document.getElementById("admin-dashboard");
+      const adminPinForm = document.getElementById("admin-pin-form");
+      const adminPinInput = document.getElementById("admin-pin-input");
+      const adminPinError = document.getElementById("admin-pin-error");
+      const adminLogoutBtn = document.getElementById("admin-logout-btn");
+      const adminSubtabs = document.querySelectorAll("[data-admin-tab]");
+      const adminPanels = {
+        candidates: document.getElementById("admin-panel-candidates"),
+        voters: document.getElementById("admin-panel-voters"),
+        settings: document.getElementById("admin-panel-settings")
+      };
+      const countCandidates = document.getElementById("count-candidates");
+      const countVoters = document.getElementById("count-voters");
+
+      // Candidate Admin Form
+      const candidateForm = document.getElementById("candidate-form");
+      const candidateFormTitle = document.getElementById("candidate-form-title");
+      const cancelEditCandidateBtn = document.getElementById("cancel-edit-candidate-btn");
+      const candEditId = document.getElementById("cand-edit-id");
+      const candNumber = document.getElementById("cand-number");
+      const candClass = document.getElementById("cand-class");
+      const candName = document.getElementById("cand-name");
+      const candVision = document.getElementById("cand-vision");
+      const candMission = document.getElementById("cand-mission");
+      const candSubmitBtn = document.getElementById("cand-submit-btn");
+      const adminCandidateList = document.getElementById("admin-candidate-list");
+
+      // Voter Admin Form
+      const voterAddForm = document.getElementById("voter-add-form");
+      const voterAddName = document.getElementById("voter-add-name");
+      const voterAddNisn = document.getElementById("voter-add-nisn");
+      const csvPasteInput = document.getElementById("csv-paste-input");
+      const importCsvTextBtn = document.getElementById("import-csv-text-btn");
+      const importCsvFile = document.getElementById("import-csv-file");
+      const voterSearchInput = document.getElementById("voter-search-input");
+      const adminVoterSummary = document.getElementById("admin-voter-summary");
+      const adminVoterList = document.getElementById("admin-voter-list");
+
+      // Settings Admin
+      const adminVotingBadge = document.getElementById("admin-voting-badge");
+      const toggleVotingBtn = document.getElementById("toggle-voting-btn");
+      const resetVotesBtn = document.getElementById("reset-votes-btn");
+      const exportCsvBtn = document.getElementById("export-csv-btn");
+      const backupJsonBtn = document.getElementById("backup-json-btn");
+      const restoreJsonFile = document.getElementById("restore-json-file");
+      const restoreSampleBtn = document.getElementById("restore-sample-btn");
+      const changePinForm = document.getElementById("change-pin-form");
+      const newPinInput = document.getElementById("new-pin-input");
+      const confirmPinInput = document.getElementById("confirm-pin-input");
+
+      // Modal & Toast
+      const appModal = document.getElementById("app-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBody = document.getElementById("modal-body");
+      const modalCancelBtn = document.getElementById("modal-cancel-btn");
+      const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+      const toastContainer = document.getElementById("toast-container");
+
+      function showToast(message, type) {
+        const el = document.createElement("div");
+        el.className = "toast" + (type ? " " + type : "");
+        el.textContent = message;
+        toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3200);
+      }
+
+      function openModal(options) {
+        modalTitle.textContent = options.title || "Konfirmasi";
+        modalBody.innerHTML = options.html || "";
+        modalConfirmBtn.textContent = options.confirmText || "Ya, Lanjutkan";
+        modalConfirmBtn.className = "btn " + (options.confirmClass || "btn-primary");
+        modalCancelBtn.textContent = options.cancelText || "Batal";
+        modalConfirmHandler = options.onConfirm || null;
+        appModal.classList.remove("hidden");
+        modalConfirmBtn.focus();
+      }
+
+      function closeModal() {
+        appModal.classList.add("hidden");
+        modalConfirmHandler = null;
+      }
+
+      modalCancelBtn.addEventListener("click", closeModal);
+      appModal.addEventListener("click", (e) => {
+        if (e.target === appModal) closeModal();
+      });
+      modalConfirmBtn.addEventListener("click", () => {
+        const handler = modalConfirmHandler;
+        closeModal();
+        if (typeof handler === "function") handler();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !appModal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+
+      // Navigation
+      function switchTab(tab) {
+        currentTab = tab;
+        if (tab !== "voter") {
+          voterStepDone.classList.add("hidden");
+        }
+        navButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tab);
+        });
+        Object.keys(views).forEach((key) => {
+          views[key].classList.toggle("hidden", key !== tab);
+        });
+        renderAll();
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      function switchAdminSubtab(subtab) {
+        currentAdminTab = subtab;
+        adminSubtabs.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.adminTab === subtab);
+        });
+        Object.keys(adminPanels).forEach((key) => {
+          adminPanels[key].classList.toggle("hidden", key !== subtab);
+        });
+      }
+
+      adminSubtabs.forEach((btn) => {
+        btn.addEventListener("click", () => switchAdminSubtab(btn.dataset.adminTab));
+      });
+
+      // Global Status Render
+      function renderStatus() {
+        const open = state.votingOpen;
+        globalStatusPill.classList.toggle("closed", !open);
+        globalStatusText.textContent = open ? "Dibuka" : "Ditutup";
+      }
+
+      // ==================== RENDER: VOTER ====================
+      function renderVoter() {
+        const open = state.votingOpen;
+        voterClosedAlert.classList.toggle("hidden", open);
+        voterLoginBtn.disabled = !open;
+        voterTokenInput.disabled = !open;
+
+        const locked = deviceLocked();
+        deviceLockAlert.classList.toggle("hidden", !locked);
+        if (locked) {
+          voterLoginBtn.disabled = true;
+          voterTokenInput.disabled = true;
+        }
+
+        if (activeVoterId) {
+          const voter = state.voters.find((v) => v.id === activeVoterId);
+          if (!voter || voter.voted || !open) {
+            activeVoterId = null;
+            selectedCandidateId = null;
+          }
+        }
+
+        if (!voterStepDone.classList.contains("hidden")) {
+          return;
+        }
+
+        if (activeVoterId) {
+          const voter = state.voters.find((v) => v.id === activeVoterId);
+          voterStepLogin.classList.add("hidden");
+          voterStepBallot.classList.remove("hidden");
+          activeVoterDisplay.textContent = voter.name + " (" + voter.nisn + ")";
+          renderBallotCandidates();
+        } else {
+          voterStepLogin.classList.remove("hidden");
+          voterStepBallot.classList.add("hidden");
+        }
+      }
+
+      function renderBallotCandidates() {
+        const list = sortedCandidates();
+        if (list.length === 0) {
+          ballotCandidateList.innerHTML = '<div class="card empty-state">Belum ada calon Ketua OSIS yang terdaftar. Hubungi panitia.</div>';
+          openConfirmVoteBtn.disabled = true;
+          selectedCandidateLabel.textContent = "Belum ada calon tersedia";
+          return;
+        }
+
+        if (selectedCandidateId && !list.some((c) => c.id === selectedCandidateId)) {
+          selectedCandidateId = null;
+        }
+
+        ballotCandidateList.innerHTML = list.map((c) => {
+          const isSelected = c.id === selectedCandidateId;
+          const initials = getInitials(c.name);
+          const color = getAvatarColor(c.number);
+          return (
+            '<article class="candidate-card' + (isSelected ? ' selected' : '') + '" data-cand-id="' + escapeHtml(c.id) + '" tabindex="0" role="radio" aria-checked="' + (isSelected ? "true" : "false") + '">' +
+              '<div class="candidate-top">' +
+                '<div class="avatar-circle" style="background:' + color + ';">' + escapeHtml(initials) + '</div>' +
+                '<div class="candidate-meta">' +
+                  '<span class="candidate-num">Calon No. ' + escapeHtml(c.number) + '</span>' +
+                  '<h3 class="candidate-name">' + escapeHtml(c.name) + '</h3>' +
+                  '<p class="candidate-class">Kelas ' + escapeHtml(c.kelas) + '</p>' +
+                '</div>' +
+                '<div class="select-indicator" aria-hidden="true">' +
+                  (isSelected ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="vision-mission">' +
+                '<div class="vm-block">' +
+                  '<h4>Visi</h4>' +
+                  '<p>' + escapeHtml(c.vision) + '</p>' +
+                '</div>' +
+                '<div class="vm-block">' +
+                  '<h4>Misi</h4>' +
+                  '<p>' + escapeHtml(c.mission) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        const chosen = list.find((c) => c.id === selectedCandidateId);
+        if (chosen) {
+          selectedCandidateLabel.innerHTML = 'Pilihan Anda: <strong>No. ' + escapeHtml(chosen.number) + ' — ' + escapeHtml(chosen.name) + '</strong>';
+          openConfirmVoteBtn.disabled = false;
+        } else {
+          selectedCandidateLabel.textContent = "Belum ada calon yang dipilih";
+          openConfirmVoteBtn.disabled = true;
+        }
+      }
+
+      ballotCandidateList.addEventListener("click", (e) => {
+        const card = e.target.closest(".candidate-card");
+        if (!card) return;
+        selectedCandidateId = card.dataset.candId;
+        renderBallotCandidates();
+      });
+
+      ballotCandidateList.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          const card = e.target.closest(".candidate-card");
+          if (!card) return;
+          e.preventDefault();
+          selectedCandidateId = card.dataset.candId;
+          renderBallotCandidates();
+        }
+      });
+
+      voterLoginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        voterLoginError.classList.add("hidden");
+
+        if (deviceLocked()) {
+          voterLoginError.textContent = "Perangkat ini sudah digunakan untuk memilih. Satu perangkat hanya boleh memberikan satu suara.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        if (!state.votingOpen) {
+          voterLoginError.textContent = "Pemungutan suara sedang ditutup oleh panitia.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        const token = normalizeToken(voterTokenInput.value);
+        if (!token) {
+          voterLoginError.textContent = "Silakan masukkan NISN atau token terlebih dahulu.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        const voter = state.voters.find((v) => normalizeToken(v.nisn) === token);
+        if (!voter) {
+          voterLoginError.textContent = "NISN / token tidak ditemukan dalam daftar pemilih.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        if (voter.voted) {
+          voterLoginError.textContent = "NISN / token atas nama " + voter.name + " sudah digunakan untuk memilih.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        if (state.candidates.length === 0) {
+          voterLoginError.textContent = "Belum ada calon yang tersedia untuk dipilih.";
+          voterLoginError.classList.remove("hidden");
+          return;
+        }
+
+        activeVoterId = voter.id;
+        selectedCandidateId = null;
+        voterStepDone.classList.add("hidden");
+        voterTokenInput.value = "";
+        renderVoter();
+      });
+
+      voterCancelBtn.addEventListener("click", () => {
+        activeVoterId = null;
+        selectedCandidateId = null;
+        voterLoginError.classList.add("hidden");
+        renderVoter();
+      });
+
+      openConfirmVoteBtn.addEventListener("click", () => {
+        const voter = state.voters.find((v) => v.id === activeVoterId);
+        const candidate = state.candidates.find((c) => c.id === selectedCandidateId);
+        if (!voter || !candidate) return;
+
+        const initials = getInitials(candidate.name);
+        const color = getAvatarColor(candidate.number);
+
+        openModal({
+          title: "Konfirmasi Pilihan Anda",
+          confirmText: "Ya, Kirim Suara",
+          cancelText: "Ubah Pilihan",
+          confirmClass: "btn-primary",
+          html:
+            '<p style="margin:0 0 8px;">Apakah Anda yakin memilih calon berikut? Pilihan tidak dapat diubah setelah dikirim.</p>' +
+            '<div class="confirm-candidate-preview">' +
+              '<div class="avatar-circle avatar-sm" style="background:' + color + ';">' + escapeHtml(initials) + '</div>' +
+              '<div>' +
+                '<div style="font-size:0.76rem;font-weight:700;color:var(--blue-700);">Calon No. ' + escapeHtml(candidate.number) + '</div>' +
+                '<div style="font-weight:700;color:var(--slate-900);">' + escapeHtml(candidate.name) + '</div>' +
+                '<div style="font-size:0.8rem;color:var(--slate-600);">Kelas ' + escapeHtml(candidate.kelas) + '</div>' +
+              '</div>' +
+            '</div>',
+          onConfirm: () => submitVote(voter.id, candidate.id)
+        });
+      });
+
+      function submitVote(voterId, candidateId) {
+        state = loadState();
+        if (!state.votingOpen) {
+          showToast("Pemungutan suara sudah ditutup.", "error");
+          activeVoterId = null;
+          selectedCandidateId = null;
+          renderAll();
+          return;
+        }
+
+        const voterIdx = state.voters.findIndex((v) => v.id === voterId);
+        const candIdx = state.candidates.findIndex((c) => c.id === candidateId);
+
+        if (voterIdx === -1 || candIdx === -1) {
+          showToast("Data pemilih atau calon tidak ditemukan.", "error");
+          activeVoterId = null;
+          selectedCandidateId = null;
+          renderAll();
+          return;
+        }
+
+        if (state.voters[voterIdx].voted) {
+          showToast("Token ini sudah dipakai memilih sebelumnya.", "error");
+          activeVoterId = null;
+          selectedCandidateId = null;
+          renderAll();
+          return;
+        }
+
+        state.candidates[candIdx].votes += 1;
+        state.voters[voterIdx].voted = true;
+        state.voters[voterIdx].votedAt = new Date().toISOString();
+        saveState(state);
+
+        const chosenName = state.candidates[candIdx].name;
+        const voterName = state.voters[voterIdx].name;
+
+        pendingVote = {
+          nisn: state.voters[voterIdx].nisn,
+          nama: voterName,
+          nomor: String(state.candidates[candIdx].number),
+          calon: chosenName
+        };
+        lockDevice();
+
+        activeVoterId = null;
+        selectedCandidateId = null;
+        voterStepLogin.classList.add("hidden");
+        voterStepBallot.classList.add("hidden");
+        voterStepDone.classList.remove("hidden");
+        voteDoneMessage.textContent = "Suara dari " + voterName + " untuk " + chosenName + " telah berhasil direkam.";
+        kirimKeForm();
+        renderResults();
+        renderAdmin();
+      }
+
+      function kirimKeForm() {
+        if (!pendingVote) return;
+        voteSendStatus.textContent = "⏳ Mengirim suara ke server guru…";
+        voteResendBtn.classList.add("hidden");
+        const body = new URLSearchParams();
+        body.append("entry." + FORM_CONFIG.eNisn, pendingVote.nisn);
+        body.append("entry." + FORM_CONFIG.eNama, pendingVote.nama);
+        body.append("entry." + FORM_CONFIG.eNomor, pendingVote.nomor);
+        body.append("entry." + FORM_CONFIG.eCalon, pendingVote.calon);
+        fetch(FORM_CONFIG.respUrl, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        }).then(() => {
+          voteSendStatus.textContent = "✅ Suara terkirim ke server guru. Perangkat ini sekarang terkunci.";
+        }).catch(() => {
+          voteSendStatus.textContent = "⚠️ Suara tersimpan di perangkat ini, tetapi gagal terkirim. Periksa koneksi internet, lalu kirim ulang.";
+          voteResendBtn.classList.remove("hidden");
+        });
+      }
+
+      voteResendBtn.addEventListener("click", () => kirimKeForm());
+
+      voteNextVoterBtn.addEventListener("click", () => {
+        voterStepDone.classList.add("hidden");
+        voterLoginError.classList.add("hidden");
+        renderVoter();
+        if (state.votingOpen) {
+          voterTokenInput.focus();
+        }
+      });
+
+      voteSeeResultsBtn.addEventListener("click", () => {
+        voterStepDone.classList.add("hidden");
+        switchTab("results");
+      });
+
+      // ==================== RENDER: RESULTS ====================
+      function renderResults() {
+        const candidates = sortedCandidates();
+        const totalVotes = candidates.reduce((sum, c) => sum + c.votes, 0);
+        const totalVoters = state.voters.length;
+        const votedCount = state.voters.filter((v) => v.voted).length;
+        const participationPct = totalVoters > 0 ? (votedCount / totalVoters) * 100 : 0;
+
+        resTotalVotes.textContent = String(totalVotes);
+        resVoterFraction.textContent = votedCount + " dari " + totalVoters + " pemilih telah memilih";
+        resParticipation.textContent = participationPct.toFixed(1) + "%";
+        resStatusSub.textContent = "Status: " + (state.votingOpen ? "Pemungutan Dibuka" : "Pemungutan Ditutup");
+
+        if (candidates.length === 0) {
+          resultsChartList.innerHTML = '<div class="empty-state">Belum ada calon untuk ditampilkan.</div>';
+          return;
+        }
+
+        const maxVotes = Math.max(...candidates.map((c) => c.votes), 0);
+
+        resultsChartList.innerHTML = candidates.map((c) => {
+          const pct = totalVotes > 0 ? (c.votes / totalVotes) * 100 : 0;
+          const pctStr = pct.toFixed(1) + "%";
+          const isLeading = maxVotes > 0 && c.votes === maxVotes;
+          const initials = getInitials(c.name);
+          const color = getAvatarColor(c.number);
+
+          return (
+            '<div class="result-row">' +
+              '<div class="result-head">' +
+                '<div class="result-candidate">' +
+                  '<div class="avatar-circle avatar-sm" style="background:' + color + ';">' + escapeHtml(initials) + '</div>' +
+                  '<div class="result-candidate-info">' +
+                    '<div class="result-name">' +
+                      '<span>No. ' + escapeHtml(c.number) + ' — ' + escapeHtml(c.name) + '</span>' +
+                      (isLeading ? '<span class="badge badge-blue">Unggul</span>' : '') +
+                    '</div>' +
+                    '<div class="result-class">Kelas ' + escapeHtml(c.kelas) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="result-numbers">' +
+                  '<div class="result-pct">' + pctStr + '</div>' +
+                  '<div class="result-votes">' + escapeHtml(c.votes) + ' suara</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="bar-track" role="progressbar" aria-valuenow="' + pct.toFixed(1) + '" aria-valuemin="0" aria-valuemax="100" aria-label="Perolehan suara ' + escapeHtml(c.name) + '">' +
+                '<div class="bar-fill" style="width:' + pct.toFixed(2) + '%;"></div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      refreshResultsBtn.addEventListener("click", () => {
+        state = loadState();
+        renderAll();
+        showToast("Data hasil berhasil diperbarui.");
+      });
+
+      // ==================== ADMIN AUTH & RENDER ====================
+      adminPinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        adminPinError.classList.add("hidden");
+        const entered = String(adminPinInput.value || "").trim();
+        if (entered === state.pin) {
+          adminUnlocked = true;
+          adminPinInput.value = "";
+          renderAdmin();
+          showToast("Mode Panitia dibuka.", "success");
+        } else {
+          adminPinError.textContent = "PIN panitia salah. Silakan coba lagi.";
+          adminPinError.classList.remove("hidden");
+          adminPinInput.value = "";
+          adminPinInput.focus();
+        }
+      });
+
+      adminLogoutBtn.addEventListener("click", () => {
+        adminUnlocked = false;
+        resetCandidateForm();
+        renderAdmin();
+        showToast("Mode Panitia dikunci.");
+      });
+
+      function renderAdmin() {
+        adminLockScreen.classList.toggle("hidden", adminUnlocked);
+        adminDashboard.classList.toggle("hidden", !adminUnlocked);
+        if (!adminUnlocked) return;
+
+        countCandidates.textContent = String(state.candidates.length);
+        countVoters.textContent = String(state.voters.length);
+
+        renderAdminCandidates();
+        renderAdminVoters();
+        renderAdminSettings();
+      }
+
+      function renderAdminCandidates() {
+        const list = sortedCandidates();
+        if (list.length === 0) {
+          adminCandidateList.innerHTML = '<div class="empty-state">Belum ada calon. Tambahkan calon lewat formulir di atas.</div>';
+          return;
+        }
+
+        adminCandidateList.innerHTML = list.map((c) => {
+          const initials = getInitials(c.name);
+          const color = getAvatarColor(c.number);
+          return (
+            '<div class="admin-item">' +
+              '<div class="admin-item-head">' +
+                '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
+                  '<div class="avatar-circle avatar-sm" style="background:' + color + ';">' + escapeHtml(initials) + '</div>' +
+                  '<div style="min-width:0;">' +
+                    '<div style="font-weight:700;color:var(--slate-900);">No. ' + escapeHtml(c.number) + ' — ' + escapeHtml(c.name) + '</div>' +
+                    '<div style="font-size:0.8rem;color:var(--slate-600);">Kelas ' + escapeHtml(c.kelas) + ' • <strong>' + escapeHtml(c.votes) + ' suara</strong></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="margin-top:8px;font-size:0.82rem;color:var(--slate-700);">' +
+                '<div><strong>Visi:</strong> ' + escapeHtml(c.vision) + '</div>' +
+                '<div style="margin-top:4px;white-space:pre-line;"><strong>Misi:</strong> ' + escapeHtml(c.mission) + '</div>' +
+              '</div>' +
+              '<div class="admin-item-actions">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-action="edit-cand" data-id="' + escapeHtml(c.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-danger-outline btn-sm" data-action="delete-cand" data-id="' + escapeHtml(c.id) + '">Hapus</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function resetCandidateForm() {
+        candEditId.value = "";
+        candidateForm.reset();
+        const nextNum = state.candidates.length > 0
+          ? Math.max(...state.candidates.map((c) => c.number)) + 1
+          : 1;
+        candNumber.value = String(nextNum);
+        candidateFormTitle.textContent = "Tambah Calon Baru";
+        candSubmitBtn.textContent = "Simpan Calon";
+        cancelEditCandidateBtn.classList.add("hidden");
+      }
+
+      cancelEditCandidateBtn.addEventListener("click", resetCandidateForm);
+
+      candidateForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = candEditId.value.trim();
+        const number = parseInt(candNumber.value, 10);
+        const kelas = candClass.value.trim();
+        const name = candName.value.trim();
+        const vision = candVision.value.trim();
+        const mission = candMission.value.trim();
+
+        if (!Number.isFinite(number) || number < 1 || !kelas || !name || !vision || !mission) {
+          showToast("Lengkapi seluruh data calon dengan benar.", "error");
+          return;
+        }
+
+        const duplicateNum = state.candidates.find((c) => c.number === number && c.id !== editId);
+        if (duplicateNum) {
+          showToast("Nomor urut " + number + " sudah dipakai oleh " + duplicateNum.name + ".", "error");
+          return;
+        }
+
+        if (editId) {
+          const idx = state.candidates.findIndex((c) => c.id === editId);
+          if (idx !== -1) {
+            state.candidates[idx] = {
+              ...state.candidates[idx],
+              number,
+              kelas,
+              name,
+              vision,
+              mission
+            };
+            saveState(state);
+            showToast("Data calon berhasil diperbarui.", "success");
+          }
+        } else {
+          state.candidates.push({
+            id: uid("cand"),
+            number,
+            kelas,
+            name,
+            vision,
+            mission,
+            votes: 0
+          });
+          saveState(state);
+          showToast("Calon baru berhasil ditambahkan.", "success");
+        }
+
+        resetCandidateForm();
+        renderAll();
+      });
+
+      adminCandidateList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const cand = state.candidates.find((c) => c.id === id);
+        if (!cand) return;
+
+        if (action === "edit-cand") {
+          candEditId.value = cand.id;
+          candNumber.value = String(cand.number);
+          candClass.value = cand.kelas;
+          candName.value = cand.name;
+          candVision.value = cand.vision;
+          candMission.value = cand.mission;
+          candidateFormTitle.textContent = "Edit Calon No. " + cand.number;
+          candSubmitBtn.textContent = "Perbarui Calon";
+          cancelEditCandidateBtn.classList.remove("hidden");
+          candName.focus();
+          candidateForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (action === "delete-cand") {
+          openModal({
+            title: "Hapus Calon",
+            confirmText: "Hapus Calon",
+            confirmClass: "btn-danger",
+            html: "<p style='margin:0;'>Hapus calon <strong>" + escapeHtml(cand.name) + "</strong> (No. " + escapeHtml(cand.number) + ")? Suara yang tercatat untuk calon ini juga akan terhapus.</p>",
+            onConfirm: () => {
+              state.candidates = state.candidates.filter((c) => c.id !== id);
+              saveState(state);
+              if (candEditId.value === id) resetCandidateForm();
+              renderAll();
+              showToast("Calon berhasil dihapus.");
+            }
+          });
+        }
+      });
+
+      // Voters Admin
+      function renderAdminVoters() {
+        const query = normalizeToken(voterSearchInput.value);
+        const votedCount = state.voters.filter((v) => v.voted).length;
+        const unvotedCount = state.voters.length - votedCount;
+        adminVoterSummary.textContent = unvotedCount + " belum memilih, " + votedCount + " sudah memilih";
+
+        const filtered = state.voters.filter((v) => {
+          if (!query) return true;
+          return v.name.toUpperCase().includes(query) || v.nisn.toUpperCase().includes(query);
+        });
+
+        if (filtered.length === 0) {
+          adminVoterList.innerHTML = '<div class="empty-state">Tidak ada data pemilih yang cocok.</div>';
+          return;
+        }
+
+        adminVoterList.innerHTML = filtered.map((v) => {
+          return (
+            '<div class="admin-item">' +
+              '<div class="admin-item-head">' +
+                '<div style="min-width:0;">' +
+                  '<div style="font-weight:700;color:var(--slate-900);word-break:break-word;">' + escapeHtml(v.name) + '</div>' +
+                  '<div style="font-size:0.82rem;color:var(--slate-600);">NISN/Token: <code>' + escapeHtml(v.nisn) + '</code></div>' +
+                '</div>' +
+                '<span class="badge ' + (v.voted ? 'badge-green' : 'badge-slate') + '">' +
+                  (v.voted ? 'Sudah Memilih' : 'Belum Memilih') +
+                '</span>' +
+              '</div>' +
+              '<div class="admin-item-actions">' +
+                '<button type="button" class="btn btn-danger-outline btn-sm" data-action="delete-voter" data-id="' + escapeHtml(v.id) + '">Hapus</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      voterSearchInput.addEventListener("input", renderAdminVoters);
+
+      voterAddForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = voterAddName.value.trim();
+        const nisn = normalizeToken(voterAddNisn.value);
+        if (!name || !nisn) {
+          showToast("Nama dan NISN/token wajib diisi.", "error");
+          return;
+        }
+        if (state.voters.some((v) => normalizeToken(v.nisn) === nisn)) {
+          showToast("NISN/token " + nisn + " sudah terdaftar.", "error");
+          return;
+        }
+        state.voters.push({
+          id: uid("voter"),
+          name,
+          nisn,
+          voted: false,
+          votedAt: null
+        });
+        saveState(state);
+        voterAddForm.reset();
+        renderAll();
+        showToast("Pemilih berhasil ditambahkan.", "success");
+      });
+
+      function parseCsvLine(line) {
+        const result = [];
+        let current = "";
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              current += '"';
+              i += 1;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            result.push(current.trim());
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      function importVotersFromCsvText(rawText) {
+        const lines = String(rawText || "")
+          .replace(/^\uFEFF/, "")
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        if (lines.length === 0) {
+          showToast("Data CSV kosong.", "error");
+          return;
+        }
+
+        const existingNisn = new Set(state.voters.map((v) => normalizeToken(v.nisn)));
+        let added = 0;
+        let skipped = 0;
+
+        lines.forEach((line, index) => {
+          const cols = line.includes(",") ? parseCsvLine(line) : line.split(";").map((s) => s.trim());
+          if (cols.length < 2) {
+            skipped += 1;
+            return;
+          }
+          const name = cols[0].trim();
+          const nisn = normalizeToken(cols[1]);
+
+          if (index === 0 && name.toLowerCase() === "nama" && (nisn === "NISN" || nisn === "TOKEN" || nisn === "NISN/TOKEN")) {
+            return;
+          }
+
+          if (!name || !nisn || existingNisn.has(nisn)) {
+            skipped += 1;
+            return;
+          }
+
+          existingNisn.add(nisn);
+          state.voters.push({
+            id: uid("voter"),
+            name,
+            nisn,
+            voted: false,
+            votedAt: null
+          });
+          added += 1;
+        });
+
+        saveState(state);
+        renderAll();
+
+        if (added > 0) {
+          showToast("Berhasil mengimpor " + added + " pemilih" + (skipped > 0 ? " (" + skipped + " dilewati)." : "."), "success");
+        } else {
+          showToast("Tidak ada pemilih baru yang diimpor (" + skipped + " baris tidak valid/duplikat).", "error");
+        }
+      }
+
+      importCsvTextBtn.addEventListener("click", () => {
+        importVotersFromCsvText(csvPasteInput.value);
+        csvPasteInput.value = "";
+      });
+
+      importCsvFile.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          importVotersFromCsvText(String(reader.result || ""));
+        };
+        reader.onerror = () => {
+          showToast("Gagal membaca file CSV.", "error");
+        };
+        reader.readAsText(file, "UTF-8");
+        e.target.value = "";
+      });
+
+      adminVoterList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action='delete-voter']");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const voter = state.voters.find((v) => v.id === id);
+        if (!voter) return;
+
+        openModal({
+          title: "Hapus Pemilih",
+          confirmText: "Hapus",
+          confirmClass: "btn-danger",
+          html: "<p style='margin:0;'>Hapus pemilih <strong>" + escapeHtml(voter.name) + "</strong> (NISN: " + escapeHtml(voter.nisn) + ") dari daftar?</p>",
+          onConfirm: () => {
+            state.voters = state.voters.filter((v) => v.id !== id);
+            saveState(state);
+            renderAll();
+            showToast("Pemilih berhasil dihapus.");
+          }
+        });
+      });
+
+      // Settings Admin
+      function renderAdminSettings() {
+        const open = state.votingOpen;
+        adminVotingBadge.textContent = open ? "Dibuka" : "Ditutup";
+        adminVotingBadge.className = "badge " + (open ? "badge-green" : "badge-red");
+        toggleVotingBtn.textContent = open ? "Tutup Pemungutan Suara" : "Buka Pemungutan Suara";
+        toggleVotingBtn.className = "btn " + (open ? "btn-danger-outline" : "btn-success");
+      }
+
+      toggleVotingBtn.addEventListener("click", () => {
+        state.votingOpen = !state.votingOpen;
+        saveState(state);
+        renderAll();
+        showToast(state.votingOpen ? "Pemungutan suara dibuka." : "Pemungutan suara ditutup.", "success");
+      });
+
+      resetVotesBtn.addEventListener("click", () => {
+        openModal({
+          title: "Reset Semua Suara",
+          confirmText: "Ya, Reset Suara",
+          confirmClass: "btn-danger",
+          html: "<p style='margin:0;'>Semua perolehan suara calon akan dikembalikan ke <strong>0</strong> dan seluruh pemilih ditandai <strong>Belum Memilih</strong>. Daftar calon dan pemilih tetap dipertahankan.</p>",
+          onConfirm: () => {
+            state.candidates = state.candidates.map((c) => ({ ...c, votes: 0 }));
+            state.voters = state.voters.map((v) => ({ ...v, voted: false, votedAt: null }));
+            unlockDevice();
+            activeVoterId = null;
+            selectedCandidateId = null;
+            saveState(state);
+            renderAll();
+            showToast("Semua suara berhasil direset.", "success");
+          }
+        });
+      });
+
+      function csvEscape(val) {
+        const s = String(val == null ? "" : val);
+        if (/[",\r\n]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      exportCsvBtn.addEventListener("click", () => {
+        const candidates = sortedCandidates();
+        const totalVotes = candidates.reduce((sum, c) => sum + c.votes, 0);
+        const totalVoters = state.voters.length;
+        const votedCount = state.voters.filter((v) => v.voted).length;
+        const participation = totalVoters > 0 ? ((votedCount / totalVoters) * 100).toFixed(1) : "0.0";
+
+        const rows = [
+          ["Nomor Urut", "Nama Calon", "Kelas", "Jumlah Suara", "Persentase (%)"]
+        ];
+
+        candidates.forEach((c) => {
+          const pct = totalVotes > 0 ? ((c.votes / totalVotes) * 100).toFixed(1) : "0.0";
+          rows.push([c.number, c.name, c.kelas, c.votes, pct]);
+        });
+
+        rows.push([]);
+        rows.push(["Total Suara Masuk", totalVotes]);
+        rows.push(["Total Pemilih Terdaftar", totalVoters]);
+        rows.push(["Partisipasi (%)", participation]);
+
+        const csvString = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\r\n");
+        const stamp = new Date().toISOString().slice(0, 10);
+        triggerDownload("hasil-voting-osis-" + stamp + ".csv", csvString, "text/csv;charset=utf-8;");
+        showToast("File hasil CSV berhasil diunduh.", "success");
+      });
+
+      backupJsonBtn.addEventListener("click", () => {
+        const payload = {
+          app: "Heri Voting OSIS",
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const stamp = new Date().toISOString().slice(0, 10);
+        triggerDownload("backup-heri-voting-osis-" + stamp + ".json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8;");
+        showToast("File backup JSON berhasil diunduh.", "success");
+      });
+
+      restoreJsonFile.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            const candidateData = parsed && parsed.data ? parsed.data : parsed;
+            if (!isValidState(candidateData)) {
+              showToast("Format file JSON backup tidak valid.", "error");
+              return;
+            }
+            openModal({
+              title: "Restore Backup JSON",
+              confirmText: "Ya, Pulihkan Data",
+              confirmClass: "btn-primary",
+              html: "<p style='margin:0;'>Data saat ini akan digantikan oleh isi file backup JSON (" + candidateData.candidates.length + " calon, " + candidateData.voters.length + " pemilih). Lanjutkan?</p>",
+              onConfirm: () => {
+                saveState(candidateData);
+                activeVoterId = null;
+                selectedCandidateId = null;
+                resetCandidateForm();
+                renderAll();
+                showToast("Data berhasil dipulihkan dari backup JSON.", "success");
+              }
+            });
+          } catch (err) {
+            showToast("File JSON rusak atau tidak dapat dibaca.", "error");
+          }
+        };
+        reader.onerror = () => {
+          showToast("Gagal membaca file backup.", "error");
+        };
+        reader.readAsText(file, "UTF-8");
+        e.target.value = "";
+      });
+
+      restoreSampleBtn.addEventListener("click", () => {
+        openModal({
+          title: "Muat Ulang Data Contoh",
+          confirmText: "Ya, Muat Contoh",
+          confirmClass: "btn-danger",
+          html: "<p style='margin:0;'>Seluruh data saat ini akan diganti dengan data awal contoh (3 calon dan 5 pemilih). Lanjutkan?</p>",
+          onConfirm: () => {
+            const sample = createSampleData();
+            sample.pin = state.pin;
+            saveState(sample);
+            activeVoterId = null;
+            selectedCandidateId = null;
+            resetCandidateForm();
+            renderAll();
+            showToast("Data contoh berhasil dimuat ulang.", "success");
+          }
+        });
+      });
+
+      changePinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const p1 = String(newPinInput.value || "").trim();
+        const p2 = String(confirmPinInput.value || "").trim();
+        if (p1.length < 4) {
+          showToast("PIN baru minimal 4 karakter/angka.", "error");
+          return;
+        }
+        if (p1 !== p2) {
+          showToast("Konfirmasi PIN baru tidak cocok.", "error");
+          return;
+        }
+        state.pin = p1;
+        saveState(state);
+        changePinForm.reset();
+        showToast("PIN panitia berhasil diperbarui.", "success");
+      });
+
+      // Cross-tab localStorage sync
+      window.addEventListener("storage", (e) => {
+        if (e.key === STORAGE_KEY) {
+          state = loadState();
+          renderAll();
+        }
+      });
+
+      function renderAll() {
+        renderStatus();
+        renderVoter();
+        renderResults();
+        renderAdmin();
+      }
+
+      // Initialize default candidate number & render
+      resetCandidateForm();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
