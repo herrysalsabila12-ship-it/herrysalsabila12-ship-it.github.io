@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Bahasa Inggris Kelas 5 — Semester 1 (40 PG + 5 Esai)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #1d0b38 0%, #3b1470 55%, #5b21b6 100%);
+    min-height: 100vh; color: #221c35; padding: 14px 12px 40px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .brand { text-align: center; color: #fff; padding: 18px 6px 14px; }
+  .brand .logo { font-size: 2.2rem; }
+  .brand h1 { font-size: 1.65rem; font-weight: 900; letter-spacing: .3px; line-height: 1.2; }
+  .brand h1 .kuning { color: #ffd23f; }
+  .brand p { opacity: .92; margin-top: 6px; font-size: .98rem; font-weight: 600; }
+
+  .card { background: #fff; border-radius: 22px; padding: 22px 20px; box-shadow: 0 18px 40px rgba(10,4,30,.45); }
+  .card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+  .card .sub { color: #5b5570; font-size: .95rem; margin-bottom: 16px; line-height: 1.45; }
+
+  label.lbl { display: block; font-weight: 700; font-size: .92rem; margin: 14px 0 6px; color: #372f52; }
+  input[type="text"] {
+    width: 100%; padding: 13px 14px; font-size: 1.05rem; border: 2px solid #d9d4ea; border-radius: 14px;
+    outline: none; background: #faf9ff; font-family: inherit;
+  }
+  input[type="text"]:focus { border-color: #6c2bd9; background: #fff; }
+  .err { color: #b3261e; font-weight: 700; font-size: .9rem; margin-top: 10px; min-height: 1.1em; }
+
+  .btn {
+    display: inline-block; border: none; cursor: pointer; font-family: inherit; font-weight: 800;
+    border-radius: 14px; padding: 13px 22px; font-size: 1.02rem; transition: transform .08s ease, filter .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: #6c2bd9; color: #fff; box-shadow: 0 6px 0 #471a94; width: 100%; margin-top: 18px; font-size: 1.12rem; }
+  .btn-primary:active { box-shadow: 0 2px 0 #471a94; }
+  .btn-green { background: #26890c; color: #fff; box-shadow: 0 6px 0 #175c07; }
+  .btn-ghost { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+  .btn-slate { background: #efeaf9; color: #372f52; box-shadow: 0 4px 0 #cfc6e6; }
+  .best-line { margin-top: 16px; background: #fff8db; border: 2px dashed #e7c51a; color: #6d5b00;
+    padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: .92rem; text-align: center; }
+
+  /* ===== Bilah atas kuis ===== */
+  .topbar { color: #fff; margin-bottom: 12px; }
+  .topbar .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.35); padding: 5px 13px;
+    border-radius: 999px; font-weight: 800; font-size: .9rem; }
+  .pill.timer { background: #ffd23f; color: #4a3800; border-color: #ffd23f; }
+  .progress { height: 12px; background: rgba(255,255,255,.22); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, #38d977, #a6e22e); border-radius: 999px; transition: width .3s ease; }
+
+  .q-badge { display: inline-block; background: #46178c; color: #fff; font-weight: 800; font-size: .82rem;
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+  .q-text { font-size: 1.22rem; font-weight: 700; line-height: 1.5; margin-bottom: 18px; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .q-text { font-size: 1.12rem; } }
+  .tile {
+    display: flex; align-items: flex-start; gap: 12px; text-align: left; width: 100%;
+    border: none; cursor: pointer; font-family: inherit; color: #fff; border-radius: 16px;
+    padding: 16px 15px; font-size: 1.04rem; font-weight: 700; line-height: 1.4; position: relative;
+    transition: transform .1s ease, box-shadow .1s ease; box-shadow: 0 5px 0 rgba(0,0,0,.28);
+  }
+  .tile:active { transform: scale(.98); }
+  .tile .shape { flex: 0 0 auto; background: rgba(255,255,255,.28); border-radius: 10px; padding: 3px 10px; font-size: 1.05rem; line-height: 1.5; }
+  .tile small { display: block; font-weight: 800; opacity: .85; font-size: .72rem; letter-spacing: .6px; }
+  .tile.ta { background: #e21b3c; } .tile.tb { background: #1368ce; }
+  .tile.tc { background: #d89e00; } .tile.td { background: #26890c; }
+  .tile.sel { box-shadow: 0 0 0 3px #fff, 0 0 0 7px #221c35, 0 5px 0 rgba(0,0,0,.28); transform: translateY(-2px); }
+  .tile.sel::after {
+    content: "✓ DIPILIH"; position: absolute; top: -11px; right: 10px; background: #221c35; color: #fff;
+    font-size: .68rem; font-weight: 900; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px;
+  }
+
+  .navrow { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .navrow .btn { flex: 1 1 auto; }
+  .navrow .btn-primary { margin-top: 0; width: auto; }
+
+  /* ===== Hasil ===== */
+  .score-big { text-align: center; padding: 8px 0 2px; }
+  .score-big .angka { font-size: 4.2rem; font-weight: 900; color: #46178c; line-height: 1; }
+  .score-big .dari { color: #5b5570; font-weight: 700; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 6px; }
+  .stat { background: #f4f1fd; border-radius: 14px; padding: 12px 8px; text-align: center; }
+  .stat .v { font-size: 1.3rem; font-weight: 900; color: #372f52; }
+  .stat .k { font-size: .78rem; font-weight: 700; color: #7a7396; text-transform: uppercase; letter-spacing: .4px; }
+  .pesan { text-align: center; font-weight: 800; color: #26890c; margin-top: 10px; font-size: 1.05rem; line-height: 1.45; }
+
+  /* ===== Pembahasan ===== */
+  .rev { border: 2px solid #e6e1f4; border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; background: #fff; }
+  .rev .rq { font-weight: 800; line-height: 1.5; margin-bottom: 9px; }
+  .rev .rq .no { color: #6c2bd9; }
+  .rev .line { font-size: .96rem; line-height: 1.5; padding: 7px 11px; border-radius: 10px; margin-top: 6px; }
+  .rev .benar { background: #e7f7e3; border-left: 5px solid #26890c; }
+  .rev .jawabmu { background: #f1eefc; border-left: 5px solid #6c2bd9; }
+  .rev .kosong { background: #f6f4fb; border-left: 5px solid #b9b2d4; color: #5b5570; }
+  .rev .bahas { background: #fff8db; border-radius: 10px; padding: 9px 12px; margin-top: 9px; font-size: .94rem; line-height: 1.55; }
+  .filterrow { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .filterrow .btn { padding: 9px 16px; font-size: .92rem; }
+  .filterrow .btn.on { background: #6c2bd9; color: #fff; box-shadow: 0 4px 0 #471a94; }
+
+  /* ===== Overlay daftar soal & modal ===== */
+  .overlay { position: fixed; inset: 0; background: rgba(16,6,36,.72); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .sheet { background: #fff; border-radius: 20px; padding: 20px; max-width: 640px; width: 100%; max-height: 86vh; overflow: auto; }
+  .sheet h3 { font-size: 1.12rem; font-weight: 900; margin-bottom: 4px; }
+  .sheet .sub2 { color: #5b5570; font-size: .9rem; margin-bottom: 14px; }
+  .grid-soal { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+  .chip { border: 2px solid #d9d4ea; background: #faf9ff; border-radius: 11px; padding: 9px 0; text-align: center;
+    font-weight: 800; cursor: pointer; font-family: inherit; font-size: .95rem; color: #372f52; }
+  .chip.done { background: #6c2bd9; border-color: #6c2bd9; color: #fff; }
+  .chip.now { outline: 3px solid #ffd23f; outline-offset: 1px; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btns .btn { flex: 1; }
+</style>
+<style>
+  textarea.essay-inp { width: 100%; padding: 14px; font-size: 1.05rem; line-height: 1.55; border: 2px solid #d9d4ea; border-radius: 14px;
+    outline: none; background: #faf9ff; font-family: inherit; resize: vertical; min-height: 130px; }
+  textarea.essay-inp:focus { border-color: #6c2bd9; background: #fff; }
+  .pill.phase { background: #ffd23f; color: #4a3800; border-color: #ffd23f; }
+  .rev .yours { background: #f1eefc; border-left: 5px solid #6c2bd9; }
+  .rev .model { background: #e7f7e3; border-left: 5px solid #26890c; }
+  .note-box { background: #fff8db; border: 2px dashed #e7c51a; border-radius: 12px; padding: 11px 14px; margin-top: 16px;
+    font-size: .92rem; line-height: 1.55; color: #6d5b00; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= LOGIN ================= -->
+  <section id="screen-login">
+    <div class="brand">
+      <div class="logo">📚</div>
+      <h1>Kuis <span class="kuning">Bahasa Inggris</span><br>Kelas 5 — Semester 1</h1>
+      <p>Unit 1–5 • 40 Soal Pilihan Ganda + 5 Esai</p>
+    </div>
+    <div class="card">
+      <h2>Are you ready? 🚀</h2>
+      <p class="sub">Isi nama dan kelasmu dulu. Bagian pertama: <strong>40 soal pilihan ganda</strong> (taste, quantifying nouns, prices, health problems, clothes). Bagian kedua: <strong>5 soal esai</strong> — tulis jawabanmu dengan kalimat bahasa Inggris. Di akhir ada skor pilihan ganda dan pembahasannya. Waktu 60 menit. Good luck!</p>
+      <form id="form-login" autocomplete="off">
+        <label class="lbl" for="inp-nama">Nama Lengkap</label>
+        <input type="text" id="inp-nama" placeholder="mis. Siti Nurhaliza" maxlength="60">
+        <label class="lbl" for="inp-kelas">Kelas</label>
+        <input type="text" id="inp-kelas" placeholder="mis. 5A" maxlength="20">
+        <div class="err" id="login-error"></div>
+        <button type="submit" class="btn btn-primary">Mulai Kuis ▶</button>
+      </form>
+      <div class="best-line hidden" id="best-line"></div>
+    </div>
+  </section>
+
+  <!-- ================= PILIHAN GANDA ================= -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="row">
+        <span class="pill phase">PILIHAN GANDA</span>
+        <span class="pill" id="q-progress-text">Soal 1 / 40</span>
+        <span class="pill" id="q-answered">Terjawab 0</span>
+        <span class="pill timer" id="q-timer">⏱ 60:00</span>
+      </div>
+      <div class="progress"><div id="q-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <span class="q-badge" id="q-num-badge">SOAL 1</span>
+      <div class="q-text" id="q-text"></div>
+      <div class="tiles" id="q-tiles"></div>
+      <div class="navrow">
+        <button type="button" class="btn btn-slate" id="btn-prev">◀ Sebelumnya</button>
+        <button type="button" class="btn btn-slate" id="btn-list">☰ Daftar Soal</button>
+        <button type="button" class="btn btn-slate" id="btn-next">Berikutnya ▶</button>
+        <button type="button" class="btn btn-green" id="btn-to-essay" style="box-shadow:0 6px 0 #175c07;">Lanjut ke Esai ✍️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESAI ================= -->
+  <section id="screen-essay" class="hidden">
+    <div class="topbar">
+      <div class="row">
+        <span class="pill phase">ESAI</span>
+        <span class="pill" id="e-progress-text">Esai 1 / 5</span>
+        <span class="pill" id="e-filled">Terisi 0</span>
+        <span class="pill timer" id="e-timer">⏱ 60:00</span>
+      </div>
+      <div class="progress"><div id="e-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <span class="q-badge" id="e-num-badge">ESAI 1</span>
+      <div class="q-text" id="e-text"></div>
+      <textarea class="essay-inp" id="e-input" placeholder="Write your answer in English here…"></textarea>
+      <div class="navrow">
+        <button type="button" class="btn btn-slate" id="btn-back-pg">← Kembali ke PG</button>
+        <button type="button" class="btn btn-slate" id="btn-e-prev">◀ Sebelumnya</button>
+        <button type="button" class="btn btn-slate" id="btn-e-next">Berikutnya ▶</button>
+        <button type="button" class="btn btn-green" id="btn-finish" style="box-shadow:0 6px 0 #175c07;">Selesai &amp; Lihat Skor</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HASIL ================= -->
+  <section id="screen-result" class="hidden">
+    <div class="brand">
+      <div class="logo">🏆</div>
+      <h1>Kuis <span class="kuning">Selesai!</span></h1>
+      <p id="res-nama">—</p>
+    </div>
+    <div class="card">
+      <div class="score-big">
+        <div class="angka" id="res-skor">0</div>
+        <div class="dari">SKOR PILIHAN GANDA (dari 100)</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="v" id="res-benar">0</div><div class="k">PG Benar</div></div>
+        <div class="stat"><div class="v" id="res-poin">0</div><div class="k">Poin</div></div>
+        <div class="stat"><div class="v" id="res-waktu">0:00</div><div class="k">Waktu</div></div>
+      </div>
+      <p class="pesan" id="res-pesan"></p>
+      <div class="note-box">✍️ <strong>Catatan esai:</strong> jawaban esai tidak dinilai otomatis. Bandingkan jawabanmu dengan contoh jawaban di menu “Jawaban Esai”, atau tunjukkan kepada gurumu untuk dinilai.</div>
+      <button type="button" class="btn btn-primary" id="btn-review">📖 Pembahasan Pilihan Ganda</button>
+      <button type="button" class="btn btn-slate" id="btn-review-essay" style="width:100%;margin-top:12px;">✍️ Lihat Jawaban Esai</button>
+      <button type="button" class="btn btn-slate" id="btn-ulang" style="width:100%;margin-top:12px;">↺ Main Lagi</button>
+    </div>
+  </section>
+
+  <!-- ================= PEMBAHASAN PG ================= -->
+  <section id="screen-review" class="hidden">
+    <div class="brand">
+      <h1>📖 <span class="kuning">Pembahasan PG</span></h1>
+      <p id="rev-sub">Semua soal pilihan ganda beserta jawaban yang benar</p>
+    </div>
+    <div class="filterrow">
+      <button type="button" class="btn btn-slate on" id="flt-all">Semua Soal</button>
+      <button type="button" class="btn btn-slate" id="flt-wrong">Yang Belum Tepat Saja</button>
+      <button type="button" class="btn btn-ghost" id="btn-back-result">← Kembali ke Skor</button>
+    </div>
+    <div id="review-list"></div>
+  </section>
+
+  <!-- ================= REVIEW ESAI ================= -->
+  <section id="screen-essay-review" class="hidden">
+    <div class="brand">
+      <h1>✍️ <span class="kuning">Jawaban Esai</span></h1>
+      <p>Bandingkan jawabanmu dengan contoh jawaban dari guru</p>
+    </div>
+    <div class="filterrow">
+      <button type="button" class="btn btn-ghost" id="btn-back-result2">← Kembali ke Skor</button>
+    </div>
+    <div id="essay-review-list"></div>
+  </section>
+
+</div>
+
+<!-- Overlay daftar soal PG -->
+<div class="overlay hidden" id="overlay-list">
+  <div class="sheet">
+    <h3>☰ Daftar Soal Pilihan Ganda</h3>
+    <p class="sub2">Nomor berwarna ungu = sudah dijawab. Ketuk nomor untuk pindah soal.</p>
+    <div class="grid-soal" id="grid-soal"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-slate" id="btn-close-list">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal konfirmasi selesai -->
+<div class="overlay hidden" id="modal-finish">
+  <div class="sheet">
+    <h3>Selesaikan kuis sekarang?</h3>
+    <p class="sub2" id="mf-text"></p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-slate" id="mf-cancel">Belum, lanjutkan</button>
+      <button type="button" class="btn btn-green" id="mf-ok" style="box-shadow:0 4px 0 #175c07;">Ya, selesai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// Soal PG: [pertanyaan, [A,B,C,D], indeks kunci (0=A), pembahasan] — 8 soal per unit
+const QUESTIONS = [
+["Lina eats a candy. The candy tastes …", ["sour", "sweet", "bitter", "salty"], 1, "Permen rasanya manis. Manis dalam bahasa Inggris adalah \"sweet\"."],
+["Coffee without sugar tastes …", ["sweet", "salty", "bitter", "sour"], 2, "Kopi tanpa gula rasanya pahit. Pahit dalam bahasa Inggris adalah \"bitter\"."],
+["\"The soup is too …! I need a glass of water.\"", ["sweet", "salty", "sour", "bitter"], 1, "Sup yang membuat kita haus berarti terlalu asin. Asin dalam bahasa Inggris adalah \"salty\"."],
+["A lemon tastes …", ["sour", "sweet", "bitter", "salty"], 0, "Lemon rasanya asam. Asam dalam bahasa Inggris adalah \"sour\"."],
+["Sinta says: \"The bakso is …! It tastes wonderful.\"", ["terrible", "sour", "cold", "delicious"], 3, "Bakso yang rasanya enak sekali disebut \"delicious\" (lezat)."],
+["Chocolate tastes …", ["sour", "bitter", "salty", "sweet"], 3, "Cokelat rasanya manis, yaitu \"sweet\"."],
+["\"I don't like this jamu. It tastes too …\"", ["bitter", "sweet", "nice", "delicious"], 0, "Jamu terkenal dengan rasa pahit, yaitu \"bitter\"."],
+["French fries with a lot of salt taste …", ["sour", "sweet", "salty", "bitter"], 2, "Kentang goreng yang banyak garam rasanya asin, yaitu \"salty\"."],
+["Mother buys … of water at the shop.", ["a loaf", "a bottle", "a bar", "a hand"], 1, "Air yang dijual dalam botol disebut \"a bottle of water\"."],
+["I want … of chocolate for my sister.", ["a loaf", "a bottle", "a bar", "a kilo"], 2, "Cokelat batangan disebut \"a bar of chocolate\"."],
+["Father buys … of bananas at the market.", ["a bar", "a bottle", "a loaf", "a hand"], 3, "Pisang satu sisir disebut \"a hand of bananas\"."],
+["The baker sells … of bread every morning.", ["a loaf", "a hand", "a bar", "a bottle"], 0, "Roti utuh satu buah disebut \"a loaf of bread\"."],
+["Rudi wants … ice cream cone.", ["a", "the", "an", "two"], 2, "Kata \"an\" dipakai sebelum kata yang berbunyi vokal (a, i, u, e, o). \"Ice\" berbunyi vokal, jadi: an ice cream cone."],
+["She drinks … of milk every morning.", ["a glass", "a bar", "a loaf", "a hand"], 0, "Susu yang diminum dari gelas disebut \"a glass of milk\"."],
+["We buy … of rice at the market.", ["a kilo", "a bar", "a loaf", "a bottle"], 0, "Beras diukur dengan timbangan kilo, jadi \"a kilo of rice\"."],
+["Dina eats … of cake at the party.", ["a bottle", "a hand", "a bar", "a slice"], 3, "Sepotong kue disebut \"a slice of cake\"."],
+["A bowl of bakso is 5,000 rupiahs. How much is a bowl of bakso?", ["Five hundred rupiahs", "Six thousand rupiahs", "Two thousand rupiahs", "Five thousand rupiahs"], 3, "Angka 5.000 dalam bahasa Inggris dibaca \"five thousand\", jadi: five thousand rupiahs."],
+["A glass of orange juice is … rupiahs. (2,000)", ["two hundred", "two thousand", "twenty thousand", "twelve thousand"], 1, "Angka 2.000 dibaca \"two thousand\"."],
+["A plate of gado-gado is 6,000 rupiahs. How much is it?", ["It is five thousand rupiahs", "It is seven thousand rupiahs", "It is six thousand rupiahs", "It is sixteen thousand rupiahs"], 2, "Harga 6.000 dibaca \"six thousand\", jadi kalimatnya: It is six thousand rupiahs."],
+["\"It is seven hundred rupiahs.\" The price is …", ["700", "7,000", "70,000", "17,000"], 0, "\"Seven hundred\" artinya tujuh ratus, yaitu 700."],
+["A kilo of sugar is 11,000 rupiahs. How much is a kilo of sugar?", ["Ten thousand rupiahs", "One thousand rupiahs", "Seven thousand rupiahs", "Eleven thousand rupiahs"], 3, "Angka 11.000 dibaca \"eleven thousand\", jadi: eleven thousand rupiahs."],
+["\"How much is it?\" We ask this to know the … of a thing.", ["taste", "price", "color", "size"], 1, "Pertanyaan \"How much is it?\" dipakai untuk menanyakan harga, yaitu \"price\"."],
+["One glass of orange juice is 2,000 rupiahs. Two glasses are …", ["2,000 rupiahs", "3,000 rupiahs", "4,000 rupiahs", "6,000 rupiahs"], 2, "Dua gelas: 2 × 2.000 = 4.000 rupiahs."],
+["A cup of tea is 3,000 rupiahs. In words: …", ["three hundred rupiahs", "thirteen thousand rupiahs", "thirty thousand rupiahs", "three thousand rupiahs"], 3, "Angka 3.000 dibaca \"three thousand\". Hati-hati: three hundred = 300, thirteen thousand = 13.000, thirty thousand = 30.000."],
+["\"My stomach hurts. I have a …\"", ["stomachache", "headache", "toothache", "cold"], 0, "Perut yang sakit disebut \"stomachache\" (sakit perut)."],
+["Rina cannot see the board clearly. She has …", ["a cold", "sore eyes", "a toothache", "a sore throat"], 1, "Mata yang sakit disebut \"sore eyes\" (sakit mata)."],
+["\"My head feels very painful. I have a …\"", ["stomachache", "toothache", "sore throat", "headache"], 3, "Kepala yang sakit disebut \"headache\" (sakit kepala)."],
+["Andi's tooth hurts. He has a …", ["toothache", "headache", "cold", "sore eyes"], 0, "Gigi yang sakit disebut \"toothache\" (sakit gigi)."],
+["Sari cannot speak loudly because her throat hurts. She has a …", ["cold", "headache", "sore throat", "stomachache"], 2, "Tenggorokan yang sakit disebut \"sore throat\" (sakit tenggorokan)."],
+["Budi is sneezing again and again. He has a …", ["toothache", "sore eyes", "stomachache", "cold"], 3, "Bersin-bersin dan pilek disebut \"cold\" (flu/pilek)."],
+["\"What is wrong with you?\" This question asks about …", ["the price", "the taste", "a health problem", "the clothes"], 2, "\"What is wrong with you?\" artinya \"Kamu kenapa/sakit apa?\" — pertanyaan tentang masalah kesehatan (health problem)."],
+["You have a toothache. You should go to the …", ["dentist", "teacher", "seller", "driver"], 0, "Sakit gigi diperiksakan ke dokter gigi, yaitu \"dentist\"."],
+["\"What does she wear?\" — \"She wears a …\" (a women's top)", ["tie", "hat", "blouse", "shoes"], 2, "Atasan pakaian wanita disebut \"blouse\" (blus)."],
+["He wears a … on his head.", ["socks", "hat", "tie", "t-shirt"], 1, "Pakaian yang dipakai di kepala adalah topi, yaitu \"hat\"."],
+["She looks beautiful in her long …", ["trousers", "shoes", "dress", "uniform"], 2, "Gaun panjang disebut \"a long dress\"."],
+["Students wear a … to school every day.", ["uniform", "blouse", "skirt", "tie"], 0, "Pakaian resmi sekolah disebut \"uniform\" (seragam)."],
+["He wears a pair of …", ["hat", "blouse", "tie", "trousers"], 3, "Ungkapan \"a pair of\" dipakai untuk benda berpasangan dua sisi, misalnya \"a pair of trousers\" (celana panjang)."],
+["On her feet, she wears socks and …", ["a tie", "a hat", "shoes", "a t-shirt"], 2, "Di kaki kita memakai kaus kaki (socks) dan sepatu, yaitu \"shoes\"."],
+["Father wears a … around his neck at the office.", ["tie", "socks", "hat", "skirt"], 0, "Pakaian yang dipakai ayah melingkar di leher adalah dasi, yaitu \"tie\"."],
+["It is a hot day. I wear a … and shorts.", ["long dress", "uniform", "blouse", "t-shirt"], 3, "Saat hari panas, pakaian yang nyaman adalah kaus, yaitu \"t-shirt\"."]
+];
+
+// Esai: [unit, pertanyaan, contoh jawaban]
+const ESSAYS = [
+["Unit 1 — What delicious bakso!", "Write two sentences about the taste of your favorite food and your favorite drink.", "My favorite food is fried chicken. It tastes delicious and a little salty. My favorite drink is orange juice. It tastes sweet and fresh."],
+["Unit 2 — I want an ice cream cone", "Write three things you want to buy at the canteen. Use \"a bottle of\", \"a bar of\", \"a glass of\", \"a loaf of\", or \"a hand of\".", "I want a bottle of water, a bar of chocolate, and a glass of milk."],
+["Unit 3 — How much is it?", "A bowl of bakso is 5,000 rupiahs. A glass of orange juice is 2,000 rupiahs. How much are they altogether? Write your answer in a full English sentence.", "A bowl of bakso and a glass of orange juice are seven thousand rupiahs altogether. (5,000 + 2,000 = 7,000)"],
+["Unit 4 — I've got a stomachache", "Your friend looks sick. Write a short dialogue: ask what is wrong with him/her, and give him/her a suggestion.", "A: What is wrong with you? B: I have a headache. A: You should take a rest and drink some water."],
+["Unit 5 — What a nice skirt!", "Describe what you wear to school today. Write three sentences.", "I wear a school uniform. I wear a white shirt and a pair of shorts. I also wear socks and black shoes."]
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+const SHAPES = ["▲", "◆", "●", "■"];
+const TILECLS = ["ta", "tb", "tc", "td"];
+const UNITS = ["Unit 1 — What delicious bakso!", "Unit 2 — I want an ice cream cone", "Unit 3 — How much is it?", "Unit 4 — I've got a stomachache", "Unit 5 — What a nice skirt!"];
+const TOTAL = QUESTIONS.length;
+const TOTAL_ESSAY = ESSAYS.length;
+const TIME_LIMIT = 60 * 60;
+const BEST_KEY = "inggris5_best_v1";
+
+let nama = "", kelas = "";
+let idx = 0, essayIdx = 0;
+let answers = new Array(TOTAL).fill(null);
+let essayAnswers = new Array(TOTAL_ESSAY).fill("");
+let secondsLeft = TIME_LIMIT;
+let timerInt = null;
+let filterWrong = false;
+
+const $ = (id) => document.getElementById(id);
+const screens = { login: $("screen-login"), quiz: $("screen-quiz"), essay: $("screen-essay"), result: $("screen-result"), review: $("screen-review"), ereview: $("screen-essay-review") };
+function show(name) {
+  Object.keys(screens).forEach((k) => screens[k].classList.toggle("hidden", k !== name));
+  window.scrollTo({ top: 0 });
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}
+function fmtScore(x) { return String(x).replace(".", ","); }
+
+// ===== Skor terbaik lokal =====
+(function showBest() {
+  try {
+    const b = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+    if (b && typeof b.skor === "number") {
+      $("best-line").textContent = "🏅 Skor PG terbaik di perangkat ini: " + fmtScore(b.skor) + " — " + b.nama + " (" + b.kelas + ")";
+      $("best-line").classList.remove("hidden");
+    }
+  } catch (e) {}
+})();
+
+// ===== Login =====
+$("form-login").addEventListener("submit", (e) => {
+  e.preventDefault();
+  nama = $("inp-nama").value.trim();
+  kelas = $("inp-kelas").value.trim();
+  if (!nama || !kelas) { $("login-error").textContent = "Nama dan kelas wajib diisi dulu ya."; return; }
+  $("login-error").textContent = "";
+  idx = 0; essayIdx = 0;
+  answers = new Array(TOTAL).fill(null);
+  essayAnswers = new Array(TOTAL_ESSAY).fill("");
+  secondsLeft = TIME_LIMIT;
+  show("quiz");
+  renderQuestion();
+  clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) { secondsLeft = 0; updateTimers(); finishQuiz(); return; }
+    updateTimers();
+  }, 1000);
+  updateTimers();
+});
+function updateTimers() {
+  $("q-timer").textContent = "⏱ " + fmtTime(secondsLeft);
+  $("e-timer").textContent = "⏱ " + fmtTime(secondsLeft);
+}
+
+// ===== Render PG =====
+function renderQuestion() {
+  const q = QUESTIONS[idx];
+  $("q-progress-text").textContent = "Soal " + (idx + 1) + " / " + TOTAL;
+  const done = answers.filter((a) => a !== null).length;
+  $("q-answered").textContent = "Terjawab " + done;
+  $("q-progress-fill").style.width = ((idx + 1) / TOTAL * 100) + "%";
+  $("q-num-badge").textContent = "SOAL " + (idx + 1) + " • " + UNITS[Math.floor(idx / 8)].toUpperCase();
+  $("q-text").textContent = q[0];
+  const box = $("q-tiles");
+  box.innerHTML = "";
+  q[1].forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile " + TILECLS[i] + (answers[idx] === i ? " sel" : "");
+    b.innerHTML = '<span class="shape">' + SHAPES[i] + '</span><span><small>PILIHAN ' + LETTERS[i] + '</small>' + esc(opt) + "</span>";
+    b.addEventListener("click", () => pilih(i));
+    box.appendChild(b);
+  });
+  $("btn-prev").disabled = idx === 0;
+  $("btn-next").disabled = idx === TOTAL - 1;
+}
+let advT = null;
+function pilih(i) {
+  answers[idx] = i;
+  renderQuestion();
+  clearTimeout(advT);
+  if (idx < TOTAL - 1) advT = setTimeout(() => { idx++; renderQuestion(); }, 500);
+}
+$("btn-prev").addEventListener("click", () => { if (idx > 0) { idx--; renderQuestion(); } });
+$("btn-next").addEventListener("click", () => { if (idx < TOTAL - 1) { idx++; renderQuestion(); } });
+$("btn-to-essay").addEventListener("click", () => { essayIdx = 0; renderEssay(); show("essay"); });
+
+// ===== Daftar soal PG =====
+function openList() {
+  const g = $("grid-soal");
+  g.innerHTML = "";
+  for (let n = 0; n < TOTAL; n++) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip" + (answers[n] !== null ? " done" : "") + (n === idx ? " now" : "");
+    c.textContent = n + 1;
+    c.addEventListener("click", () => { idx = n; $("overlay-list").classList.add("hidden"); renderQuestion(); });
+    g.appendChild(c);
+  }
+  $("overlay-list").classList.remove("hidden");
+}
+$("btn-list").addEventListener("click", openList);
+$("btn-close-list").addEventListener("click", () => $("overlay-list").classList.add("hidden"));
+
+// ===== Render Esai =====
+function saveEssay() { essayAnswers[essayIdx] = $("e-input").value; }
+function renderEssay() {
+  const es = ESSAYS[essayIdx];
+  $("e-progress-text").textContent = "Esai " + (essayIdx + 1) + " / " + TOTAL_ESSAY;
+  const filled = essayAnswers.filter((a, i) => (i === essayIdx ? $("e-input").value : a).trim() !== "").length;
+  $("e-filled").textContent = "Terisi " + filled;
+  $("e-progress-fill").style.width = ((essayIdx + 1) / TOTAL_ESSAY * 100) + "%";
+  $("e-num-badge").textContent = "ESAI " + (essayIdx + 1) + " • " + es[0].toUpperCase();
+  $("e-text").textContent = es[1];
+  $("e-input").value = essayAnswers[essayIdx] || "";
+  $("btn-e-prev").disabled = essayIdx === 0;
+  $("btn-e-next").disabled = essayIdx === TOTAL_ESSAY - 1;
+}
+$("e-input").addEventListener("input", () => {
+  essayAnswers[essayIdx] = $("e-input").value;
+  const filled = essayAnswers.filter((a) => a.trim() !== "").length;
+  $("e-filled").textContent = "Terisi " + filled;
+});
+$("btn-e-prev").addEventListener("click", () => { saveEssay(); if (essayIdx > 0) { essayIdx--; renderEssay(); } });
+$("btn-e-next").addEventListener("click", () => { saveEssay(); if (essayIdx < TOTAL_ESSAY - 1) { essayIdx++; renderEssay(); } });
+$("btn-back-pg").addEventListener("click", () => { saveEssay(); renderQuestion(); show("quiz"); });
+
+// ===== Selesai =====
+$("btn-finish").addEventListener("click", () => {
+  saveEssay();
+  const pgKosong = answers.filter((a) => a === null).length;
+  const esKosong = essayAnswers.filter((a) => a.trim() === "").length;
+  let msg = "Skor pilihan ganda akan dihitung sekarang.";
+  if (pgKosong > 0 || esKosong > 0) {
+    msg = "Masih ada " + pgKosong + " soal PG dan " + esKosong + " esai yang belum diisi. Soal PG kosong dihitung belum tepat. Yakin ingin selesai?";
+  } else {
+    msg = "Semua soal sudah diisi. Yakin ingin selesai dan melihat skor?";
+  }
+  $("mf-text").textContent = msg;
+  $("modal-finish").classList.remove("hidden");
+});
+$("mf-cancel").addEventListener("click", () => $("modal-finish").classList.add("hidden"));
+$("mf-ok").addEventListener("click", () => { $("modal-finish").classList.add("hidden"); finishQuiz(); });
+
+function finishQuiz() {
+  clearInterval(timerInt);
+  let benar = 0;
+  QUESTIONS.forEach((q, i) => { if (answers[i] === q[2]) benar++; });
+  const skor = benar * 2.5;
+  const poin = benar * 100;
+  const used = TIME_LIMIT - secondsLeft;
+  $("res-nama").textContent = nama + " • Kelas " + kelas;
+  $("res-skor").textContent = fmtScore(skor);
+  $("res-benar").textContent = benar + " / " + TOTAL;
+  $("res-poin").textContent = poin.toLocaleString("id-ID");
+  $("res-waktu").textContent = fmtTime(used);
+  $("res-pesan").textContent =
+    skor >= 90 ? "🌟 Excellent! Bahasa Inggrismu luar biasa. Pertahankan!" :
+    skor >= 75 ? "👏 Great job! Sedikit lagi menuju sempurna!" :
+    skor >= 60 ? "💪 Good! Baca pembahasannya ya supaya makin paham." :
+                 "📚 Keep learning! Baca pembahasannya, lalu coba lagi ya.";
+  try {
+    const b = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+    if (!b || skor > b.skor) localStorage.setItem(BEST_KEY, JSON.stringify({ nama: nama, kelas: kelas, skor: skor }));
+  } catch (e) {}
+  show("result");
+}
+$("btn-ulang").addEventListener("click", () => location.reload());
+
+// ===== Pembahasan PG =====
+function renderReview() {
+  const list = $("review-list");
+  list.innerHTML = "";
+  let shown = 0;
+  QUESTIONS.forEach((q, i) => {
+    const mine = answers[i];
+    const right = mine === q[2];
+    if (filterWrong && right) return;
+    shown++;
+    const div = document.createElement("div");
+    div.className = "rev";
+    let html = '<div class="rq"><span class="no">Soal ' + (i + 1) + ".</span> " + esc(q[0]) + "</div>";
+    if (mine === null) {
+      html += '<div class="line kosong">Kamu belum menjawab soal ini.</div>';
+      html += '<div class="line benar">✓ <strong>Jawaban yang benar:</strong> ' + LETTERS[q[2]] + ". " + esc(q[1][q[2]]) + "</div>";
+    } else if (right) {
+      html += '<div class="line benar">✓ <strong>Jawabanmu benar:</strong> ' + LETTERS[mine] + ". " + esc(q[1][mine]) + "</div>";
+    } else {
+      html += '<div class="line jawabmu"><strong>Jawabanmu:</strong> ' + LETTERS[mine] + ". " + esc(q[1][mine]) + " — <em>Belum tepat</em></div>";
+      html += '<div class="line benar">✓ <strong>Jawaban yang benar:</strong> ' + LETTERS[q[2]] + ". " + esc(q[1][q[2]]) + "</div>";
+    }
+    html += '<div class="bahas">💡 <strong>Pembahasan:</strong> ' + esc(q[3]) + "</div>";
+    div.innerHTML = html;
+    list.appendChild(div);
+  });
+  if (shown === 0) {
+    list.innerHTML = '<div class="card" style="text-align:center;font-weight:800;">🎉 Semua jawaban PG-mu sudah tepat. Kerja bagus!</div>';
+  }
+  $("rev-sub").textContent = nama + " • Kelas " + kelas + " • Skor PG " + $("res-skor").textContent;
+}
+$("btn-review").addEventListener("click", () => { filterWrong = false; setFilterBtns(); renderReview(); show("review"); });
+$("btn-back-result").addEventListener("click", () => show("result"));
+function setFilterBtns() {
+  $("flt-all").classList.toggle("on", !filterWrong);
+  $("flt-wrong").classList.toggle("on", filterWrong);
+}
+$("flt-all").addEventListener("click", () => { filterWrong = false; setFilterBtns(); renderReview(); window.scrollTo({ top: 0 }); });
+$("flt-wrong").addEventListener("click", () => { filterWrong = true; setFilterBtns(); renderReview(); window.scrollTo({ top: 0 }); });
+
+// ===== Review Esai =====
+function renderEssayReview() {
+  const list = $("essay-review-list");
+  list.innerHTML = "";
+  ESSAYS.forEach((es, i) => {
+    const div = document.createElement("div");
+    div.className = "rev";
+    const mine = (essayAnswers[i] || "").trim();
+    div.innerHTML =
+      '<div class="rq"><span class="no">Esai ' + (i + 1) + " (" + esc(es[0]) + ")</span><br>" + esc(es[1]) + "</div>" +
+      '<div class="line yours"><strong>Jawabanmu:</strong><br>' + (mine ? esc(mine) : "<em>(tidak diisi)</em>") + "</div>" +
+      '<div class="line model">✓ <strong>Contoh jawaban:</strong><br>' + esc(es[2]) + "</div>";
+    list.appendChild(div);
+  });
+}
+$("btn-review-essay").addEventListener("click", () => { renderEssayReview(); show("ereview"); });
+$("btn-back-result2").addEventListener("click", () => show("result"));
+</script>
+</body>
+</html>
