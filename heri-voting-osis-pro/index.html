@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heri Voting OSIS Pro — Pemilihan Ketua OSIS</title>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: #eef2f7; color: #1e293b; min-height: 100vh; }
+  .hidden { display: none !important; }
+  button { font-family: inherit; cursor: pointer; }
+  input, select, textarea { font-family: inherit; }
+  img { max-width: 100%; }
+
+  /* ===== Tombol & form umum ===== */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 12px;
+    padding: 11px 18px; font-size: .95rem; font-weight: 700; transition: filter .15s, transform .08s; text-decoration: none; }
+  .btn:active { transform: scale(.97); }
+  .btn-blue { background: #2563eb; color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,.35); }
+  .btn-blue:hover { filter: brightness(1.08); }
+  .btn-dark { background: #0f2040; color: #fff; }
+  .btn-green { background: #16a34a; color: #fff; box-shadow: 0 4px 14px rgba(22,163,74,.3); }
+  .btn-red { background: #dc2626; color: #fff; }
+  .btn-soft { background: #e8eefb; color: #1d4ed8; }
+  .btn-grey { background: #e2e8f0; color: #334155; }
+  .btn-block { width: 100%; }
+  .btn-sm { padding: 7px 12px; font-size: .85rem; border-radius: 9px; }
+  .icon-btn { border: none; width: 38px; height: 38px; border-radius: 10px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; }
+  .ib-blue { background: #dbeafe; } .ib-orange { background: #ffedd5; } .ib-red { background: #fee2e2; } .ib-green { background: #dcfce7; }
+  .inp { width: 100%; padding: 12px 14px; font-size: 1rem; border: 2px solid #dbe2ee; border-radius: 12px; background: #f8fafc; outline: none; }
+  .inp:focus { border-color: #2563eb; background: #fff; }
+  textarea.inp { resize: vertical; }
+  label.lbl { display: block; font-weight: 700; font-size: .88rem; margin: 13px 0 5px; color: #334155; }
+  .err { color: #b91c1c; font-weight: 700; font-size: .9rem; margin-top: 10px; min-height: 1.1em; }
+  .card { background: #fff; border-radius: 18px; box-shadow: 0 4px 18px rgba(15,32,64,.07); border: 1px solid #e6ebf2; }
+  .muted { color: #64748b; }
+
+  /* ===== Login ===== */
+  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 18px;
+    background: linear-gradient(160deg, #0b1e42 0%, #123a7d 55%, #2563eb 130%); }
+  .login-card { background: #fff; border-radius: 26px; padding: 30px 26px; width: 100%; max-width: 430px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .login-logo { width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 50%; background: #f1f5f9; border: 1px solid #e2e8f0;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 2.4rem; }
+  .login-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .login-card h1 { text-align: center; font-size: 1.5rem; font-weight: 900; color: #0f2040; }
+  .login-school { text-align: center; color: #2563eb; font-weight: 800; margin-top: 3px; }
+  .login-sub { text-align: center; color: #94a3b8; font-size: .9rem; margin: 6px 0 8px; }
+  .atau { display: flex; align-items: center; gap: 12px; color: #94a3b8; font-size: .75rem; font-weight: 800; letter-spacing: 1px; margin: 18px 0; }
+  .atau::before, .atau::after { content: ""; flex: 1; border-top: 1px solid #e2e8f0; }
+
+  /* ===== Layout aplikasi ===== */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar { width: 274px; flex: 0 0 274px; background: #0b1e42; color: #cbd5e1; display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 40; }
+  .sb-head { padding: 26px 18px 18px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .sb-logo { width: 76px; height: 76px; border-radius: 50%; background: #fff; margin: 0 auto 10px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 3px solid rgba(255,255,255,.25); }
+  .sb-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .sb-school { color: #fff; font-weight: 800; font-size: 1.02rem; line-height: 1.3; }
+  .sb-user { color: #7dd3fc; font-weight: 700; margin-top: 10px; font-size: .95rem; word-break: break-word; }
+  .sb-class { color: #94a3b8; font-size: .82rem; margin-top: 2px; }
+  .sb-badge { display: inline-block; margin-top: 8px; font-size: .68rem; font-weight: 900; letter-spacing: 1px; padding: 4px 11px; border-radius: 999px; }
+  .badge-admin { background: rgba(249,115,22,.18); color: #fdba74; border: 1px solid rgba(249,115,22,.4); }
+  .badge-voter { background: rgba(59,130,246,.18); color: #93c5fd; border: 1px solid rgba(59,130,246,.4); }
+  .sb-nav { padding: 16px 14px; flex: 1; }
+  .sb-nav .grup { font-size: .68rem; font-weight: 900; letter-spacing: 1.2px; color: #7d8db0; text-transform: uppercase; margin: 14px 8px 7px; }
+  .sb-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: none; color: #cbd5e1;
+    padding: 12px 14px; border-radius: 12px; font-size: .97rem; font-weight: 600; margin-bottom: 4px; }
+  .sb-item:hover { background: rgba(255,255,255,.08); }
+  .sb-item.on { background: #2563eb; color: #fff; box-shadow: 0 6px 16px rgba(37,99,235,.4); }
+  .sb-item .ic { width: 22px; text-align: center; }
+  .sb-foot { padding: 14px; border-top: 1px solid rgba(255,255,255,.09); }
+  .sb-logout { color: #fca5a5; }
+  .sb-logout:hover { background: rgba(220,38,38,.12); }
+  .scrim { position: fixed; inset: 0; background: rgba(2,8,23,.55); z-index: 39; }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar { background: #fff; border-bottom: 1px solid #e6ebf2; padding: 14px 22px; display: flex; align-items: center; gap: 14px; position: sticky; top: 0; z-index: 30; }
+  .topbar h1 { font-size: 1.3rem; font-weight: 900; color: #0f2040; }
+  .topbar .sub { color: #64748b; font-size: .87rem; }
+  .topbar .date { margin-left: auto; background: #f1f5f9; border: 1px solid #e2e8f0; padding: 8px 14px; border-radius: 11px; font-weight: 700; font-size: .85rem; color: #475569; white-space: nowrap; }
+  .burger { display: none; }
+  .content { padding: 20px 22px 44px; max-width: 1180px; width: 100%; margin: 0 auto; }
+  @media (max-width: 860px) {
+    .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-105%); transition: transform .25s ease; }
+    .sidebar.open { transform: translateX(0); }
+    .burger { display: inline-flex; }
+    .topbar .date { display: none; }
+    .content { padding: 16px 13px 40px; }
+  }
+
+  /* ===== Bilik suara ===== */
+  .alert { border-radius: 16px; padding: 18px 20px; margin-bottom: 20px; border: 1.5px solid; line-height: 1.5; }
+  .alert h3 { font-size: 1.08rem; margin-bottom: 3px; }
+  .alert-ok { background: #f0fdf4; border-color: #bbf7d0; color: #166534; text-align: center; }
+  .alert-closed { background: #fef2f2; border-color: #fecaca; color: #991b1b; text-align: center; }
+  .alert-info { background: #fff; border-color: #bfdbfe; color: #334155; display: flex; gap: 14px; align-items: center; }
+  .alert-info .ic { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; background: #dbeafe; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .cand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .cand-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #e6ebf2; box-shadow: 0 4px 16px rgba(15,32,64,.06); display: flex; flex-direction: column; }
+  .cand-foto { position: relative; height: 190px; background: #e2e8f0; }
+  .cand-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cand-no { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.94); color: #0f2040; font-weight: 900;
+    min-width: 42px; height: 42px; padding: 0 8px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+  .cand-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .cand-body h3 { font-size: 1.12rem; font-weight: 900; color: #0f2040; line-height: 1.3; }
+  .cand-body .visi { color: #64748b; font-size: .9rem; margin-top: 6px; line-height: 1.5; flex: 1;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cand-body .btn { margin-top: 14px; }
+
+  /* ===== Tabel admin ===== */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 16px 18px; margin-bottom: 16px; }
+  .toolbar h3 { font-size: 1.08rem; font-weight: 900; color: #0f2040; }
+  .toolbar .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  th { text-align: left; font-size: .7rem; letter-spacing: .8px; text-transform: uppercase; color: #94a3b8; padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e6ebf2; }
+  td { padding: 12px 16px; border-bottom: 1px solid #eef2f7; vertical-align: middle; font-size: .94rem; }
+  tr:last-child td { border-bottom: none; }
+  .no-badge { width: 40px; height: 40px; border-radius: 11px; background: #dbeafe; color: #1d4ed8; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+  .mini-foto { width: 46px; height: 46px; border-radius: 11px; object-fit: cover; border: 1px solid #e2e8f0; background: #e2e8f0; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .who .nm { font-weight: 800; color: #0f2040; }
+  .who .kl { color: #64748b; font-size: .82rem; }
+  .st { font-size: .74rem; font-weight: 900; padding: 4px 11px; border-radius: 999px; letter-spacing: .3px; }
+  .st-sudah { background: #dcfce7; color: #166534; }
+  .st-belum { background: #f1f5f9; color: #64748b; }
+  .token-chip { font-family: Consolas, monospace; background: #f1f5f9; border: 1px dashed #cbd5e1; padding: 3px 9px; border-radius: 8px; font-size: .85rem; }
+
+  /* ===== Hasil ===== */
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .stat-box { padding: 18px; display: flex; gap: 14px; align-items: center; }
+  .stat-box .ic { width: 52px; height: 52px; border-radius: 50%; background: #dbeafe; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex: 0 0 52px; }
+  .stat-box .v { font-size: 1.6rem; font-weight: 900; color: #0f2040; line-height: 1.1; }
+  .stat-box .k { color: #64748b; font-size: .82rem; font-weight: 700; }
+  .res-item { padding: 16px 18px; }
+  .res-item + .res-item { border-top: 1px solid #eef2f7; }
+  .res-head { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+  .res-head .nm { font-weight: 900; color: #0f2040; }
+  .res-head .ct { margin-left: auto; font-weight: 900; color: #2563eb; font-size: 1.08rem; }
+  .res-head .ct small { color: #94a3b8; font-weight: 700; }
+  .bar-bg { height: 15px; background: #e8edf5; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); border-radius: 999px; transition: width .7s ease; }
+
+  /* ===== Pengaturan ===== */
+  .set-card { padding: 20px; margin-bottom: 16px; }
+  .set-card h4 { font-size: 1.05rem; font-weight: 900; color: #0f2040; margin-bottom: 4px; }
+  .set-card .d { color: #64748b; font-size: .9rem; line-height: 1.5; }
+  .set-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+  .danger { border-color: #fecaca; }
+
+  /* ===== Modal & overlay ===== */
+  .overlay { position: fixed; inset: 0; background: rgba(2,8,23,.62); z-index: 80; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .modal { background: #fff; border-radius: 22px; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+  .modal.wide { max-width: 880px; }
+  .modal h3 { font-size: 1.18rem; font-weight: 900; color: #0f2040; }
+  .modal .x { float: right; background: #f1f5f9; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.05rem; color: #475569; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .modal-btns .btn { flex: 1; }
+  .detail-flex { display: flex; gap: 0; padding: 0; overflow: hidden; }
+  .detail-left { flex: 0 0 38%; background: #f1f5f9; padding: 26px 18px; text-align: center; position: relative; }
+  .detail-left .no { position: absolute; top: 14px; left: 14px; background: #2563eb; color: #fff; font-weight: 900; padding: 7px 13px; border-radius: 11px; }
+  .detail-left img { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 10px 24px rgba(0,0,0,.18); background: #e2e8f0; }
+  .detail-left h3 { margin-top: 14px; }
+  .detail-right { flex: 1; padding: 24px; min-width: 0; }
+  .detail-right h5 { color: #2563eb; font-size: .78rem; letter-spacing: 1px; text-transform: uppercase; margin: 14px 0 6px; }
+  .detail-right h5:first-child { margin-top: 0; }
+  .visi-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 14px; font-style: italic; line-height: 1.55; }
+  .misi-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; line-height: 1.6; white-space: pre-wrap; }
+  @media (max-width: 640px) { .detail-flex { flex-direction: column; } .detail-left { flex: none; } }
+  #qr-video { width: 100%; border-radius: 14px; background: #0f172a; }
+  .toast { position: fixed; bottom: 22px; right: 22px; z-index: 120; background: #0f2040; color: #fff; padding: 14px 18px; border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(0,0,0,.35); font-weight: 600; max-width: min(92vw, 420px); border-left: 5px solid #2563eb; }
+  .spin { width: 42px; height: 42px; border: 4px solid #dbe2ee; border-top-color: #2563eb; border-radius: 50%; animation: sp 1s linear infinite; margin: 0 auto 12px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .loader-card { text-align: center; padding: 34px 24px; }
+</style>
+</head>
+<body>
+
+<!-- ================= LOADER ================= -->
+<div id="initial-loader" class="overlay" style="background:#eef2f7;">
+  <div class="card loader-card" style="max-width:340px;width:100%;">
+    <div class="spin"></div>
+    <h3 style="font-weight:900;color:#0f2040;">Memuat Sistem E-Voting…</h3>
+  </div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="view-login" class="login-wrap hidden">
+  <div class="login-card">
+    <div class="login-logo" id="login-logo"><span>🗳️</span></div>
+    <h1>Heri Voting OSIS <span style="color:#2563eb;">Pro</span></h1>
+    <p class="login-school" id="login-school">Memuat data sekolah…</p>
+    <p class="login-sub">Silakan masuk menggunakan identitas Anda</p>
+    <form id="form-login" autocomplete="off">
+      <label class="lbl" for="login-user">NISN / Admin</label>
+      <input class="inp" id="login-user" type="text" placeholder="Masukkan NISN / ketik admin" required>
+      <label class="lbl" for="login-pass">Token / PIN Admin</label>
+      <input class="inp" id="login-pass" type="password" placeholder="Masukkan token / PIN" required>
+      <div class="err" id="login-error"></div>
+      <button type="submit" class="btn btn-blue btn-block" style="margin-top:14px;padding:14px;">➡️ Masuk Aplikasi</button>
+    </form>
+    <div class="atau">ATAU</div>
+    <button type="button" class="btn btn-dark btn-block" id="btn-scan-open" style="padding:14px;">📷 Scan QR Code Kartu</button>
+    <p class="muted" style="text-align:center;font-size:.8rem;margin-top:16px;">Satu pemilih hanya dapat memberikan suara satu kali.</p>
+  </div>
+</div>
+
+<!-- ================= APLIKASI ================= -->
+<div id="app" class="app hidden">
+  <div id="scrim" class="scrim hidden"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-head">
+      <div class="sb-logo" id="nav-logo"><span>🗳️</span></div>
+      <div class="sb-school" id="nav-school">Nama Sekolah</div>
+      <div class="sb-user" id="nav-name">Halo, User</div>
+      <div class="sb-class" id="nav-class"></div>
+      <span class="sb-badge badge-voter" id="nav-badge">PEMILIH</span>
+    </div>
+    <nav class="sb-nav">
+      <div id="menu-voter">
+        <div class="grup">Bilik Suara</div>
+        <button type="button" class="sb-item" data-menu="voter"><span class="ic">🗳️</span> Daftar Kandidat</button>
+      </div>
+      <div id="menu-admin" class="hidden">
+        <div class="grup">Menu Utama</div>
+        <button type="button" class="sb-item" data-menu="manage"><span class="ic">👥</span> Kandidat</button>
+        <button type="button" class="sb-item" data-menu="voters"><span class="ic">🎓</span> Data Pemilih</button>
+        <button type="button" class="sb-item" data-menu="results"><span class="ic">📊</span> Hasil Suara</button>
+        <div class="grup">Sistem</div>
+        <button type="button" class="sb-item" data-menu="settings"><span class="ic">⚙️</span> Pengaturan</button>
+      </div>
+    </nav>
+    <div class="sb-foot">
+      <button type="button" class="sb-item sb-logout" id="btn-logout"><span class="ic">🚪</span> Keluar Aplikasi</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button type="button" class="icon-btn ib-blue burger" id="btn-burger">☰</button>
+      <div>
+        <h1 id="page-title">Bilik Suara</h1>
+        <div class="sub" id="page-sub">Tentukan pilihan terbaik untuk masa depan OSIS.</div>
+      </div>
+      <div class="date">📅 <span id="hdr-date"></span></div>
+    </div>
+
+    <div class="content">
+      <!-- BILIK SUARA -->
+      <section id="view-voter" class="hidden">
+        <div id="voter-alert"></div>
+        <div class="cand-grid" id="voter-grid"></div>
+      </section>
+
+      <!-- ADMIN: KANDIDAT -->
+      <section id="view-manage" class="hidden">
+        <div class="card toolbar">
+          <h3>Data Pasangan Kandidat</h3>
+          <div class="acts"><button type="button" class="btn btn-blue" id="btn-add-cand">＋ Tambah Kandidat</button></div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th style="width:70px;">No</th><th>Kandidat</th><th style="text-align:right;">Aksi</th></tr></thead>
+            <tbody id="cand-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN: PEMILIH -->
+      <section id="view-voters" class="hidden">
+        <div class="card toolbar">
+          <h3>Daftar Hak Suara (DPT)</h3>
+          <div class="acts">
+            <button type="button" class="btn btn-soft" id="btn-print-all">🖨️ Cetak Semua Kartu</button>
+            <button type="button" class="btn btn-soft" id="btn-export-csv">⬇️ Ekspor CSV</button>
+            <button type="button" class="btn btn-soft" id="btn-import-csv">⬆️ Impor CSV</button>
+            <input type="file" id="file-csv" accept=".csv,text/csv" class="hidden">
+            <button type="button" class="btn btn-blue" id="btn-add-voter">＋ Tambah Pemilih</button>
+          </div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>NISN</th><th>Nama &amp; Kelas</th><th>Token</th><th>Status</th><th style="text-align:right;">Aksi</th></tr></thead>
+            <tbody id="voter-body"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:.85rem;">Format impor CSV: <b>nisn,nama,kelas,token</b> (token boleh dikosongkan — akan dibuatkan otomatis).</p>
+      </section>
+
+      <!-- ADMIN: HASIL -->
+      <section id="view-results" class="hidden">
+        <div class="stat-row">
+          <div class="card stat-box"><div class="ic">📥</div><div><div class="v" id="stat-total">0</div><div class="k">Total Suara Masuk</div></div></div>
+          <div class="card stat-box"><div class="ic">🎓</div><div><div class="v" id="stat-dpt">0</div><div class="k">Total DPT</div></div></div>
+          <div class="card stat-box"><div class="ic">📈</div><div><div class="v" id="stat-part">0%</div><div class="k">Partisipasi</div></div></div>
+        </div>
+        <div class="card">
+          <div class="toolbar" style="margin:0;border-bottom:1px solid #eef2f7;">
+            <h3>Perolehan Suara</h3>
+            <div class="acts"><button type="button" class="btn btn-soft" id="btn-refresh-results">🔄 Muat Ulang</button></div>
+          </div>
+          <div id="results-list"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN: PENGATURAN -->
+      <section id="view-settings" class="hidden">
+        <div class="card set-card">
+          <div class="set-row">
+            <div>
+              <h4>Status Sesi Pemilihan</h4>
+              <p class="d" id="open-status">—</p>
+            </div>
+            <button type="button" class="btn" id="btn-toggle-open">…</button>
+          </div>
+        </div>
+
+        <div class="card set-card">
+          <h4>Identitas &amp; Tampilan Sekolah</h4>
+          <p class="d">Nama, alamat, dan logo tampil di halaman login, sidebar, dan kartu pemilih.</p>
+          <form id="form-identity">
+            <div class="grid2">
+              <div><label class="lbl" for="set-name">Nama Sekolah</label><input class="inp" id="set-name" type="text" required></div>
+              <div><label class="lbl" for="set-address">Alamat Sekolah</label><input class="inp" id="set-address" type="text" required></div>
+            </div>
+            <label class="lbl" for="set-logo">URL Logo Sekolah (boleh dikosongkan)</label>
+            <input class="inp" id="set-logo" type="url" placeholder="https://…">
+            <div style="text-align:right;margin-top:16px;"><button type="submit" class="btn btn-blue">Simpan Perubahan</button></div>
+          </form>
+        </div>
+
+        <div class="card set-card">
+          <h4>Ganti PIN Admin</h4>
+          <p class="d">PIN dipakai untuk masuk sebagai <b>admin</b>. Jangan bagikan kepada siswa.</p>
+          <form id="form-pin">
+            <div class="grid2">
+              <div><label class="lbl" for="pin-old">PIN Lama</label><input class="inp" id="pin-old" type="password" required></div>
+              <div><label class="lbl" for="pin-new">PIN Baru (min. 6 karakter)</label><input class="inp" id="pin-new" type="password" required minlength="6"></div>
+            </div>
+            <div class="err" id="pin-error"></div>
+            <div style="text-align:right;margin-top:8px;"><button type="submit" class="btn btn-blue">Ganti PIN</button></div>
+          </form>
+        </div>
+
+        <div class="card set-card">
+          <h4>Cadangan Data (Backup)</h4>
+          <p class="d">Data tersimpan di perangkat ini. Unduh cadangan secara berkala agar aman.</p>
+          <div class="modal-btns">
+            <button type="button" class="btn btn-soft" id="btn-backup">⬇️ Unduh Backup (JSON)</button>
+            <button type="button" class="btn btn-soft" id="btn-restore">⬆️ Pulihkan dari Backup</button>
+            <input type="file" id="file-restore" accept=".json,application/json" class="hidden">
+          </div>
+        </div>
+
+        <div class="card set-card danger">
+          <h4>Zona Berbahaya</h4>
+          <p class="d">Reset suara mengosongkan semua pilihan pemilih (status kembali “Belum”). Reset total mengembalikan aplikasi ke data contoh awal.</p>
+          <div class="modal-btns">
+            <button type="button" class="btn btn-grey" id="btn-reset-votes">↺ Reset Semua Suara</button>
+            <button type="button" class="btn btn-red" id="btn-reset-all">🗑️ Reset Total ke Data Contoh</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: SCANNER QR ================= -->
+<div id="modal-scanner" class="overlay hidden">
+  <div class="modal">
+    <button type="button" class="x" id="btn-scan-close">✕</button>
+    <h3>📷 Scan Kartu QR</h3>
+    <p class="muted" style="margin:6px 0 14px;font-size:.92rem;">Arahkan kamera ke QR code pada kartu pemilih. Izinkan akses kamera bila diminta browser.</p>
+    <video id="qr-video" playsinline muted></video>
+    <canvas id="qr-canvas" class="hidden"></canvas>
+    <p class="muted" id="scan-status" style="margin-top:12px;font-size:.9rem;">Menyiapkan kamera…</p>
+    <div class="modal-btns"><button type="button" class="btn btn-grey" id="btn-scan-cancel">Batal</button></div>
+  </div>
+</div>
+
+<!-- ================= MODAL: DETAIL KANDIDAT ================= -->
+<div id="modal-candidate" class="overlay hidden">
+  <div class="modal wide detail-flex">
+    <div class="detail-left">
+      <span class="no">#<span id="mc-no">1</span></span>
+      <img id="mc-foto" alt="Foto kandidat">
+      <h3 id="mc-nama">—</h3>
+    </div>
+    <div class="detail-right">
+      <button type="button" class="x" data-close="modal-candidate">✕</button>
+      <h5>💡 Visi</h5>
+      <div class="visi-box" id="mc-visi">—</div>
+      <h5>🎯 Misi</h5>
+      <div class="misi-box" id="mc-misi">—</div>
+      <div class="modal-btns">
+        <button type="button" class="btn btn-grey" data-close="modal-candidate">Tutup Detail</button>
+        <button type="button" class="btn btn-blue" id="btn-vote">✔️ Coblos Sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: KONFIRMASI COBLOS ================= -->
+<div id="modal-confirm" class="overlay hidden">
+  <div class="modal">
+    <h3>Yakin dengan pilihanmu?</h3>
+    <p class="muted" id="cv-text" style="margin-top:8px;line-height:1.55;">—</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-grey" data-close="modal-confirm">Belum, pikir lagi</button>
+      <button type="button" class="btn btn-green" id="cv-ok">Ya, coblos!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: FORM KANDIDAT ================= -->
+<div id="modal-form-candidate" class="overlay hidden">
+  <div class="modal">
+    <button type="button" class="x" data-close="modal-form-candidate">✕</button>
+    <h3 id="fc-title">Form Kandidat</h3>
+    <form id="form-candidate">
+      <input type="hidden" id="fc-id">
+      <div class="grid2">
+        <div><label class="lbl" for="fc-no">No. Urut</label><input class="inp" id="fc-no" type="number" min="1" required></div>
+        <div><label class="lbl" for="fc-nama">Nama Paslon</label><input class="inp" id="fc-nama" type="text" required placeholder="mis. Andi & Rina"></div>
+      </div>
+      <label class="lbl" for="fc-foto">URL Foto (boleh dikosongkan)</label>
+      <input class="inp" id="fc-foto" type="url" placeholder="https://…">
+      <label class="lbl" for="fc-visi">Visi</label>
+      <textarea class="inp" id="fc-visi" rows="2" required></textarea>
+      <label class="lbl" for="fc-misi">Misi</label>
+      <textarea class="inp" id="fc-misi" rows="3" required></textarea>
+      <div class="modal-btns">
+        <button type="button" class="btn btn-grey" data-close="modal-form-candidate">Batal</button>
+        <button type="submit" class="btn btn-blue">Simpan Data</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL: FORM PEMILIH ================= -->
+<div id="modal-form-voter" class="overlay hidden">
+  <div class="modal">
+    <button type="button" class="x" data-close="modal-form-voter">✕</button>
+    <h3 id="fv-title">Form Pemilih</h3>
+    <form id="form-voter">
+      <input type="hidden" id="fv-orig">
+      <label class="lbl" for="fv-nisn">NISN</label>
+      <input class="inp" id="fv-nisn" type="text" required placeholder="mis. 0081234501">
+      <div class="grid2">
+        <div><label class="lbl" for="fv-nama">Nama Lengkap</label><input class="inp" id="fv-nama" type="text" required></div>
+        <div><label class="lbl" for="fv-kelas">Kelas</label><input class="inp" id="fv-kelas" type="text" required placeholder="mis. 9A"></div>
+      </div>
+      <label class="lbl" for="fv-token">Token (kata sandi masuk siswa)</label>
+      <div style="display:flex;gap:8px;">
+        <input class="inp" id="fv-token" type="text" required style="flex:1;">
+        <button type="button" class="btn btn-soft" id="btn-gen-token">🎲 Acak</button>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn btn-grey" data-close="modal-form-voter">Batal</button>
+        <button type="submit" class="btn btn-blue">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'heri_voting_osis_pro_v1';
+  const SESSION_KEY = 'hvpro_session';
+  const NO_FOTO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">' +
+    '<rect width="200" height="200" fill="#cbd5e1"/>' +
+    '<text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="28" font-weight="bold">Foto</text>' +
+    '</svg>'
+  );
+
+  const MENU_META = {
+    voter: { title: 'Bilik Suara', sub: 'Tentukan pilihan terbaik untuk masa depan OSIS.' },
+    manage: { title: 'Manajemen Kandidat', sub: 'Atur data pasangan calon ketua & wakil OSIS.' },
+    voters: { title: 'Data Pemilih', sub: 'Daftar Pemilih Tetap (DPT) & cetak kartu.' },
+    results: { title: 'Hasil Suara', sub: 'Pantau perolehan suara secara langsung.' },
+    settings: { title: 'Pengaturan Sistem', sub: 'Konfigurasi identitas sekolah dan sesi pemilihan.' }
+  };
+
+  const VIEW_IDS = {
+    voter: 'view-voter',
+    manage: 'view-manage',
+    voters: 'view-voters',
+    results: 'view-results',
+    settings: 'view-settings'
+  };
+
+  let state = null;
+  let session = null;
+  let selectedCandidateId = null;
+  let toastTimer = null;
+  let scanStream = null;
+  let scanRafId = null;
+
+  /* ===== Util ===== */
+  const $ = id => document.getElementById(id);
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeImgUrl(url) {
+    const val = String(url ?? '').trim();
+    if (!val) return '';
+    if (/^(https?:|data:image\/)/i.test(val)) return val;
+    return '';
+  }
+
+  function genToken() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let out = '';
+    for (let i = 0; i < 6; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  }
+
+  function createSeedState() {
+    const k1 = 'k' + Date.now() + '1';
+    const k2 = 'k' + Date.now() + '2';
+    return {
+      settings: {
+        schoolName: 'SMP Contoh Sejahtera',
+        schoolAddress: 'Jl. Pendidikan No. 1 (contoh)',
+        schoolLogo: '',
+        open: true
+      },
+      adminPin: ['1', '2', '3', '4', '5', '6'].join(''),
+      candidates: [
+        {
+          id: k1,
+          noUrut: 1,
+          nama: 'Andini & Bima (contoh)',
+          foto: '',
+          visi: 'OSIS yang aktif, kreatif, dan berprestasi untuk semua siswa.',
+          misi: '1. Mengadakan lomba antar kelas tiap semester\n2. Menghidupkan ekstrakurikuler dan pentas seni\n3. Menampung aspirasi siswa lewat kotak saran digital'
+        },
+        {
+          id: k2,
+          noUrut: 2,
+          nama: 'Citra & Dimas (contoh)',
+          foto: '',
+          visi: 'Sekolah yang disiplin, bersih, dan nyaman untuk belajar.',
+          misi: '1. Gerakan Jumat Bersih dan bank sampah\n2. Patroli ketertiban istirahat bergilir\n3. Lomba kebersihan kelas bulanan'
+        }
+      ],
+      voters: [
+        { nisn: '0081234501', nama: 'Andi Saputra (contoh)', kelas: '9A', token: 'CONTOH1', voted: false, choiceId: null },
+        { nisn: '0081234502', nama: 'Sari Wulandari (contoh)', kelas: '9A', token: 'CONTOH2', voted: true, choiceId: k1 },
+        { nisn: '0081234503', nama: 'Rudi Hartono (contoh)', kelas: '8B', token: 'CONTOH3', voted: false, choiceId: null }
+      ]
+    };
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.settings && Array.isArray(parsed.candidates) && Array.isArray(parsed.voters)) {
+          state = parsed;
+          return;
+        }
+      }
+    } catch (_) {
+      // Abaikan data rusak dan buat ulang seed
+    }
+    state = createSeedState();
+    save();
+  }
+
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.add('hidden');
+    }, 3500);
+  }
+
+  /* ===== Identitas Sekolah ===== */
+  function applyIdentity() {
+    const { schoolName, schoolAddress, schoolLogo } = state.settings;
+    const safeLogo = safeImgUrl(schoolLogo);
+    $('login-school').textContent = schoolName;
+    $('nav-school').textContent = schoolName;
+    document.title = `Heri Voting OSIS Pro — ${schoolName}`;
+
+    const logoHtml = safeLogo
+      ? `<img src="${esc(safeLogo)}" alt="Logo sekolah" onerror="this.parentNode.innerHTML='<span>🗳️</span>'">`
+      : '<span>🗳️</span>';
+    $('login-logo').innerHTML = logoHtml;
+    $('nav-logo').innerHTML = logoHtml;
+
+    $('set-name').value = schoolName || '';
+    $('set-address').value = schoolAddress || '';
+    $('set-logo').value = schoolLogo || '';
+  }
+
+  /* ===== Navigasi & Sesi ===== */
+  function getCurrentVoter() {
+    if (!session || session.role !== 'pemilih') return null;
+    return state.voters.find(v => v.nisn === session.nisn) || null;
+  }
+
+  function closeSidebarMobile() {
+    $('sidebar').classList.remove('open');
+    $('scrim').classList.add('hidden');
+  }
+
+  function switchMenu(name) {
+    Object.values(VIEW_IDS).forEach(id => $(id).classList.add('hidden'));
+    const targetView = VIEW_IDS[name];
+    if (targetView) $(targetView).classList.remove('hidden');
+
+    document.querySelectorAll('.sb-item[data-menu]').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.menu === name);
+    });
+
+    const meta = MENU_META[name] || MENU_META.voter;
+    $('page-title').textContent = meta.title;
+    $('page-sub').textContent = meta.sub;
+    closeSidebarMobile();
+
+    if (name === 'voter') renderVoter();
+    else if (name === 'manage') renderManage();
+    else if (name === 'voters') renderVoters();
+    else if (name === 'results') renderResults();
+    else if (name === 'settings') renderSettings();
+  }
+
+  function enterApp() {
+    $('view-login').classList.add('hidden');
+    $('app').classList.remove('hidden');
+
+    const badge = $('nav-badge');
+    if (session.role === 'admin') {
+      $('nav-name').textContent = 'Administrator';
+      $('nav-class').textContent = 'Panitia Pemilihan';
+      badge.textContent = 'ADMIN';
+      badge.className = 'sb-badge badge-admin';
+      $('menu-admin').classList.remove('hidden');
+      $('menu-voter').classList.add('hidden');
+      switchMenu('manage');
+    } else {
+      const voter = getCurrentVoter();
+      $('nav-name').textContent = voter ? voter.nama : 'Pemilih';
+      $('nav-class').textContent = voter ? voter.kelas : '';
+      badge.textContent = 'PEMILIH';
+      badge.className = 'sb-badge badge-voter';
+      $('menu-voter').classList.remove('hidden');
+      $('menu-admin').classList.add('hidden');
+      switchMenu('voter');
+    }
+  }
+
+  /* ===== Bilik Suara ===== */
+  function renderVoter() {
+    const voter = getCurrentVoter();
+    const alertBox = $('voter-alert');
+
+    if (voter && voter.voted) {
+      alertBox.innerHTML =
+        `<div class="alert alert-ok">` +
+        `<h3>🎉 Terima kasih, ${esc(voter.nama)}!</h3>` +
+        `<p>Kamu sudah memberikan suara. Pilihanmu telah tercatat dengan aman.</p>` +
+        `</div>`;
+    } else if (!state.settings.open) {
+      alertBox.innerHTML =
+        `<div class="alert alert-closed">` +
+        `<h3>🔒 Sesi Pemilihan Ditutup</h3>` +
+        `<p>Pemilihan sedang ditutup oleh panitia. Kamu belum dapat memberikan suara saat ini.</p>` +
+        `</div>`;
+    } else {
+      alertBox.innerHTML =
+        `<div class="alert alert-info">` +
+        `<div class="ic">ℹ️</div>` +
+        `<div><strong>Perhatian:</strong> Pelajari profil, visi, dan misi setiap pasangan calon sebelum memilih. Suara hanya dapat diberikan 1 kali dan tidak dapat diubah.</div>` +
+        `</div>`;
+    }
+
+    const sorted = [...state.candidates].sort((a, b) => Number(a.noUrut) - Number(b.noUrut));
+    const grid = $('voter-grid');
+    if (sorted.length === 0) {
+      grid.innerHTML = '<div class="card muted" style="padding:24px;text-align:center;">Belum ada kandidat terdaftar.</div>';
+      return;
+    }
+
+    grid.innerHTML = sorted.map(c => {
+      const foto = safeImgUrl(c.foto);
+      const fotoHtml = foto
+        ? `<img src="${esc(foto)}" alt="Foto ${esc(c.nama)}" onerror="this.style.display='none'">`
+        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4.2rem;background:#e2e8f0;">🧑🎓</div>`;
+
+      return (
+        `<div class="cand-card">` +
+        `<div class="cand-foto">${fotoHtml}<div class="cand-no">#${esc(c.noUrut)}</div></div>` +
+        `<div class="cand-body">` +
+        `<h3>${esc(c.nama)}</h3>` +
+        `<p class="visi">${esc(c.visi)}</p>` +
+        `<button type="button" class="btn btn-blue btn-block" data-detail="${esc(c.id)}">Lihat Detail &amp; Pilih</button>` +
+        `</div></div>`
+      );
+    }).join('');
+  }
+
+  function openCandidate(id) {
+    const c = state.candidates.find(item => item.id === id);
+    if (!c) return;
+    selectedCandidateId = c.id;
+
+    $('mc-no').textContent = c.noUrut;
+    $('mc-nama').textContent = c.nama;
+    $('mc-visi').textContent = c.visi;
+    $('mc-misi').textContent = c.misi;
+
+    const fotoEl = $('mc-foto');
+    const foto = safeImgUrl(c.foto);
+    fotoEl.onerror = () => {
+      fotoEl.onerror = null;
+      fotoEl.src = NO_FOTO_SVG;
+    };
+    fotoEl.src = foto || NO_FOTO_SVG;
+
+    const voter = getCurrentVoter();
+    const hideVote = !session || session.role === 'admin' || !voter || voter.voted || !state.settings.open;
+    $('btn-vote').classList.toggle('hidden', hideVote);
+
+    $('modal-candidate').classList.remove('hidden');
+  }
+
+  /* ===== Admin: Kandidat ===== */
+  function renderManage() {
+    const tbody = $('cand-body');
+    const sorted = [...state.candidates].sort((a, b) => Number(a.noUrut) - Number(b.noUrut));
+
+    if (sorted.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" class="muted" style="text-align:center;padding:24px;">Belum ada kandidat.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = sorted.map(c => {
+      const foto = safeImgUrl(c.foto);
+      const miniHtml = foto
+        ? `<img class="mini-foto" src="${esc(foto)}" alt="" onerror="this.style.display='none'">`
+        : '';
+      return (
+        `<tr>` +
+        `<td><div class="no-badge">${esc(c.noUrut)}</div></td>` +
+        `<td><div class="who">${miniHtml}<div class="nm">${esc(c.nama)}</div></div></td>` +
+        `<td style="text-align:right;white-space:nowrap;">` +
+        `<button type="button" class="icon-btn ib-blue" title="Lihat Detail" data-cand-view="${esc(c.id)}">👁</button> ` +
+        `<button type="button" class="icon-btn ib-orange" title="Edit" data-cand-edit="${esc(c.id)}">✏️</button> ` +
+        `<button type="button" class="icon-btn ib-red" title="Hapus" data-cand-del="${esc(c.id)}">🗑️</button>` +
+        `</td></tr>`
+      );
+    }).join('');
+  }
+
+  function openEditCandidate(id) {
+    const c = state.candidates.find(item => item.id === id);
+    if (!c) return;
+    $('fc-id').value = c.id;
+    $('fc-no').value = c.noUrut;
+    $('fc-nama').value = c.nama;
+    $('fc-foto').value = c.foto || '';
+    $('fc-visi').value = c.visi;
+    $('fc-misi').value = c.misi;
+    $('fc-title').textContent = 'Edit Kandidat';
+    $('modal-form-candidate').classList.remove('hidden');
+  }
+
+  function deleteCandidate(id) {
+    const c = state.candidates.find(item => item.id === id);
+    if (!c) return;
+    if (!confirm(`Hapus kandidat "${c.nama}"? Pemilih yang memilih kandidat ini akan direset status suaranya.`)) return;
+    state.candidates = state.candidates.filter(item => item.id !== id);
+    state.voters.forEach(v => {
+      if (v.choiceId === id) {
+        v.voted = false;
+        v.choiceId = null;
+      }
+    });
+    save();
+    renderManage();
+    toast('Kandidat dihapus.');
+  }
+
+  /* ===== Admin: Pemilih ===== */
+  function renderVoters() {
+    const tbody = $('voter-body');
+    if (state.voters.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="muted" style="text-align:center;padding:24px;">Belum ada data pemilih.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = state.voters.map(v => {
+      const statusHtml = v.voted
+        ? '<span class="st st-sudah">Sudah</span>'
+        : '<span class="st st-belum">Belum</span>';
+      const resetBtn = v.voted
+        ? `<button type="button" class="icon-btn ib-orange" title="Reset Suara" data-voter-reset="${esc(v.nisn)}">↺</button> `
+        : '';
+
+      return (
+        `<tr>` +
+        `<td>${esc(v.nisn)}</td>` +
+        `<td><div class="who"><div><div class="nm">${esc(v.nama)}</div><div class="kl">${esc(v.kelas)}</div></div></div></td>` +
+        `<td><span class="token-chip">${esc(v.token)}</span></td>` +
+        `<td>${statusHtml}</td>` +
+        `<td style="text-align:right;white-space:nowrap;">` +
+        `<button type="button" class="icon-btn ib-green" title="Cetak Kartu" data-voter-print="${esc(v.nisn)}">🪪</button> ` +
+        resetBtn +
+        `<button type="button" class="icon-btn ib-orange" title="Edit" data-voter-edit="${esc(v.nisn)}">✏️</button> ` +
+        `<button type="button" class="icon-btn ib-red" title="Hapus" data-voter-del="${esc(v.nisn)}">🗑️</button>` +
+        `</td></tr>`
+      );
+    }).join('');
+  }
+
+  function openEditVoter(nisn) {
+    const v = state.voters.find(item => item.nisn === nisn);
+    if (!v) return;
+    $('fv-orig').value = v.nisn;
+    $('fv-nisn').value = v.nisn;
+    $('fv-nama').value = v.nama;
+    $('fv-kelas').value = v.kelas;
+    $('fv-token').value = v.token;
+    $('fv-title').textContent = 'Edit Pemilih';
+    $('modal-form-voter').classList.remove('hidden');
+  }
+
+  /* ===== Cetak Kartu & QR ===== */
+  function qrSVG(teks) {
+    try {
+      if (typeof window.qrcode === 'function') {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(teks);
+        qr.make();
+        return qr.createSvgTag({ cellSize: 3, margin: 6, scalable: true });
+      }
+    } catch (_) {
+      // Gunakan kotak teks token jika library QR gagal
+    }
+    return `<div style="border:1px dashed #64748b;padding:8px 6px;font-family:Consolas,monospace;font-size:11px;text-align:center;border-radius:6px;word-break:break-all;">${esc(teks)}</div>`;
+  }
+
+  function buildCardHTML(v) {
+    const qrHtml = qrSVG(`${v.nisn}|${v.token}`);
+    return (
+      `<div style="width:85mm;border:1.5px solid #0f2040;border-radius:10px;padding:10px 12px;background:#fff;color:#0f172a;font-family:'Segoe UI',Arial,sans-serif;page-break-inside:avoid;break-inside:avoid;box-sizing:border-box;">` +
+      `<div style="border-bottom:1.5px solid #2563eb;padding-bottom:6px;margin-bottom:8px;text-align:center;">` +
+      `<div style="font-size:11px;font-weight:800;color:#0f2040;text-transform:uppercase;">${esc(state.settings.schoolName)}</div>` +
+      `<div style="font-size:9px;font-weight:700;color:#2563eb;letter-spacing:.4px;margin-top:2px;">KARTU PEMILIH — PEMILIHAN KETUA OSIS</div>` +
+      `</div>` +
+      `<div style="display:flex;gap:10px;align-items:center;">` +
+      `<div style="flex:1;min-width:0;font-size:11px;line-height:1.45;">` +
+      `<div><span style="color:#64748b;">Nama:</span><br><strong style="font-size:12px;">${esc(v.nama)}</strong></div>` +
+      `<div style="margin-top:4px;"><span style="color:#64748b;">NISN:</span> <strong>${esc(v.nisn)}</strong></div>` +
+      `<div><span style="color:#64748b;">Kelas:</span> <strong>${esc(v.kelas)}</strong></div>` +
+      `<div style="margin-top:4px;"><span style="color:#64748b;">Token:</span> <span style="font-family:Consolas,monospace;font-weight:800;background:#f1f5f9;border:1px dashed #94a3b8;padding:1px 6px;border-radius:4px;">${esc(v.token)}</span></div>` +
+      `</div>` +
+      `<div style="width:74px;height:74px;flex:0 0 74px;display:flex;align-items:center;justify-content:center;">${qrHtml}</div>` +
+      `</div></div>`
+    );
+  }
+
+  function printCards(html) {
+    const win = window.open('', '_blank');
+    if (!win) {
+      toast('Popup terblokir — izinkan popup untuk mencetak.');
+      return;
+    }
+    win.document.open();
+    win.document.write(
+      `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Cetak Kartu Pemilih</title>` +
+      `<style>` +
+      `@page { margin: 10mm; }` +
+      `* { box-sizing: border-box; }` +
+      `body { margin: 0; padding: 12px; font-family: "Segoe UI", Arial, sans-serif; background: #fff; }` +
+      `.cards-grid { display: grid; grid-template-columns: repeat(2, 85mm); gap: 8mm; justify-content: center; }` +
+      `.cards-grid > div { page-break-inside: avoid; break-inside: avoid; }` +
+      `.cards-grid svg { width: 100%; height: 100%; display: block; }` +
+      `</style></head><body><div class="cards-grid">${html}</div></body></html>`
+    );
+    win.document.close();
+    setTimeout(() => {
+      win.focus();
+      win.print();
+    }, 400);
+  }
+
+  function printSingle(nisn) {
+    const v = state.voters.find(item => item.nisn === nisn);
+    if (!v) return;
+    printCards(buildCardHTML(v));
+  }
+
+  /* ===== Admin: Hasil ===== */
+  function renderResults() {
+    const counts = new Map();
+    state.candidates.forEach(c => counts.set(c.id, 0));
+
+    let votedCount = 0;
+    state.voters.forEach(v => {
+      if (v.voted) {
+        votedCount++;
+        if (v.choiceId && counts.has(v.choiceId)) {
+          counts.set(v.choiceId, counts.get(v.choiceId) + 1);
+        }
+      }
+    });
+
+    const dpt = state.voters.length;
+    const part = dpt > 0 ? Math.round((votedCount / dpt) * 100) : 0;
+
+    $('stat-total').textContent = votedCount;
+    $('stat-dpt').textContent = dpt;
+    $('stat-part').textContent = `${part}%`;
+
+    const listEl = $('results-list');
+    if (state.candidates.length === 0) {
+      listEl.innerHTML = '<div class="res-item muted" style="text-align:center;">Belum ada kandidat.</div>';
+      return;
+    }
+
+    const sorted = [...state.candidates].sort((a, b) => {
+      const diff = (counts.get(b.id) || 0) - (counts.get(a.id) || 0);
+      return diff !== 0 ? diff : Number(a.noUrut) - Number(b.noUrut);
+    });
+
+    listEl.innerHTML = sorted.map(c => {
+      const ct = counts.get(c.id) || 0;
+      const pct = votedCount > 0 ? Math.round((ct / votedCount) * 100) : 0;
+      const foto = safeImgUrl(c.foto);
+      const miniHtml = foto
+        ? `<img class="mini-foto" src="${esc(foto)}" alt="" onerror="this.style.display='none'">`
+        : '';
+
+      return (
+        `<div class="res-item">` +
+        `<div class="res-head">${miniHtml}<span class="nm">#${esc(c.noUrut)} ${esc(c.nama)}</span>` +
+        `<span class="ct">${ct} Suara <small>(${pct}%)</small></span></div>` +
+        `<div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>` +
+        `</div>`
+      );
+    }).join('');
+  }
+
+  /* ===== Admin: Pengaturan ===== */
+  function renderSettings() {
+    const statusEl = $('open-status');
+    const toggleBtn = $('btn-toggle-open');
+    if (state.settings.open) {
+      statusEl.textContent = 'Sesi saat ini: DIBUKA — siswa dapat masuk dan memilih.';
+      toggleBtn.textContent = '🔒 Tutup Sesi Pemilihan';
+      toggleBtn.className = 'btn btn-red';
+    } else {
+      statusEl.textContent = 'Sesi saat ini: DITUTUP — siswa tidak dapat masuk atau memilih.';
+      toggleBtn.textContent = '🔓 Buka Sesi Pemilihan';
+      toggleBtn.className = 'btn btn-green';
+    }
+    $('set-name').value = state.settings.schoolName || '';
+    $('set-address').value = state.settings.schoolAddress || '';
+    $('set-logo').value = state.settings.schoolLogo || '';
+  }
+
+  /* ===== CSV Pemilih ===== */
+  function netralRumus(s) {
+    const str = String(s ?? '');
+    return /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+  }
+
+  function csvCell(s) {
+    const safe = netralRumus(s);
+    return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+    const src = String(text ?? '').replace(/^\ufeff/, '');
+
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (src[i + 1] === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          cell += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(cell);
+          cell = '';
+        } else if (ch === '\r' || ch === '\n') {
+          if (ch === '\r' && src[i + 1] === '\n') i++;
+          row.push(cell);
+          if (row.some(col => col.trim() !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+    }
+    row.push(cell);
+    if (row.some(col => col.trim() !== '')) rows.push(row);
+    return rows;
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* ===== Scanner QR ===== */
+  function stopScanner() {
+    if (scanRafId !== null) {
+      cancelAnimationFrame(scanRafId);
+      scanRafId = null;
+    }
+    if (scanStream) {
+      scanStream.getTracks().forEach(track => track.stop());
+      scanStream = null;
+    }
+    $('qr-video').srcObject = null;
+  }
+
+  function scanLoop() {
+    if (!scanStream) return;
+    const video = $('qr-video');
+    const canvas = $('qr-canvas');
+
+    if (video.readyState === video.HAVE_ENOUGH_DATA && video.videoWidth > 0) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+      if (typeof window.jsQR === 'function') {
+        const result = window.jsQR(imageData.data, imageData.width, imageData.height);
+        if (result && result.data) {
+          const parts = result.data.split('|');
+          if (parts.length === 2 && parts[0].trim() && parts[1].trim()) {
+            stopScanner();
+            $('modal-scanner').classList.add('hidden');
+            $('login-user').value = parts[0].trim();
+            $('login-pass').value = parts[1].trim();
+            const form = $('form-login');
+            if (typeof form.requestSubmit === 'function') {
+              form.requestSubmit();
+            } else {
+              form.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
+            return;
+          }
+          $('scan-status').textContent = 'Format QR tidak dikenal, tetap arahkan ke kartu pemilih…';
+        }
+      }
+    }
+    scanRafId = requestAnimationFrame(scanLoop);
+  }
+
+  async function openScanner() {
+    stopScanner();
+    $('modal-scanner').classList.remove('hidden');
+    $('scan-status').textContent = 'Menyiapkan kamera…';
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $('scan-status').textContent = 'Kamera tidak didukung oleh browser ini.';
+      return;
+    }
+
+    try {
+      scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      const video = $('qr-video');
+      video.srcObject = scanStream;
+      await video.play();
+      $('scan-status').textContent = 'Arahkan kamera ke QR code pada kartu pemilih…';
+      scanRafId = requestAnimationFrame(scanLoop);
+    } catch (_) {
+      stopScanner();
+      $('scan-status').textContent = 'Gagal mengakses kamera. Pastikan izin kamera diizinkan.';
+    }
+  }
+
+  /* ===== Event Listeners ===== */
+  function bindEvents() {
+    $('form-login').addEventListener('submit', e => {
+      e.preventDefault();
+      const user = $('login-user').value.trim();
+      const pass = $('login-pass').value;
+      const errEl = $('login-error');
+
+      if (user.toLowerCase() === 'admin') {
+        if (pass !== state.adminPin) {
+          errEl.textContent = 'PIN admin salah.';
+          return;
+        }
+        session = { role: 'admin' };
+      } else {
+        const voter = state.voters.find(v => v.nisn === user && v.token === pass);
+        if (!voter) {
+          errEl.textContent = 'NISN atau token salah.';
+          return;
+        }
+        if (state.settings.open === false) {
+          errEl.textContent = 'Pemilihan sedang ditutup oleh panitia.';
+          return;
+        }
+        session = { role: 'pemilih', nisn: voter.nisn };
+      }
+
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      errEl.textContent = '';
+      enterApp();
+    });
+
+    document.querySelectorAll('.sb-item[data-menu]').forEach(btn => {
+      btn.addEventListener('click', () => switchMenu(btn.dataset.menu));
+    });
+
+    $('btn-burger').addEventListener('click', () => {
+      const isOpen = $('sidebar').classList.toggle('open');
+      $('scrim').classList.toggle('hidden', !isOpen);
+    });
+
+    $('scrim').addEventListener('click', closeSidebarMobile);
+
+    $('btn-logout').addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      session = null;
+      closeSidebarMobile();
+      $('app').classList.add('hidden');
+      $('view-login').classList.remove('hidden');
+      $('form-login').reset();
+      $('login-error').textContent = '';
+    });
+
+    // Bilik suara & detail kandidat
+    $('voter-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-detail]');
+      if (btn) openCandidate(btn.getAttribute('data-detail'));
+    });
+
+    $('btn-vote').addEventListener('click', () => {
+      const c = state.candidates.find(item => item.id === selectedCandidateId);
+      if (!c) return;
+      $('modal-candidate').classList.add('hidden');
+      $('cv-text').textContent = `Kamu akan mencoblos paslon nomor urut ${c.noUrut} — ${c.nama}. Pilihan yang sudah dikirim tidak dapat diubah.`;
+      $('modal-confirm').classList.remove('hidden');
+    });
+
+    $('cv-ok').addEventListener('click', () => {
+      const voter = getCurrentVoter();
+      if (!voter || voter.voted || !state.settings.open || !selectedCandidateId) return;
+      voter.voted = true;
+      voter.choiceId = selectedCandidateId;
+      save();
+      $('modal-confirm').classList.add('hidden');
+      renderVoter();
+      toast('✅ Suara berhasil direkam. Terima kasih sudah memilih!');
+    });
+
+    // Manajemen kandidat
+    $('btn-add-cand').addEventListener('click', () => {
+      $('form-candidate').reset();
+      $('fc-id').value = '';
+      $('fc-title').textContent = 'Tambah Kandidat';
+      $('modal-form-candidate').classList.remove('hidden');
+    });
+
+    $('cand-body').addEventListener('click', e => {
+      const viewBtn = e.target.closest('[data-cand-view]');
+      if (viewBtn) return openCandidate(viewBtn.getAttribute('data-cand-view'));
+      const editBtn = e.target.closest('[data-cand-edit]');
+      if (editBtn) return openEditCandidate(editBtn.getAttribute('data-cand-edit'));
+      const delBtn = e.target.closest('[data-cand-del]');
+      if (delBtn) return deleteCandidate(delBtn.getAttribute('data-cand-del'));
+    });
+
+    $('form-candidate').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = $('fc-id').value.trim();
+      const noUrut = parseInt($('fc-no').value, 10);
+      const nama = $('fc-nama').value.trim();
+      const foto = $('fc-foto').value.trim();
+      const visi = $('fc-visi').value.trim();
+      const misi = $('fc-misi').value.trim();
+
+      if (!Number.isFinite(noUrut) || noUrut < 1) {
+        toast('❌ Nomor urut tidak valid.');
+        return;
+      }
+      if (state.candidates.some(c => Number(c.noUrut) === noUrut && c.id !== id)) {
+        toast(`❌ Nomor urut ${noUrut} sudah digunakan kandidat lain.`);
+        return;
+      }
+
+      if (id) {
+        const target = state.candidates.find(c => c.id === id);
+        if (target) {
+          target.noUrut = noUrut;
+          target.nama = nama;
+          target.foto = foto;
+          target.visi = visi;
+          target.misi = misi;
+        }
+      } else {
+        state.candidates.push({
+          id: 'k' + Date.now() + Math.floor(Math.random() * 1000),
+          noUrut,
+          nama,
+          foto,
+          visi,
+          misi
+        });
+      }
+
+      save();
+      $('modal-form-candidate').classList.add('hidden');
+      renderManage();
+      toast('Kandidat disimpan.');
+    });
+
+    // Manajemen pemilih
+    $('btn-add-voter').addEventListener('click', () => {
+      $('form-voter').reset();
+      $('fv-orig').value = '';
+      $('fv-title').textContent = 'Tambah Pemilih';
+      $('modal-form-voter').classList.remove('hidden');
+    });
+
+    $('btn-gen-token').addEventListener('click', () => {
+      $('fv-token').value = genToken();
+    });
+
+    $('voter-body').addEventListener('click', e => {
+      const printBtn = e.target.closest('[data-voter-print]');
+      if (printBtn) return printSingle(printBtn.getAttribute('data-voter-print'));
+
+      const resetBtn = e.target.closest('[data-voter-reset]');
+      if (resetBtn) {
+        const nisn = resetBtn.getAttribute('data-voter-reset');
+        const v = state.voters.find(item => item.nisn === nisn);
+        if (!v) return;
+        if (!confirm(`Reset suara pemilih "${v.nama}"?`)) return;
+        v.voted = false;
+        v.choiceId = null;
+        save();
+        renderVoters();
+        toast('Suara pemilih direset.');
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-voter-edit]');
+      if (editBtn) return openEditVoter(editBtn.getAttribute('data-voter-edit'));
+
+      const delBtn = e.target.closest('[data-voter-del]');
+      if (delBtn) {
+        const nisn = delBtn.getAttribute('data-voter-del');
+        const v = state.voters.find(item => item.nisn === nisn);
+        if (!v) return;
+        if (!confirm(`Hapus pemilih "${v.nama}"?`)) return;
+        state.voters = state.voters.filter(item => item.nisn !== nisn);
+        save();
+        renderVoters();
+        toast('Pemilih dihapus.');
+      }
+    });
+
+    $('form-voter').addEventListener('submit', e => {
+      e.preventDefault();
+      const orig = $('fv-orig').value.trim();
+      const nisn = $('fv-nisn').value.trim();
+      const nama = $('fv-nama').value.trim();
+      const kelas = $('fv-kelas').value.trim();
+      const token = $('fv-token').value.trim();
+
+      if (!nisn || !nama || !kelas || !token) {
+        toast('❌ Semua kolom wajib diisi.');
+        return;
+      }
+      if (state.voters.some(v => v.nisn === nisn && v.nisn !== orig)) {
+        toast('❌ NISN sudah terdaftar.');
+        return;
+      }
+
+      if (orig) {
+        const target = state.voters.find(v => v.nisn === orig);
+        if (target) {
+          target.nisn = nisn;
+          target.nama = nama;
+          target.kelas = kelas;
+          target.token = token;
+        }
+      } else {
+        state.voters.push({ nisn, nama, kelas, token, voted: false, choiceId: null });
+      }
+
+      save();
+      $('modal-form-voter').classList.add('hidden');
+      renderVoters();
+      toast('Data pemilih disimpan.');
+    });
+
+    $('btn-print-all').addEventListener('click', () => {
+      if (state.voters.length === 0) {
+        toast('Belum ada data pemilih untuk dicetak.');
+        return;
+      }
+      printCards(state.voters.map(buildCardHTML).join(''));
+    });
+
+    $('btn-export-csv').addEventListener('click', () => {
+      const lines = ['nisn,nama,kelas,token'];
+      state.voters.forEach(v => {
+        lines.push([v.nisn, v.nama, v.kelas, v.token].map(csvCell).join(','));
+      });
+      downloadFile('dpt-heri-voting-osis-pro.csv', '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+    });
+
+    $('btn-import-csv').addEventListener('click', () => {
+      $('file-csv').value = '';
+      $('file-csv').click();
+    });
+
+    $('file-csv').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const rows = parseCSV(text);
+        if (rows.length === 0) {
+          toast('Berkas CSV kosong.');
+          return;
+        }
+        let start = 0;
+        if ((rows[0][0] || '').trim().toLowerCase() === 'nisn') start = 1;
+
+        let added = 0;
+        let updated = 0;
+        for (let i = start; i < rows.length; i++) {
+          const cols = rows[i];
+          const nisn = (cols[0] || '').trim();
+          const nama = (cols[1] || '').trim();
+          const kelas = (cols[2] || '').trim();
+          const token = (cols[3] || '').trim() || genToken();
+          if (!nisn || !nama) continue;
+
+          const existing = state.voters.find(v => v.nisn === nisn);
+          if (existing) {
+            existing.nama = nama;
+            existing.kelas = kelas;
+            existing.token = token;
+            updated++;
+          } else {
+            state.voters.push({ nisn, nama, kelas, token, voted: false, choiceId: null });
+            added++;
+          }
+        }
+        save();
+        renderVoters();
+        toast(`Impor selesai: ${added} baru, ${updated} diperbarui.`);
+      } catch (_) {
+        toast('❌ Gagal membaca berkas CSV.');
+      }
+    });
+
+    // Hasil
+    $('btn-refresh-results').addEventListener('click', () => {
+      renderResults();
+      toast('Hasil diperbarui.');
+    });
+
+    // Pengaturan
+    $('btn-toggle-open').addEventListener('click', () => {
+      state.settings.open = !state.settings.open;
+      save();
+      renderSettings();
+      toast(state.settings.open ? 'Sesi pemilihan dibuka.' : 'Sesi pemilihan ditutup.');
+    });
+
+    $('form-identity').addEventListener('submit', e => {
+      e.preventDefault();
+      state.settings.schoolName = $('set-name').value.trim();
+      state.settings.schoolAddress = $('set-address').value.trim();
+      state.settings.schoolLogo = $('set-logo').value.trim();
+      save();
+      applyIdentity();
+      toast('Identitas sekolah disimpan.');
+    });
+
+    $('form-pin').addEventListener('submit', e => {
+      e.preventDefault();
+      const errEl = $('pin-error');
+      const oldPin = $('pin-old').value;
+      const newPin = $('pin-new').value;
+
+      if (oldPin !== state.adminPin) {
+        errEl.textContent = 'PIN lama salah.';
+        return;
+      }
+      if (newPin.length < 6) {
+        errEl.textContent = 'PIN baru minimal 6 karakter.';
+        return;
+      }
+      errEl.textContent = '';
+      state.adminPin = newPin;
+      save();
+      $('form-pin').reset();
+      toast('PIN admin berhasil diganti.');
+    });
+
+    $('btn-backup').addEventListener('click', () => {
+      downloadFile('backup-heri-voting-osis-pro.json', JSON.stringify(state, null, 2), 'application/json;charset=utf-8;');
+    });
+
+    $('btn-restore').addEventListener('click', () => {
+      $('file-restore').value = '';
+      $('file-restore').click();
+    });
+
+    $('file-restore').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!parsed || !Array.isArray(parsed.candidates) || !Array.isArray(parsed.voters)) {
+          toast('❌ Format backup tidak valid.');
+          return;
+        }
+        const seed = createSeedState();
+        state = {
+          settings: Object.assign({}, seed.settings, parsed.settings || {}),
+          adminPin: typeof parsed.adminPin === 'string' && parsed.adminPin ? parsed.adminPin : seed.adminPin,
+          candidates: parsed.candidates,
+          voters: parsed.voters
+        };
+        save();
+        applyIdentity();
+        renderSettings();
+        toast('✅ Data berhasil dipulihkan.');
+      } catch (_) {
+        toast('❌ Gagal memulihkan data backup.');
+      }
+    });
+
+    $('btn-reset-votes').addEventListener('click', () => {
+      if (!confirm('Reset semua suara pemilih? Status semua pemilih akan kembali menjadi Belum.')) return;
+      state.voters.forEach(v => {
+        v.voted = false;
+        v.choiceId = null;
+      });
+      save();
+      toast('Semua suara berhasil direset.');
+    });
+
+    $('btn-reset-all').addEventListener('click', () => {
+      if (!confirm('Reset total akan menghapus seluruh data kandidat, pemilih, suara, dan pengaturan. Lanjutkan?')) return;
+      if (!confirm('Konfirmasi terakhir: kembalikan aplikasi ke data contoh awal?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    });
+
+    // Scanner QR
+    $('btn-scan-open').addEventListener('click', openScanner);
+    $('btn-scan-close').addEventListener('click', () => {
+      stopScanner();
+      $('modal-scanner').classList.add('hidden');
+    });
+    $('btn-scan-cancel').addEventListener('click', () => {
+      stopScanner();
+      $('modal-scanner').classList.add('hidden');
+    });
+
+    // Penutupan modal umum
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-close');
+        if ($(targetId)) $(targetId).classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('.overlay').forEach(ov => {
+      if (!ov.querySelector('.modal')) return;
+      ov.addEventListener('click', e => {
+        if (e.target === ov) {
+          if (ov.id === 'modal-scanner') stopScanner();
+          ov.classList.add('hidden');
+        }
+      });
+    });
+  }
+
+  /* ===== Inisialisasi ===== */
+  function init() {
+    load();
+    applyIdentity();
+    $('hdr-date').textContent = new Date().toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+    bindEvents();
+    $('initial-loader').classList.add('hidden');
+
+    try {
+      const rawSession = sessionStorage.getItem(SESSION_KEY);
+      if (rawSession) {
+        const parsed = JSON.parse(rawSession);
+        if (parsed && parsed.role === 'admin') {
+          session = parsed;
+          enterApp();
+          return;
+        }
+        if (parsed && parsed.role === 'pemilih' && state.voters.some(v => v.nisn === parsed.nisn)) {
+          session = parsed;
+          enterApp();
+          return;
+        }
+      }
+    } catch (_) {
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+
+    $('view-login').classList.remove('hidden');
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
