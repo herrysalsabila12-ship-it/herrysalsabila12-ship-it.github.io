@@ -1487,7 +1487,7 @@
               </div>
             </div>
             <div class="action-grid">
-              <a id="admin-sheet-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-align:center;text-decoration:none;">Buka Sheet Suara Masuk</a>
+              <p class="card-subtitle" style="margin:0;">📊 Rekap resmi suara ada di Google Sheet guru — buka dari Google Drive Anda (tautannya sengaja tidak ditulis di dalam aplikasi demi keamanan).</p>
               <button type="button" id="export-csv-btn" class="btn btn-success">Ekspor Hasil ke CSV</button>
               <button type="button" id="backup-json-btn" class="btn btn-secondary">Backup Data JSON</button>
               <div class="file-btn-wrap">
@@ -1552,8 +1552,7 @@
         eNisn: "807922419",
         eNama: "1456666908",
         eNomor: "766880458",
-        eCalon: "1490553244",
-        sheetUrl: "https://docs.google.com/spreadsheets/d/1WxxzVWN10Tep6bWFYijl4dM9HYzp7AHyhyD__0_Pi10/edit"
+        eCalon: "1490553244"
       };
       const DEVICE_LOCK_KEY = "hvo_form_device_lock_v1";
       let pendingVote = null;
@@ -1776,8 +1775,6 @@
       const deviceLockAlert = document.getElementById("device-lock-alert");
       const voteSendStatus = document.getElementById("vote-send-status");
       const voteResendBtn = document.getElementById("vote-resend-btn");
-      const adminSheetLink = document.getElementById("admin-sheet-link");
-      if (adminSheetLink) adminSheetLink.href = FORM_CONFIG.sheetUrl;
       const voterKelasSelect = document.getElementById("voter-kelas-select");
       const ltabSiswa = document.getElementById("ltab-siswa");
       const ltabAdmin = document.getElementById("ltab-admin");
@@ -2164,6 +2161,22 @@
           return;
         }
 
+        if (isEnded()) {
+          showToast("Waktu pemungutan suara sudah berakhir.", "error");
+          activeVoterId = null;
+          selectedCandidateId = null;
+          renderAll();
+          return;
+        }
+
+        if (deviceLocked()) {
+          showToast("Perangkat ini sudah dipakai untuk memilih.", "error");
+          activeVoterId = null;
+          selectedCandidateId = null;
+          renderAll();
+          return;
+        }
+
         const voterIdx = state.voters.findIndex((v) => v.id === voterId);
         const candIdx = state.candidates.findIndex((c) => c.id === candidateId);
 
@@ -2216,9 +2229,9 @@
         voteResendBtn.classList.add("hidden");
         const body = new URLSearchParams();
         body.append("entry." + FORM_CONFIG.eNisn, pendingVote.nisn);
-        body.append("entry." + FORM_CONFIG.eNama, pendingVote.nama);
+        body.append("entry." + FORM_CONFIG.eNama, netralRumus(pendingVote.nama));
         body.append("entry." + FORM_CONFIG.eNomor, pendingVote.nomor);
-        body.append("entry." + FORM_CONFIG.eCalon, pendingVote.calon);
+        body.append("entry." + FORM_CONFIG.eCalon, netralRumus(pendingVote.calon));
         fetch(FORM_CONFIG.respUrl, {
           method: "POST",
           mode: "no-cors",
@@ -2808,8 +2821,14 @@
         });
       });
 
-      function csvEscape(val) {
+      function netralRumus(val) {
         const s = String(val == null ? "" : val);
+        if (/^[=+\-@\t\r]/.test(s)) return "'" + s;
+        return s;
+      }
+
+      function csvEscape(val) {
+        const s = netralRumus(val);
         if (/[",\r\n]/.test(s)) {
           return '"' + s.replace(/"/g, '""') + '"';
         }
