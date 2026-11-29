@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Kemuhammadiyahan Kelas 5 — 100 Soal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(160deg, #1d0b38 0%, #3b1470 55%, #5b21b6 100%);
+    min-height: 100vh; color: #221c35; padding: 14px 12px 40px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .hidden { display: none !important; }
+
+  .brand { text-align: center; color: #fff; padding: 18px 6px 14px; }
+  .brand .logo { font-size: 2.2rem; }
+  .brand h1 { font-size: 1.65rem; font-weight: 900; letter-spacing: .3px; line-height: 1.2; }
+  .brand h1 .kuning { color: #ffd23f; }
+  .brand p { opacity: .92; margin-top: 6px; font-size: .98rem; font-weight: 600; }
+
+  .card { background: #fff; border-radius: 22px; padding: 22px 20px; box-shadow: 0 18px 40px rgba(10,4,30,.45); }
+  .card h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+  .card .sub { color: #5b5570; font-size: .95rem; margin-bottom: 16px; line-height: 1.45; }
+
+  label.lbl { display: block; font-weight: 700; font-size: .92rem; margin: 14px 0 6px; color: #372f52; }
+  input[type="text"] {
+    width: 100%; padding: 13px 14px; font-size: 1.05rem; border: 2px solid #d9d4ea; border-radius: 14px;
+    outline: none; background: #faf9ff; font-family: inherit;
+  }
+  input[type="text"]:focus { border-color: #6c2bd9; background: #fff; }
+  .err { color: #b3261e; font-weight: 700; font-size: .9rem; margin-top: 10px; min-height: 1.1em; }
+
+  .btn {
+    display: inline-block; border: none; cursor: pointer; font-family: inherit; font-weight: 800;
+    border-radius: 14px; padding: 13px 22px; font-size: 1.02rem; transition: transform .08s ease, filter .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: #6c2bd9; color: #fff; box-shadow: 0 6px 0 #471a94; width: 100%; margin-top: 18px; font-size: 1.12rem; }
+  .btn-primary:active { box-shadow: 0 2px 0 #471a94; }
+  .btn-green { background: #26890c; color: #fff; box-shadow: 0 6px 0 #175c07; }
+  .btn-ghost { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+  .btn-slate { background: #efeaf9; color: #372f52; box-shadow: 0 4px 0 #cfc6e6; }
+  .best-line { margin-top: 16px; background: #fff8db; border: 2px dashed #e7c51a; color: #6d5b00;
+    padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: .92rem; text-align: center; }
+
+  /* ===== Bilah atas kuis ===== */
+  .topbar { color: #fff; margin-bottom: 12px; }
+  .topbar .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill { background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.35); padding: 5px 13px;
+    border-radius: 999px; font-weight: 800; font-size: .9rem; }
+  .pill.timer { background: #ffd23f; color: #4a3800; border-color: #ffd23f; }
+  .progress { height: 12px; background: rgba(255,255,255,.22); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, #38d977, #a6e22e); border-radius: 999px; transition: width .3s ease; }
+
+  .q-badge { display: inline-block; background: #46178c; color: #fff; font-weight: 800; font-size: .82rem;
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+  .q-text { font-size: 1.22rem; font-weight: 700; line-height: 1.5; margin-bottom: 18px; }
+
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } .q-text { font-size: 1.12rem; } }
+  .tile {
+    display: flex; align-items: flex-start; gap: 12px; text-align: left; width: 100%;
+    border: none; cursor: pointer; font-family: inherit; color: #fff; border-radius: 16px;
+    padding: 16px 15px; font-size: 1.04rem; font-weight: 700; line-height: 1.4; position: relative;
+    transition: transform .1s ease, box-shadow .1s ease; box-shadow: 0 5px 0 rgba(0,0,0,.28);
+  }
+  .tile:active { transform: scale(.98); }
+  .tile .shape { flex: 0 0 auto; background: rgba(255,255,255,.28); border-radius: 10px; padding: 3px 10px; font-size: 1.05rem; line-height: 1.5; }
+  .tile small { display: block; font-weight: 800; opacity: .85; font-size: .72rem; letter-spacing: .6px; }
+  .tile.ta { background: #e21b3c; } .tile.tb { background: #1368ce; }
+  .tile.tc { background: #d89e00; } .tile.td { background: #26890c; }
+  .tile.sel { box-shadow: 0 0 0 3px #fff, 0 0 0 7px #221c35, 0 5px 0 rgba(0,0,0,.28); transform: translateY(-2px); }
+  .tile.sel::after {
+    content: "✓ DIPILIH"; position: absolute; top: -11px; right: 10px; background: #221c35; color: #fff;
+    font-size: .68rem; font-weight: 900; letter-spacing: .5px; padding: 3px 9px; border-radius: 999px;
+  }
+
+  .navrow { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .navrow .btn { flex: 1 1 auto; }
+  .navrow .btn-primary { margin-top: 0; width: auto; }
+
+  /* ===== Hasil ===== */
+  .score-big { text-align: center; padding: 8px 0 2px; }
+  .score-big .angka { font-size: 4.2rem; font-weight: 900; color: #46178c; line-height: 1; }
+  .score-big .dari { color: #5b5570; font-weight: 700; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 6px; }
+  .stat { background: #f4f1fd; border-radius: 14px; padding: 12px 8px; text-align: center; }
+  .stat .v { font-size: 1.3rem; font-weight: 900; color: #372f52; }
+  .stat .k { font-size: .78rem; font-weight: 700; color: #7a7396; text-transform: uppercase; letter-spacing: .4px; }
+  .pesan { text-align: center; font-weight: 800; color: #26890c; margin-top: 10px; font-size: 1.05rem; line-height: 1.45; }
+
+  /* ===== Pembahasan ===== */
+  .rev { border: 2px solid #e6e1f4; border-radius: 16px; padding: 15px 16px; margin-bottom: 12px; background: #fff; }
+  .rev .rq { font-weight: 800; line-height: 1.5; margin-bottom: 9px; }
+  .rev .rq .no { color: #6c2bd9; }
+  .rev .line { font-size: .96rem; line-height: 1.5; padding: 7px 11px; border-radius: 10px; margin-top: 6px; }
+  .rev .benar { background: #e7f7e3; border-left: 5px solid #26890c; }
+  .rev .jawabmu { background: #f1eefc; border-left: 5px solid #6c2bd9; }
+  .rev .kosong { background: #f6f4fb; border-left: 5px solid #b9b2d4; color: #5b5570; }
+  .rev .bahas { background: #fff8db; border-radius: 10px; padding: 9px 12px; margin-top: 9px; font-size: .94rem; line-height: 1.55; }
+  .filterrow { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .filterrow .btn { padding: 9px 16px; font-size: .92rem; }
+  .filterrow .btn.on { background: #6c2bd9; color: #fff; box-shadow: 0 4px 0 #471a94; }
+
+  /* ===== Overlay daftar soal & modal ===== */
+  .overlay { position: fixed; inset: 0; background: rgba(16,6,36,.72); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .sheet { background: #fff; border-radius: 20px; padding: 20px; max-width: 640px; width: 100%; max-height: 86vh; overflow: auto; }
+  .sheet h3 { font-size: 1.12rem; font-weight: 900; margin-bottom: 4px; }
+  .sheet .sub2 { color: #5b5570; font-size: .9rem; margin-bottom: 14px; }
+  .grid-soal { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+  .chip { border: 2px solid #d9d4ea; background: #faf9ff; border-radius: 11px; padding: 9px 0; text-align: center;
+    font-weight: 800; cursor: pointer; font-family: inherit; font-size: .95rem; color: #372f52; }
+  .chip.done { background: #6c2bd9; border-color: #6c2bd9; color: #fff; }
+  .chip.now { outline: 3px solid #ffd23f; outline-offset: 1px; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btns .btn { flex: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= LOGIN ================= -->
+  <section id="screen-login">
+    <div class="brand">
+      <div class="logo">🕌</div>
+      <h1>Kuis <span class="kuning">Kemuhammadiyahan</span><br>Kelas 5</h1>
+      <p>100 Soal • Akhlak Mulia &amp; Hidup Islami Warga Muhammadiyah</p>
+    </div>
+    <div class="card">
+      <h2>Siap mulai? 🚀</h2>
+      <p class="sub">Isi nama dan kelasmu dulu. Jawab 100 soal pilihan ganda — di akhir ada <strong>skor</strong> dan <strong>pembahasan</strong> semua soal. Waktu pengerjaan 120 menit. Selamat mengerjakan!</p>
+      <form id="form-login" autocomplete="off">
+        <label class="lbl" for="inp-nama">Nama Lengkap</label>
+        <input type="text" id="inp-nama" placeholder="mis. Siti Nurhaliza" maxlength="60">
+        <label class="lbl" for="inp-kelas">Kelas</label>
+        <input type="text" id="inp-kelas" placeholder="mis. 5A" maxlength="20">
+        <div class="err" id="login-error"></div>
+        <button type="submit" class="btn btn-primary">Mulai Kuis ▶</button>
+      </form>
+      <div class="best-line hidden" id="best-line"></div>
+    </div>
+  </section>
+
+  <!-- ================= KUIS ================= -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="row">
+        <span class="pill" id="q-progress-text">Soal 1 / 100</span>
+        <span class="pill" id="q-answered">Terjawab 0</span>
+        <span class="pill timer" id="q-timer">⏱ 120:00</span>
+      </div>
+      <div class="progress"><div id="q-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <span class="q-badge" id="q-num-badge">SOAL 1</span>
+      <div class="q-text" id="q-text"></div>
+      <div class="tiles" id="q-tiles"></div>
+      <div class="navrow">
+        <button type="button" class="btn btn-slate" id="btn-prev">◀ Sebelumnya</button>
+        <button type="button" class="btn btn-slate" id="btn-list">☰ Daftar Soal</button>
+        <button type="button" class="btn btn-slate" id="btn-next">Berikutnya ▶</button>
+        <button type="button" class="btn btn-green" id="btn-finish" style="box-shadow:0 6px 0 #175c07;">Selesai &amp; Lihat Skor</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HASIL ================= -->
+  <section id="screen-result" class="hidden">
+    <div class="brand">
+      <div class="logo">🏆</div>
+      <h1>Kuis <span class="kuning">Selesai!</span></h1>
+      <p id="res-nama">—</p>
+    </div>
+    <div class="card">
+      <div class="score-big">
+        <div class="angka" id="res-skor">0</div>
+        <div class="dari">SKOR AKHIR (dari 100)</div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="v" id="res-benar">0</div><div class="k">Benar</div></div>
+        <div class="stat"><div class="v" id="res-poin">0</div><div class="k">Poin</div></div>
+        <div class="stat"><div class="v" id="res-waktu">0:00</div><div class="k">Waktu</div></div>
+      </div>
+      <p class="pesan" id="res-pesan"></p>
+      <button type="button" class="btn btn-primary" id="btn-review">📖 Lihat Pembahasan</button>
+      <button type="button" class="btn btn-slate" id="btn-ulang" style="width:100%;margin-top:12px;">↺ Main Lagi</button>
+    </div>
+  </section>
+
+  <!-- ================= PEMBAHASAN ================= -->
+  <section id="screen-review" class="hidden">
+    <div class="brand">
+      <h1>📖 <span class="kuning">Pembahasan</span></h1>
+      <p id="rev-sub">Semua soal beserta jawaban yang benar dan penjelasannya</p>
+    </div>
+    <div class="filterrow">
+      <button type="button" class="btn btn-slate on" id="flt-all">Semua Soal</button>
+      <button type="button" class="btn btn-slate" id="flt-wrong">Yang Belum Tepat Saja</button>
+      <button type="button" class="btn btn-ghost" id="btn-back-result">← Kembali ke Skor</button>
+    </div>
+    <div id="review-list"></div>
+  </section>
+
+</div>
+
+<!-- Overlay daftar soal -->
+<div class="overlay hidden" id="overlay-list">
+  <div class="sheet">
+    <h3>☰ Daftar Soal</h3>
+    <p class="sub2">Nomor berwarna ungu = sudah dijawab. Ketuk nomor untuk pindah soal.</p>
+    <div class="grid-soal" id="grid-soal"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-slate" id="btn-close-list">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal konfirmasi selesai -->
+<div class="overlay hidden" id="modal-finish">
+  <div class="sheet">
+    <h3>Selesaikan kuis sekarang?</h3>
+    <p class="sub2" id="mf-text"></p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-slate" id="mf-cancel">Belum, lanjutkan</button>
+      <button type="button" class="btn btn-green" id="mf-ok" style="box-shadow:0 4px 0 #175c07;">Ya, selesai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// Format soal: [pertanyaan, [pilihan A, B, C, D], indeks kunci (0=A), pembahasan]
+const QUESTIONS = [
+["Siti adalah siswa kelas 5 yang menjadi contoh bagi teman-temannya. Setiap pagi sebelum berangkat sekolah, Siti melaksanakan shalat subuh bersama ibunya. Shalat yang dikerjakan bersama-sama dengan dipimpin seorang imam disebut shalat…", ["Shalat sendiri", "Shalat munfarid", "Shalat berjama'ah", "Shalat sunnah"], 2, "Shalat berjama'ah adalah shalat yang dikerjakan bersama-sama, ada imam yang memimpin dan makmum yang mengikuti."],
+["Orang yang memimpin shalat berjama'ah disebut…", ["Imam", "Makmum", "Muazin", "Khatib"], 0, "Imam adalah pemimpin shalat yang berdiri di depan dan gerakannya diikuti oleh makmum."],
+["Pahala shalat berjama'ah dibandingkan shalat sendirian adalah lebih utama…", ["Sama saja", "7 derajat", "17 derajat", "27 derajat"], 3, "Rasulullah SAW bersabda bahwa shalat berjama'ah lebih utama daripada shalat sendirian dengan 27 derajat."],
+["Sebelum shalat berjama'ah dimulai, makmum hendaknya…", ["Berbicara dengan teman", "Merapikan dan meluruskan shaf (barisan)", "Duduk santai menunggu", "Mendahului imam ke shaf depan"], 1, "Meluruskan dan merapatkan shaf termasuk kesempurnaan shalat berjama'ah."],
+["Makmum yang datang terlambat (masbuk) dan mendapati imam sedang ruku', maka ia sebaiknya…", ["Menunggu sampai imam selesai", "Takbir lalu ikut ruku' bersama imam", "Pulang ke rumah", "Shalat sendiri di barisan belakang"], 1, "Makmum masbuk mengikuti gerakan imam yang sedang berlangsung, lalu menyempurnakan rakaat yang tertinggal setelah imam salam."],
+["Gerakan makmum yang benar dalam shalat berjama'ah adalah…", ["Mendahului gerakan imam", "Bergerak bersamaan persis dengan imam", "Mengikuti setelah imam bergerak", "Bergerak sesuka hati"], 2, "Makmum mengikuti imam: tidak mendahului, tidak bersamaan persis, dan tidak terlalu terlambat."],
+["Shalat fardhu yang jumlah rakaatnya dua adalah…", ["Subuh", "Zuhur", "Asar", "Isya"], 0, "Shalat Subuh 2 rakaat. Zuhur, Asar, dan Isya masing-masing 4 rakaat, sedangkan Magrib 3 rakaat."],
+["Bagi laki-laki, tempat yang paling utama untuk melaksanakan shalat berjama'ah adalah…", ["Rumah", "Lapangan", "Sekolah", "Masjid"], 3, "Shalat berjama'ah di masjid pahalanya besar dan termasuk memakmurkan masjid."],
+["Salah satu hikmah shalat berjama'ah adalah…", ["Membuat badan cepat lelah", "Mempererat persaudaraan dan melatih kedisiplinan", "Agar terlihat rajin oleh orang lain", "Menghabiskan waktu bermain"], 1, "Shalat berjama'ah melatih disiplin waktu, ketaatan, dan mempererat persaudaraan (ukhuwah) sesama muslim."],
+["Orang yang bertugas mengumandangkan azan disebut…", ["Imam", "Makmum", "Muazin", "Khatib"], 2, "Muazin adalah orang yang mengumandangkan azan sebagai tanda masuknya waktu shalat."],
+["Setelah azan, sebelum shalat berjama'ah dimulai, dikumandangkan…", ["Iqamah", "Takbir", "Salam", "Doa qunut"], 0, "Iqamah adalah seruan bahwa shalat berjama'ah akan segera dimulai dan makmum bersiap berdiri."],
+["Orang yang paling berhak menjadi imam shalat adalah yang…", ["Suaranya paling keras", "Pakaiannya paling mahal", "Badannya paling besar", "Paling bagus bacaan Al-Qur'annya dan paham agama"], 3, "Syarat utama imam adalah baik bacaan Al-Qur'annya dan memahami tata cara shalat."],
+["Apabila imam lupa dalam shalat, makmum laki-laki mengingatkannya dengan mengucapkan…", ["Allahu Akbar", "Subhanallah", "Alhamdulillah", "Astaghfirullah"], 1, "Makmum laki-laki mengingatkan imam yang lupa dengan bacaan tasbih 'Subhanallah', sedangkan makmum perempuan dengan bertepuk tangan."],
+["Shalat berjama'ah melatih kita untuk…", ["Selalu ingin dipuji", "Malas bergerak", "Disiplin dan taat kepada pemimpin yang benar", "Menang sendiri"], 2, "Mengikuti imam dengan tertib melatih kedisiplinan dan ketaatan dalam kehidupan sehari-hari."],
+["Jumlah rakaat shalat Magrib adalah…", ["3 rakaat", "2 rakaat", "4 rakaat", "5 rakaat"], 0, "Shalat Magrib berjumlah 3 rakaat, dikerjakan saat matahari terbenam."],
+["Kitab suci umat Islam adalah…", ["Taurat", "Zabur", "Al-Qur'an", "Injil"], 2, "Al-Qur'an adalah kitab suci terakhir yang diturunkan Allah SWT kepada Nabi Muhammad SAW sebagai petunjuk hidup."],
+["Al-Qur'an diturunkan Allah SWT kepada…", ["Nabi Musa a.s.", "Nabi Muhammad SAW", "Nabi Isa a.s.", "Nabi Ibrahim a.s."], 1, "Al-Qur'an diturunkan kepada Nabi Muhammad SAW melalui perantaraan Malaikat Jibril."],
+["Wahyu pertama yang diterima Nabi Muhammad SAW di Gua Hira adalah…", ["Surah Al-Fatihah", "Surah Yasin", "Surah Al-Baqarah", "Surah Al-'Alaq ayat 1–5"], 3, "Wahyu pertama adalah Surah Al-'Alaq ayat 1–5 yang diawali perintah 'Iqra' (bacalah)."],
+["Sebelum membaca Al-Qur'an, kita disunnahkan membaca…", ["Ta'awudz dan basmalah", "Takbir", "Tahmid", "Tahlil"], 0, "Membaca ta'awudz (a'udzubillah) dan basmalah mengawali bacaan agar terhindar dari gangguan setan."],
+["Adab yang benar sebelum membaca Al-Qur'an adalah…", ["Makan terlebih dahulu", "Berwudu", "Bermain sebentar", "Berbicara dengan suara keras"], 1, "Membaca Al-Qur'an dianjurkan dalam keadaan suci dengan berwudu terlebih dahulu."],
+["Membaca Al-Qur'an dengan pelan, benar, dan teratur sesuai kaidah disebut…", ["Tilawah cepat", "Murottal", "Tartil", "Tahsin"], 2, "Tartil artinya membaca Al-Qur'an dengan perlahan, jelas, dan benar sesuai tajwid."],
+["Apabila Al-Qur'an sedang dibacakan oleh orang lain, sikap kita yang benar adalah…", ["Mendengarkan dengan tenang", "Berbicara sendiri", "Berjalan-jalan", "Tidur"], 0, "Allah berfirman dalam Surah Al-A'raf ayat 204: apabila dibacakan Al-Qur'an, dengarkanlah dan diamlah agar mendapat rahmat."],
+["Gemar membaca Al-Qur'an dapat membuat hati menjadi…", ["Gelisah", "Sombong", "Keras", "Tenang dan dekat dengan Allah"], 3, "Al-Qur'an adalah petunjuk dan obat penenang hati bagi orang yang membacanya."],
+["Setiap huruf Al-Qur'an yang kita baca akan mendapat balasan…", ["Tidak ada pahala", "Satu kebaikan yang dilipatgandakan menjadi sepuluh", "Pujian dari manusia", "Dosa kecil"], 1, "Rasulullah SAW bersabda: siapa membaca satu huruf dari Al-Qur'an, ia mendapat satu kebaikan dan satu kebaikan dilipatgandakan menjadi sepuluh."],
+["Malaikat yang bertugas menyampaikan wahyu Al-Qur'an adalah…", ["Mikail", "Israfil", "Jibril", "Izrail"], 2, "Malaikat Jibril menyampaikan wahyu Allah kepada para nabi, termasuk Al-Qur'an kepada Nabi Muhammad SAW."],
+["Jumlah surah dalam Al-Qur'an seluruhnya ada…", ["114 surah", "30 surah", "99 surah", "60 surah"], 0, "Al-Qur'an terdiri dari 114 surah dan 30 juz."],
+["Surah yang pertama dalam susunan mushaf Al-Qur'an adalah…", ["Al-Baqarah", "Al-Fatihah", "An-Nas", "Al-Ikhlas"], 1, "Surah Al-Fatihah adalah surah pertama dan disebut Ummul Qur'an (induk Al-Qur'an)."],
+["Membaca Al-Qur'an sebaiknya dilakukan…", ["Hanya pada bulan Ramadan", "Hanya saat ada lomba", "Hanya kalau disuruh orang tua", "Setiap hari walaupun sedikit"], 3, "Amalan yang paling dicintai Allah adalah yang dilakukan terus-menerus (istiqamah) walaupun sedikit."],
+["Hubungan gemar membaca Al-Qur'an dengan akhlak mulia adalah…", ["Tidak ada hubungannya", "Membuat seseorang menjadi sombong", "Memberikan petunjuk etika dan moral dalam pergaulan", "Tidak perlu belajar lagi"], 2, "Al-Qur'an berisi petunjuk tentang kejujuran, kesabaran, dan kebaikan, sehingga pembacanya terbimbing berakhlak mulia."],
+["Ketika membaca Al-Qur'an, perbuatan yang tidak boleh dilakukan adalah…", ["Meletakkan mushaf di lantai sembarangan", "Duduk dengan sopan", "Memegang mushaf dengan tangan kanan", "Membaca dengan suara pelan"], 0, "Mushaf Al-Qur'an harus dihormati, diletakkan di tempat yang bersih dan lebih tinggi, tidak sembarangan."],
+["Berlaku adil artinya…", ["Memberi semua orang jumlah yang sama persis", "Menempatkan sesuatu pada tempatnya dan tidak berat sebelah", "Selalu mengalah kepada teman", "Membela teman dekat"], 1, "Adil berarti memberi hak sesuai porsinya dan memutuskan tanpa memihak."],
+["Contoh sikap adil di sekolah adalah…", ["Memilih ketua kelas hanya dari teman dekat", "Memberi tugas hanya kepada anak pintar", "Menghukum tanpa bertanya dahulu", "Guru memberi nilai sesuai hasil kerja siswa"], 3, "Penilaian yang adil didasarkan pada usaha dan hasil kerja, bukan pada kedekatan atau kesukaan pribadi."],
+["Contoh sikap adil di rumah adalah…", ["Ibu membagi waktu dan perhatian kepada semua anaknya", "Kakak selalu boleh menang", "Adik tidak boleh berpendapat", "Ayah hanya memuji satu anak"], 0, "Orang tua yang adil memperhatikan dan menyayangi semua anak tanpa membeda-bedakan."],
+["Jika menjadi pemimpin dalam permainan, sikap adil yang benar adalah…", ["Membiarkan teman dekat berbuat curang", "Mengganti aturan sesuka hati", "Menerapkan aturan yang sama untuk semua pemain", "Memilih tim yang terkuat saja"], 2, "Aturan yang sama untuk semua membuat permainan berjalan jujur dan menyenangkan."],
+["Allah SWT memerintahkan manusia berlaku adil karena Allah…", ["Tidak peduli pada manusia", "Menyukai orang-orang yang berlaku adil", "Hanya menyukai orang yang kuat", "Melarang berbuat baik"], 1, "Dalam Surah An-Nahl ayat 90, Allah memerintahkan berlaku adil dan berbuat ihsan (kebaikan)."],
+["Lawan dari sikap adil adalah…", ["Jujur", "Sabar", "Dermawan", "Zalim"], 3, "Zalim adalah berbuat tidak adil dan merugikan orang lain, dan itu dilarang dalam Islam."],
+["Dua orang teman bertengkar memperebutkan mainan. Sikap yang paling adil adalah…", ["Mendengarkan keduanya, lalu memutuskan dengan bijak", "Membela teman yang lebih dekat", "Menyalahkan keduanya tanpa bertanya", "Mengambil mainan itu untuk diri sendiri"], 0, "Keputusan yang adil lahir dari mendengarkan semua pihak terlebih dahulu."],
+["Hikmah (manfaat) berlaku adil adalah…", ["Membuat orang lain takut", "Menjadi paling populer", "Terciptanya kepercayaan dan kerukunan", "Selalu menang dalam segala hal"], 2, "Keadilan membuat orang saling percaya dan hidup rukun tanpa pertengkaran."],
+["Dalam pembagian tugas kelompok, sikap adil berarti…", ["Semua tugas dikerjakan ketua kelompok", "Tugas dibagi sesuai kemampuan dan kesepakatan bersama", "Anggota baru diberi tugas paling banyak", "Tidak perlu ada pembagian tugas"], 1, "Pembagian tugas yang adil mempertimbangkan kemampuan masing-masing dan disepakati bersama."],
+["Rasulullah SAW dikenal sebagai pemimpin yang adil. Beliau memutuskan suatu perkara berdasarkan…", ["Kedekatan keluarga", "Kekayaan seseorang", "Kekuatan fisik", "Kebenaran dan bukti"], 3, "Rasulullah SAW memutuskan perkara dengan kebenaran, tanpa membedakan kaya atau miskin, kerabat atau bukan."],
+["Sikap adil terhadap diri sendiri contohnya adalah…", ["Belajar terus tanpa istirahat", "Hanya bermain setiap hari", "Membagi waktu belajar, bermain, dan istirahat secara seimbang", "Tidak mau belajar sama sekali"], 2, "Bersikap adil kepada diri sendiri berarti memberi hak badan dan pikiran secara seimbang: belajar, bermain, dan istirahat."],
+["Ketika melihat teman berbuat curang saat ujian, sikap yang adil dan benar adalah…", ["Mengingatkan teman dan tidak ikut berbuat curang", "Ikut mencontek agar tidak kalah", "Diam saja agar aman", "Menyebarkan gosip tentang teman"], 0, "Keadilan dan kejujuran menuntut kita tidak ikut curang dan berani mengingatkan dengan cara yang baik."],
+["Berbakti kepada kedua orang tua dalam Islam disebut…", ["Ukhuwah", "Birrul walidain", "Ta'awun", "Istiqamah"], 1, "Birrul walidain artinya berbuat baik dan berbakti kepada kedua orang tua."],
+["Setelah perintah untuk menyembah Allah, Al-Qur'an memerintahkan kita untuk…", ["Mengumpulkan harta sebanyak-banyaknya", "Menjadi orang terkenal", "Bepergian ke tempat yang jauh", "Berbuat baik kepada kedua orang tua"], 3, "Dalam Surah Al-Isra ayat 23, setelah perintah tidak menyekutukan Allah, Allah memerintahkan berbuat baik kepada ibu dan bapak."],
+["Ucapan yang dilarang keras diucapkan kepada orang tua, sekecil apa pun, adalah…", ["Kata 'baik, Bu'", "Kata 'terima kasih'", "Kata 'ah' yang menunjukkan rasa kesal", "Kata 'maaf'"], 2, "Allah melarang berkata 'ah' (uf) kepada orang tua dan melarang membentak mereka (Surah Al-Isra ayat 23)."],
+["Contoh sikap patuh kepada orang tua adalah…", ["Membantu pekerjaan rumah tanpa disuruh berkali-kali", "Pura-pura tidak mendengar panggilan ibu", "Menunda-nunda perintah yang baik", "Membantah dengan suara keras"], 0, "Anak yang patuh segera melaksanakan perintah baik orang tua dengan senang hati."],
+["Ketika orang tua memberi nasihat, sikap kita yang benar adalah…", ["Menutup telinga", "Mendengarkan dengan baik", "Membalas dengan bentakan", "Pergi begitu saja"], 1, "Mendengarkan nasihat orang tua dengan baik adalah tanda bakti dan sopan santun."],
+["Ridha (kerelaan) Allah SWT terletak pada…", ["Banyaknya harta yang kita miliki", "Pujian dari teman-teman", "Nilai rapor yang tinggi saja", "Ridha kedua orang tua"], 3, "Rasulullah SAW bersabda: ridha Allah terletak pada ridha orang tua, dan murka Allah terletak pada murka orang tua."],
+["Dalam hadis, orang yang disebut tiga kali untuk didahulukan dalam berbuat baik adalah…", ["Ibu", "Ayah", "Guru", "Teman"], 0, "Seorang sahabat bertanya siapa yang paling berhak mendapat kebaikannya; Rasulullah menjawab: ibumu, ibumu, ibumu, kemudian ayahmu."],
+["Apabila orang tua menyuruh kita berbuat sesuatu yang tidak baik (maksiat), sikap kita adalah…", ["Tetap menuruti apa pun perintahnya", "Membentak mereka dengan kasar", "Menolak dengan cara yang sopan dan lembut", "Pergi meninggalkan rumah"], 2, "Ketaatan kepada orang tua berlaku dalam kebaikan. Untuk perbuatan maksiat, kita menolak dengan tetap bersikap sopan dan lembut."],
+["Cara membalas jasa orang tua ketika mereka sudah tua adalah…", ["Membiarkan mereka sendiri", "Merawat dan mendoakan mereka", "Menitipkan mereka tanpa pernah memberi kabar", "Mengabaikan semua nasihatnya"], 1, "Merawat orang tua di hari tua dan selalu mendoakan mereka adalah bakti yang sangat mulia."],
+["Doa yang baik untuk kedua orang tua adalah memohonkan…", ["Harta yang sangat banyak", "Umur panjang untuk bermain", "Kemenangan dalam perlombaan", "Ampunan dan rahmat dari Allah"], 3, "Kita dianjurkan berdoa: 'Ya Tuhanku, sayangilah keduanya sebagaimana mereka menyayangiku di waktu kecil.'"],
+["Hikmah patuh kepada orang tua adalah…", ["Keluarga harmonis dan hidup diberkahi Allah", "Hidup menjadi sempit", "Tidak mempunyai teman", "Selalu dimanja setiap waktu"], 0, "Kepatuhan kepada orang tua membawa keberkahan, kerukunan keluarga, dan kemudahan dalam hidup."],
+["Sepulang sekolah, ibu meminta tolong membelikan garam di warung. Sikap patuh yang benar adalah…", ["Berkata 'nanti saja' sambil terus bermain", "Menyuruh adik saja", "Segera berangkat dengan senang hati", "Pura-pura tidur"], 2, "Melaksanakan perintah baik orang tua dengan segera menunjukkan bakti dan tanggung jawab."],
+["Berbicara kepada orang tua sebaiknya dengan…", ["Suara yang lebih keras daripada mereka", "Kata-kata yang lemah lembut dan sopan", "Kata-kata yang kasar", "Diam seribu bahasa"], 1, "Allah memerintahkan kita mengucapkan perkataan yang mulia (qaulan karima) kepada orang tua."],
+["Orang tua disebut guru pertama bagi anak karena…", ["Mereka memberi uang jajan", "Mereka membelikan mainan", "Mereka mengantar ke sekolah", "Mereka yang pertama mengajarkan kebaikan dan kehidupan sejak kecil"], 3, "Sejak kecil, orang tualah yang pertama mengajarkan berbicara, berperilaku, dan mengenal Allah."],
+["Menghormati guru termasuk akhlak yang…", ["Mulia", "Tercela", "Biasa saja", "Tidak penting"], 0, "Menghormati guru adalah akhlak mulia karena guru adalah pendidik yang berjasa besar."],
+["Saat guru sedang menjelaskan pelajaran, sikap murid yang benar adalah…", ["Mengobrol dengan teman sebangku", "Menggambar terus-menerus", "Mendengarkan dengan tenang", "Keluar kelas tanpa izin"], 2, "Mendengarkan penjelasan guru dengan tenang membuat ilmu mudah dipahami dan memberkahi pelajaran."],
+["Jika bertemu guru di jalan, sikap yang baik adalah…", ["Pura-pura tidak melihat", "Menyapa dan mengucapkan salam", "Bersembunyi", "Berlari menjauh"], 1, "Menyapa dan memberi salam kepada guru adalah tanda hormat dan sopan santun."],
+["Ilmu yang bermanfaat akan mudah diperoleh apabila murid…", ["Sering membantah guru", "Malas bertanya", "Meremehkan pelajaran", "Menghormati guru dan bersungguh-sungguh belajar"], 3, "Keberkahan ilmu datang bersama adab kepada guru dan kesungguhan dalam belajar."],
+["Cara berterima kasih yang baik kepada guru adalah…", ["Memberi hadiah yang mahal", "Memuji guru secara berlebihan", "Mendoakan guru dan menerapkan ilmu yang diajarkan", "Tidak perlu berterima kasih"], 2, "Ilmu yang diamalkan dan doa tulus untuk guru adalah tanda terima kasih yang paling berharga."],
+["Ketika guru menegur kesalahan kita, sikap yang benar adalah…", ["Menerima teguran dan memperbaiki diri", "Marah kepada guru", "Membalas menegur guru", "Menangis keras agar dibiarkan"], 0, "Teguran guru adalah bentuk kasih sayang agar murid menjadi lebih baik."],
+["Berbicara dengan guru sebaiknya dilakukan dengan…", ["Memotong pembicaraannya", "Berteriak dari kejauhan", "Berbisik-bisik dengan teman", "Menunggu giliran dan berbicara dengan sopan"], 3, "Adab berbicara kepada guru adalah menunggu giliran dan menggunakan kata-kata yang sopan."],
+["Guru disebut pahlawan tanpa tanda jasa karena…", ["Selalu memberi nilai besar", "Bekerja dengan ikhlas mendidik murid-muridnya", "Tidak pernah marah sama sekali", "Memberi banyak pekerjaan rumah"], 1, "Guru mendidik dengan sabar dan ikhlas tanpa mengharap tanda jasa atau penghargaan."],
+["Teladan terbaik (uswah hasanah) bagi seluruh umat Islam adalah…", ["Nabi Muhammad SAW", "Artis terkenal", "Atlet olahraga", "Raja yang kaya"], 0, "Allah berfirman dalam Surah Al-Ahzab ayat 21 bahwa pada diri Rasulullah terdapat teladan yang baik (uswah hasanah)."],
+["Sifat wajib bagi rasul yang berarti jujur adalah…", ["Amanah", "Tabligh", "Siddiq", "Fathanah"], 2, "Empat sifat wajib rasul: Siddiq (jujur), Amanah (dapat dipercaya), Tabligh (menyampaikan), dan Fathanah (cerdas)."],
+["Sifat amanah artinya…", ["Cerdas dan pandai", "Dapat dipercaya", "Menyampaikan wahyu", "Berani berkata benar"], 1, "Amanah berarti dapat dipercaya dalam menjaga titipan, tugas, dan rahasia."],
+["Rasulullah SAW mendapat gelar Al-Amin karena beliau…", ["Paling kaya di Makkah", "Paling tampan", "Paling kuat fisiknya", "Jujur dan dapat dipercaya"], 3, "Masyarakat Makkah memberi gelar Al-Amin (yang dapat dipercaya) karena kejujuran Nabi Muhammad SAW sejak muda."],
+["Contoh sikap jujur di sekolah adalah…", ["Mengakui kesalahan saat berbuat salah", "Menyembunyikan kesalahan", "Menyalahkan teman", "Berbohong agar dipuji guru"], 0, "Kejujuran tampak ketika kita berani mengakui kesalahan dan tidak menimpakannya kepada orang lain."],
+["Tolong-menolong dalam kebaikan dan ketakwaan disebut…", ["Takabur", "Tadabbur", "Ta'awun", "Tawakal"], 2, "Allah memerintahkan ta'awun: tolong-menolonglah dalam kebaikan dan takwa (Surah Al-Ma'idah ayat 2)."],
+["Sikap sombong harus dijauhi karena sombong termasuk akhlak…", ["Mulia", "Tercela", "Terpuji", "Biasa saja"], 1, "Sombong (takabur) adalah akhlak tercela; Allah tidak menyukai orang yang sombong."],
+["Jika melihat teman terjatuh di halaman sekolah, akhlak mulia yang kita lakukan adalah…", ["Menertawakannya", "Membiarkannya saja", "Merekamnya dengan HP", "Segera menolongnya"], 3, "Menolong teman yang kesusahan adalah akhlak mulia dan wujud ta'awun."],
+["Rasulullah SAW dalam berbicara selalu…", ["Lemah lembut dan benar", "Berkata kasar", "Berbohong demi bercanda", "Membentak orang lain"], 0, "Perkataan Rasulullah SAW selalu benar, lembut, dan tidak menyakiti hati orang lain."],
+["Sikap rendah hati artinya…", ["Merendahkan diri sendiri", "Tidak percaya diri", "Tidak sombong dan menghargai orang lain", "Selalu mengalah dalam keburukan"], 2, "Rendah hati (tawadhu) berarti tidak menyombongkan diri dan tetap menghargai orang lain."],
+["Menepati janji termasuk akhlak mulia. Jika kita berjanji kepada teman, maka kita harus…", ["Melupakan janji itu", "Menepati janji tersebut", "Mengingkari janji", "Membuat janji yang baru"], 1, "Orang beriman menepati janjinya; mengingkari janji adalah tanda kemunafikan."],
+["Contoh akhlak mulia kepada tetangga adalah…", ["Membunyikan musik keras pada malam hari", "Membuang sampah di halaman tetangga", "Mengintip rumah tetangga", "Berbagi makanan dan menjaga ketenangan"], 3, "Berbuat baik kepada tetangga, termasuk berbagi makanan dan tidak mengganggu, adalah ajaran Rasulullah SAW."],
+["Teman yang berbuat salah kemudian meminta maaf. Sikap akhlak mulia kita adalah…", ["Memaafkan dengan ikhlas", "Menolak memaafkan selamanya", "Membalas dendam", "Terus mengungkit kesalahannya"], 0, "Memaafkan kesalahan orang lain adalah akhlak mulia yang dicintai Allah."],
+["Menurut hadis Nabi, kebersihan adalah sebagian dari…", ["Kebiasaan", "Peraturan sekolah", "Iman", "Hobi"], 2, "Rasulullah SAW bersabda: 'Kebersihan adalah sebagian dari iman.'"],
+["Organisasi Muhammadiyah didirikan oleh…", ["KH Hasyim Asy'ari", "KH Ahmad Dahlan", "Ki Hajar Dewantara", "KH Zainuddin MZ"], 1, "KH Ahmad Dahlan adalah pendiri Muhammadiyah, gerakan Islam yang bergerak dalam dakwah, pendidikan, dan sosial."],
+["Muhammadiyah didirikan pada tanggal 18 November tahun…", ["1905", "1926", "1945", "1912"], 3, "Muhammadiyah berdiri pada 18 November 1912 Masehi, bertepatan dengan 8 Dzulhijah 1330 Hijriah."],
+["Kota tempat Muhammadiyah didirikan adalah…", ["Yogyakarta", "Jakarta", "Surabaya", "Semarang"], 0, "Muhammadiyah didirikan di kampung Kauman, Yogyakarta."],
+["Nama 'Muhammadiyah' berasal dari nama…", ["Sang pendiri organisasi", "Kota Makkah", "Nabi Muhammad SAW", "Malaikat Jibril"], 2, "Muhammadiyah berarti pengikut Nabi Muhammad SAW; warganya berusaha meneladani ajaran dan akhlak beliau."],
+["KH Ahmad Dahlan mengajarkan Surah Al-Ma'un berulang-ulang agar murid-muridnya…", ["Sekadar hafal bacaannya", "Peduli dan mau menolong anak yatim serta orang miskin", "Cepat lulus ujian", "Pandai berdebat"], 1, "Surah Al-Ma'un mengajarkan bahwa ibadah harus disertai kepedulian sosial: menyantuni anak yatim dan memberi makan orang miskin."],
+["Lambang organisasi Muhammadiyah adalah…", ["Bulan dan bintang", "Padi dan kapas", "Burung garuda", "Matahari bersinar dengan tulisan kalimat syahadat"], 3, "Lambang Muhammadiyah berupa matahari bersinar dua belas dengan kalimat syahadat di tengahnya, melambangkan pencerahan dan semangat dakwah."],
+["Semangat berlomba-lomba dalam kebaikan yang menjadi ciri warga Muhammadiyah disebut…", ["Fastabiqul khairat", "Amar ma'ruf", "Ukhuwah islamiyah", "Istiqamah"], 0, "Fastabiqul khairat artinya berlomba-lomba dalam kebaikan, sebagaimana perintah Allah dalam Surah Al-Baqarah ayat 148."],
+["Dalam kehidupan sehari-hari, warga Muhammadiyah dituntut untuk menjadi…", ["Penonton yang baik", "Orang yang paling kaya", "Teladan (uswah hasanah) dalam berakhlak mulia", "Pemimpin di semua tempat"], 2, "Keluarga dan warga Muhammadiyah dituntut memberi keteladanan: pribadi berakhlak mulia seperti yang dicontohkan Rasulullah SAW."],
+["Di antara praktik hidup Islami warga Muhammadiyah adalah…", ["Hanya sibuk bekerja", "Aktif mengerjakan sholat dan terbiasa membaca Al-Qur'an", "Mengabaikan keluarga", "Hidup bermewah-mewahan"], 1, "Warga Muhammadiyah membiasakan sholat, membaca Al-Qur'an, berlaku adil, dan hormat serta patuh kepada orang tua dan guru."],
+["Sekolah-sekolah Muhammadiyah didirikan dengan tujuan…", ["Mencari keuntungan sebesar-besarnya", "Bersaing dengan sekolah lain", "Mengumpulkan dana organisasi", "Mencerdaskan anak bangsa melalui pendidikan Islami"], 3, "Pendidikan adalah amal usaha utama Muhammadiyah untuk mencerdaskan kehidupan bangsa dengan nilai-nilai Islam."],
+["Kampung di Yogyakarta tempat KH Ahmad Dahlan mendirikan Muhammadiyah adalah…", ["Kauman", "Kotagede", "Malioboro", "Bantul"], 0, "KH Ahmad Dahlan tinggal dan berdakwah di kampung Kauman, dekat Masjid Gedhe Kauman Yogyakarta."],
+["Sikap warga Muhammadiyah terhadap ilmu pengetahuan adalah…", ["Cukup belajar ilmu agama saja", "Tidak perlu bersekolah", "Menuntut ilmu agama dan ilmu umum dengan sungguh-sungguh", "Belajar hanya ketika ada ujian"], 2, "Muhammadiyah memadukan ilmu agama dan ilmu umum; keduanya dituntut dengan sungguh-sungguh untuk kemajuan umat."],
+["Budi selalu menyisihkan sebagian uang jajannya untuk kotak infak setiap hari Jumat. Sikap Budi menunjukkan akhlak…", ["Boros", "Dermawan dan peduli sesama", "Pelit", "Sombong"], 1, "Bersedekah dari sebagian harta yang dimiliki menunjukkan kedermawanan dan kepedulian kepada sesama."],
+["Rina menemukan dompet di kantin sekolah, lalu menyerahkannya kepada guru piket. Sikap Rina adalah…", ["Ceroboh", "Penakut", "Ingin dipuji", "Amanah dan jujur"], 3, "Mengembalikan barang temuan kepada yang berwenang adalah perbuatan amanah dan jujur."],
+["Sebelum makan, kita dianjurkan untuk…", ["Mencuci tangan dan membaca doa", "Langsung makan dengan cepat", "Memilih makanan yang paling mahal", "Makan sambil berdiri dan berbicara"], 0, "Adab makan dalam Islam: mencuci tangan, membaca basmalah/doa, dan makan dengan tangan kanan sambil duduk."],
+["Disiplin waktu termasuk akhlak mulia. Contohnya adalah…", ["Tidur larut malam setiap hari", "Menunda-nunda pekerjaan", "Datang ke sekolah tepat waktu", "Bangun kesiangan"], 2, "Orang yang berakhlak mulia menghargai waktu, misalnya berangkat dan tiba di sekolah tepat waktu."],
+["Keluarga yang Islami adalah keluarga yang anggotanya…", ["Sibuk dengan urusan masing-masing", "Saling mengingatkan dalam ibadah dan kebaikan", "Jarang berkomunikasi", "Hanya mementingkan harta"], 1, "Keluarga Islami dibangun di atas saling menasihati, mengingatkan sholat, dan berbuat baik satu sama lain."],
+["Jika melihat sampah berserakan di kelas, sikap berakhlak mulia adalah…", ["Menunggu petugas kebersihan datang", "Menyalahkan teman sebangku", "Menambah sampah lagi", "Memungut dan membuangnya ke tempat sampah"], 3, "Menjaga kebersihan adalah tanggung jawab bersama dan bagian dari iman."],
+["Berteman yang baik menurut akhlak Islam adalah…", ["Berteman dengan siapa saja dan saling menasihati dalam kebaikan", "Hanya berteman dengan anak yang kaya", "Berteman untuk memanfaatkan teman", "Hanya berteman dengan yang populer"], 0, "Dalam Islam kita berteman tanpa membeda-bedakan dan saling mengingatkan kepada kebaikan."],
+["Mengucapkan salam saat masuk rumah dan bertemu orang lain termasuk akhlak mulia karena salam…", ["Tidak memiliki makna apa pun", "Merupakan perbuatan yang sia-sia", "Menyebarkan keselamatan dan kasih sayang", "Hanya dilakukan orang dewasa"], 2, "Salam adalah doa keselamatan; mengucapkannya menumbuhkan kasih sayang dan kerukunan."],
+["Setiap sore Dina membantu ibunya menyiapkan makanan untuk berbuka puasa sunnah. Sikap Dina menunjukkan…", ["Sikap manja", "Patuh dan suka menolong orang tua", "Sikap malas", "Ingin dipuji tetangga"], 1, "Membantu orang tua dengan ikhlas adalah wujud birrul walidain dan akhlak mulia."],
+["Kesimpulan tentang akhlak mulia dalam kehidupan sehari-hari adalah…", ["Akhlak mulia hanya penting di sekolah", "Cukup diketahui saja tanpa diamalkan", "Akhlak mulia hanya untuk orang dewasa", "Menghiasi diri dengan perilaku baik kepada Allah, orang tua, guru, dan sesama manusia"], 3, "Akhlak mulia diamalkan setiap hari: taat kepada Allah, berbakti kepada orang tua, hormat kepada guru, dan berbuat baik kepada sesama."]
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+const SHAPES = ["▲", "◆", "●", "■"];
+const TILECLS = ["ta", "tb", "tc", "td"];
+const TOTAL = QUESTIONS.length;
+const TIME_LIMIT = 120 * 60;
+const BEST_KEY = "kemuh5_best_v1";
+
+let nama = "", kelas = "";
+let idx = 0;
+let answers = new Array(TOTAL).fill(null);
+let secondsLeft = TIME_LIMIT;
+let timerInt = null;
+let startStamp = 0;
+let filterWrong = false;
+
+const $ = (id) => document.getElementById(id);
+const screens = { login: $("screen-login"), quiz: $("screen-quiz"), result: $("screen-result"), review: $("screen-review") };
+function show(name) {
+  Object.keys(screens).forEach((k) => screens[k].classList.toggle("hidden", k !== name));
+  window.scrollTo({ top: 0 });
+}
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+// ===== Skor terbaik lokal =====
+(function showBest() {
+  try {
+    const b = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+    if (b && typeof b.skor === "number") {
+      $("best-line").textContent = "🏅 Skor terbaik di perangkat ini: " + b.skor + " — " + b.nama + " (" + b.kelas + ")";
+      $("best-line").classList.remove("hidden");
+    }
+  } catch (e) {}
+})();
+
+// ===== Login =====
+$("form-login").addEventListener("submit", (e) => {
+  e.preventDefault();
+  nama = $("inp-nama").value.trim();
+  kelas = $("inp-kelas").value.trim();
+  if (!nama || !kelas) { $("login-error").textContent = "Nama dan kelas wajib diisi dulu ya."; return; }
+  $("login-error").textContent = "";
+  idx = 0; answers = new Array(TOTAL).fill(null);
+  secondsLeft = TIME_LIMIT; startStamp = Date.now();
+  show("quiz");
+  renderQuestion();
+  clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) { secondsLeft = 0; updateTimer(); finishQuiz(); return; }
+    updateTimer();
+  }, 1000);
+  updateTimer();
+});
+function updateTimer() { $("q-timer").textContent = "⏱ " + fmtTime(secondsLeft); }
+
+// ===== Render soal =====
+function renderQuestion() {
+  const q = QUESTIONS[idx];
+  $("q-progress-text").textContent = "Soal " + (idx + 1) + " / " + TOTAL;
+  const done = answers.filter((a) => a !== null).length;
+  $("q-answered").textContent = "Terjawab " + done;
+  $("q-progress-fill").style.width = ((idx + 1) / TOTAL * 100) + "%";
+  $("q-num-badge").textContent = "SOAL " + (idx + 1);
+  $("q-text").textContent = q[0];
+  const box = $("q-tiles");
+  box.innerHTML = "";
+  q[1].forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tile " + TILECLS[i] + (answers[idx] === i ? " sel" : "");
+    b.innerHTML = '<span class="shape">' + SHAPES[i] + '</span><span><small>PILIHAN ' + LETTERS[i] + '</small>' + esc(opt) + "</span>";
+    b.addEventListener("click", () => pilih(i));
+    box.appendChild(b);
+  });
+  $("btn-prev").disabled = idx === 0;
+  $("btn-next").disabled = idx === TOTAL - 1;
+}
+let advT = null;
+function pilih(i) {
+  answers[idx] = i;
+  renderQuestion();
+  clearTimeout(advT);
+  if (idx < TOTAL - 1) advT = setTimeout(() => { idx++; renderQuestion(); }, 500);
+}
+$("btn-prev").addEventListener("click", () => { if (idx > 0) { idx--; renderQuestion(); } });
+$("btn-next").addEventListener("click", () => { if (idx < TOTAL - 1) { idx++; renderQuestion(); } });
+
+// ===== Daftar soal =====
+function openList() {
+  const g = $("grid-soal");
+  g.innerHTML = "";
+  for (let n = 0; n < TOTAL; n++) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip" + (answers[n] !== null ? " done" : "") + (n === idx ? " now" : "");
+    c.textContent = n + 1;
+    c.addEventListener("click", () => { idx = n; $("overlay-list").classList.add("hidden"); renderQuestion(); });
+    g.appendChild(c);
+  }
+  $("overlay-list").classList.remove("hidden");
+}
+$("btn-list").addEventListener("click", openList);
+$("btn-close-list").addEventListener("click", () => $("overlay-list").classList.add("hidden"));
+
+// ===== Selesai =====
+$("btn-finish").addEventListener("click", () => {
+  const kosong = answers.filter((a) => a === null).length;
+  $("mf-text").textContent = kosong > 0
+    ? "Masih ada " + kosong + " soal yang belum dijawab. Soal kosong dihitung belum tepat. Yakin ingin selesai?"
+    : "Semua soal sudah dijawab. Yakin ingin selesai dan melihat skor?";
+  $("modal-finish").classList.remove("hidden");
+});
+$("mf-cancel").addEventListener("click", () => $("modal-finish").classList.add("hidden"));
+$("mf-ok").addEventListener("click", () => { $("modal-finish").classList.add("hidden"); finishQuiz(); });
+
+function finishQuiz() {
+  clearInterval(timerInt);
+  let benar = 0;
+  QUESTIONS.forEach((q, i) => { if (answers[i] === q[2]) benar++; });
+  const skor = benar; // 100 soal -> skor 0..100
+  const poin = benar * 100;
+  const used = TIME_LIMIT - secondsLeft;
+  $("res-nama").textContent = nama + " • Kelas " + kelas;
+  $("res-skor").textContent = skor;
+  $("res-benar").textContent = benar + " / " + TOTAL;
+  $("res-poin").textContent = poin.toLocaleString("id-ID");
+  $("res-waktu").textContent = fmtTime(used);
+  $("res-pesan").textContent =
+    skor >= 90 ? "🌟 Luar biasa! Kamu benar-benar memahami akhlak mulia dan hidup Islami. Pertahankan!" :
+    skor >= 75 ? "👏 Hebat! Pemahamanmu sudah baik. Sedikit lagi menuju sempurna!" :
+    skor >= 60 ? "💪 Bagus! Terus belajar dan baca pembahasannya ya, supaya makin paham." :
+                 "📚 Tidak apa-apa, ini kesempatan belajar. Baca pembahasannya, lalu coba lagi ya!";
+  try {
+    const b = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+    if (!b || skor > b.skor) localStorage.setItem(BEST_KEY, JSON.stringify({ nama: nama, kelas: kelas, skor: skor }));
+  } catch (e) {}
+  show("result");
+}
+$("btn-ulang").addEventListener("click", () => location.reload());
+
+// ===== Pembahasan =====
+function renderReview() {
+  const list = $("review-list");
+  list.innerHTML = "";
+  let shown = 0;
+  QUESTIONS.forEach((q, i) => {
+    const mine = answers[i];
+    const right = mine === q[2];
+    if (filterWrong && right) return;
+    shown++;
+    const div = document.createElement("div");
+    div.className = "rev";
+    let html = '<div class="rq"><span class="no">Soal ' + (i + 1) + ".</span> " + esc(q[0]) + "</div>";
+    if (mine === null) {
+      html += '<div class="line kosong">Kamu belum menjawab soal ini.</div>';
+    } else if (right) {
+      html += '<div class="line benar">✓ <strong>Jawabanmu benar:</strong> ' + LETTERS[mine] + ". " + esc(q[1][mine]) + "</div>";
+    } else {
+      html += '<div class="line jawabmu"><strong>Jawabanmu:</strong> ' + LETTERS[mine] + ". " + esc(q[1][mine]) + " — <em>Belum tepat</em></div>";
+      html += '<div class="line benar">✓ <strong>Jawaban yang benar:</strong> ' + LETTERS[q[2]] + ". " + esc(q[1][q[2]]) + "</div>";
+    }
+    if (mine !== null && right) { /* sudah cukup */ }
+    else if (mine !== null && !right) { /* dua baris sudah tampil */ }
+    html += '<div class="bahas">💡 <strong>Pembahasan:</strong> ' + esc(q[3]) + "</div>";
+    div.innerHTML = html;
+    list.appendChild(div);
+  });
+  if (shown === 0) {
+    list.innerHTML = '<div class="card" style="text-align:center;font-weight:800;">🎉 Semua jawabanmu sudah tepat. Tidak ada yang perlu diperbaiki!</div>';
+  }
+  $("rev-sub").textContent = nama + " • Kelas " + kelas + " • Skor " + $("res-skor").textContent;
+}
+$("btn-review").addEventListener("click", () => { filterWrong = false; setFilterBtns(); renderReview(); show("review"); });
+$("btn-back-result").addEventListener("click", () => show("result"));
+function setFilterBtns() {
+  $("flt-all").classList.toggle("on", !filterWrong);
+  $("flt-wrong").classList.toggle("on", filterWrong);
+}
+$("flt-all").addEventListener("click", () => { filterWrong = false; setFilterBtns(); renderReview(); window.scrollTo({ top: 0 }); });
+$("flt-wrong").addEventListener("click", () => { filterWrong = true; setFilterBtns(); renderReview(); window.scrollTo({ top: 0 }); });
+</script>
+</body>
+</html>
