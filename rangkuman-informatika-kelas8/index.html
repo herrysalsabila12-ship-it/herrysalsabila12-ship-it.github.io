@@ -122,6 +122,25 @@
   .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
   .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
   @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
 </style>
 </head>
 <body>
@@ -313,7 +332,32 @@
   <div class="flash"><div class="q"><span class="tag" style="background:var(--c5);">BAB 5</span><br>Fungsi apa yang menghitung rata-rata, dan fungsi apa yang menjumlahkan data?</div><div class="a"><b>AVERAGE</b> untuk rata-rata, <b>SUM</b> untuk menjumlahkan.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
   <div class="flash"><div class="q"><span class="tag" style="background:var(--c6);">BAB 6</span><br>Apa itu variabel dalam pemrograman? Berikan contohnya!</div><div class="a"><b>Tempat menyimpan nilai yang dapat berubah</b> selama program berjalan — contohnya variabel <b>skor</b> pada permainan.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
 
-    <p class="foot">Rangkuman Informatika Kelas 8 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+  
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 6 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman Informatika Kelas 8 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
 
 </div>
 <script>
@@ -340,6 +384,180 @@ renderProgress();
 document.querySelectorAll(".flash").forEach(function (f) {
   f.addEventListener("click", function () { f.classList.toggle("open"); });
 });
+</script>
+
+<script>
+"use strict";
+var LAT = [
+["Berpikir Komputasional", "Untuk menggunakan sebuah fungsi dalam program, kita melakukannya dengan cara …", ["Memanggil nama fungsinya", "Menulis ulang semua perintahnya", "Menghapus fungsinya", "Mengganti nama program"], 0, "Fungsi digunakan dengan memanggil namanya; perintah di dalamnya akan dijalankan."],
+["Berpikir Komputasional", "Salah satu manfaat fungsi adalah menghindari …", ["Penggunaan komputer", "Pembuatan algoritma", "Penggunaan variabel", "Penulisan perintah yang sama berulang-ulang"], 3, "Perintah yang sering dipakai cukup ditulis sekali dalam fungsi, lalu dipanggil kapan pun perlu."],
+["Berpikir Komputasional", "Berikut ini yang merupakan contoh data yang cocok disimpan dalam list adalah …", ["Satu nama siswa saja", "Satu warna favorit", "Daftar skor seluruh pemain dalam sebuah gim", "Satu angka keberuntungan"], 2, "List menyimpan banyak data berurutan, misalnya daftar skor semua pemain."],
+["Berpikir Komputasional", "Data pada list diambil atau diubah dengan menyebutkan …", ["Warna datanya", "Indeks atau nomor urutnya", "Ukuran hurufnya", "Nama pembuatnya"], 1, "Setiap data dalam list memiliki indeks (nomor urut posisi) untuk mengaksesnya."],
+["Berpikir Komputasional", "Tumpukan kotak di gudang disusun bertingkat. Kotak yang pertama kali dapat diambil adalah kotak yang …", ["Paling atas atau terakhir ditaruh", "Paling bawah", "Paling berat", "Paling kecil"], 0, "Sesuai prinsip stack (LIFO), yang terakhir ditaruh di atas akan diambil pertama kali."],
+["Berpikir Komputasional", "Antrean siswa di mesin fotokopi sekolah menerapkan struktur data …", ["Stack", "Tree", "Queue", "Graf"], 2, "Antrean menerapkan queue (FIFO): yang datang pertama dilayani pertama."],
+["Berpikir Komputasional", "Ketika kita menekan Undo, yang dibatalkan adalah …", ["Tindakan pertama yang pernah dilakukan", "Tindakan terakhir yang dilakukan", "Semua tindakan sekaligus", "Tindakan milik orang lain"], 1, "Undo bekerja seperti stack: tindakan terakhirlah yang pertama dibatalkan."],
+["Berpikir Komputasional", "Tombol Back (kembali) pada browser menyimpan riwayat halaman seperti cara kerja …", ["Queue", "Stack", "List acak", "Tabel"], 1, "Halaman terakhir yang dibuka akan ditampilkan pertama saat menekan Back — prinsip stack."],
+["Berpikir Komputasional", "Syarat utama agar pencarian biner (binary search) dapat digunakan adalah data harus …", ["Berjumlah sedikit", "Berupa gambar", "Sudah terurut", "Disimpan di internet"], 2, "Binary search hanya bekerja pada data yang sudah terurut."],
+["Berpikir Komputasional", "Pencarian biner lebih cepat daripada pencarian berurutan karena …", ["Memeriksa semua data satu per satu", "Menggunakan komputer yang mahal", "Menghapus data yang dicari", "Membagi dua daerah pencarian setiap langkah"], 3, "Setiap langkah membuang separuh daerah pencarian, sehingga data cepat ditemukan."],
+["Berpikir Komputasional", "Pencarian berurutan (sequential search) dilakukan dengan cara …", ["Memeriksa data satu per satu dari awal", "Membagi dua data", "Mengacak data", "Melompati setiap dua data"], 0, "Pencarian berurutan memeriksa data satu demi satu sampai data ditemukan."],
+["Berpikir Komputasional", "Tombol program cuci pada mesin cuci dapat diumpamakan sebagai fungsi karena …", ["Berbunyi saat selesai", "Berisi kumpulan langkah yang dijalankan dengan satu perintah", "Menggunakan listrik", "Berputar dengan cepat"], 1, "Satu tombol menjalankan sekumpulan langkah — seperti fungsi yang dipanggil dengan namanya."],
+["Berpikir Komputasional", "Isi sebuah list dapat …", ["Tidak pernah berubah", "Hanya dibaca oleh pembuatnya", "Ditambah dan dikurangi datanya", "Berisi satu data saja"], 2, "List bersifat dinamis: data di dalamnya dapat ditambah, diubah, dan dihapus."],
+["Berpikir Komputasional", "Dokumen yang menunggu giliran dicetak pada printer bersama menerapkan struktur data …", ["Stack", "Queue", "Graf", "Pohon"], 1, "Dokumen yang dikirim pertama akan dicetak pertama — prinsip queue (FIFO)."],
+["Berpikir Komputasional", "Kursi-kursi ditumpuk setelah acara selesai. Saat akan dipakai lagi, kursi yang diambil pertama adalah kursi yang …", ["Pertama ditumpuk", "Terakhir ditumpuk", "Paling ringan saja", "Paling bawah"], 1, "Tumpukan kursi adalah stack: yang terakhir ditumpuk berada di atas dan diambil duluan."],
+["Berpikir Komputasional", "Sebuah fungsi dapat memberikan hasil kembali kepada pemanggilnya. Contohnya fungsi luas persegi akan mengembalikan …", ["Nilai luas hasil hitungan", "Nama program", "Daftar perintah", "Pesan kesalahan saja"], 0, "Fungsi dapat menerima masukan, memprosesnya, dan mengembalikan hasil, misalnya nilai luas."],
+["Berpikir Komputasional", "Daftar putar lagu yang diputar berurutan dari lagu pertama sampai terakhir paling cocok disimpan dalam struktur data …", ["Stack", "List", "Queue", "Himpunan acak"], 1, "Daftar putar adalah kumpulan data berurutan yang diakses per nomor urut — sebuah list."],
+["Berpikir Komputasional", "Algoritma pencarian digunakan untuk …", ["Menghapus semua data", "Menemukan data tertentu dalam kumpulan data", "Membuat data baru", "Mengganti nama data"], 1, "Algoritma pencarian (berurutan maupun biner) bertujuan menemukan data yang dicari."],
+["Sistem Bilangan", "Bilangan biner 1011 sama dengan desimal …", ["9", "10", "11", "12"], 2, "1011 = 8 + 0 + 2 + 1 = 11."],
+["Sistem Bilangan", "Bilangan biner 1010 sama dengan desimal …", ["8", "10", "9", "12"], 1, "1010 = 8 + 0 + 2 + 0 = 10."],
+["Sistem Bilangan", "Bilangan biner 1100 sama dengan desimal …", ["10", "11", "14", "12"], 3, "1100 = 8 + 4 + 0 + 0 = 12."],
+["Sistem Bilangan", "Bilangan biner 10010 sama dengan desimal …", ["16", "17", "18", "20"], 2, "10010 = 16 + 0 + 0 + 2 + 0 = 18."],
+["Sistem Bilangan", "Bilangan biner 100000 sama dengan desimal …", ["32", "16", "24", "64"], 0, "100000 memiliki satu digit 1 pada posisi 32, jadi nilainya 32."],
+["Sistem Bilangan", "Bilangan desimal 12 dalam biner adalah …", ["1010", "1110", "1001", "1100"], 3, "12 = 8 + 4 = 1100."],
+["Sistem Bilangan", "Bilangan desimal 18 dalam biner adalah …", ["10100", "11000", "10001", "10010"], 3, "18 = 16 + 2 = 10010."],
+["Sistem Bilangan", "Bilangan desimal 7 dalam biner adalah …", ["101", "110", "100", "111"], 3, "7 = 4 + 2 + 1 = 111."],
+["Sistem Bilangan", "Bilangan desimal 31 dalam biner adalah …", ["11110", "10111", "11111", "11101"], 2, "31 = 16 + 8 + 4 + 2 + 1 = 11111."],
+["Sistem Bilangan", "Sistem bilangan oktal memiliki basis …", ["2", "10", "16", "8"], 3, "Oktal adalah sistem bilangan basis 8 dengan digit 0 sampai 7."],
+["Sistem Bilangan", "Bilangan oktal 10 sama dengan desimal …", ["10", "12", "8", "16"], 2, "Oktal 10 = (1 × 8) + 0 = 8."],
+["Sistem Bilangan", "Bilangan oktal 20 sama dengan desimal …", ["16", "14", "18", "20"], 0, "Oktal 20 = (2 × 8) + 0 = 16."],
+["Sistem Bilangan", "Bilangan oktal 25 sama dengan desimal …", ["19", "20", "21", "25"], 2, "Oktal 25 = (2 × 8) + 5 = 21."],
+["Sistem Bilangan", "Bilangan desimal 9 dalam oktal adalah …", ["9", "10", "12", "11"], 3, "9 = (1 × 8) + 1, jadi dalam oktal ditulis 11."],
+["Sistem Bilangan", "Simbol terbesar dalam sistem heksadesimal adalah F yang bernilai …", ["14", "16", "17", "15"], 3, "Pada heksadesimal: A=10, B=11, C=12, D=13, E=14, F=15."],
+["Sistem Bilangan", "Huruf C dalam bilangan heksadesimal bernilai desimal …", ["10", "12", "11", "13"], 1, "C adalah simbol ketiga setelah 9: A=10, B=11, C=12."],
+["Sistem Bilangan", "Bilangan heksadesimal 1A sama dengan desimal …", ["26", "24", "25", "27"], 0, "1A = (1 × 16) + 10 = 26."],
+["Sistem Bilangan", "Bilangan heksadesimal 2F sama dengan desimal …", ["47", "45", "46", "48"], 0, "2F = (2 × 16) + 15 = 47."],
+["Sistem Bilangan", "Bilangan desimal 16 dalam heksadesimal adalah …", ["16", "10", "1A", "F"], 1, "16 = (1 × 16) + 0, jadi dalam heksadesimal ditulis 10."],
+["Sistem Bilangan", "Bilangan desimal 26 dalam heksadesimal adalah …", ["1B", "20", "A1", "1A"], 3, "26 = (1 × 16) + 10, dan 10 adalah A, jadi hasilnya 1A."],
+["Sistem Komputer", "Perangkat lunak utilitas adalah program yang bertugas …", ["Mengetik dokumen resmi", "Membuat presentasi", "Membantu merawat, melindungi, dan mengelola sistem komputer", "Mengakses media sosial"], 2, "Utilitas adalah program pendukung perawatan sistem, misalnya antivirus dan pembersih disk."],
+["Sistem Komputer", "Program yang bertugas memindai dan membersihkan virus adalah …", ["WinRAR", "Browser", "Antivirus", "Media player"], 2, "Antivirus adalah utilitas pelindung yang memindai dan membersihkan virus."],
+["Sistem Komputer", "Berikut ini yang termasuk perangkat lunak utilitas adalah …", ["Microsoft Word", "Google Chrome", "Microsoft Excel", "Pembersih berkas sampah (disk cleanup)"], 3, "Pembersih berkas sampah membantu merawat sistem — ciri perangkat lunak utilitas."],
+["Sistem Komputer", "Ekstensi .pptx adalah berkas …", ["Dokumen Word", "Lembar kerja Excel", "Presentasi PowerPoint", "Gambar"], 2, ".pptx adalah ekstensi berkas presentasi Microsoft PowerPoint."],
+["Sistem Komputer", "Ekstensi .xlsx adalah berkas …", ["Dokumen Word", "Musik", "Lembar kerja Excel", "Video"], 2, ".xlsx adalah ekstensi lembar kerja Microsoft Excel."],
+["Sistem Komputer", "Ekstensi .png adalah berkas …", ["Audio", "Teks biasa", "Arsip", "Gambar"], 3, ".png adalah format berkas gambar, sama seperti .jpg dan .gif."],
+["Sistem Komputer", "Ekstensi .mp4 adalah berkas …", ["Gambar", "Dokumen", "Video", "Suara saja"], 2, ".mp4 adalah format berkas video yang umum digunakan."],
+["Sistem Komputer", "Berkas berekstensi .pdf umumnya berupa …", ["Dokumen portabel yang tampilannya tetap di semua perangkat", "Program yang dapat dijalankan", "Berkas musik", "Berkas sistem operasi"], 0, "PDF (Portable Document Format) menjaga tampilan dokumen tetap sama di perangkat mana pun."],
+["Sistem Komputer", "Tulisan 3.2 GHz pada spesifikasi laptop menunjukkan …", ["Kapasitas harddisk", "Kecepatan prosesor", "Ukuran layar", "Kapasitas baterai"], 1, "GHz menunjukkan kecepatan clock prosesor; semakin besar semakin cepat memproses perintah."],
+["Sistem Komputer", "Kapasitas RAM pada spesifikasi komputer dinyatakan dalam satuan …", ["GB", "GHz", "Inci", "Mbps"], 0, "RAM adalah memori, sehingga kapasitasnya dinyatakan dalam satuan data seperti GB."],
+["Sistem Komputer", "Kamera web (webcam) yang dipakai saat kelas daring termasuk perangkat …", ["Output", "Input", "Penyimpanan", "Proses"], 1, "Webcam memasukkan gambar/video ke komputer, jadi termasuk perangkat input."],
+["Sistem Komputer", "Layanan penyimpanan awan yang disediakan Google adalah …", ["Google Drive", "Google Maps", "Google Meet", "Google Play"], 0, "Google Drive adalah layanan cloud storage untuk menyimpan berkas di internet."],
+["Sistem Komputer", "Keuntungan menyimpan berkas di penyimpanan awan adalah …", ["Berkas hanya bisa dibuka di satu komputer", "Berkas otomatis terhapus", "Berkas dapat diakses dari mana saja selama ada internet", "Tidak membutuhkan akun"], 2, "Cloud storage menyimpan berkas di server internet sehingga bisa diakses dari berbagai perangkat."],
+["Sistem Komputer", "Mengelompokkan berkas tugas ke dalam folder sesuai mata pelajaran bertujuan agar berkas …", ["Menjadi lebih besar", "Rapi dan mudah ditemukan kembali", "Otomatis terkirim ke guru", "Tidak bisa dibuka orang"], 1, "Folder mengorganisasikan berkas agar tertata dan mudah dicari."],
+["Sistem Komputer", "Berkas yang dihapus dari komputer umumnya masuk terlebih dahulu ke …", ["Harddisk eksternal", "Internet", "RAM", "Recycle Bin"], 3, "Berkas terhapus ditampung di Recycle Bin dan masih dapat dikembalikan sebelum dihapus permanen."],
+["Sistem Komputer", "Berikut ini yang termasuk sistem operasi pada komputer adalah …", ["Microsoft Word", "Adobe Photoshop", "VLC Media Player", "Windows 11"], 3, "Windows 11 adalah sistem operasi; yang lain adalah aplikasi."],
+["Jaringan Komputer", "Topologi jaringan adalah …", ["Nama pemilik jaringan", "Pola atau bentuk hubungan komputer-komputer dalam jaringan", "Kecepatan internet", "Harga perangkat jaringan"], 1, "Topologi menggambarkan pola keterhubungan antar komputer, misalnya star, bus, dan ring."],
+["Jaringan Komputer", "Pada topologi star, perangkat yang berada di pusat jaringan adalah …", ["Switch atau hub", "Modem", "Printer", "Server saja"], 0, "Semua komputer pada topologi star terhubung ke switch/hub di pusat."],
+["Jaringan Komputer", "Ciri utama topologi bus adalah …", ["Semua komputer terhubung ke satu kabel utama (backbone)", "Komputer melingkar seperti cincin", "Setiap komputer punya satelit sendiri", "Tidak memakai kabel sama sekali"], 0, "Topologi bus menggunakan satu kabel utama tempat semua komputer terhubung."],
+["Jaringan Komputer", "Pada topologi ring, jika arah hubungan digambar akan membentuk …", ["Bintang", "Garis lurus", "Segitiga", "Lingkaran tertutup"], 3, "Komputer pada topologi ring saling terhubung membentuk lingkaran seperti cincin."],
+["Jaringan Komputer", "Salah satu kelemahan topologi bus adalah …", ["Membutuhkan switch yang mahal", "Jika kabel utama putus, seluruh jaringan dapat terganggu", "Tidak bisa dipakai di sekolah", "Setiap komputer harus selalu menyala"], 1, "Karena semua komputer bergantung pada satu kabel utama, kerusakan kabel itu mengganggu seluruh jaringan bus."],
+["Jaringan Komputer", "Pada topologi ring sederhana, kerusakan pada satu komputer dapat menyebabkan …", ["Seluruh lingkaran jaringan ikut terganggu", "Jaringan menjadi lebih cepat", "Tidak ada pengaruh apa pun", "Data menjadi lebih aman"], 0, "Data pada ring melewati komputer-komputer secara berurutan, sehingga satu titik rusak dapat memutus lingkaran."],
+["Jaringan Komputer", "Menambah komputer baru pada topologi star relatif mudah karena cukup …", ["Memutus kabel utama", "Mengganti semua komputer lama", "Menambah satelit", "Menghubungkan komputer baru ke perangkat pusat"], 3, "Komputer baru tinggal dihubungkan ke switch pusat tanpa mengganggu komputer lain."],
+["Jaringan Komputer", "Perangkat yang menghubungkan komputer di rumah dengan penyedia layanan internet adalah …", ["Switch", "NIC", "Modem", "Kabel UTP"], 2, "Modem menghubungkan jaringan lokal ke ISP agar dapat mengakses internet."],
+["Jaringan Komputer", "Router dapat membagikan satu koneksi internet kepada banyak perangkat karena router bertugas …", ["Mencetak data", "Menghubungkan jaringan dan mengatur pembagian jalur data", "Menyimpan semua data", "Mengubah tegangan listrik"], 1, "Router mengatur lalu lintas data antarjaringan dan membagikan koneksi ke banyak perangkat."],
+["Jaringan Komputer", "Switch meneruskan data dengan cara …", ["Mengirim data ke semua komputer tanpa tujuan", "Menghapus data yang lewat", "Mengubah data menjadi suara", "Mengirim data hanya ke komputer yang dituju"], 3, "Switch meneruskan data secara tepat ke port komputer tujuan, tidak ke semua komputer."],
+["Jaringan Komputer", "Agar sebuah komputer dapat terhubung ke jaringan, komputer tersebut memerlukan …", ["Kartu jaringan (NIC)", "Kartu suara", "Kartu grafis khusus gim", "Baterai cadangan"], 0, "NIC (Network Interface Card) adalah perangkat penghubung komputer ke jaringan."],
+["Jaringan Komputer", "Konektor yang dipasang pada ujung kabel UTP adalah …", ["RJ45", "HDMI", "USB-C", "VGA"], 0, "Kabel UTP jaringan LAN menggunakan konektor RJ45."],
+["Jaringan Komputer", "Fungsi alamat IP pada setiap perangkat adalah sebagai …", ["Kata sandi rahasia", "Identitas unik agar data terkirim ke perangkat yang tepat", "Nama pemilik perangkat", "Pengukur kecepatan"], 1, "IP address adalah alamat unik setiap perangkat dalam jaringan, seperti alamat rumah."],
+["Jaringan Komputer", "Berikut ini yang merupakan contoh penulisan alamat IP adalah …", ["192.168.1.1", "www.sekolah.sch.id", "siswa@gmail.com", "08:00:27:1A"], 0, "Alamat IPv4 ditulis sebagai empat kelompok angka yang dipisahkan titik, misalnya 192.168.1.1."],
+["Jaringan Komputer", "Komputer yang menyimpan situs web sekolah dan melayani permintaan pengunjung adalah komputer …", ["Client", "Printer", "Scanner", "Server"], 3, "Server menyediakan layanan; komputer pengunjung yang meminta layanan disebut client."],
+["Jaringan Komputer", "Saat siswa membuka situs web sekolah dari laptopnya, laptop siswa berperan sebagai …", ["Server", "Modem", "Client", "Router"], 2, "Client adalah pihak yang meminta dan menggunakan layanan dari server."],
+["Jaringan Komputer", "Jaringan komputer antar gedung dalam satu kota termasuk jenis …", ["LAN", "PAN", "MAN", "WAN saja"], 2, "MAN (Metropolitan Area Network) mencakup wilayah sebesar satu kota, di antara LAN dan WAN."],
+["Jaringan Komputer", "Jaringan yang menghubungkan kantor cabang di berbagai negara termasuk jenis …", ["LAN", "PAN", "WAN", "Topologi bus"], 2, "WAN (Wide Area Network) mencakup wilayah sangat luas seperti antarnegara."],
+["Jaringan Komputer", "WiFi pada jaringan sekolah berfungsi sebagai media penghubung …", ["Berkabel tembaga", "Nirkabel untuk perangkat di area sekolah", "Antarbenua", "Listrik cadangan"], 1, "WiFi menghubungkan perangkat ke jaringan lokal secara nirkabel dalam area terbatas."],
+["Jaringan Komputer", "Perangkat yang dipasang untuk memperluas jangkauan sinyal WiFi adalah …", ["Repeater atau range extender", "Stabilizer", "UPS", "Adaptor charger"], 0, "Repeater/range extender menangkap dan memancarkan ulang sinyal WiFi agar jangkauannya lebih luas."],
+["Jaringan Komputer", "Agar komputer-komputer dapat saling terhubung dalam jaringan, dibutuhkan media penghubung berupa …", ["Kertas dan tinta", "Meja yang besar", "Layar yang lebar", "Kabel jaringan atau gelombang nirkabel"], 3, "Media transmisi jaringan dapat berupa kabel (misalnya UTP) atau nirkabel (gelombang radio/WiFi)."],
+["Jaringan Komputer", "Perangkat pusat yang umumnya dipakai pada jaringan LAN berkabel di laboratorium sekolah adalah …", ["Modem", "Repeater", "Antena parabola", "Switch"], 3, "Switch menjadi pusat penghubung komputer-komputer dalam LAN berkabel, umumnya pada topologi star."],
+["Analisis Data", "Fungsi SUM pada pengolah angka digunakan untuk …", ["Menjumlahkan nilai pada rentang sel", "Menghitung rata-rata", "Mencari nilai terkecil", "Mengurutkan data"], 0, "SUM menjumlahkan nilai-nilai pada rentang sel yang dipilih."],
+["Analisis Data", "Untuk menghitung rata-rata nilai ulangan pada sel B2 sampai B10, rumus yang tepat adalah …", ["=SUM(B2:B10)", "=MAX(B2:B10)", "=COUNT(B2:B10)", "=AVERAGE(B2:B10)"], 3, "AVERAGE menghitung nilai rata-rata dari rentang sel B2 sampai B10."],
+["Analisis Data", "Fungsi MAX digunakan untuk mencari …", ["Nilai rata-rata", "Nilai terkecil", "Jumlah sel kosong", "Nilai terbesar"], 3, "MAX mencari nilai terbesar dalam rentang data."],
+["Analisis Data", "Fungsi MIN digunakan untuk mencari …", ["Nilai terbesar", "Jumlah data", "Nilai terkecil", "Rata-rata data"], 2, "MIN adalah lawan dari MAX: mencari nilai terkecil dalam rentang data."],
+["Analisis Data", "Fungsi COUNT digunakan untuk menghitung …", ["Jumlah semua angka", "Nilai terbesar", "Banyaknya sel yang berisi angka", "Selisih dua angka"], 2, "COUNT menghitung berapa banyak sel yang terisi angka pada rentang yang dipilih."],
+["Analisis Data", "Setiap rumus pada aplikasi pengolah angka selalu diawali dengan tanda …", ["#", "=", "@", "$"], 1, "Rumus diawali tanda sama dengan (=), misalnya =SUM(A1:A5)."],
+["Analisis Data", "Penulisan A1:B5 pada rumus menunjukkan …", ["Dua berkas berbeda", "Hasil pengurangan", "Nama pengguna", "Rentang sel dari A1 sampai B5"], 3, "Tanda titik dua menunjukkan rentang sel, dari sel awal sampai sel akhir."],
+["Analisis Data", "Mengurutkan data dari nilai terbesar ke terkecil disebut …", ["Sort Ascending", "Filter", "Sort Descending", "Merge"], 2, "Sort Descending mengurutkan dari besar ke kecil; Ascending adalah sebaliknya."],
+["Analisis Data", "Mengurutkan nama siswa dari A sampai Z termasuk pengurutan …", ["Descending", "Acak", "Ascending", "Filter"], 2, "A ke Z adalah urutan naik (Ascending)."],
+["Analisis Data", "Fitur Filter dipakai ketika kita ingin …", ["Menampilkan hanya data yang memenuhi syarat tertentu", "Menghapus semua data", "Menjumlahkan seluruh data", "Menggabungkan dua tabel"], 0, "Filter menyaring tampilan data sesuai kriteria, misalnya hanya kelas 8B."],
+["Analisis Data", "Diagram lingkaran cocok digunakan untuk data yang menunjukkan …", ["Urutan langkah kerja", "Perubahan suhu harian", "Jarak antar kota", "Persentase bagian dari keseluruhan"], 3, "Diagram lingkaran menampilkan proporsi/persentase setiap bagian terhadap keseluruhan."],
+["Analisis Data", "Untuk membandingkan jumlah siswa tiap kelas, jenis diagram yang paling tepat adalah …", ["Diagram lingkaran saja", "Diagram alir", "Diagram batang", "Peta"], 2, "Diagram batang memudahkan perbandingan jumlah antarkelompok."],
+["Analisis Data", "Jika sel A1 berisi 10, A2 berisi 20, dan A3 berisi 30, maka hasil =SUM(A1:A3) adalah …", ["50", "60", "70", "20"], 1, "10 + 20 + 30 = 60."],
+["Analisis Data", "Hasil dari rumus =AVERAGE(80;90;100) adalah …", ["85", "95", "90", "100"], 2, "(80 + 90 + 100) ÷ 3 = 270 ÷ 3 = 90."],
+["Pemrograman Scratch", "Karakter kucing pada Scratch yang kita beri perintah disebut …", ["Stage", "Sprite", "Backdrop", "Blok"], 1, "Sprite adalah objek/karakter yang diprogram dan digerakkan dalam Scratch."],
+["Pemrograman Scratch", "Stage pada Scratch adalah …", ["Panggung tempat sprite tampil dan bergerak", "Tempat menyimpan blok", "Nama tokoh utama", "Jenis suara"], 0, "Stage adalah area panggung tempat sprite ditampilkan."],
+["Pemrograman Scratch", "Backdrop pada Scratch adalah …", ["Gambar latar belakang panggung", "Nama sprite", "Jenis blok perintah", "Suara latar"], 0, "Backdrop adalah latar panggung yang dapat diganti-ganti sesuai adegan."],
+["Pemrograman Scratch", "Blok ketika bendera hijau diklik termasuk kelompok blok …", ["Events", "Motion", "Looks", "Sound"], 0, "Blok bendera hijau termasuk Events (kejadian), pemicu dimulainya program."],
+["Pemrograman Scratch", "Blok move 10 steps termasuk kelompok blok …", ["Events", "Looks", "Operators", "Motion"], 3, "Blok gerak (Motion) berwarna biru, berisi perintah menggerakkan sprite seperti move dan turn."],
+["Pemrograman Scratch", "Blok repeat 10 digunakan untuk …", ["Mengulang perintah di dalamnya sebanyak 10 kali", "Menghentikan program 10 detik", "Membuat 10 sprite baru", "Menghapus 10 blok"], 0, "Repeat adalah perulangan terbatas: perintah di dalamnya diulang sejumlah yang ditentukan."],
+["Pemrograman Scratch", "Perbedaan blok forever dengan repeat adalah forever mengulang perintah …", ["Tanpa henti sampai program dihentikan", "Satu kali saja", "Sebanyak 100 kali", "Secara acak"], 0, "Forever mengulang terus-menerus, sedangkan repeat berhenti setelah jumlah tertentu."],
+["Pemrograman Scratch", "Blok if ... then dipakai ketika perintah hanya dijalankan apabila …", ["Program baru dimulai", "Syarat atau kondisi tertentu terpenuhi", "Sprite berganti kostum", "Suara selesai dimainkan"], 1, "If-then adalah percabangan: blok di dalamnya berjalan hanya jika kondisinya benar."],
+["Pemrograman Scratch", "Dalam permainan Scratch, nilai skor yang terus bertambah sebaiknya disimpan dalam …", ["Backdrop", "Variabel", "Blok suara", "Nama panggung"], 1, "Variabel menyimpan nilai yang berubah selama program berjalan, misalnya skor permainan."],
+["Pemrograman Scratch", "Blok say Hello! selama 2 detik membuat sprite …", ["Bergerak maju", "Menampilkan balon kata bertuliskan Hello!", "Berganti latar", "Memutar suara"], 1, "Blok say termasuk kelompok Looks (tampilan) untuk menampilkan balon kata pada sprite."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
 </script>
 </body>
 </html>

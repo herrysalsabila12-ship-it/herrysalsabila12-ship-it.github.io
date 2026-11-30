@@ -122,6 +122,25 @@
   .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
   .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
   @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
 </style>
 </head>
 <body>
@@ -328,7 +347,32 @@
   <div class="flash"><div class="q"><span class="tag" style="background:var(--c5);">BAB 5</span><br>Berapa rata-rata dari nilai 70, 80, dan 90?</div><div class="a"><b>80</b> — (70 + 80 + 90) ÷ 3 = 240 ÷ 3 = 80.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
   <div class="flash"><div class="q"><span class="tag" style="background:var(--c6);">BAB 6</span><br>Mana kata sandi yang lebih kuat: tanggal lahirmu atau "Salsa#2026!"?</div><div class="a"><b>"Salsa#2026!"</b> — karena memadukan huruf besar, huruf kecil, angka, dan simbol. Tanggal lahir sangat mudah ditebak!</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
 
-    <p class="foot">Rangkuman Informatika Kelas 7 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+  
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 6 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman Informatika Kelas 7 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
 
 </div>
 <script>
@@ -355,6 +399,180 @@ renderProgress();
 document.querySelectorAll(".flash").forEach(function (f) {
   f.addEventListener("click", function () { f.classList.toggle("open"); });
 });
+</script>
+
+<script>
+"use strict";
+var LAT = [
+["Berpikir Komputasional", "Informatika adalah ilmu yang mempelajari pengolahan informasi dengan bantuan …", ["Buku tulis", "Komputer", "Kalkulator manual", "Mesin ketik"], 1, "Informatika berfokus pada pengolahan informasi menggunakan komputer."],
+["Berpikir Komputasional", "Berpikir komputasional adalah cara menyelesaikan masalah dengan …", ["Menghafal semua jawaban", "Langkah-langkah logis dan terstruktur yang dapat dijalankan komputer", "Menebak jawaban secepatnya", "Menyalin pekerjaan teman"], 1, "Berpikir komputasional menyusun penyelesaian masalah secara logis, berurutan, dan terstruktur."],
+["Berpikir Komputasional", "Sebuah kelompok membagi tugas membuat laporan menjadi: mencari data, menulis isi, dan membuat grafik. Kegiatan ini adalah contoh …", ["Abstraksi", "Pengenalan pola", "Algoritma", "Dekomposisi"], 3, "Membagi tugas besar menjadi bagian-bagian kecil adalah dekomposisi."],
+["Berpikir Komputasional", "Manfaat pengenalan pola dalam menyelesaikan masalah adalah …", ["Semua masalah menjadi berbeda", "Tidak perlu berpikir lagi", "Jawaban selalu berubah-ubah", "Masalah yang polanya sama dapat diselesaikan dengan cara yang sama"], 3, "Jika pola masalah sama, cara penyelesaian yang berhasil dapat dipakai kembali."],
+["Berpikir Komputasional", "Saat menggambar peta sekolah, Rani hanya menggambar gedung dan jalan utama tanpa detail kecil. Rani menerapkan …", ["Dekomposisi", "Pengenalan pola", "Pseudocode", "Abstraksi"], 3, "Abstraksi adalah mengambil hal yang penting saja dan mengabaikan detail yang tidak diperlukan."],
+["Berpikir Komputasional", "Algoritma yang baik harus berhingga, artinya …", ["Berputar selamanya", "Tidak memiliki langkah", "Selalu berubah urutannya", "Memiliki akhir yang jelas"], 3, "Berhingga berarti algoritma punya awal dan akhir yang pasti, tidak berputar tanpa henti."],
+["Berpikir Komputasional", "Urutan langkah membuat teh manis yang benar adalah …", ["Panaskan air → masukkan teh dan gula → tuang air panas → aduk", "Tuang air panas → masukkan teh dan gula → aduk → panaskan air", "Aduk → panaskan air → tuang → masukkan gula", "Masukkan gula → aduk → panaskan air → selesai"], 0, "Algoritma harus berurutan secara logis: air dipanaskan dulu, baru teh diseduh."],
+["Berpikir Komputasional", "Pseudocode adalah cara menuliskan algoritma menggunakan …", ["Bahasa mesin penuh angka", "Gambar tanpa kata", "Rumus matematika saja", "Bahasa yang mirip bahasa manusia"], 3, "Pseudocode adalah kode semu yang ditulis mirip bahasa manusia agar mudah dipahami sebelum menjadi program."],
+["Berpikir Komputasional", "Simbol flowchart berbentuk oval digunakan untuk …", ["Proses", "Keputusan", "Memasukkan data", "Mulai dan selesai"], 3, "Oval adalah terminator, penanda awal (mulai) dan akhir (selesai) diagram alir."],
+["Berpikir Komputasional", "Simbol belah ketupat pada flowchart digunakan pada langkah yang berisi …", ["Pertanyaan dengan jawaban ya atau tidak", "Hasil akhir program", "Daftar data siswa", "Judul diagram"], 0, "Belah ketupat adalah simbol keputusan, tempat memilih jalur berdasarkan jawaban ya/tidak."],
+["Berpikir Komputasional", "Perhatikan pola bilangan 2, 4, 6, 8, … Bilangan berikutnya adalah …", ["10", "9", "11", "12"], 0, "Polanya selalu bertambah 2, jadi setelah 8 adalah 10."],
+["Berpikir Komputasional", "Perhatikan pola bilangan 5, 10, 15, 20, … Bilangan berikutnya adalah …", ["25", "21", "22", "30"], 0, "Polanya selalu bertambah 5, jadi setelah 20 adalah 25."],
+["Berpikir Komputasional", "Perhatikan pola huruf A, C, E, G, … Huruf berikutnya adalah …", ["H", "J", "I", "K"], 2, "Polanya melompati satu huruf setiap langkah: A, C, E, G, lalu I."],
+["Berpikir Komputasional", "Panitia pentas seni membagi pekerjaan menjadi tim dekorasi, tim konsumsi, dan tim acara. Pembagian ini merupakan contoh …", ["Abstraksi", "Pseudocode", "Dekomposisi", "Pengenalan pola"], 2, "Pekerjaan besar dipecah menjadi bagian-bagian kecil yang lebih mudah dikerjakan — dekomposisi."],
+["Berpikir Komputasional", "Pola gambar ▲ ● ▲ ● ▲ … Gambar berikutnya adalah …", ["●", "▲", "■", "◆"], 0, "Polanya bergantian ▲ lalu ●, jadi setelah ▲ adalah ●."],
+["Berpikir Komputasional", "Berikut ini yang termasuk contoh algoritma dalam kehidupan sehari-hari adalah …", ["Lukisan pemandangan", "Resep membuat kue", "Foto keluarga", "Lagu daerah"], 1, "Resep adalah urutan langkah berurutan untuk mencapai hasil — itulah algoritma."],
+["Berpikir Komputasional", "Berikut ini yang BUKAN syarat algoritma yang baik adalah …", ["Langkahnya jelas", "Berputar selamanya tanpa akhir", "Urutannya logis", "Memiliki akhir yang pasti"], 1, "Algoritma harus berhingga; berputar selamanya justru melanggar syarat algoritma."],
+["Berpikir Komputasional", "Dalam pseudocode tertulis: JIKA hujan MAKA bawa payung. Baris ini menunjukkan langkah …", ["Pengulangan tanpa henti", "Keputusan berdasarkan syarat", "Mengakhiri program", "Memasukkan data"], 1, "Kata JIKA menunjukkan pengambilan keputusan: tindakan dilakukan bila syarat terpenuhi."],
+["Berpikir Komputasional", "Tanda panah pada diagram alir berfungsi menunjukkan …", ["Hasil akhir saja", "Nama pembuat diagram", "Jumlah langkah", "Arah aliran langkah berikutnya"], 3, "Panah (garis alir) menghubungkan simbol dan menunjukkan urutan arah proses."],
+["Berpikir Komputasional", "Berpikir komputasional melatih kita menyelesaikan masalah secara …", ["Acak dan tergesa-gesa", "Mengandalkan tebakan", "Menunggu bantuan orang lain", "Sistematis dan terstruktur"], 3, "Berpikir komputasional membuat penyelesaian masalah menjadi sistematis, runtut, dan terstruktur."],
+["Berpikir Komputasional", "Jadwal pelajaran hanya menampilkan hari, jam, dan mata pelajaran tanpa detail lain. Hal ini adalah contoh …", ["Dekomposisi", "Abstraksi", "Algoritma", "Pencarian pola"], 1, "Hanya informasi penting yang ditampilkan, detail lain diabaikan — itu abstraksi."],
+["Berpikir Komputasional", "Sinta mengelompokkan soal-soal latihan berdasarkan jenisnya karena cara mengerjakannya mirip. Sinta menerapkan …", ["Pengenalan pola", "Abstraksi", "Dekomposisi", "Flowchart"], 0, "Mengamati kesamaan cara penyelesaian antarmasalah adalah pengenalan pola."],
+["Berpikir Komputasional", "Urutan mencuci tangan yang benar adalah …", ["Sabun → basahi → bilas → gosok", "Bilas → keringkan → beri sabun → gosok", "Basahi tangan → beri sabun → gosok → bilas → keringkan", "Gosok → basahi → keringkan → beri sabun"], 2, "Urutan logis mencuci tangan: basahi, sabun, gosok, bilas, lalu keringkan."],
+["Berpikir Komputasional", "Flowchart digunakan untuk menggambarkan …", ["Data nilai siswa", "Algoritma dalam bentuk diagram", "Jaringan komputer", "Isi harddisk"], 1, "Flowchart adalah diagram yang menggambarkan langkah-langkah algoritma dengan simbol-simbol."],
+["Perangkat Komputer", "Perangkat keras (hardware) adalah komponen komputer yang …", ["Dapat dilihat dan disentuh", "Tidak dapat dilihat", "Berupa program saja", "Hanya ada di internet"], 0, "Hardware bersifat fisik: dapat dilihat dan disentuh, misalnya keyboard dan monitor."],
+["Perangkat Komputer", "Perangkat lunak (software) tidak dapat disentuh karena berupa …", ["Kabel", "Program dan perintah", "Layar kaca", "Baterai"], 1, "Software adalah program/perintah yang menjalankan hardware, bukan benda fisik."],
+["Perangkat Komputer", "Berikut ini yang termasuk brainware adalah …", ["Siswa yang mengoperasikan komputer", "Prosesor", "Sistem operasi", "Monitor"], 0, "Brainware adalah manusia pengguna komputer, misalnya siswa atau operator."],
+["Perangkat Komputer", "Mouse termasuk perangkat …", ["Output", "Input", "Penyimpanan", "Proses"], 1, "Mouse memasukkan perintah/gerakan ke komputer, jadi termasuk perangkat input."],
+["Perangkat Komputer", "Monitor termasuk perangkat …", ["Output", "Input", "Proses", "Penyimpanan"], 0, "Monitor menampilkan hasil pengolahan data, jadi termasuk perangkat output."],
+["Perangkat Komputer", "Speaker berfungsi mengeluarkan …", ["Gambar", "Kertas", "Data", "Suara"], 3, "Speaker adalah perangkat output yang mengeluarkan suara."],
+["Perangkat Komputer", "Perangkat yang digunakan untuk mengetik huruf dan angka adalah …", ["Printer", "Speaker", "Keyboard", "Proyektor"], 2, "Keyboard adalah perangkat input untuk memasukkan teks dan perintah."],
+["Perangkat Komputer", "Mikrofon digunakan untuk memasukkan … ke komputer", ["Gambar bergerak", "Dokumen kertas", "Suara", "Cahaya"], 2, "Mikrofon menangkap suara dan mengubahnya menjadi data di komputer."],
+["Perangkat Komputer", "Proyektor termasuk perangkat output karena berfungsi …", ["Memindai dokumen", "Menampilkan gambar ke layar besar", "Menyimpan data", "Mengolah perintah"], 1, "Proyektor menampilkan hasil (gambar/tampilan) ke bidang yang lebih besar."],
+["Perangkat Komputer", "Harddisk berfungsi sebagai perangkat …", ["Input", "Output", "Penyimpanan", "Masukan suara"], 2, "Harddisk menyimpan data dan program secara permanen di dalam komputer."],
+["Perangkat Komputer", "Flashdisk banyak dipilih untuk membawa data karena …", ["Ukurannya besar", "Tidak bisa menyimpan data", "Harus selalu terhubung internet", "Kecil dan mudah dibawa ke mana-mana"], 3, "Flashdisk adalah media penyimpanan portabel yang kecil dan praktis dibawa."],
+["Perangkat Komputer", "Perangkat yang bertugas mengolah semua data dan perintah adalah …", ["Monitor", "Printer", "Mouse", "CPU"], 3, "CPU/prosesor adalah perangkat proses yang mengolah data dan menjalankan perintah."],
+["Perangkat Komputer", "Scanner digunakan untuk …", ["Mencetak foto", "Mengeluarkan suara", "Memasukkan gambar atau dokumen kertas ke komputer", "Menyimpan data selamanya"], 2, "Scanner memindai dokumen/gambar fisik menjadi data digital di komputer."],
+["Perangkat Komputer", "Hasil pengolahan data dicetak ke kertas menggunakan …", ["Scanner", "Monitor", "Keyboard", "Printer"], 3, "Printer adalah perangkat output untuk mencetak ke kertas."],
+["Perangkat Komputer", "Berikut ini yang merupakan contoh sistem operasi adalah …", ["Microsoft Word", "Microsoft Excel", "Linux", "Microsoft PowerPoint"], 2, "Linux adalah sistem operasi; Word, Excel, dan PowerPoint adalah aplikasi."],
+["Perangkat Komputer", "Tugas utama sistem operasi adalah …", ["Mengetik surat", "Mengelola perangkat keras dan menjalankan aplikasi", "Menggambar gambar", "Memutar musik saja"], 1, "Sistem operasi mengatur hardware, berkas, dan aplikasi agar komputer dapat digunakan."],
+["Perangkat Komputer", "Untuk mengetik surat undangan, aplikasi yang tepat adalah …", ["Pengolah kata", "Pengolah angka", "Pengolah gambar", "Peramban"], 0, "Surat adalah dokumen teks, dikerjakan dengan aplikasi pengolah kata seperti Word."],
+["Perangkat Komputer", "Daftar nilai siswa yang berisi hitungan angka paling tepat diolah dengan …", ["Microsoft Word", "Paint", "Notepad", "Microsoft Excel"], 3, "Excel adalah aplikasi pengolah angka untuk data berbentuk tabel dan hitungan."],
+["Perangkat Komputer", "Aplikasi yang digunakan untuk membuat bahan presentasi di depan kelas adalah …", ["Excel", "PowerPoint", "Kalkulator", "Pemutar musik"], 1, "PowerPoint digunakan membuat slide presentasi."],
+["Perangkat Komputer", "Google Chrome termasuk kelompok perangkat lunak …", ["Sistem operasi", "Antivirus", "Aplikasi peramban (browser)", "Utilitas kompres"], 2, "Chrome adalah aplikasi browser untuk membuka halaman web."],
+["Perangkat Komputer", "Bagian komputer yang disebut otak komputer adalah …", ["RAM", "Prosesor (CPU)", "Harddisk", "Monitor"], 1, "Prosesor/CPU disebut otak komputer karena mengolah semua perintah."],
+["Perangkat Komputer", "Webcam pada laptop berfungsi untuk …", ["Menangkap gambar dan video sebagai masukan", "Mencetak dokumen", "Menyimpan berkas", "Mengeluarkan suara"], 0, "Webcam adalah perangkat input untuk gambar/video, misalnya saat panggilan video."],
+["Perangkat Komputer", "Joystick yang dipakai bermain gim termasuk perangkat …", ["Output", "Penyimpanan", "Input", "Proses"], 2, "Joystick memasukkan perintah gerakan pemain ke komputer/gim."],
+["Perangkat Komputer", "SSD adalah perangkat yang berfungsi untuk …", ["Menyimpan data dengan kecepatan tinggi", "Menampilkan gambar", "Memasukkan suara", "Menghubungkan internet"], 0, "SSD adalah media penyimpanan data modern yang lebih cepat dari harddisk."],
+["Perangkat Komputer", "Tanpa brainware, komputer akan …", ["Bekerja sendiri tanpa perintah", "Menjadi lebih cepat", "Tidak dapat dioperasikan karena tidak ada yang memberi perintah", "Menyala terus selamanya"], 2, "Komputer membutuhkan manusia (brainware) untuk mengoperasikan dan memberi perintah."],
+["Perangkat Komputer", "Saat mengetik puisi lalu hasilnya tampil di layar, urutan kerja komputer adalah …", ["Output → proses → input", "Proses → output → input", "Input → output → proses", "Input → proses → output"], 3, "Data masuk lewat keyboard (input), diolah CPU (proses), lalu tampil di monitor (output)."],
+["Sistem Komputer", "CPU adalah singkatan dari …", ["Computer Personal Unit", "Central Processing Unit", "Central Program Utility", "Control Processing Utility"], 1, "CPU = Central Processing Unit, unit pengolah pusat pada komputer."],
+["Sistem Komputer", "Motherboard berfungsi sebagai …", ["Alat mencetak dokumen", "Layar penampil gambar", "Papan utama tempat komponen-komponen komputer terpasang dan terhubung", "Sumber suara komputer"], 2, "Motherboard adalah papan induk yang menghubungkan CPU, RAM, dan komponen lainnya."],
+["Sistem Komputer", "RAM menyimpan data secara sementara, yaitu data dari program yang …", ["Sudah dihapus", "Tersimpan di internet", "Sedang berjalan", "Akan dicetak"], 2, "RAM menampung data program yang sedang berjalan; isinya hilang saat komputer dimatikan."],
+["Sistem Komputer", "ROM berisi program bawaan dari … yang tidak hilang saat komputer mati", ["Pabrik pembuatnya", "Pengguna", "Internet", "Flashdisk"], 0, "Isi ROM ditanam oleh pabrik dan bersifat tetap, dipakai saat komputer mulai menyala."],
+["Sistem Komputer", "Ketika komputer dimatikan, data yang hilang adalah data yang tersimpan di …", ["Harddisk", "ROM", "Flashdisk", "RAM"], 3, "RAM bersifat sementara (volatile), sehingga isinya terhapus saat listrik mati."],
+["Sistem Komputer", "Sistem bilangan yang hanya menggunakan angka 0 dan 1 disebut …", ["Desimal", "Biner", "Oktal", "Heksadesimal"], 1, "Biner adalah sistem bilangan basis 2 dengan digit 0 dan 1."],
+["Sistem Komputer", "Satuan data terkecil pada komputer adalah …", ["Byte", "Bit", "KB", "MB"], 1, "Bit adalah satuan terkecil, bernilai 0 atau 1."],
+["Sistem Komputer", "Satu byte terdiri dari … bit", ["4", "16", "8", "1024"], 2, "1 byte = 8 bit, cukup untuk menyimpan satu karakter."],
+["Sistem Komputer", "1 KB sama dengan … byte", ["100", "512", "1024", "2000"], 2, "Dalam satuan data komputer, 1 KB = 1024 byte."],
+["Sistem Komputer", "Urutan satuan data dari yang terkecil ke terbesar adalah …", ["MB → KB → GB → TB", "GB → MB → KB → TB", "TB → GB → MB → KB", "KB → MB → GB → TB"], 3, "Urutan yang benar: KB, lalu MB, lalu GB, lalu TB."],
+["Sistem Komputer", "Bilangan biner 10 sama dengan bilangan desimal …", ["1", "2", "3", "10"], 1, "Biner 10 = (1 × 2) + 0 = 2."],
+["Sistem Komputer", "Bilangan biner 100 sama dengan bilangan desimal …", ["2", "3", "4", "8"], 2, "Biner 100 = (1 × 4) + 0 + 0 = 4."],
+["Sistem Komputer", "Bilangan biner 1000 sama dengan bilangan desimal …", ["4", "8", "6", "10"], 1, "Biner 1000 = 8, karena posisi digitnya bernilai 8."],
+["Sistem Komputer", "Berkas foto berukuran 2 MB dibandingkan berkas 500 KB, maka …", ["500 KB lebih besar", "2 MB lebih besar", "Keduanya sama besar", "Tidak dapat dibandingkan"], 1, "2 MB = 2048 KB, jelas lebih besar dari 500 KB."],
+["Sistem Komputer", "Komponen yang menjalankan semua perintah dari program adalah …", ["Monitor", "Speaker", "Kabel data", "Prosesor (CPU)"], 3, "CPU menjalankan dan mengolah semua perintah program."],
+["Sistem Komputer", "Setelah data dimasukkan melalui perangkat input, langkah berikutnya adalah data …", ["Diproses oleh CPU", "Langsung dihapus", "Dicetak ke kertas", "Dikirim ke internet"], 0, "Urutan kerja komputer: input, lalu proses oleh CPU, kemudian output."],
+["Sistem Komputer", "Budi mengetik puisi di Word lalu mencetaknya. Hasil kertas cetakan adalah contoh …", ["Input", "Proses", "Penyimpanan", "Output"], 3, "Kertas hasil cetakan adalah keluaran (output) dari proses pengolahan data."],
+["Sistem Komputer", "Komputer dengan RAM lebih besar umumnya mampu …", ["Menyimpan data tanpa harddisk", "Menjalankan lebih banyak program dalam waktu bersamaan", "Bekerja tanpa listrik", "Mencetak lebih cepat"], 1, "RAM yang besar memberi ruang lebih untuk menjalankan banyak program sekaligus."],
+["Sistem Komputer", "Kapasitas flashdisk dan memori umumnya dinyatakan dalam satuan …", ["GB", "GHz", "Inci", "Watt"], 0, "Kapasitas penyimpanan diukur dengan byte dan kelipatannya, misalnya GB."],
+["Sistem Komputer", "Semua data di dalam komputer pada dasarnya disimpan dan diolah dalam bentuk …", ["Bilangan biner", "Huruf latin", "Gambar", "Suara"], 0, "Komputer mengolah semua data sebagai bilangan biner 0 dan 1."],
+["Jaringan & Internet", "Jaringan komputer adalah hubungan antara …", ["Satu komputer dengan printer saja", "Komputer dengan listrik", "Siswa dengan gurunya", "Dua komputer atau lebih yang saling terhubung untuk berbagi data"], 3, "Jaringan menghubungkan dua komputer atau lebih agar dapat berbagi data dan sumber daya."],
+["Jaringan & Internet", "Jaringan komputer di laboratorium sekolah termasuk jaringan …", ["WAN", "Internet", "MAN", "LAN"], 3, "Laboratorium adalah area kecil/terbatas, sehingga termasuk LAN (Local Area Network)."],
+["Jaringan & Internet", "Jaringan terbesar yang menghubungkan komputer di seluruh dunia adalah …", ["LAN", "Intranet kelas", "Bluetooth", "Internet"], 3, "Internet adalah jaringan global yang menghubungkan komputer di seluruh dunia."],
+["Jaringan & Internet", "Aplikasi yang digunakan untuk membuka halaman web disebut …", ["Pengolah kata", "Pemutar video", "Antivirus", "Browser"], 3, "Browser (peramban) seperti Chrome dan Firefox membuka halaman-halaman web."],
+["Jaringan & Internet", "Berikut ini yang merupakan contoh browser adalah …", ["Microsoft Word", "Mozilla Firefox", "Microsoft Excel", "Windows Media Player"], 1, "Mozilla Firefox adalah browser; Word dan Excel adalah aplikasi perkantoran."],
+["Jaringan & Internet", "Mesin pencari (search engine) digunakan untuk …", ["Mencari informasi di internet dengan kata kunci", "Mengetik dokumen", "Mengedit foto", "Memutar lagu"], 0, "Search engine membantu menemukan informasi berdasarkan kata kunci yang dimasukkan."],
+["Jaringan & Internet", "Google Search termasuk jenis …", ["Browser", "Sistem operasi", "Mesin pencari", "Aplikasi pengolah angka"], 2, "Google Search adalah mesin pencari; jangan tertukar dengan browser Google Chrome."],
+["Jaringan & Internet", "E-mail adalah layanan untuk …", ["Mencetak dokumen dari jauh", "Bermain gim bersama", "Menonton televisi", "Mengirim dan menerima surat elektronik melalui internet"], 3, "E-mail adalah surat elektronik yang dikirim melalui jaringan internet."],
+["Jaringan & Internet", "WiFi adalah teknologi untuk terhubung ke jaringan secara …", ["Kabel panjang", "Satelit saja", "Nirkabel (tanpa kabel)", "Kertas"], 2, "WiFi menghubungkan perangkat tanpa kabel, menggunakan gelombang radio."],
+["Jaringan & Internet", "WWW adalah singkatan dari …", ["World Web Wide", "Wide World Website", "World Wide Web", "Web World Wide"], 2, "WWW = World Wide Web, kumpulan halaman informasi di internet."],
+["Jaringan & Internet", "Salah satu manfaat jaringan komputer di sekolah adalah …", ["Komputer menjadi lebih berat", "Tidak perlu belajar", "Listrik menjadi gratis", "Berbagi printer dan data antar komputer"], 3, "Dengan jaringan, satu printer dan data dapat dipakai bersama oleh banyak komputer."],
+["Jaringan & Internet", "Mengunduh (download) berarti …", ["Mengirim data ke internet", "Mengambil data dari internet ke perangkat kita", "Menghapus data dari internet", "Mematikan jaringan"], 1, "Download adalah mengambil/menyimpan data dari internet ke perangkat sendiri."],
+["Jaringan & Internet", "Mengunggah (upload) berarti …", ["Mengirim data dari perangkat kita ke internet", "Mengambil data dari internet", "Memutus koneksi internet", "Mengganti kata sandi"], 0, "Upload adalah mengirim data ke internet, misalnya mengunggah foto atau tugas."],
+["Jaringan & Internet", "Alamat sebuah halaman web, misalnya www.sekolah.sch.id, disebut …", ["E-mail", "WiFi", "URL", "Browser"], 2, "URL adalah alamat unik setiap halaman/sumber daya di web."],
+["Jaringan & Internet", "Untuk mengikuti panggilan video (video call), perangkat yang dibutuhkan antara lain …", ["Printer dan scanner", "Flashdisk dan CD", "Kamera dan koneksi internet", "Proyektor saja"], 2, "Video call memerlukan kamera (webcam) dan koneksi internet yang aktif."],
+["Jaringan & Internet", "Jaringan WiFi di rumah yang menghubungkan HP dan laptop termasuk jenis …", ["LAN", "WAN", "Internet", "MAN"], 0, "Jaringan rumah berskala kecil/terbatas, termasuk LAN walaupun memakai WiFi."],
+["Analisis Data", "Data adalah …", ["Fakta mentah yang belum diolah", "Informasi yang sudah jadi", "Kesimpulan akhir", "Grafik yang sudah dibuat"], 0, "Data adalah fakta mentah; setelah diolah barulah menjadi informasi."],
+["Analisis Data", "Informasi adalah …", ["Angka-angka acak", "Data yang sudah diolah sehingga bermakna dan berguna", "Daftar tanpa arti", "Berkas yang rusak"], 1, "Informasi adalah hasil pengolahan data yang bermakna dan dapat dipakai mengambil keputusan."],
+["Analisis Data", "Berikut ini yang merupakan contoh data adalah …", ["Rata-rata nilai kelas adalah 80", "Kesimpulan bahwa kelas pandai", "Daftar angka nilai ulangan seluruh siswa", "Berita tentang juara kelas"], 2, "Daftar angka nilai mentah adalah data; rata-ratanya adalah informasi."],
+["Analisis Data", "Berikut ini yang merupakan contoh informasi adalah …", ["Rata-rata tinggi badan siswa kelas 7 adalah 155 cm", "Angka 70, 80, 90 tanpa keterangan", "Tumpukan kertas ulangan", "Daftar hadir kosong"], 0, "Data yang sudah diolah dan diberi makna (rata-rata tinggi badan kelas) adalah informasi."],
+["Analisis Data", "Diagram batang paling tepat digunakan untuk …", ["Menulis surat", "Menghitung luas tanah", "Membandingkan jumlah data antarkelompok", "Menyimpan foto"], 2, "Diagram batang membandingkan nilai antarkelompok, misalnya jumlah siswa tiap kelas."],
+["Analisis Data", "Rata-rata dari nilai 60, 70, dan 80 adalah …", ["65", "70", "75", "80"], 1, "(60 + 70 + 80) ÷ 3 = 210 ÷ 3 = 70."],
+["Analisis Data", "Rata-rata dari bilangan 5, 7, dan 9 adalah …", ["7", "6", "8", "9"], 0, "(5 + 7 + 9) ÷ 3 = 21 ÷ 3 = 7."],
+["Analisis Data", "Pada diagram batang, kelompok dengan batang paling tinggi menunjukkan …", ["Nilai paling kecil", "Data yang hilang", "Nilai paling besar", "Data yang salah"], 2, "Semakin tinggi batang, semakin besar nilai data kelompok tersebut."],
+["Etika Digital", "Kata sandi yang kuat sebaiknya terdiri dari …", ["Campuran huruf besar, huruf kecil, angka, dan simbol", "Tanggal lahir saja", "Nama sendiri", "Angka 123456"], 0, "Kata sandi kuat memadukan huruf besar, huruf kecil, angka, dan simbol agar sulit ditebak."],
+["Etika Digital", "Berikut ini contoh kata sandi yang LEMAH adalah …", ["Tanggal lahir pemilik akun", "Salsa#2026!", "K4s0ngan$Ku", "B3lajar!Terus"], 0, "Tanggal lahir mudah ditebak orang lain, sehingga termasuk kata sandi yang lemah."],
+["Etika Digital", "Hoaks adalah …", ["Berita resmi dari pemerintah", "Berita olahraga terbaru", "Pengumuman sekolah", "Berita bohong yang menyesatkan"], 3, "Hoaks adalah informasi palsu yang dibuat seolah-olah benar untuk menyesatkan."],
+["Etika Digital", "Sebelum membagikan berita yang mengejutkan, sikap yang benar adalah …", ["Langsung membagikan ke semua grup", "Mengubah isi beritanya", "Memeriksa sumber dan kebenarannya terlebih dahulu", "Menghapus nama pengirimnya"], 2, "Saring sebelum sharing: periksa sumber dan kebenaran berita sebelum membagikannya."],
+["Etika Digital", "Jejak digital adalah rekam aktivitas kita di internet yang …", ["Dapat ditelusuri kembali walaupun sudah dihapus", "Langsung hilang selamanya", "Hanya dilihat diri sendiri", "Tidak berpengaruh apa-apa"], 0, "Unggahan dan komentar meninggalkan jejak yang dapat ditelusuri, jadi berpikirlah sebelum membagikan."],
+["Etika Digital", "Sikap yang menunjukkan etika digital yang baik adalah …", ["Berkomentar kasar di media sosial", "Berkomentar sopan dan menghargai orang lain", "Menyebar foto teman tanpa izin", "Membagikan kata sandi kepada teman"], 1, "Etika digital yang baik: sopan berkomentar, menghargai privasi, dan menjaga data pribadi."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
 </script>
 </body>
 </html>
