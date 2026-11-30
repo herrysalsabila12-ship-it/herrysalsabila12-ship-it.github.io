@@ -169,111 +169,110 @@
 
   <!-- ================= BAB 1 ================= -->
   <article class="note" id="bab1">
-    <div class="head" style="background:var(--c1);"><div class="bab">Bab 1 • Berpikir Komputasional Lanjutan</div><h2>🧩 Fungsi &amp; Struktur Data</h2></div>
+    <div class="head" style="background:var(--c1);"><div class="bab">Bab 1 • Berpikir Komputasional Lanjutan</div><h2>🧩 Fungsi & Struktur Data</h2></div>
     <div class="body">
-      <h3>🧰 Fungsi (Function)</h3>
-      <p><b class="k">Fungsi</b> adalah kumpulan perintah yang <b>dikelompokkan dan diberi nama</b>, sehingga dapat <b>dipanggil berulang kali</b> tanpa menulis ulang perintahnya.</p>
-      <div class="ingat"><span class="em">🍳</span><span>Bayangkan fungsi seperti <b>resep</b>: ditulis sekali, lalu dipakai berkali-kali kapan pun dibutuhkan. Program jadi lebih rapi dan mudah diperbaiki!</span></div>
-      <h3>📋 List</h3>
-      <p><b class="k">List</b> adalah kumpulan data yang tersusun <b>berurutan</b>. Setiap data memiliki <b>indeks</b> (nomor urut posisi) untuk mengaksesnya. Contoh: daftar nama siswa dalam satu kelas.</p>
-      <h3>🥞 Stack vs 🚶 Queue — Pasangan Penting!</h3>
-      <table class="mini">
-        <tr><th></th><th>Stack (tumpukan)</th><th>Queue (antrean)</th></tr>
-        <tr><td><b>Prinsip</b></td><td><b>LIFO</b> — yang terakhir masuk, pertama keluar</td><td><b>FIFO</b> — yang pertama masuk, pertama keluar</td></tr>
-        <tr><td><b>Contoh</b></td><td>Tumpukan piring/buku; fitur <b>Undo</b> (Ctrl+Z)</td><td>Antrean di loket, antrean kasir</td></tr>
+      <p>Di kelas 8, berpikir komputasional naik tingkat: kita belajar <b>mengorganisasi data</b> dan membuat <b>subprogram</b> agar masalah besar dapat diselesaikan dengan rapi dan efisien.</p>
+      <h3>🧱 Fungsi (Function)</h3>
+      <p><b class="k">Fungsi</b> adalah kumpulan perintah yang diberi nama dan dapat <b>dipanggil berulang kali</b> kapan pun dibutuhkan — seperti resep "membuat teh" yang tinggal dipakai setiap kali ada tamu, tanpa menulis ulang langkahnya. Fungsi dapat menerima <b>masukan (parameter)</b> dan mengembalikan <b>hasil (return)</b>. Contoh: fungsi luas_persegi(sisi) mengembalikan sisi × sisi. Manfaat fungsi: program lebih pendek, rapi, dan mudah diperbaiki.</p>
+      <h3>📦 Struktur Data: List, Stack, Queue</h3>
+      <table>
+        <tr><th>Struktur</th><th>Cara Kerja</th><th>Contoh Nyata</th></tr>
+        <tr><td>List (daftar)</td><td>Kumpulan data berurutan yang dapat diakses per posisi (indeks mulai dari 0)</td><td>Daftar nama siswa: indeks 0 = nama pertama</td></tr>
+        <tr><td>Stack (tumpukan) — LIFO</td><td>Yang terakhir masuk, pertama keluar (Last In First Out)</td><td>Tumpukan piring; tombol Undo; tumpukan buku</td></tr>
+        <tr><td>Queue (antrean) — FIFO</td><td>Yang pertama masuk, pertama keluar (First In First Out)</td><td>Antrean kasir; antrean cetak (print) dokumen</td></tr>
       </table>
-      <div class="kotak"><span class="t">⭐ Cara mengingat</span><b>Stack = piring</b> 🍽️ — piring terakhir yang ditumpuk pasti diambil duluan. <b>Queue = antrean</b> 🚶 — yang datang pertama dilayani pertama. Fitur <b>Undo</b> memakai stack karena tindakan terakhirlah yang pertama dibatalkan!</div>
-      <h3>🔍 Pencarian Biner (Binary Search)</h3>
-      <p>Cara mencari data pada kumpulan data yang <b>sudah terurut</b>: periksa data di <b>tengah</b>, lalu lanjutkan pencarian ke separuh kiri atau kanan. Jauh lebih cepat daripada memeriksa satu per satu dari awal!</p>
+      <p>Operasi pada stack disebut <b>push</b> (menambah di atas) dan <b>pop</b> (mengambil dari atas). Pada queue, menambah di belakang disebut <b>enqueue</b> dan mengambil dari depan disebut <b>dequeue</b>.</p>
+      <h3>🔍 Pencarian Data</h3>
+      <ul>
+        <li><b>Pencarian berurutan (linear search)</b> — memeriksa data satu per satu dari awal sampai ketemu. Bisa untuk data yang belum urut, tetapi lambat untuk data besar.</li>
+        <li><b>Pencarian biner (binary search)</b> — data harus <b>sudah urut</b>; periksa nilai tengah, lalu persempit pencarian ke separuh kiri atau kanan. Jauh lebih cepat! Seperti mencari kata di kamus: tidak mulai dari halaman pertama, melainkan membuka di tengah.</li>
+      </ul>
+      <div class="ingat"><span class="em">💡</span><span>Hafalkan pasangan ini: <b>Stack = LIFO = tumpukan piring</b>; <b>Queue = FIFO = antrean kasir</b>. Dua-duanya sering tertukar di soal!</span></div>
+      <div class="kotak"><span class="t">⭐ Contoh binary search</span>Data urut: 2, 5, 8, 12, 16, 23, 38. Mencari 16: nilai tengah adalah 12 → 16 lebih besar → cari di separuh kanan (16, 23, 38) → tengahnya 23 → 16 lebih kecil → tersisa 16. Ketemu dalam 3 langkah saja!</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="1"> Bab 1 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 2 ================= -->
   <article class="note" id="bab2">
-    <div class="head" style="background:var(--c2);"><div class="bab">Bab 2 • Sistem Bilangan</div><h2>🔢 Biner, Oktal &amp; Heksadesimal</h2></div>
+    <div class="head" style="background:var(--c2);"><div class="bab">Bab 2 • Sistem Bilangan</div><h2>🔢 Biner, Oktal & Heksadesimal</h2></div>
     <div class="body">
-      <p>Komputer memakai <b class="k">biner</b> karena komponen elektroniknya hanya mengenal dua keadaan: <b>hidup (1)</b> dan <b>mati (0)</b>. Selain biner, ada oktal dan heksadesimal yang dipakai untuk menulis bilangan biner yang panjang secara lebih ringkas.</p>
-      <table class="mini">
-        <tr><th>Sistem</th><th>Basis</th><th>Simbol yang dipakai</th></tr>
-        <tr><td><b>Desimal</b></td><td>10</td><td>0 – 9</td></tr>
-        <tr><td><b>Biner</b></td><td>2</td><td>0, 1</td></tr>
-        <tr><td><b>Oktal</b></td><td>8</td><td>0 – 7</td></tr>
-        <tr><td><b>Heksadesimal</b></td><td>16</td><td>0 – 9 dan <b>A=10, B=11, C=12, D=13, E=14, F=15</b></td></tr>
-      </table>
-      <h3>🔄 Biner → Desimal</h3>
-      <p>Kalikan setiap digit dengan nilai posisinya (dari kanan: 1, 2, 4, 8, 16, …), lalu jumlahkan.</p>
-      <div class="kotak"><span class="t">⭐ Contoh: biner 1101</span>(1 × 8) + (1 × 4) + (0 × 2) + (1 × 1) = 8 + 4 + 0 + 1 = <b>13</b> ✅<br>Biner 1111 = 8 + 4 + 2 + 1 = <b>15</b></div>
-      <h3>🔄 Desimal → Biner</h3>
-      <p>Bagi bilangan dengan 2 terus-menerus, catat sisanya, lalu <b>baca sisa dari bawah ke atas</b>.</p>
-      <div class="kotak"><span class="t">⭐ Contoh: desimal 25</span>25 ÷ 2 = 12 sisa <b>1</b> • 12 ÷ 2 = 6 sisa <b>0</b> • 6 ÷ 2 = 3 sisa <b>0</b> • 3 ÷ 2 = 1 sisa <b>1</b> • 1 ÷ 2 = 0 sisa <b>1</b><br>Dibaca dari bawah: <b>11001</b> ✅ (cek: 16 + 8 + 1 = 25 ✓)</div>
-      <h3>🔄 Oktal &amp; Heksa → Desimal</h3>
+      <p>Manusia menghitung dengan <b>desimal</b> (basis 10: angka 0–9). Komputer memakai <b>biner</b> (basis 2: angka 0 dan 1) karena mesin hanya mengenal dua keadaan: listrik nyala (1) dan mati (0). Untuk menulis biner yang panjang dengan lebih ringkas, dipakai <b>oktal</b> (basis 8: 0–7) dan <b>heksadesimal</b> (basis 16: 0–9 lalu A=10, B=11, C=12, D=13, E=14, F=15).</p>
+      <h3>🔄 Biner → Desimal: Kalikan dengan Pangkat 2</h3>
+      <p>Setiap posisi angka biner bernilai pangkat 2 dari kanan: …, 16, 8, 4, 2, 1. Jumlahkan nilai posisi yang berisi angka 1.</p>
+      <div class="kotak"><span class="t">⭐ Contoh</span>1011₂ = (1×8) + (0×4) + (1×2) + (1×1) = 8 + 0 + 2 + 1 = <b>11</b>. Dan 1100100₂ = 64 + 32 + 0 + 0 + 4 + 0 + 0 = <b>100</b>.</div>
+      <h3>🔄 Desimal → Biner: Bagi 2, Catat Sisanya</h3>
+      <p>Bagi bilangan desimal dengan 2 berulang kali; catat sisa bagi (0/1) dari bawah ke atas.</p>
+      <div class="kotak"><span class="t">⭐ Contoh</span>13 ÷ 2 = 6 sisa <b>1</b>; 6 ÷ 2 = 3 sisa <b>0</b>; 3 ÷ 2 = 1 sisa <b>1</b>; 1 ÷ 2 = 0 sisa <b>1</b>. Dibaca dari bawah: 13₁₀ = <b>1101₂</b>.</div>
+      <h3>🔗 Jembatan Cepat antar Sistem</h3>
       <ul>
-        <li>Oktal <b>17</b> = (1 × 8) + 7 = <b>15</b></li>
-        <li>Heksa <b>FF</b> = (15 × 16) + 15 = 240 + 15 = <b>255</b></li>
+        <li><b>Biner ↔ Oktal:</b> kelompokkan biner per <b>3 digit</b> dari kanan. Contoh: 101 111₂ = 5 7 → <b>57₈</b>.</li>
+        <li><b>Biner ↔ Heksadesimal:</b> kelompokkan biner per <b>4 digit</b> dari kanan. Contoh: 1010 1111₂ = A F → <b>AF₁₆</b>.</li>
+        <li><b>Oktal → Desimal:</b> kalikan tiap angka dengan pangkat 8. Contoh: 25₈ = (2×8) + 5 = <b>21</b>.</li>
+        <li><b>Heksadesimal → Desimal:</b> kalikan dengan pangkat 16. Contoh: 2A₁₆ = (2×16) + 10 = <b>42</b>.</li>
       </ul>
-      <div class="ingat"><span class="em">🧠</span><span>Kunci bab ini: nilai posisi biner itu <b>1, 2, 4, 8, 16</b> (selalu ×2), dan huruf heksa <b>A sampai F berarti 10 sampai 15</b>.</span></div>
+      <div class="ingat"><span class="em">💡</span><span>Heksadesimal sering kamu temui sebagai <b>kode warna</b> di komputer, misalnya #FF0000 (merah). FF = 255, jadi warna itu merah penuh tanpa hijau dan biru.</span></div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="2"> Bab 2 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 3 ================= -->
   <article class="note" id="bab3">
-    <div class="head" style="background:var(--c3);"><div class="bab">Bab 3 • Sistem Komputer Lanjutan</div><h2>⚙️ Utilitas, Berkas &amp; Spesifikasi</h2></div>
+    <div class="head" style="background:var(--c3);"><div class="bab">Bab 3 • Sistem Komputer Lanjutan</div><h2>⚙️ Utilitas, Berkas & Spesifikasi</h2></div>
     <div class="body">
       <h3>🧰 Perangkat Lunak Utilitas</h3>
-      <p><b class="k">Utilitas</b> adalah program pendukung untuk merawat dan melindungi sistem. Contohnya:</p>
-      <ul>
-        <li><b>Antivirus</b> — memindai dan membersihkan virus 🛡️</li>
-        <li><b>WinRAR / aplikasi kompres</b> — memperkecil ukuran berkas dan menggabungkannya menjadi arsip (.zip/.rar) 🗜️</li>
-      </ul>
-      <h3>🏷️ Ekstensi Berkas — Kenali dari Ekor Namanya!</h3>
-      <table class="mini">
-        <tr><th>Ekstensi</th><th>Jenis berkas</th></tr>
-        <tr><td><b>.docx</b></td><td>Dokumen Microsoft Word 📄</td></tr>
-        <tr><td><b>.xlsx</b></td><td>Lembar kerja Microsoft Excel 📊</td></tr>
-        <tr><td><b>.pptx</b></td><td>Presentasi Microsoft PowerPoint 🎤</td></tr>
-        <tr><td><b>.jpg / .png / .gif</b></td><td>Gambar 🖼️</td></tr>
-        <tr><td><b>.mp3</b></td><td>Audio / musik 🎵</td></tr>
+      <p><b class="k">Utilitas</b> adalah perangkat lunak pembantu yang merawat dan mengoptimalkan komputer. Contohnya: <b>antivirus</b> (melindungi dari malware), <b>kompresi berkas</b> (mengecilkan ukuran berkas, misalnya menjadi ZIP), <b>backup</b> (membuat salinan cadangan data), <b>disk cleanup</b> (membersihkan berkas sampah), dan <b>defragmentasi</b> (merapikan susunan data di harddisk).</p>
+      <h3>🗂️ Ekstensi Berkas — Kenali dari Akhirannya</h3>
+      <table>
+        <tr><th>Jenis Berkas</th><th>Ekstensi</th></tr>
+        <tr><td>Dokumen teks</td><td>.docx .pdf .txt .odt</td></tr>
+        <tr><td>Pengolah angka</td><td>.xlsx .csv</td></tr>
+        <tr><td>Presentasi</td><td>.pptx</td></tr>
+        <tr><td>Gambar</td><td>.jpg .png .gif .bmp</td></tr>
+        <tr><td>Suara</td><td>.mp3 .wav</td></tr>
+        <tr><td>Video</td><td>.mp4 .mkv .avi</td></tr>
+        <tr><td>Arsip terkompresi</td><td>.zip .rar</td></tr>
+        <tr><td>Program/aplikasi</td><td>.exe .apk</td></tr>
       </table>
-      <h3>📈 Membaca Spesifikasi</h3>
+      <h3>🚀 Membaca Spesifikasi Komputer</h3>
       <ul>
-        <li>Kecepatan prosesor diukur dalam <b class="k">GHz</b> — semakin besar, semakin cepat memproses perintah.</li>
-        <li><b>Webcam</b> adalah perangkat <b>input</b> untuk menangkap gambar dan video (misalnya panggilan video).</li>
-        <li><b>Folder</b> berfungsi mengorganisasikan berkas — seperti map untuk mengelompokkan kertas 📂</li>
+        <li><b>Prosesor</b> — kecepatan diukur dalam <b>GHz</b> (gigahertz): semakin besar, semakin banyak perintah diproses per detik.</li>
+        <li><b>RAM</b> — semakin besar kapasitasnya (GB), semakin banyak program dapat berjalan bersamaan tanpa lemot.</li>
+        <li><b>Penyimpanan</b> — <b>SSD</b> jauh lebih cepat daripada HDD karena tanpa piringan berputar.</li>
       </ul>
-      <h3>☁️ Penyimpanan Awan (Cloud Storage)</h3>
-      <p>Layanan seperti <b>Google Drive</b> menyimpan berkas di <b>server internet</b>, sehingga berkas bisa dibuka dari perangkat mana pun yang terhubung — tidak takut hilang saat HP/laptop rusak!</p>
+      <h3>☁️ Komputasi Awan (Cloud)</h3>
+      <p><b class="k">Cloud computing</b> adalah penyimpanan dan pengolahan data melalui internet pada server milik penyedia layanan. Contoh: Google Drive dan Google Docs. Kelebihannya: berkas dapat dibuka dari perangkat mana pun dan tidak hilang bila HP/laptop rusak. Kekurangannya: membutuhkan koneksi internet dan kita perlu berhati-hati soal privasi data.</p>
+      <div class="ingat"><span class="em">💡</span><span>Ekstensi berkas adalah "marga" sebuah berkas — dari akhirannya kita tahu jenis dan aplikasi pembukanya. Berkas .mp4 dibuka pemutar video, bukan pengolah kata!</span></div>
+      <div class="kotak"><span class="t">⭐ Waspada berkas berbahaya</span>Jangan sembarangan membuka berkas <b>.exe</b> dari sumber tidak dikenal — program dapat berisi virus. Unduh aplikasi hanya dari sumber resmi.</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="3"> Bab 3 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 4 ================= -->
   <article class="note" id="bab4">
-    <div class="head" style="background:var(--c4);"><div class="bab">Bab 4 • Jaringan Komputer</div><h2>🌐 Topologi &amp; Perangkat Jaringan</h2></div>
+    <div class="head" style="background:var(--c4);"><div class="bab">Bab 4 • Jaringan Komputer</div><h2>🌐 Topologi & Perangkat Jaringan</h2></div>
     <div class="body">
-      <h3>🕸️ 3 Topologi Jaringan</h3>
-      <p><b>Topologi</b> adalah pola/bentuk cara komputer-komputer terhubung dalam jaringan:</p>
-      <div class="kotak"><span class="t">⭐ Star (bintang)</span>Semua komputer terhubung ke <b>satu perangkat pusat (switch/hub)</b>.<br>💻 💻 💻<br>↘ ↓ ↙<br><b>[ SWITCH ]</b><br>Kelebihan: jika satu kabel komputer rusak, komputer lain <b>tetap bisa berkomunikasi</b>.</div>
-      <ul>
-        <li><b>Bus</b> — semua komputer terhubung ke <b>satu kabel utama (backbone)</b> 🚌</li>
-        <li><b>Ring</b> — komputer terhubung melingkar seperti <b>cincin</b> 💍</li>
-      </ul>
-      <h3>🔌 Perangkat Jaringan</h3>
-      <table class="mini">
-        <tr><th>Perangkat</th><th>Fungsi</th></tr>
-        <tr><td><b>Modem</b></td><td>Menghubungkan jaringan lokal ke <b>internet</b> (melalui ISP)</td></tr>
-        <tr><td><b>Router</b></td><td>Menghubungkan jaringan yang berbeda, mengatur jalur data, membagikan satu koneksi internet ke banyak perangkat</td></tr>
-        <tr><td><b>Switch</b></td><td>Perangkat pusat LAN — meneruskan data ke komputer tujuan</td></tr>
-        <tr><td><b>NIC</b> (kartu jaringan)</td><td>Perangkat pada komputer agar dapat terhubung ke jaringan</td></tr>
-        <tr><td><b>Kabel UTP</b></td><td>Kabel standar jaringan LAN (dengan konektor RJ45)</td></tr>
+      <p><b class="k">Topologi jaringan</b> adalah pola/bentuk susunan hubungan antar komputer dalam jaringan. Setiap topologi punya kelebihan dan kekurangan:</p>
+      <table>
+        <tr><th>Topologi</th><th>Bentuk & Cara Kerja</th><th>Kelebihan / Kekurangan</th></tr>
+        <tr><td>Star (bintang)</td><td>Semua komputer terhubung ke satu pusat (switch/hub)</td><td>Rapi & mudah diperbaiki; tetapi bila pusatnya rusak, semua terputus. Paling umum dipakai</td></tr>
+        <tr><td>Bus</td><td>Semua komputer pada satu kabel utama (backbone)</td><td>Hemat kabel; tetapi kabel utama putus = jaringan lumpuh</td></tr>
+        <tr><td>Ring (cincin)</td><td>Komputer tersusun melingkar, data berputar satu arah</td><td>Aliran data teratur; satu titik rusak mengganggu lingkaran</td></tr>
       </table>
-      <h3>🏠 Alamat IP &amp; Server–Client</h3>
-      <ul>
-        <li><b class="k">Alamat IP</b> — identitas unik setiap perangkat dalam jaringan, seperti alamat rumah, agar data sampai ke tujuan yang tepat.</li>
-        <li><b class="k">Server</b> — komputer yang <b>menyediakan</b> layanan (berkas, situs web). <b>Client</b> — komputer yang <b>meminta &amp; menggunakan</b> layanan itu.</li>
-      </ul>
-      <div class="ingat"><span class="em">🧠</span><span>Cara mengingat perangkat: <b>modem = pintu ke internet</b>, <b>router = polisi lalu lintas antarjaringan</b>, <b>switch = pusat penghubung di dalam satu jaringan</b>.</span></div>
+      <h3>🔌 Perangkat Jaringan & Fungsinya</h3>
+      <table>
+        <tr><th>Perangkat</th><th>Fungsi</th></tr>
+        <tr><td>Modem</td><td>Menghubungkan jaringan lokal ke internet melalui penyedia layanan (mengubah sinyal digital ↔ analog)</td></tr>
+        <tr><td>Router</td><td>Mengatur lalu lintas data dan membagikan koneksi internet ke banyak perangkat; sering dilengkapi WiFi</td></tr>
+        <tr><td>Switch</td><td>Menghubungkan banyak komputer dalam satu jaringan lokal dan meneruskan data ke tujuan yang tepat</td></tr>
+        <tr><td>NIC (kartu jaringan)</td><td>Perangkat pada komputer agar dapat terhubung ke jaringan kabel</td></tr>
+        <tr><td>Kabel UTP</td><td>Media kabel paling umum untuk jaringan lokal, ujungnya memakai konektor RJ45</td></tr>
+        <tr><td>Server</td><td>Komputer pusat yang melayani dan menyediakan data/layanan bagi komputer lain (client)</td></tr>
+      </table>
+      <h3>🏷️ Alamat IP</h3>
+      <p>Setiap perangkat dalam jaringan memiliki <b>alamat IP</b> — nomor identitas unik seperti alamat rumah, contohnya 192.168.1.10. Berkat alamat inilah data tahu harus dikirim ke perangkat yang mana.</p>
+      <div class="ingat"><span class="em">💡</span><span>Cara membedakan: <b>modem</b> = pintu ke internet; <b>router</b> = pembagi koneksi; <b>switch</b> = penghubung antarkomputer lokal. Di rumah, ketiganya sering menyatu dalam satu alat dari penyedia internet!</span></div>
+      <div class="kotak"><span class="t">⭐ Mengapa sekolah memakai topologi star?</span>Karena bila satu komputer di laboratorium rusak, komputer lain tetap terhubung — cukup periksa kabel komputer yang bermasalah saja.</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="4"> Bab 4 sudah kupahami ✅</label>
   </article>
@@ -282,23 +281,32 @@
   <article class="note" id="bab5">
     <div class="head" style="background:var(--c5);"><div class="bab">Bab 5 • Analisis Data</div><h2>📊 Fungsi-Fungsi Pengolah Angka</h2></div>
     <div class="body">
-      <p>Di kelas 8, analisis data dilakukan dengan <b>fungsi</b> pada aplikasi pengolah angka (seperti Microsoft Excel). Hafalkan 5 fungsi inti ini:</p>
-      <table class="mini">
-        <tr><th>Fungsi</th><th>Kegunaan &amp; Contoh</th></tr>
-        <tr><td><b>SUM</b></td><td>Menjumlahkan data → <b>=SUM(A1:A10)</b></td></tr>
-        <tr><td><b>AVERAGE</b></td><td>Menghitung rata-rata → <b>=AVERAGE(A1:A5)</b></td></tr>
-        <tr><td><b>MAX</b></td><td>Mencari nilai <b>terbesar</b></td></tr>
-        <tr><td><b>MIN</b></td><td>Mencari nilai <b>terkecil</b></td></tr>
-        <tr><td><b>COUNT</b></td><td>Menghitung <b>banyaknya sel</b> yang berisi angka</td></tr>
+      <p>Di kelas 8, keterampilan pengolah angka naik tingkat: mengolah data nilai satu kelas dengan cepat dan akurat memakai <b>fungsi statistik dasar</b> dan fitur pengolahan data.</p>
+      <h3>🧮 Fungsi Statistik Wajib Hafal</h3>
+      <table>
+        <tr><th>Fungsi</th><th>Kegunaan</th><th>Contoh & Hasil</th></tr>
+        <tr><td>=SUM(rentang)</td><td>Jumlah seluruh nilai</td><td>=SUM(B2:B6)</td></tr>
+        <tr><td>=AVERAGE(rentang)</td><td>Rata-rata nilai</td><td>Jumlah ÷ banyak data</td></tr>
+        <tr><td>=MAX(rentang)</td><td>Nilai tertinggi</td><td>Nilai ulangan terbesar</td></tr>
+        <tr><td>=MIN(rentang)</td><td>Nilai terendah</td><td>Nilai ulangan terkecil</td></tr>
+        <tr><td>=COUNT(rentang)</td><td>Menghitung banyaknya sel berisi angka</td><td>Menghitung jumlah siswa yang memiliki nilai</td></tr>
       </table>
-      <div class="kotak"><span class="t">⭐ Contoh membaca rumus</span><b>=AVERAGE(A1:A5)</b> dibaca: "hitung rata-rata dari sel A1 sampai A5". Tanda <b>=</b> di awal berarti rumus, dan <b>A1:A5</b> adalah rentang selnya.</div>
-      <h3>↕️ Sort &amp; Filter</h3>
+      <p>Semua rumus diawali tanda <b>=</b> dan rentang ditulis dengan titik dua, misalnya B2:B6 artinya dari sel B2 sampai B6.</p>
+      <h3>🗃️ Mengelola Data Besar</h3>
       <ul>
-        <li><b>Sort Ascending</b> — mengurutkan data dari <b>terkecil ke terbesar</b> (A→Z, 0→9). Lawannya: Sort Descending.</li>
-        <li><b>Filter</b> — menampilkan hanya data yang memenuhi <b>kriteria tertentu</b>, misalnya hanya siswa kelas 8A 🔍</li>
+        <li><b>Sort (mengurutkan)</b> — ascending (A→Z / kecil→besar) atau descending (Z→A / besar→kecil). Berguna untuk membuat peringkat kelas.</li>
+        <li><b>Filter (menyaring)</b> — menampilkan hanya data yang memenuhi syarat, misalnya hanya siswa yang nilainya di atas 75.</li>
+        <li><b>Freeze panes</b> — membekukan baris judul agar tetap terlihat saat layar digulir ke bawah.</li>
       </ul>
-      <h3>🥧 Diagram Lingkaran</h3>
-      <p>Diagram lingkaran (pie chart) paling tepat untuk menunjukkan <b class="k">persentase atau bagian-bagian dari satu keseluruhan</b> — misalnya persentase jumlah siswa tiap kelas terhadap seluruh siswa.</p>
+      <h3>🥧 Memilih Diagram yang Tepat</h3>
+      <table>
+        <tr><th>Diagram</th><th>Tepat untuk</th></tr>
+        <tr><td>Batang</td><td>Membandingkan jumlah antar kelompok (nilai per mata pelajaran)</td></tr>
+        <tr><td>Lingkaran (pie)</td><td>Melihat bagian dari keseluruhan dalam persen (komposisi pengeluaran)</td></tr>
+        <tr><td>Garis</td><td>Melihat perubahan dari waktu ke waktu (suhu selama seminggu)</td></tr>
+      </table>
+      <div class="ingat"><span class="em">💡</span><span><b>COUNT</b> hanya menghitung sel yang berisi <b>angka</b>. Sel kosong atau berisi teks tidak ikut terhitung — ini jebakan soal yang sering muncul!</span></div>
+      <div class="kotak"><span class="t">⭐ Contoh lengkap</span>Data B2:B6 = 70, 85, 90, 60, 95. Maka SUM = <b>400</b>, AVERAGE = <b>80</b>, MAX = <b>95</b>, MIN = <b>60</b>, COUNT = <b>5</b>.</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="5"> Bab 5 sudah kupahami ✅</label>
   </article>
@@ -307,20 +315,31 @@
   <article class="note" id="bab6">
     <div class="head" style="background:var(--c6);"><div class="bab">Bab 6 • Pemrograman Visual (Scratch)</div><h2>🐱 Menyusun Blok, Menjadi Program</h2></div>
     <div class="body">
-      <p><b>Scratch</b> adalah bahasa pemrograman visual: kita menyusun <b>blok-blok perintah</b> seperti puzzle untuk menggerakkan karakter.</p>
+      <p><b class="k">Scratch</b> adalah bahasa pemrograman visual: kita membuat program dengan <b>menyusun blok-blok perintah</b> seperti lego, tanpa mengetik kode. Objek yang digerakkan disebut <b>sprite</b> (biasanya kucing oranye) dan latarnya disebut <b>stage</b> (panggung).</p>
+      <h3>🧱 Kelompok Blok Penting</h3>
+      <table>
+        <tr><th>Kelompok</th><th>Warna</th><th>Isi</th></tr>
+        <tr><td>Events (kejadian)</td><td>Kuning</td><td>Pemicu program, misalnya "ketika bendera hijau diklik"</td></tr>
+        <tr><td>Motion (gerakan)</td><td>Biru</td><td>Move, turn, go to — menggerakkan sprite</td></tr>
+        <tr><td>Looks (tampilan)</td><td>Ungu</td><td>Say (berkata), ganti kostum, ganti latar</td></tr>
+        <tr><td>Control (kendali)</td><td>Oranye</td><td>Repeat, forever, if–then, wait</td></tr>
+        <tr><td>Sensing (sensor)</td><td>Biru muda</td><td>Mendeteksi sentuhan, tombol ditekan, bertanya ke pengguna</td></tr>
+        <tr><td>Operators & Variables</td><td>Hijau / oranye tua</td><td>Hitungan matematika dan tempat menyimpan nilai (skor)</td></tr>
+      </table>
+      <h3>🔁 Tiga Struktur Kendali — Jantungnya Program</h3>
       <ul>
-        <li><b class="k">Sprite</b> — objek/karakter yang diprogram (misalnya kucing 🐱). <b>Stage</b> adalah panggungnya, <b>backdrop</b> adalah latar panggung.</li>
-        <li><b class="k">Blok Kejadian (Events)</b> — pemicu awal program, contohnya blok <b>"when green flag clicked"</b> (ketika bendera hijau diklik) 🚩</li>
-        <li><b class="k">Perulangan</b> — blok <b>repeat</b> (mengulang sejumlah kali) dan <b>forever</b> (mengulang terus) untuk menjalankan perintah berkali-kali tanpa menulis berulang 🔁</li>
-        <li><b class="k">Percabangan</b> — blok <b>if ... then</b>: perintah di dalamnya hanya berjalan <b>jika syaratnya terpenuhi</b> 🔀</li>
-        <li><b class="k">Variabel</b> — tempat menyimpan nilai yang <b>dapat berubah</b> selama program berjalan, misalnya variabel <b>skor</b> pada permainan 🏆</li>
+        <li><b>Urutan (sequence)</b> — blok dijalankan dari atas ke bawah sesuai susunan.</li>
+        <li><b>Perulangan (loop)</b> — blok <i>repeat 10</i> mengulang isi di dalamnya 10 kali; <i>forever</i> mengulang selamanya. Contoh: membuat sprite berjalan mengelilingi lapangan tanpa menulis perintah yang sama berkali-kali.</li>
+        <li><b>Percabangan (selection)</b> — blok <i>if … then</i> menjalankan perintah hanya bila syaratnya benar, misalnya "jika menyentuh warna merah, maka berhenti".</li>
       </ul>
-      <div class="kotak"><span class="t">⭐ Tiga struktur penting program</span><b>Urutan</b> (perintah dijalankan berurutan) → <b>Percabangan</b> (memilih berdasarkan syarat) → <b>Perulangan</b> (mengulang perintah). Hampir semua program dibangun dari tiga struktur ini!</div>
+      <h3>🎮 Variabel Skor</h3>
+      <p>Dalam permainan, <b>variabel</b> menyimpan nilai yang berubah-ubah, misalnya variabel Skor yang bertambah 1 setiap pemain menangkap apel. Konsep variabel ini sama persis dengan variabel pada bahasa pemrograman teks yang akan kamu pelajari di kelas 9!</p>
+      <div class="ingat"><span class="em">💡</span><span>Setiap proyek Scratch selalu dimulai dari blok <b>Events</b> — tanpa pemicu, program tidak akan berjalan meskipun bloknya sudah tersusun rapi.</span></div>
+      <div class="kotak"><span class="t">⭐ Contoh berpikir algoritmik</span>Membuat sprite menggambar persegi: ulangi 4 kali { maju 100 langkah; belok 90° }. Itulah perulangan + urutan — dekomposisi masalah besar menjadi pola kecil yang berulang!</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="6"> Bab 6 sudah kupahami ✅</label>
   </article>
 
-  <!-- ================= CEK KILAT ================= -->
   <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
   <p class="sec-sub">Ketuk kartunya untuk membuka jawaban — jujur ya, jangan mengintip dulu! 👀</p>
 

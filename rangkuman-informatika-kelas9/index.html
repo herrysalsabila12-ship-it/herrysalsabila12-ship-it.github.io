@@ -169,92 +169,110 @@
 
   <!-- ================= BAB 1 ================= -->
   <article class="note" id="bab1">
-    <div class="head" style="background:var(--c1);"><div class="bab">Bab 1 • Berpikir Komputasional Lanjutan</div><h2>🧩 Pengurutan &amp; Rekursi</h2></div>
+    <div class="head" style="background:var(--c1);"><div class="bab">Bab 1 • Berpikir Komputasional Lanjutan</div><h2>🧩 Pengurutan & Rekursi</h2></div>
     <div class="body">
-      <p><b class="k">Pengurutan (sorting)</b> adalah menyusun data mengikuti aturan tertentu: <b>ascending</b> (kecil → besar) atau <b>descending</b> (besar → kecil). Ada 3 algoritma pengurutan yang wajib kamu kenal:</p>
-      <table class="mini">
-        <tr><th>Algoritma</th><th>Cara kerja</th></tr>
-        <tr><td><b>Bubble sort</b> 🫧</td><td>Membandingkan dua data <b>bersebelahan</b>, tukar bila salah urutan — berulang sampai rapi</td></tr>
-        <tr><td><b>Selection sort</b> 👆</td><td>Setiap putaran <b>memilih data terkecil</b> dari sisa data, lalu menaruhnya di depan</td></tr>
-        <tr><td><b>Insertion sort</b> 🃏</td><td><b>Menyisipkan</b> data ke posisi yang tepat pada bagian yang sudah terurut — seperti menyusun kartu di tangan</td></tr>
+      <p>Mengurutkan data adalah pekerjaan yang dilakukan komputer setiap hari — daftar kontak di HP-mu tersusun menurut abjad berkat algoritma pengurutan. Ada banyak cara mengurutkan; tiga yang wajib kamu kenal:</p>
+      <h3>🔃 Tiga Algoritma Pengurutan</h3>
+      <table>
+        <tr><th>Algoritma</th><th>Cara Kerja</th></tr>
+        <tr><td>Bubble sort</td><td>Bandingkan dua data bersebelahan; tukar bila urutannya salah; ulangi sampai tidak ada lagi pertukaran. Data besar "menggelembung" ke akhir</td></tr>
+        <tr><td>Selection sort</td><td>Cari nilai terkecil dari sisa data, pindahkan ke posisi berikutnya yang belum terisi; ulangi</td></tr>
+        <tr><td>Insertion sort</td><td>Ambil satu data, sisipkan ke posisi yang tepat di bagian yang sudah urut — seperti menyusun kartu remi di tangan</td></tr>
       </table>
-      <div class="kotak"><span class="t">⭐ Contoh bubble sort: data [5, 2, 4]</span>Bandingkan 5 dan 2 → salah urutan, tukar → <b>[2, 5, 4]</b>. Lalu bandingkan 5 dan 4 → tukar → <b>[2, 4, 5]</b>. Selesai, data sudah urut! ✅</div>
-      <h3>🌀 Rekursi</h3>
-      <p><b class="k">Rekursi</b> adalah teknik ketika sebuah fungsi <b>memanggil dirinya sendiri</b> untuk menyelesaikan masalah yang lebih kecil. Syarat pentingnya: harus ada <b>kondisi berhenti (kasus dasar)</b>, kalau tidak program berputar selamanya!</p>
-      <div class="kotak"><span class="t">⭐ Contoh rekursi: faktorial</span>3! = 3 × 2 × 1 = <b>6</b> • 4! = 4 × 3 × 2 × 1 = <b>24</b><br>Faktorial n dihitung dari faktorial yang lebih kecil: n! = n × (n−1)! — inilah pola rekursi.</div>
+      <div class="kotak"><span class="t">⭐ Contoh bubble sort (satu putaran)</span>Data: 5, 3, 8, 1 → bandingkan 5&3: tukar → 3, 5, 8, 1 → bandingkan 5&8: tetap → bandingkan 8&1: tukar → <b>3, 5, 1, 8</b>. Angka terbesar (8) sudah "menggelembung" ke ujung. Putaran berikutnya mengerjakan sisanya sampai urut: 1, 3, 5, 8.</div>
+      <h3>🪆 Rekursi</h3>
+      <p><b class="k">Rekursi</b> adalah teknik menyelesaikan masalah dengan memecahnya menjadi masalah yang sama tetapi lebih kecil, sampai mencapai <b>kasus dasar</b> yang langsung selesai. Dalam program, fungsi rekursif <b>memanggil dirinya sendiri</b>.</p>
+      <ul>
+        <li><b>Faktorial:</b> n! = n × (n−1)!, dengan kasus dasar 0! = 1. Contoh: 4! = 4 × 3! = 4 × 3 × 2 × 1 = <b>24</b>; 5! = <b>120</b>.</li>
+        <li><b>Deret Fibonacci:</b> setiap bilangan adalah jumlah dua sebelumnya: 1, 1, 2, 3, 5, 8, 13, …</li>
+        <li>Kasus dasar <b>wajib</b> ada — tanpa kasus dasar, rekursi berputar selamanya dan program gagal (error).</li>
+      </ul>
+      <div class="ingat"><span class="em">💡</span><span>Rekursi itu seperti boneka matryoshka Rusia: boneka besar berisi boneka yang sama tetapi lebih kecil, sampai boneka terkecil yang tidak bisa dibuka lagi — itulah kasus dasarnya.</span></div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="1"> Bab 1 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 2 ================= -->
   <article class="note" id="bab2">
-    <div class="head" style="background:var(--c2);"><div class="bab">Bab 2 • Gerbang Logika</div><h2>🔌 AND, OR &amp; NOT</h2></div>
+    <div class="head" style="background:var(--c2);"><div class="bab">Bab 2 • Gerbang Logika</div><h2>🔌 AND, OR & NOT</h2></div>
     <div class="body">
-      <p><b class="k">Gerbang logika</b> adalah aturan dasar pengambilan keputusan pada rangkaian digital. Masukannya hanya dua nilai: <b>1 (benar/nyala)</b> dan <b>0 (salah/mati)</b>.</p>
-      <table class="mini">
-        <tr><th>Gerbang</th><th>Aturan keluaran 1</th><th>Contoh</th></tr>
-        <tr><td><b>AND</b></td><td>Hanya jika <b>semua</b> masukan 1</td><td>1 AND 0 = <b>0</b> • 1 AND 1 = <b>1</b></td></tr>
-        <tr><td><b>OR</b></td><td>Jika <b>ada</b> masukan 1 saja</td><td>1 OR 0 = <b>1</b> • 0 OR 0 = <b>0</b></td></tr>
-        <tr><td><b>NOT</b></td><td><b>Membalik</b> masukan</td><td>NOT 1 = <b>0</b> • NOT 0 = <b>1</b></td></tr>
+      <p>Di dalam prosesor, semua keputusan dibuat oleh rangkaian elektronik kecil bernama <b class="k">gerbang logika</b>. Gerbang menerima masukan bernilai <b>1 (benar/nyala)</b> atau <b>0 (salah/mati)</b> dan menghasilkan satu keluaran. Perilaku setiap gerbang dirangkum dalam <b>tabel kebenaran</b>.</p>
+      <h3>🚪 Tiga Gerbang Dasar</h3>
+      <table>
+        <tr><th>Gerbang</th><th>Aturan Keluaran = 1 bila…</th><th>Analogi</th></tr>
+        <tr><td>AND</td><td><b>Semua</b> masukan bernilai 1</td><td>Dua sakelar seri: lampu menyala hanya bila kedua sakelar ON</td></tr>
+        <tr><td>OR</td><td><b>Salah satu</b> masukan bernilai 1</td><td>Dua sakelar paralel: satu ON saja lampu menyala</td></tr>
+        <tr><td>NOT</td><td>Membalik masukan: 1→0, 0→1 (hanya satu masukan)</td><td>Kata "tidak" dalam kalimat</td></tr>
       </table>
-      <div class="ingat"><span class="em">💡</span><span>Bayangkan rangkaian lampu: saklar <b>seri = AND</b> (semua harus tertutup agar lampu menyala), saklar <b>paralel = OR</b> (salah satu tertutup saja lampu sudah menyala).</span></div>
-      <div class="kotak"><span class="t">⭐ Menghitung gerbang gabungan</span>(1 AND 1) OR 0 → hitung dalam kurung dulu: 1 AND 1 = 1 → lalu 1 OR 0 = <b>1</b> ✅<br>NOT (1 AND 0) → 1 AND 0 = 0 → NOT 0 = <b>1</b> ✅</div>
+      <h3>📋 Tabel Kebenaran Inti</h3>
+      <table>
+        <tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+      </table>
+      <h3>🔗 Gerbang Gabungan</h3>
+      <p>Keluaran satu gerbang dapat menjadi masukan gerbang berikutnya. Contoh: <b>NOT (A AND B)</b> untuk A=1, B=1: A AND B = 1, lalu NOT membaliknya → <b>0</b>. Kerjakan selalu dari gerbang yang paling dalam terlebih dahulu, selangkah demi selangkah.</p>
+      <div class="ingat"><span class="em">💡</span><span>Kunci hafalan: <b>AND itu pelit</b> (semua harus 1), <b>OR itu murah hati</b> (satu saja cukup), <b>NOT itu pembalik</b>. Untuk NOT dengan dua masukan tidak ada — NOT selalu satu masukan!</span></div>
+      <div class="kotak"><span class="t">⭐ Contoh gabungan</span>A=1, B=0. Hitung (A OR B) AND (NOT B): A OR B = 1; NOT B = 1; 1 AND 1 = <b>1</b>.</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="2"> Bab 2 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 3 ================= -->
   <article class="note" id="bab3">
-    <div class="head" style="background:var(--c4);"><div class="bab">Bab 3 • Jaringan &amp; Keamanan Siber</div><h2>🛡️ Ancaman &amp; Cara Melindungi Diri</h2></div>
+    <div class="head" style="background:var(--c4);"><div class="bab">Bab 3 • Jaringan & Keamanan Siber</div><h2>🛡️ Ancaman & Cara Melindungi Diri</h2></div>
     <div class="body">
-      <h3>👾 Kenali Musuhnya: Malware</h3>
-      <p><b class="k">Malware</b> adalah perangkat lunak jahat. Jenis-jenisnya:</p>
-      <table class="mini">
-        <tr><th>Jenis</th><th>Cara kerja</th></tr>
-        <tr><td><b>Virus</b></td><td>Menempel pada berkas/program dan menyebar saat berkas dijalankan</td></tr>
-        <tr><td><b>Worm</b></td><td>Menyebar <b>sendiri</b> lewat jaringan tanpa perlu berkas inang</td></tr>
-        <tr><td><b>Trojan</b></td><td>Menyamar sebagai program baik, diam-diam berbuat jahat</td></tr>
-        <tr><td><b>Ransomware</b> 🔒</td><td>Mengunci/mengenkripsi data korban lalu <b>meminta tebusan</b></td></tr>
+      <p>Semakin kita terhubung, semakin besar pula risikonya. <b class="k">Keamanan siber</b> adalah upaya melindungi perangkat, jaringan, dan data dari serangan digital. Kenali dulu musuhnya:</p>
+      <h3>🦠 Jenis-Jenis Ancaman</h3>
+      <table>
+        <tr><th>Ancaman</th><th>Cara Kerja</th></tr>
+        <tr><td>Virus</td><td>Program jahat yang menempel pada berkas dan menyebar saat berkas dibuka/dijalankan</td></tr>
+        <tr><td>Worm (cacing)</td><td>Menyebar sendiri melalui jaringan tanpa perlu ditempelkan ke berkas</td></tr>
+        <tr><td>Trojan</td><td>Menyamar sebagai program bermanfaat, diam-diam membuka jalan bagi penyerang</td></tr>
+        <tr><td>Ransomware</td><td>Mengunci/mengenkripsi data korban lalu meminta tebusan untuk membukanya</td></tr>
+        <tr><td>Phishing</td><td>Penipuan pesan/situs palsu yang meniru pihak resmi untuk mencuri kata sandi dan data</td></tr>
+        <tr><td>Spyware</td><td>Memata-matai aktivitas pengguna dan mencuri data diam-diam</td></tr>
       </table>
-      <h3>🎣 Phishing</h3>
-      <p>Penipuan untuk mencuri data pribadi lewat <b>pesan atau situs palsu</b> yang menyerupai layanan resmi. Ciri-cirinya: alamat situs sedikit berbeda dari aslinya, pesan mendesak ("akun Anda akan diblokir!"), meminta kata sandi. <b>Selalu periksa alamat situsnya!</b></p>
-      <h3>🧱 Pelindung Kita</h3>
+      <p>Semua program jahat di atas termasuk keluarga besar <b>malware</b> (malicious software = perangkat lunak jahat).</p>
+      <h3>🧱 Cara Melindungi Diri & Sistem</h3>
       <ul>
-        <li><b class="k">Firewall</b> — penjaga gerbang yang menyaring lalu lintas data masuk dan keluar jaringan</li>
-        <li><b class="k">Enkripsi</b> — mengubah data menjadi kode rahasia; hanya pemilik kunci yang bisa membacanya (membukanya = dekripsi)</li>
-        <li><b class="k">VPN</b> — membuat koneksi terenkripsi, aman dipakai di WiFi publik</li>
-        <li><b class="k">2FA</b> (autentikasi dua faktor) — lapisan keamanan kedua selain kata sandi, misalnya kode dari HP</li>
-        <li><b class="k">HTTPS</b> — situs yang datanya terenkripsi (ada huruf S = Secure)</li>
+        <li><b>Firewall</b> — "tembok api" yang menyaring lalu lintas data masuk dan keluar jaringan, seperti satpam di gerbang.</li>
+        <li><b>Antivirus</b> yang selalu diperbarui, dan rajin memperbarui sistem operasi/aplikasi (update menambal celah keamanan).</li>
+        <li><b>Enkripsi</b> — mengubah data menjadi kode rahasia yang hanya dapat dibaca dengan kunci; situs berawalan <b>HTTPS</b> mengenkripsi data yang kamu kirim.</li>
+        <li><b>VPN</b> — membuat jalur koneksi yang terenkripsi, berguna saat memakai WiFi publik.</li>
+        <li><b>Verifikasi dua langkah (2FA)</b> — selain kata sandi, login memerlukan kode tambahan; akun jauh lebih sulit dibobol.</li>
+        <li><b>Backup berkala</b> — salinan cadangan adalah penyelamat utama bila terkena ransomware.</li>
+        <li>Kata sandi kuat dan berbeda untuk tiap akun; jangan klik tautan mencurigakan.</li>
       </ul>
-      <div class="kotak"><span class="t">⭐ Kebiasaan aman</span>Perbarui aplikasi secara rutin (menutup celah keamanan), unduh hanya dari sumber resmi, dan <b>cadangkan (backup) data penting</b> agar selamat dari serangan ransomware.</div>
+      <div class="ingat"><span class="em">💡</span><span><b>Phishing</b> menyerang <b>manusianya</b>, bukan mesinnya — tidak ada antivirus yang bisa menggantikan kewaspadaanmu. Periksa alamat pengirim dan alamat situs sebelum memasukkan kata sandi!</span></div>
+      <div class="kotak"><span class="t">⭐ Ingat tiga lapis pertahanan</span>Teknologi (firewall, antivirus, enkripsi) + kebiasaan (kata sandi kuat, 2FA, backup) + kewaspadaan (tidak mudah percaya pesan mendesak). Keamanan kuat bila ketiganya berjalan bersama.</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="3"> Bab 3 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 4 ================= -->
   <article class="note" id="bab4">
-    <div class="head" style="background:var(--c5);"><div class="bab">Bab 4 • Analisis Data Lanjutan</div><h2>📊 Fungsi Logika &amp; Data Besar</h2></div>
+    <div class="head" style="background:var(--c5);"><div class="bab">Bab 4 • Analisis Data Lanjutan</div><h2>📊 Fungsi Logika & Data Besar</h2></div>
     <div class="body">
-      <h3>🔀 Fungsi IF — Komputer Bisa Memutuskan!</h3>
-      <p>Fungsi <b class="k">IF</b> menghasilkan nilai yang berbeda tergantung syaratnya:</p>
-      <div class="kotak"><span class="t">⭐ Contoh: =IF(A1&gt;=75,"Tuntas","Belum Tuntas")</span>Jika nilai A1 = 80 → syarat benar → hasilnya <b>"Tuntas"</b><br>Jika nilai A1 = 70 → syarat salah → hasilnya <b>"Belum Tuntas"</b></div>
-      <ul>
-        <li><b>COUNTIF</b> — menghitung data yang memenuhi syarat, misalnya banyak siswa bernilai di atas 75</li>
-        <li><b>Validasi data</b> — memeriksa data saat dimasukkan agar sesuai aturan dan mengurangi kesalahan (misalnya menolak tanggal lahir yang tidak masuk akal)</li>
-      </ul>
-      <h3>📈 Memilih Diagram</h3>
-      <table class="mini">
-        <tr><th>Kebutuhan</th><th>Diagram</th></tr>
-        <tr><td>Perubahan data dari waktu ke waktu 📅</td><td><b>Diagram garis</b></td></tr>
-        <tr><td>Membandingkan jumlah antarkelompok</td><td>Diagram batang</td></tr>
-        <tr><td>Persentase bagian dari keseluruhan</td><td>Diagram lingkaran</td></tr>
+      <h3>🔀 Fungsi IF — Spreadsheet yang Bisa Memutuskan</h3>
+      <p><b class="k">Fungsi IF</b> menghasilkan nilai yang berbeda tergantung terpenuhi tidaknya suatu syarat: <b>=IF(syarat; nilai_jika_benar; nilai_jika_salah)</b>. Contoh penentuan kelulusan pada sel nilai B2: <b>=IF(B2>=75;"Lulus";"Remedial")</b> — bila nilai 75 atau lebih hasilnya "Lulus", bila kurang hasilnya "Remedial". Syarat memakai operator perbandingan: &gt;= (lebih dari atau sama dengan), &lt;=, &gt;, &lt;, = (sama dengan), &lt;&gt; (tidak sama dengan).</p>
+      <h3>🔢 Fungsi COUNTIF</h3>
+      <p><b class="k">COUNTIF</b> menghitung banyaknya data yang memenuhi kriteria tertentu: <b>=COUNTIF(B2:B31;">=75")</b> menghitung berapa siswa yang nilainya 75 ke atas. Saudaranya, <b>SUMIF</b>, menjumlahkan hanya data yang memenuhi kriteria.</p>
+      <h3>🗄️ Data Besar (Big Data)</h3>
+      <p><b class="k">Big data</b> adalah kumpulan data yang sangat besar, cepat bertambah, dan beragam bentuknya (teks, foto, video, lokasi) sehingga tidak cukup diolah dengan cara biasa. Ciri-cirinya dikenal sebagai <b>3V</b>:</p>
+      <table>
+        <tr><th>Ciri</th><th>Artinya</th><th>Contoh</th></tr>
+        <tr><td>Volume</td><td>Jumlah data sangat besar</td><td>Jutaan unggahan foto setiap hari</td></tr>
+        <tr><td>Velocity</td><td>Data mengalir sangat cepat</td><td>Pesan dan transaksi detik demi detik</td></tr>
+        <tr><td>Variety</td><td>Bentuk data beragam</td><td>Teks, suara, gambar, video, titik lokasi</td></tr>
       </table>
-      <h3>🐘 Big Data &amp; Jenis Data</h3>
-      <ul>
-        <li><b class="k">Big data</b> — data yang ukurannya <b>sangat besar</b>, jenisnya beragam, dan bertambah sangat cepat, sehingga sulit diolah dengan cara biasa</li>
-        <li><b>Data terstruktur</b> — rapi dalam baris dan kolom, misalnya tabel nilai</li>
-        <li><b>Data tidak terstruktur</b> — tidak berpola tetap, misalnya kumpulan foto, video, dan rekaman suara</li>
-      </ul>
+      <p>Big data dimanfaatkan misalnya untuk rekomendasi video yang kamu tonton, prakiraan cuaca, dan memetakan kemacetan lalu lintas secara langsung.</p>
+      <h3>✅ Validasi Data</h3>
+      <p>Sebelum diolah, data harus dapat dipercaya. <b>Validasi</b> berarti memeriksa data: apakah lengkap, apakah formatnya seragam (tanggal tidak campur aduk), apakah tidak ada data ganda atau salah ketik. Data yang kotor menghasilkan kesimpulan yang salah — "sampah masuk, sampah keluar"!</p>
+      <div class="ingat"><span class="em">💡</span><span>Pada fungsi IF, teks hasil harus diapit <b>tanda petik dua</b> ("Lulus"), sedangkan angka tidak perlu. Lupa tanda petik adalah kesalahan paling sering pada soal IF!</span></div>
+      <div class="kotak"><span class="t">⭐ Contoh gabungan</span>Dari 30 siswa, =COUNTIF(B2:B31;">=75") menghasilkan 22 — artinya 22 siswa tuntas KKM dan 8 siswa mengikuti remedial. Satu rumus menjawab pertanyaan guru dengan cepat!</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="4"> Bab 4 sudah kupahami ✅</label>
   </article>
@@ -263,56 +281,59 @@
   <article class="note" id="bab5">
     <div class="head" style="background:var(--c3);"><div class="bab">Bab 5 • Pemrograman Python</div><h2>🐍 Bahasa Pemrograman Teks Pertama</h2></div>
     <div class="body">
-      <p><b>Python</b> adalah bahasa pemrograman teks yang populer dan mudah dibaca. Kenali perintah dasarnya:</p>
-      <table class="mini">
-        <tr><th>Perintah</th><th>Fungsi &amp; Contoh</th></tr>
-        <tr><td><b>print()</b></td><td>Menampilkan keluaran ke layar → print("Halo") menampilkan Halo</td></tr>
-        <tr><td><b>input()</b></td><td>Menerima masukan dari pengguna (hasilnya selalu <b>string</b>)</td></tr>
-        <tr><td><b>#</b></td><td>Menulis komentar — tidak dijalankan program</td></tr>
+      <p><b class="k">Python</b> adalah bahasa pemrograman teks yang terkenal mudah dibaca karena mirip bahasa manusia. Setelah terbiasa dengan blok-blok Scratch, Python adalah langkah berikutnya yang alami — konsepnya sama (urutan, perulangan, percabangan, variabel), hanya ditulis dengan teks.</p>
+      <h3>⌨️ Perintah Dasar</h3>
+      <table>
+        <tr><th>Perintah</th><th>Kegunaan</th><th>Contoh</th></tr>
+        <tr><td>print()</td><td>Menampilkan keluaran ke layar</td><td>print("Halo") → Halo</td></tr>
+        <tr><td>input()</td><td>Meminta masukan dari pengguna (hasilnya selalu teks)</td><td>nama = input("Nama: ")</td></tr>
+        <tr><td># komentar</td><td>Catatan untuk manusia; diabaikan komputer</td><td># program pertamaku</td></tr>
       </table>
-      <h3>📦 Variabel &amp; Tipe Data</h3>
+      <h3>📦 Variabel & Tipe Data</h3>
       <ul>
-        <li><b>Variabel</b> adalah wadah penyimpan nilai, misalnya nama = "Salsa"</li>
-        <li><b>String</b> — teks, diapit tanda kutip: "Salsa", "25"</li>
-        <li><b>Integer</b> — bilangan bulat: 25, 100</li>
-        <li><b>Float</b> — bilangan desimal: 3.14, 2.5</li>
+        <li><b>Variabel</b> adalah nama tempat menyimpan nilai, dibuat dengan tanda sama dengan: umur = 14. Nilai dapat diganti kapan saja.</li>
+        <li><b>int</b> — bilangan bulat: 7, 25, 100.</li>
+        <li><b>float</b> — bilangan desimal: 3.14, 2.5.</li>
+        <li><b>str (string)</b> — teks, diapit tanda petik: "Kasongan".</li>
+        <li>Mengubah teks dari input() menjadi angka memakai <b>int()</b>, misalnya int(input("Umur: ")).</li>
       </ul>
-      <div class="kotak"><span class="t">⭐ Jebakan klasik: "5" + "3"</span>Tanda + pada <b>angka</b> berarti penjumlahan (5 + 3 = 8), tetapi pada <b>string</b> berarti penggabungan teks: "5" + "3" = <b>"53"</b>!</div>
-      <h3>🔁 Percabangan &amp; Perulangan</h3>
+      <h3>🧮 Operasi Penting</h3>
       <ul>
-        <li><b>if</b> — perintah dijalankan hanya jika syarat terpenuhi (percabangan)</li>
-        <li><b>for i in range(3)</b> — mengulang perintah 3 kali (i bernilai 0, 1, 2)</li>
-        <li><b>while</b> — mengulang selama syarat masih benar</li>
-        <li>Operator <b>%</b> (modulo) = sisa pembagian: 10 % 3 = <b>1</b> • Operator <b>==</b> untuk membandingkan dua nilai</li>
+        <li>Aritmetika: + − * / seperti biasa; <b>//</b> pembagian bulat (7 // 2 = 3); <b>%</b> sisa bagi/modulo (7 % 2 = 1); <b>**</b> pangkat (2 ** 3 = 8).</li>
+        <li>String dapat digabung dengan +: "SMP" + " Tarung Riwut" → "SMP Tarung Riwut", dan diulang dengan *: "Ha" * 3 → "HaHaHa".</li>
+        <li><b>range()</b> untuk perulangan: for i in range(3) mengulang 3 kali dengan i = 0, 1, 2 (mulai dari 0, berhenti sebelum angka akhir).</li>
       </ul>
-      <div class="ingat"><span class="em">🧠</span><span>Bedakan: tanda <b>=</b> untuk memberi nilai ke variabel, tanda <b>==</b> untuk membandingkan. Tertukar sedikit, program bisa salah!</span></div>
+      <div class="ingat"><span class="em">💡</span><span>Jebakan klasik: "5" + "3" menghasilkan <b>"53"</b> (penggabungan teks), bukan 8! Angka dalam petik adalah string. Untuk menjumlahkan, ubah dulu dengan int(): int("5") + int("3") = 8.</span></div>
+      <div class="kotak"><span class="t">⭐ Contoh program utuh</span>nama = input("Siapa namamu? ") lalu print("Halo, " + nama + "!") — bila kamu mengetik "Salsa", keluarannya: <b>Halo, Salsa!</b> Perhatikan: input meminta data, variabel menyimpan, print menampilkan.</div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="5"> Bab 5 sudah kupahami ✅</label>
   </article>
 
   <!-- ================= BAB 6 ================= -->
   <article class="note" id="bab6">
-    <div class="head" style="background:var(--c6);"><div class="bab">Bab 6 • Kriptografi &amp; Hak Cipta</div><h2>🔐 Sandi Kuno &amp; Menghargai Karya</h2></div>
+    <div class="head" style="background:var(--c6);"><div class="bab">Bab 6 • Kriptografi & Hak Cipta</div><h2>🔐 Sandi Kuno & Menghargai Karya</h2></div>
     <div class="body">
-      <h3>🏛️ Kriptografi &amp; Sandi Caesar</h3>
-      <p><b class="k">Kriptografi</b> adalah ilmu penyandian pesan agar hanya pihak tertentu yang dapat membacanya. Sandi tertua yang terkenal adalah <b>sandi Caesar</b>: setiap huruf <b>digeser</b> sejauh jumlah tertentu mengikuti alfabet. Besar pergeseran itu adalah <b>kuncinya</b>.</p>
-      <div class="kotak"><span class="t">⭐ Contoh: kunci geser 3</span>A → <b>D</b> • B → <b>E</b> • C → <b>F</b> • E → <b>H</b><br>Kata "ABC" menjadi "DEF". Untuk membaca kembali (<b>dekripsi</b>), geser huruf <b>mundur</b> 3 langkah.</div>
-      <h3>©️ Hak Cipta &amp; Lisensi</h3>
+      <h3>🕵️ Kriptografi & Sandi Caesar</h3>
+      <p><b class="k">Kriptografi</b> adalah ilmu menyandikan pesan agar hanya dapat dibaca oleh pihak yang berhak. Pesan asli disebut <b>plaintext</b>, pesan tersandi disebut <b>ciphertext</b>, proses menyandikan disebut <b>enkripsi</b>, dan membukanya kembali disebut <b>dekripsi</b>.</p>
+      <p><b>Sandi Caesar</b> bekerja dengan menggeser setiap huruf sejauh kunci tertentu. Dengan kunci geser +3: A→D, B→E, C→F, dan seterusnya (setelah Z kembali ke A).</p>
+      <div class="kotak"><span class="t">⭐ Contoh sandi Caesar (geser +3)</span>Kata <b>AKU</b> → A→D, K→N, U→X → <b>DNX</b>. Untuk membuka DNX, geser kembali −3. Sandi ini mudah dipecahkan (hanya 25 kemungkinan geseran), tetapi menjadi dasar memahami enkripsi modern yang jauh lebih kuat.</div>
+      <h3>🔒 Data Pribadi di Era Digital</h3>
       <ul>
-        <li><b class="k">Hak cipta</b> melindungi karya cipta (tulisan, lagu, gambar, program) agar tidak dipakai pihak lain tanpa izin</li>
-        <li><b>Creative Commons</b> — lisensi yang memungkinkan pencipta membagikan karyanya dengan syarat tertentu</li>
-        <li>Mengambil karya orang lain dan mengakuinya sebagai karya sendiri disebut <b>plagiarisme</b> — selalu cantumkan sumbernya!</li>
+        <li>Data pribadi (nama lengkap, alamat, nomor HP, kata sandi, kode OTP) adalah "kunci" identitasmu — lindungi dan jangan dibagikan sembarangan.</li>
+        <li>Enkripsi modern (seperti pada HTTPS dan aplikasi pesan) melindungi data kita setiap hari tanpa kita sadari.</li>
       </ul>
-      <h3>🪪 Lindungi Data Pribadi</h3>
+      <h3>🎨 Hak Cipta — Menghargai Karya Orang Lain</h3>
       <ul>
-        <li>Data sensitif: <b>NIK, kata sandi, nomor HP pribadi, alamat rumah lengkap</b> — jangan dibagikan sembarangan</li>
-        <li><b>Oversharing</b> (terlalu banyak membagikan kehidupan pribadi di media sosial) membuka peluang kejahatan</li>
+        <li><b>Hak cipta</b> adalah hak eksklusif pencipta atas karyanya (tulisan, lagu, gambar, program, video) yang timbul secara otomatis saat karya dibuat.</li>
+        <li>Memakai karya orang lain harus dengan <b>izin</b> dan/atau mencantumkan sumbernya; mengakui karya orang sebagai milik sendiri disebut <b>plagiarisme</b>.</li>
+        <li>Membajak (menyalin dan menyebarkan karya tanpa izin, misalnya aplikasi bajakan) merugikan pencipta dan melanggar hukum.</li>
+        <li>Sebaliknya, karyamu sendiri pun dilindungi hak cipta — jadi berkaryalah dengan bangga dan jujur!</li>
       </ul>
+      <div class="ingat"><span class="em">💡</span><span>Pasangan istilah yang wajib berurutan: <b>plaintext → (enkripsi) → ciphertext → (dekripsi) → plaintext</b>. Dan ingat: menggeser huruf pada sandi Caesar selalu melingkar — Z + 1 kembali menjadi A.</span></div>
     </div>
     <label class="paham"><input type="checkbox" class="done-chk" data-bab="6"> Bab 6 sudah kupahami ✅</label>
   </article>
 
-  <!-- ================= CEK KILAT ================= -->
   <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
   <p class="sec-sub">Ketuk kartunya untuk membuka jawaban — jujur ya, jangan mengintip dulu! 👀</p>
 
