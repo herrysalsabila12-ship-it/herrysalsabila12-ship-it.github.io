@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman Informatika Kelas 9 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="sekolah">SMP Tarung Riwut • Kelas 9 • Semester 1</div>
+    <h1>Rangkuman <span class="hl">Informatika</span></h1>
+    <p>Catatan belajar seru sebelum ulangan — baca, pahami, lalu taklukkan 50 soalnya! 💪</p>
+    <div class="sub2">~ tahun terakhir di SMP, tuntaskan dengan gemilang ~</div>
+  </div>
+
+  <div class="progress-card">
+    <div class="lbl"><span>📈 Kemajuan belajarmu</span><span id="prog-text">0 dari 6 bab</span></div>
+    <div class="pbar"><div id="prog-fill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a class="t1" href="#bab1"><span class="no">BAB 1</span><span class="em">🧩</span>Pengurutan &amp; Rekursi</a>
+    <a class="t2" href="#bab2"><span class="no">BAB 2</span><span class="em">🔌</span>Gerbang Logika</a>
+    <a class="t3" href="#bab3"><span class="no">BAB 3</span><span class="em">🛡️</span>Jaringan &amp; Keamanan Siber</a>
+    <a class="t4" href="#bab4"><span class="no">BAB 4</span><span class="em">📊</span>Analisis Data Lanjutan</a>
+    <a class="t5" href="#bab5"><span class="no">BAB 5</span><span class="em">🐍</span>Pemrograman Python</a>
+    <a class="t6" href="#bab6"><span class="no">BAB 6</span><span class="em">🔐</span>Kriptografi &amp; Hak Cipta</a>
+  </nav>
+
+  <!-- ================= BAB 1 ================= -->
+  <article class="note" id="bab1">
+    <div class="head" style="background:var(--c1);"><div class="bab">Bab 1 • Berpikir Komputasional Lanjutan</div><h2>🧩 Pengurutan &amp; Rekursi</h2></div>
+    <div class="body">
+      <p><b class="k">Pengurutan (sorting)</b> adalah menyusun data mengikuti aturan tertentu: <b>ascending</b> (kecil → besar) atau <b>descending</b> (besar → kecil). Ada 3 algoritma pengurutan yang wajib kamu kenal:</p>
+      <table class="mini">
+        <tr><th>Algoritma</th><th>Cara kerja</th></tr>
+        <tr><td><b>Bubble sort</b> 🫧</td><td>Membandingkan dua data <b>bersebelahan</b>, tukar bila salah urutan — berulang sampai rapi</td></tr>
+        <tr><td><b>Selection sort</b> 👆</td><td>Setiap putaran <b>memilih data terkecil</b> dari sisa data, lalu menaruhnya di depan</td></tr>
+        <tr><td><b>Insertion sort</b> 🃏</td><td><b>Menyisipkan</b> data ke posisi yang tepat pada bagian yang sudah terurut — seperti menyusun kartu di tangan</td></tr>
+      </table>
+      <div class="kotak"><span class="t">⭐ Contoh bubble sort: data [5, 2, 4]</span>Bandingkan 5 dan 2 → salah urutan, tukar → <b>[2, 5, 4]</b>. Lalu bandingkan 5 dan 4 → tukar → <b>[2, 4, 5]</b>. Selesai, data sudah urut! ✅</div>
+      <h3>🌀 Rekursi</h3>
+      <p><b class="k">Rekursi</b> adalah teknik ketika sebuah fungsi <b>memanggil dirinya sendiri</b> untuk menyelesaikan masalah yang lebih kecil. Syarat pentingnya: harus ada <b>kondisi berhenti (kasus dasar)</b>, kalau tidak program berputar selamanya!</p>
+      <div class="kotak"><span class="t">⭐ Contoh rekursi: faktorial</span>3! = 3 × 2 × 1 = <b>6</b> • 4! = 4 × 3 × 2 × 1 = <b>24</b><br>Faktorial n dihitung dari faktorial yang lebih kecil: n! = n × (n−1)! — inilah pola rekursi.</div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="1"> Bab 1 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 2 ================= -->
+  <article class="note" id="bab2">
+    <div class="head" style="background:var(--c2);"><div class="bab">Bab 2 • Gerbang Logika</div><h2>🔌 AND, OR &amp; NOT</h2></div>
+    <div class="body">
+      <p><b class="k">Gerbang logika</b> adalah aturan dasar pengambilan keputusan pada rangkaian digital. Masukannya hanya dua nilai: <b>1 (benar/nyala)</b> dan <b>0 (salah/mati)</b>.</p>
+      <table class="mini">
+        <tr><th>Gerbang</th><th>Aturan keluaran 1</th><th>Contoh</th></tr>
+        <tr><td><b>AND</b></td><td>Hanya jika <b>semua</b> masukan 1</td><td>1 AND 0 = <b>0</b> • 1 AND 1 = <b>1</b></td></tr>
+        <tr><td><b>OR</b></td><td>Jika <b>ada</b> masukan 1 saja</td><td>1 OR 0 = <b>1</b> • 0 OR 0 = <b>0</b></td></tr>
+        <tr><td><b>NOT</b></td><td><b>Membalik</b> masukan</td><td>NOT 1 = <b>0</b> • NOT 0 = <b>1</b></td></tr>
+      </table>
+      <div class="ingat"><span class="em">💡</span><span>Bayangkan rangkaian lampu: saklar <b>seri = AND</b> (semua harus tertutup agar lampu menyala), saklar <b>paralel = OR</b> (salah satu tertutup saja lampu sudah menyala).</span></div>
+      <div class="kotak"><span class="t">⭐ Menghitung gerbang gabungan</span>(1 AND 1) OR 0 → hitung dalam kurung dulu: 1 AND 1 = 1 → lalu 1 OR 0 = <b>1</b> ✅<br>NOT (1 AND 0) → 1 AND 0 = 0 → NOT 0 = <b>1</b> ✅</div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="2"> Bab 2 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 3 ================= -->
+  <article class="note" id="bab3">
+    <div class="head" style="background:var(--c4);"><div class="bab">Bab 3 • Jaringan &amp; Keamanan Siber</div><h2>🛡️ Ancaman &amp; Cara Melindungi Diri</h2></div>
+    <div class="body">
+      <h3>👾 Kenali Musuhnya: Malware</h3>
+      <p><b class="k">Malware</b> adalah perangkat lunak jahat. Jenis-jenisnya:</p>
+      <table class="mini">
+        <tr><th>Jenis</th><th>Cara kerja</th></tr>
+        <tr><td><b>Virus</b></td><td>Menempel pada berkas/program dan menyebar saat berkas dijalankan</td></tr>
+        <tr><td><b>Worm</b></td><td>Menyebar <b>sendiri</b> lewat jaringan tanpa perlu berkas inang</td></tr>
+        <tr><td><b>Trojan</b></td><td>Menyamar sebagai program baik, diam-diam berbuat jahat</td></tr>
+        <tr><td><b>Ransomware</b> 🔒</td><td>Mengunci/mengenkripsi data korban lalu <b>meminta tebusan</b></td></tr>
+      </table>
+      <h3>🎣 Phishing</h3>
+      <p>Penipuan untuk mencuri data pribadi lewat <b>pesan atau situs palsu</b> yang menyerupai layanan resmi. Ciri-cirinya: alamat situs sedikit berbeda dari aslinya, pesan mendesak ("akun Anda akan diblokir!"), meminta kata sandi. <b>Selalu periksa alamat situsnya!</b></p>
+      <h3>🧱 Pelindung Kita</h3>
+      <ul>
+        <li><b class="k">Firewall</b> — penjaga gerbang yang menyaring lalu lintas data masuk dan keluar jaringan</li>
+        <li><b class="k">Enkripsi</b> — mengubah data menjadi kode rahasia; hanya pemilik kunci yang bisa membacanya (membukanya = dekripsi)</li>
+        <li><b class="k">VPN</b> — membuat koneksi terenkripsi, aman dipakai di WiFi publik</li>
+        <li><b class="k">2FA</b> (autentikasi dua faktor) — lapisan keamanan kedua selain kata sandi, misalnya kode dari HP</li>
+        <li><b class="k">HTTPS</b> — situs yang datanya terenkripsi (ada huruf S = Secure)</li>
+      </ul>
+      <div class="kotak"><span class="t">⭐ Kebiasaan aman</span>Perbarui aplikasi secara rutin (menutup celah keamanan), unduh hanya dari sumber resmi, dan <b>cadangkan (backup) data penting</b> agar selamat dari serangan ransomware.</div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="3"> Bab 3 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 4 ================= -->
+  <article class="note" id="bab4">
+    <div class="head" style="background:var(--c5);"><div class="bab">Bab 4 • Analisis Data Lanjutan</div><h2>📊 Fungsi Logika &amp; Data Besar</h2></div>
+    <div class="body">
+      <h3>🔀 Fungsi IF — Komputer Bisa Memutuskan!</h3>
+      <p>Fungsi <b class="k">IF</b> menghasilkan nilai yang berbeda tergantung syaratnya:</p>
+      <div class="kotak"><span class="t">⭐ Contoh: =IF(A1&gt;=75,"Tuntas","Belum Tuntas")</span>Jika nilai A1 = 80 → syarat benar → hasilnya <b>"Tuntas"</b><br>Jika nilai A1 = 70 → syarat salah → hasilnya <b>"Belum Tuntas"</b></div>
+      <ul>
+        <li><b>COUNTIF</b> — menghitung data yang memenuhi syarat, misalnya banyak siswa bernilai di atas 75</li>
+        <li><b>Validasi data</b> — memeriksa data saat dimasukkan agar sesuai aturan dan mengurangi kesalahan (misalnya menolak tanggal lahir yang tidak masuk akal)</li>
+      </ul>
+      <h3>📈 Memilih Diagram</h3>
+      <table class="mini">
+        <tr><th>Kebutuhan</th><th>Diagram</th></tr>
+        <tr><td>Perubahan data dari waktu ke waktu 📅</td><td><b>Diagram garis</b></td></tr>
+        <tr><td>Membandingkan jumlah antarkelompok</td><td>Diagram batang</td></tr>
+        <tr><td>Persentase bagian dari keseluruhan</td><td>Diagram lingkaran</td></tr>
+      </table>
+      <h3>🐘 Big Data &amp; Jenis Data</h3>
+      <ul>
+        <li><b class="k">Big data</b> — data yang ukurannya <b>sangat besar</b>, jenisnya beragam, dan bertambah sangat cepat, sehingga sulit diolah dengan cara biasa</li>
+        <li><b>Data terstruktur</b> — rapi dalam baris dan kolom, misalnya tabel nilai</li>
+        <li><b>Data tidak terstruktur</b> — tidak berpola tetap, misalnya kumpulan foto, video, dan rekaman suara</li>
+      </ul>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="4"> Bab 4 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 5 ================= -->
+  <article class="note" id="bab5">
+    <div class="head" style="background:var(--c3);"><div class="bab">Bab 5 • Pemrograman Python</div><h2>🐍 Bahasa Pemrograman Teks Pertama</h2></div>
+    <div class="body">
+      <p><b>Python</b> adalah bahasa pemrograman teks yang populer dan mudah dibaca. Kenali perintah dasarnya:</p>
+      <table class="mini">
+        <tr><th>Perintah</th><th>Fungsi &amp; Contoh</th></tr>
+        <tr><td><b>print()</b></td><td>Menampilkan keluaran ke layar → print("Halo") menampilkan Halo</td></tr>
+        <tr><td><b>input()</b></td><td>Menerima masukan dari pengguna (hasilnya selalu <b>string</b>)</td></tr>
+        <tr><td><b>#</b></td><td>Menulis komentar — tidak dijalankan program</td></tr>
+      </table>
+      <h3>📦 Variabel &amp; Tipe Data</h3>
+      <ul>
+        <li><b>Variabel</b> adalah wadah penyimpan nilai, misalnya nama = "Salsa"</li>
+        <li><b>String</b> — teks, diapit tanda kutip: "Salsa", "25"</li>
+        <li><b>Integer</b> — bilangan bulat: 25, 100</li>
+        <li><b>Float</b> — bilangan desimal: 3.14, 2.5</li>
+      </ul>
+      <div class="kotak"><span class="t">⭐ Jebakan klasik: "5" + "3"</span>Tanda + pada <b>angka</b> berarti penjumlahan (5 + 3 = 8), tetapi pada <b>string</b> berarti penggabungan teks: "5" + "3" = <b>"53"</b>!</div>
+      <h3>🔁 Percabangan &amp; Perulangan</h3>
+      <ul>
+        <li><b>if</b> — perintah dijalankan hanya jika syarat terpenuhi (percabangan)</li>
+        <li><b>for i in range(3)</b> — mengulang perintah 3 kali (i bernilai 0, 1, 2)</li>
+        <li><b>while</b> — mengulang selama syarat masih benar</li>
+        <li>Operator <b>%</b> (modulo) = sisa pembagian: 10 % 3 = <b>1</b> • Operator <b>==</b> untuk membandingkan dua nilai</li>
+      </ul>
+      <div class="ingat"><span class="em">🧠</span><span>Bedakan: tanda <b>=</b> untuk memberi nilai ke variabel, tanda <b>==</b> untuk membandingkan. Tertukar sedikit, program bisa salah!</span></div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="5"> Bab 5 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 6 ================= -->
+  <article class="note" id="bab6">
+    <div class="head" style="background:var(--c6);"><div class="bab">Bab 6 • Kriptografi &amp; Hak Cipta</div><h2>🔐 Sandi Kuno &amp; Menghargai Karya</h2></div>
+    <div class="body">
+      <h3>🏛️ Kriptografi &amp; Sandi Caesar</h3>
+      <p><b class="k">Kriptografi</b> adalah ilmu penyandian pesan agar hanya pihak tertentu yang dapat membacanya. Sandi tertua yang terkenal adalah <b>sandi Caesar</b>: setiap huruf <b>digeser</b> sejauh jumlah tertentu mengikuti alfabet. Besar pergeseran itu adalah <b>kuncinya</b>.</p>
+      <div class="kotak"><span class="t">⭐ Contoh: kunci geser 3</span>A → <b>D</b> • B → <b>E</b> • C → <b>F</b> • E → <b>H</b><br>Kata "ABC" menjadi "DEF". Untuk membaca kembali (<b>dekripsi</b>), geser huruf <b>mundur</b> 3 langkah.</div>
+      <h3>©️ Hak Cipta &amp; Lisensi</h3>
+      <ul>
+        <li><b class="k">Hak cipta</b> melindungi karya cipta (tulisan, lagu, gambar, program) agar tidak dipakai pihak lain tanpa izin</li>
+        <li><b>Creative Commons</b> — lisensi yang memungkinkan pencipta membagikan karyanya dengan syarat tertentu</li>
+        <li>Mengambil karya orang lain dan mengakuinya sebagai karya sendiri disebut <b>plagiarisme</b> — selalu cantumkan sumbernya!</li>
+      </ul>
+      <h3>🪪 Lindungi Data Pribadi</h3>
+      <ul>
+        <li>Data sensitif: <b>NIK, kata sandi, nomor HP pribadi, alamat rumah lengkap</b> — jangan dibagikan sembarangan</li>
+        <li><b>Oversharing</b> (terlalu banyak membagikan kehidupan pribadi di media sosial) membuka peluang kejahatan</li>
+      </ul>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="6"> Bab 6 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= CEK KILAT ================= -->
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membuka jawaban — jujur ya, jangan mengintip dulu! 👀</p>
+
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c1);">BAB 1</span><br>Apa perbedaan bubble sort dan selection sort?</div><div class="a"><b>Bubble sort</b> membandingkan data bersebelahan dan menukarnya; <b>selection sort</b> memilih data terkecil dari sisa data dan menaruhnya di depan.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c1);">BAB 1</span><br>Berapa nilai 4! (faktorial 4)?</div><div class="a"><b>24</b> — 4 × 3 × 2 × 1 = 24.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c2);">BAB 2</span><br>Berapakah hasil dari (1 AND 1) OR 0 dan NOT 0?</div><div class="a">(1 AND 1) OR 0 = <b>1</b>, dan NOT 0 = <b>1</b>.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c4);">BAB 3</span><br>Malware apa yang mengunci data korban dan meminta tebusan?</div><div class="a"><b>Ransomware</b> — data disandera dengan enkripsi dan korban diminta membayar tebusan.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c5);">BAB 4</span><br>Rumus =IF(A1&gt;=75,"Tuntas","Belum Tuntas") dengan A1 = 70 menghasilkan apa?</div><div class="a"><b>"Belum Tuntas"</b> — karena 70 tidak memenuhi syarat &gt;= 75.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c3);">BAB 5</span><br>Pada Python, apa hasil dari "5" + "3" dan dari 10 % 3?</div><div class="a">"5" + "3" = <b>"53"</b> (penggabungan teks), dan 10 % 3 = <b>1</b> (sisa pembagian).</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c6);">BAB 6</span><br>Pada sandi Caesar dengan geser 3, huruf E menjadi huruf apa?</div><div class="a"><b>H</b> — E digeser 3 langkah: E → F → G → H.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 6 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman Informatika Kelas 9 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_info9_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 6 bab";
+  document.getElementById("prog-fill").style.width = (done / 6 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+<script>
+"use strict";
+var LAT = [
+["Pengurutan & Rekursi", "Menyusun data dari nilai terbesar ke terkecil disebut pengurutan …", ["Ascending", "Acak", "Descending", "Paralel"], 2, "Descending adalah urutan menurun: dari terbesar ke terkecil. Ascending adalah sebaliknya."],
+["Pengurutan & Rekursi", "Data [5, 2, 4] diurutkan dengan bubble sort. Setelah putaran pertama selesai (dua perbandingan), data menjadi …", ["[2, 5, 4]", "[4, 2, 5]", "[2, 4, 5]", "[5, 4, 2]"], 2, "Putaran pertama: 5 dan 2 ditukar menjadi [2, 5, 4], lalu 5 dan 4 ditukar menjadi [2, 4, 5]."],
+["Pengurutan & Rekursi", "Pada selection sort, data [7, 3, 5] pada putaran pertama akan memilih angka … untuk ditaruh paling depan", ["7", "5", "3", "Semua angka"], 2, "Selection sort memilih data terkecil dari sisa data: angka 3 ditaruh di depan."],
+["Pengurutan & Rekursi", "Menyusun kartu remi di tangan dengan menyisipkan setiap kartu ke tempat yang benar menyerupai cara kerja …", ["Bubble sort", "Insertion sort", "Selection sort", "Binary search"], 1, "Insertion sort menyisipkan data ke posisi yang tepat pada bagian yang sudah terurut, seperti menyusun kartu."],
+["Pengurutan & Rekursi", "Manfaat data yang sudah terurut adalah …", ["Data menjadi lebih sedikit", "Data tidak bisa diubah lagi", "Data otomatis terhapus", "Data lebih mudah dicari, misalnya dengan pencarian biner"], 3, "Data terurut memudahkan pencarian, termasuk pencarian biner yang cepat."],
+["Pengurutan & Rekursi", "Pencarian biner hanya dapat dilakukan apabila data …", ["Sudah terurut", "Berjumlah ganjil", "Berupa huruf", "Disimpan di kertas"], 0, "Binary search membagi dua daerah pencarian, dan itu hanya masuk akal pada data yang sudah terurut."],
+["Pengurutan & Rekursi", "Pencarian berurutan memeriksa data dengan cara …", ["Membagi dua data", "Melompati tiga data sekaligus", "Memeriksa dari tengah", "Satu per satu dari awal sampai data ditemukan"], 3, "Sequential search memeriksa data satu demi satu secara berurutan."],
+["Pengurutan & Rekursi", "Nilai dari 4! (faktorial 4) adalah …", ["12", "16", "24", "36"], 2, "4! = 4 × 3 × 2 × 1 = 24."],
+["Pengurutan & Rekursi", "Nilai dari 5! (faktorial 5) adalah …", ["60", "120", "100", "150"], 1, "5! = 5 × 4 × 3 × 2 × 1 = 120."],
+["Pengurutan & Rekursi", "Kondisi berhenti pada rekursi disebut juga …", ["Kasus acak", "Kasus terakhir", "Kasus dasar (base case)", "Kasus ganda"], 2, "Kasus dasar adalah keadaan paling sederhana yang langsung dijawab tanpa memanggil diri sendiri lagi."],
+["Pengurutan & Rekursi", "Jika fungsi rekursif tidak memiliki kondisi berhenti, maka yang terjadi adalah …", ["Fungsi memanggil dirinya terus-menerus tanpa akhir", "Program selesai lebih cepat", "Program menghasilkan nilai nol", "Fungsi berubah menjadi variabel"], 0, "Tanpa kondisi berhenti, rekursi berjalan selamanya dan program akan berhenti karena kehabisan memori."],
+["Pengurutan & Rekursi", "Bubble sort dinamakan demikian karena data yang besar seolah-olah …", ["Tenggelam ke bawah", "Naik seperti gelembung ke permukaan pada setiap putaran", "Meletup seperti balon", "Berputar seperti roda"], 1, "Pada bubble sort, nilai terbesar bergerak naik ke ujung pada setiap putaran, seperti gelembung udara."],
+["Pengurutan & Rekursi", "Untuk mengurutkan nilai siswa dari peringkat tertinggi, pengurutan yang dipakai adalah …", ["Descending", "Ascending", "Acak", "Abjad"], 0, "Peringkat tertinggi berarti nilai terbesar lebih dulu: pengurutan descending."],
+["Pengurutan & Rekursi", "Langkah pertama yang dilakukan selection sort pada data [9, 4, 6] adalah mencari data terkecil, yaitu …", ["9", "6", "Semua sama", "4"], 3, "Data terkecil dari [9, 4, 6] adalah 4, yang akan ditempatkan di posisi pertama."],
+["Pengurutan & Rekursi", "Perbedaan utama bubble sort dan selection sort adalah bubble sort menukar pasangan bersebelahan, sedangkan selection sort …", ["Menghapus data", "Memilih data terkecil pada setiap putaran", "Mengacak data dulu", "Membagi data menjadi dua"], 1, "Selection sort berfokus memilih nilai terkecil setiap putaran, bukan menukar pasangan bersebelahan."],
+["Pengurutan & Rekursi", "Faktorial dari 0 (0!) menurut definisi rekursi adalah …", ["0", "Tidak terdefinisi", "1", "10"], 2, "0! = 1 adalah kasus dasar (kondisi berhenti) dalam perhitungan faktorial rekursif."],
+["Pengurutan & Rekursi", "Mengurutkan daftar nama siswa sesuai abjad termasuk pengurutan …", ["Numerik descending", "Acak", "Ascending berdasarkan teks", "Berdasarkan tanggal"], 2, "Abjad A sampai Z adalah urutan ascending untuk data teks."],
+["Pengurutan & Rekursi", "Sebelum diurutkan, data [3, 1, 2] dengan bubble sort: perbandingan pertama adalah antara …", ["1 dan 2, tanpa tukar", "3 dan 1, lalu ditukar karena 3 lebih besar", "3 dan 2, lalu ditukar", "Tidak ada perbandingan"], 1, "Bubble sort mulai dari pasangan pertama: 3 dibandingkan 1, karena 3 lebih besar maka ditukar menjadi [1, 3, 2]."],
+["Gerbang Logika", "Tabel yang memuat semua kemungkinan masukan dan keluaran gerbang logika disebut …", ["Tabel periodik", "Tabel nilai", "Tabel jadwal", "Tabel kebenaran"], 3, "Tabel kebenaran (truth table) menunjukkan keluaran untuk setiap kombinasi masukan."],
+["Gerbang Logika", "Hasil dari 0 AND 1 adalah …", ["0", "1", "Tetap 1", "Tidak tentu"], 0, "AND hanya menghasilkan 1 jika semua masukan 1; karena ada 0, hasilnya 0."],
+["Gerbang Logika", "Hasil dari 1 AND 1 adalah …", ["0", "2", "Tidak tentu", "1"], 3, "Semua masukan AND bernilai 1, sehingga keluarannya 1."],
+["Gerbang Logika", "Hasil dari 0 OR 0 adalah …", ["1", "Tetap 1", "0", "Tidak tentu"], 2, "OR menghasilkan 0 hanya jika semua masukan bernilai 0."],
+["Gerbang Logika", "Hasil dari 0 OR 1 adalah …", ["0", "Tetap 0", "Tidak tentu", "1"], 3, "Karena ada masukan OR bernilai 1, hasilnya 1."],
+["Gerbang Logika", "Hasil dari NOT (1 AND 0) adalah …", ["0", "Tetap 0", "Tidak tentu", "1"], 3, "Hitung dalam kurung: 1 AND 0 = 0, lalu NOT 0 = 1."],
+["Gerbang Logika", "Hasil dari (0 OR 1) AND 1 adalah …", ["0", "2", "Tidak tentu", "1"], 3, "0 OR 1 = 1, lalu 1 AND 1 = 1."],
+["Gerbang Logika", "Hasil dari (1 OR 1) AND 0 adalah …", ["1", "Tetap 1", "0", "Tidak tentu"], 2, "1 OR 1 = 1, tetapi 1 AND 0 = 0 karena salah satu masukan AND bernilai 0."],
+["Gerbang Logika", "Alarm rumah berbunyi jika sensor gerak aktif ATAU sensor pintu terbuka. Rangkaian ini meniru gerbang …", ["AND", "NOT", "OR", "XOR acak"], 2, "Satu syarat saja terpenuhi alarm sudah berbunyi — perilaku gerbang OR."],
+["Gerbang Logika", "Dua saklar dipasang seri pada lampu. Agar lampu menyala, kedua saklar harus tertutup. Ini adalah contoh gerbang …", ["OR", "NOT", "Buffer", "AND"], 3, "Rangkaian seri meniru AND: semua syarat harus terpenuhi bersamaan."],
+["Gerbang Logika", "Gerbang NOT memiliki jumlah masukan sebanyak …", ["Dua", "Tiga", "Tanpa masukan", "Satu"], 3, "NOT adalah gerbang satu masukan yang membalik nilainya."],
+["Gerbang Logika", "Nilai logika 1 pada gerbang digital umumnya mewakili keadaan …", ["Mati atau salah", "Nyala atau benar", "Rusak", "Kosong"], 1, "Dalam logika digital, 1 berarti benar/nyala/ada tegangan, dan 0 berarti salah/mati."],
+["Gerbang Logika", "Jika A = 1 dan B = 0, maka A AND B bernilai …", ["0", "1", "2", "Tidak tentu"], 0, "A AND B = 1 AND 0 = 0."],
+["Gerbang Logika", "Jika A = 0 dan B = 0, maka A OR B bernilai …", ["1", "0", "Tetap 1", "Tidak tentu"], 1, "Kedua masukan OR bernilai 0, sehingga hasilnya 0."],
+["Gerbang Logika", "Gerbang yang keluarannya merupakan kebalikan dari masukannya adalah …", ["AND", "NOT", "OR", "Semua gerbang"], 1, "NOT membalik nilai: masuk 1 keluar 0, masuk 0 keluar 1."],
+["Gerbang Logika", "Komputer melakukan pengambilan keputusan di tingkat rangkaian menggunakan …", ["Monitor", "Kabel data", "Baterai", "Gerbang logika"], 3, "Gerbang logika adalah fondasi rangkaian digital tempat keputusan 0 dan 1 diolah."],
+["Jaringan & Keamanan Siber", "Malware yang menyamar sebagai program bermanfaat padahal berisi perintah jahat disebut …", ["Virus", "Firewall", "Antivirus", "Trojan"], 3, "Trojan berpura-pura menjadi program baik untuk menipu pengguna agar memasangnya."],
+["Jaringan & Keamanan Siber", "Virus komputer menyebar dengan cara …", ["Terbang melalui udara", "Melalui sinar matahari", "Berpindah lewat kertas", "Menempel pada berkas dan menyebar saat berkas itu dijalankan atau dibagikan"], 3, "Virus membutuhkan berkas inang dan aktivitas pengguna untuk menyebar."],
+["Jaringan & Keamanan Siber", "Salah satu ciri pesan phishing adalah …", ["Berasal dari situs resmi yang alamatnya tepat", "Tidak meminta data apa pun", "Ditulis dengan bahasa yang sopan dan jelas", "Mendesak dan menakut-nakuti, misalnya akun akan segera diblokir bila tidak segera memasukkan kata sandi"], 3, "Phishing menciptakan rasa panik dan mendesak agar korban bertindak tanpa berpikir. Selalu periksa alamat pengirim/situsnya."],
+["Jaringan & Keamanan Siber", "Firewall bekerja seperti …", ["Alat pencetak data", "Penyimpan data cadangan", "Penjaga gerbang yang memeriksa data yang masuk dan keluar jaringan", "Penguat sinyal internet"], 2, "Firewall menyaring lalu lintas data berdasarkan aturan keamanan."],
+["Jaringan & Keamanan Siber", "Proses mengembalikan data terenkripsi menjadi data asli yang dapat dibaca disebut …", ["Enkripsi", "Dekripsi", "Kompresi", "Validasi"], 1, "Dekripsi adalah kebalikan enkripsi, dilakukan dengan kunci yang sesuai."],
+["Jaringan & Keamanan Siber", "Serangan yang membanjiri server dengan permintaan palsu hingga server tidak dapat melayani pengguna asli disebut …", ["Phishing", "Enkripsi", "DDoS", "Backup"], 2, "DDoS membanjiri target dari banyak sumber sekaligus hingga layanan lumpuh."],
+["Jaringan & Keamanan Siber", "Rekayasa sosial (social engineering) adalah upaya memperoleh data rahasia dengan cara …", ["Merusak perangkat keras", "Mempercepat jaringan", "Memanipulasi dan menipu orang agar membocorkan datanya sendiri", "Mengenkripsi data"], 2, "Social engineering menyerang manusia, bukan mesin: korban ditipu hingga menyerahkan datanya."],
+["Jaringan & Keamanan Siber", "Kebiasaan berikut yang paling melindungi data dari serangan ransomware adalah …", ["Membuka semua lampiran e-mail", "Melakukan pencadangan (backup) data penting secara rutin", "Memakai satu kata sandi untuk semua akun", "Mematikan antivirus"], 1, "Dengan backup yang rutin, data dapat dipulihkan tanpa membayar tebusan bila terkena ransomware."],
+["Jaringan & Keamanan Siber", "Memperbarui aplikasi dan sistem operasi secara rutin penting karena pembaruan biasanya …", ["Membuat tampilan lebih berwarna", "Menghapus semua data", "Menutup celah keamanan yang ditemukan", "Memperlambat perangkat"], 2, "Pembaruan (update) membawa perbaikan keamanan untuk celah yang dapat dimanfaatkan penyerang."],
+["Jaringan & Keamanan Siber", "Mengunduh aplikasi hanya dari toko aplikasi resmi bertujuan untuk …", ["Mendapat aplikasi lebih mahal", "Mengurangi risiko memasang aplikasi berisi malware", "Membuat HP lebih berat", "Menghindari pembaruan"], 1, "Sumber resmi menyaring aplikasi; sumber tidak jelas rawan disisipi malware."],
+["Jaringan & Keamanan Siber", "Kode verifikasi yang dikirim ke HP saat login selain kata sandi adalah contoh …", ["Autentikasi dua faktor (2FA)", "Phishing", "Enkripsi Caesar", "Firewall"], 0, "2FA menambahkan lapisan bukti kedua bahwa yang login adalah pemilik akun yang sah."],
+["Jaringan & Keamanan Siber", "Tanda situs web aman untuk memasukkan data pribadi adalah alamatnya diawali …", ["http:// saja", "https:// dan ada ikon gembok", "www.palsu.com", "Alamat yang sangat panjang"], 1, "HTTPS berarti koneksi terenkripsi; ikon gembok menunjukkan sertifikat keamanan situs."],
+["Jaringan & Keamanan Siber", "Saat memakai WiFi publik di kafe, tindakan paling aman adalah …", ["Menghindari transaksi penting atau menggunakan VPN", "Membuka aplikasi perbankan tanpa perlindungan", "Membagikan kata sandi WiFi ke semua orang", "Mematikan firewall"], 0, "WiFi publik rawan penyadapan; tunda transaksi penting atau lindungi dengan VPN."],
+["Jaringan & Keamanan Siber", "Antivirus bekerja dengan cara …", ["Memindai berkas dan program untuk mendeteksi serta menghapus malware", "Mempercepat internet", "Mengatur jadwal belajar", "Membuat kata sandi otomatis"], 0, "Antivirus memindai dan membersihkan perangkat lunak jahat dari perangkat."],
+["Jaringan & Keamanan Siber", "Jika menerima tautan hadiah dari nomor tidak dikenal, sikap yang benar adalah …", ["Langsung mengekliknya", "Meneruskannya ke semua kontak", "Mengabaikannya dan tidak memasukkan data apa pun", "Memasukkan kata sandi untuk memeriksa"], 2, "Tautan hadiah dari sumber tak dikenal adalah pola umum phishing; abaikan dan jangan klik."],
+["Jaringan & Keamanan Siber", "Enkripsi pada aplikasi pesan membuat isi percakapan …", ["Terbaca oleh semua orang", "Hanya dapat dibaca pengirim dan penerima yang dituju", "Otomatis terhapus", "Berubah menjadi gambar"], 1, "Enkripsi ujung-ke-ujung menjaga isi pesan hanya terbaca oleh pihak yang berkomunikasi."],
+["Jaringan & Keamanan Siber", "Kata sandi yang sama untuk semua akun berbahaya karena …", ["Jika satu akun bocor, semua akun lain ikut terancam", "Membuat akun lebih cepat dibuka", "Tidak ada bahayanya", "Membuat lupa kata sandi"], 0, "Satu kebocoran dapat membuka semua akun; gunakan kata sandi berbeda atau pengelola kata sandi."],
+["Jaringan & Keamanan Siber", "Data hasil enkripsi tanpa kunci yang benar akan tampak seperti …", ["Kumpulan karakter acak yang tidak bermakna", "Teks yang mudah dibaca", "Gambar yang jelas", "Suara yang jernih"], 0, "Tanpa kunci, data terenkripsi tidak dapat dipahami dan tampak acak."],
+["Analisis Data Lanjutan", "Rumus =IF(A1<60,\"Remedial\",\"Lulus\") dengan A1 bernilai 55 akan menghasilkan …", ["Lulus", "55", "Remedial", "60"], 2, "Nilai 55 lebih kecil dari 60, syarat terpenuhi, sehingga hasilnya Remedial."],
+["Analisis Data Lanjutan", "Dengan rumus yang sama =IF(A1<60,\"Remedial\",\"Lulus\"), jika A1 bernilai 75 maka hasilnya …", ["Remedial", "75", "Kesalahan", "Lulus"], 3, "Nilai 75 tidak lebih kecil dari 60, syarat tidak terpenuhi, sehingga hasilnya Lulus."],
+["Analisis Data Lanjutan", "Fungsi COUNTIF cocok digunakan untuk menghitung …", ["Jumlah seluruh nilai kelas", "Banyaknya siswa yang nilainya di atas 75", "Rata-rata nilai kelas", "Nilai tertinggi kelas"], 1, "COUNTIF menghitung data berdasarkan syarat/kriteria tertentu."],
+["Analisis Data Lanjutan", "Untuk melihat pola naik-turunnya suhu selama seminggu, diagram yang paling tepat adalah …", ["Diagram garis", "Diagram lingkaran", "Diagram alir", "Peta"], 0, "Diagram garis menampilkan perubahan data dari waktu ke waktu."],
+["Analisis Data Lanjutan", "Big data sulit diolah dengan cara biasa karena …", ["Ukurannya sangat besar dan jenisnya beragam", "Datanya selalu sedikit", "Datanya selalu berupa angka", "Datanya disimpan di kertas"], 0, "Volume yang sangat besar dan keberagaman jenis data membuat big data memerlukan cara pengolahan khusus."],
+["Analisis Data Lanjutan", "Contoh penerapan validasi data adalah …", ["Menghapus seluruh data siswa", "Mengganti warna tabel", "Formulir menolak tahun lahir 2099 karena tidak masuk akal", "Menyalin data dua kali"], 2, "Validasi memeriksa kewajaran data saat dimasukkan untuk mengurangi kesalahan."],
+["Analisis Data Lanjutan", "Tabel nilai siswa pada spreadsheet termasuk data …", ["Tidak terstruktur", "Acak", "Rahasia", "Terstruktur"], 3, "Data dalam baris dan kolom yang tetap adalah data terstruktur."],
+["Analisis Data Lanjutan", "Berikut ini yang merupakan data tidak terstruktur adalah …", ["Tabel penjualan", "Daftar hadir", "Data stok dalam kolom", "Rekaman suara dan kumpulan foto"], 3, "Foto dan rekaman suara tidak tersusun dalam baris-kolom tetap, sehingga tidak terstruktur."],
+["Analisis Data Lanjutan", "Nilai tengah dari data yang sudah diurutkan disebut …", ["Modus", "Median", "Rata-rata", "Outlier"], 1, "Median adalah nilai yang berada tepat di tengah setelah data diurutkan."],
+["Analisis Data Lanjutan", "Nilai yang paling sering muncul dalam kumpulan data disebut …", ["Median", "Minimum", "Modus", "Rata-rata"], 2, "Modus adalah nilai dengan frekuensi kemunculan terbanyak."],
+["Analisis Data Lanjutan", "Modus dari data 2, 3, 3, 5, 7 adalah …", ["2", "5", "3", "7"], 2, "Angka 3 muncul dua kali, paling sering dibanding angka lain."],
+["Analisis Data Lanjutan", "Median dari data 3, 5, 7 adalah …", ["3", "7", "15", "5"], 3, "Data sudah urut; nilai tengahnya adalah 5."],
+["Analisis Data Lanjutan", "Data yang nilainya jauh berbeda dari kebanyakan data lain disebut …", ["Outlier (pencilan)", "Median", "Modus", "Rata-rata"], 0, "Outlier adalah pencilan, misalnya satu nilai 5 di antara nilai-nilai 90-an."],
+["Analisis Data Lanjutan", "Tabel pivot pada pengolah angka berguna untuk …", ["Menghapus data duplikat saja", "Membuat kata sandi", "Meringkas dan mengelompokkan data besar menjadi ringkasan yang mudah dibaca", "Mengirim e-mail"], 2, "Pivot table merangkum data dari berbagai sudut, misalnya total penjualan per bulan per produk."],
+["Analisis Data Lanjutan", "Tujuan utama visualisasi data adalah …", ["Membuat data semakin banyak", "Membantu manusia memahami pola dan mengambil keputusan dari data", "Menyembunyikan data", "Mengganti semua angka"], 1, "Diagram dan grafik membuat pola data terlihat jelas sehingga keputusan lebih mudah diambil."],
+["Analisis Data Lanjutan", "Sebelum diolah, data yang kotor atau salah sebaiknya …", ["Langsung dibagikan", "Dibersihkan dan diperiksa kebenarannya", "Dibiarkan saja", "Digandakan"], 1, "Data yang salah menghasilkan kesimpulan yang salah; bersihkan data sebelum dianalisis."],
+["Pemrograman Python", "Hasil yang ditampilkan oleh perintah print(7 + 3) adalah …", ["7 + 3", "10", "73", "Kesalahan"], 1, "print() menampilkan hasil hitungan 7 + 3, yaitu 10."],
+["Pemrograman Python", "Variabel dalam program berfungsi sebagai …", ["Wadah untuk menyimpan nilai yang dapat digunakan dan diubah", "Hiasan program", "Penghapus program", "Judul program"], 0, "Variabel menyimpan nilai selama program berjalan, misalnya skor atau nama pengguna."],
+["Pemrograman Python", "Berikut ini yang merupakan data string adalah …", ["25", "\"Halo\"", "3.14", "Benar"], 1, "String adalah teks yang diapit tanda kutip, misalnya \"Halo\"."],
+["Pemrograman Python", "Tipe data untuk bilangan berkoma seperti 2.5 adalah …", ["Float", "Integer", "String", "Boolean"], 0, "Bilangan desimal/berkoma termasuk tipe float."],
+["Pemrograman Python", "Untuk menyimpan umur siswa yang berupa bilangan bulat, tipe data yang tepat adalah …", ["String", "Float", "Boolean", "Integer"], 3, "Umur adalah bilangan bulat, sehingga bertipe integer."],
+["Pemrograman Python", "Perintah nama = input(\"Nama kamu? \") akan …", ["Meminta pengguna mengetik nama dan menyimpannya di variabel nama", "Menampilkan nama ke layar", "Menghapus variabel nama", "Mengakhiri program"], 0, "input() menampilkan pertanyaan, menunggu ketikan pengguna, lalu menyimpannya sebagai string."],
+["Pemrograman Python", "Baris # menghitung luas pada program Python adalah …", ["Komentar yang diabaikan program", "Perintah yang dijalankan", "Variabel baru", "Pesan kesalahan"], 0, "Tanda # menandai komentar untuk pembaca manusia; Python tidak menjalankannya."],
+["Pemrograman Python", "Perulangan for i in range(5) menjalankan perintah sebanyak …", ["5 kali", "4 kali", "6 kali", "Tanpa henti"], 0, "range(5) menghasilkan lima nilai: 0, 1, 2, 3, 4."],
+["Pemrograman Python", "Perulangan while pada Python akan terus berjalan selama …", ["Program baru dibuka", "Syaratnya bernilai benar", "Pengguna menekan tombol apa pun", "Variabelnya kosong"], 1, "while mengulang selama kondisi terpenuhi; berhenti ketika kondisi menjadi salah."],
+["Pemrograman Python", "Perintah if pada Python digunakan untuk …", ["Mengulang perintah", "Menampilkan teks", "Menyimpan data", "Menjalankan perintah hanya jika syarat terpenuhi"], 3, "if adalah percabangan: blok perintahnya berjalan bila kondisi bernilai benar."],
+["Pemrograman Python", "Blok else pada percabangan Python dijalankan ketika …", ["Syarat if tidak terpenuhi", "Syarat if terpenuhi", "Program dimulai", "Program selesai"], 0, "else adalah jalur cadangan bila kondisi if bernilai salah."],
+["Pemrograman Python", "Operator == pada Python digunakan untuk …", ["Memberi nilai ke variabel", "Menjumlahkan dua nilai", "Membandingkan apakah dua nilai sama", "Menghapus nilai"], 2, "Tanda == membandingkan kesamaan; tanda = tunggal untuk memberi nilai."],
+["Pemrograman Python", "Jika x = 5, maka nilai x setelah perintah x = x + 2 adalah …", ["5", "6", "7", "52"], 2, "Nilai lama x (5) ditambah 2, lalu disimpan kembali ke x menjadi 7."],
+["Pemrograman Python", "Hasil dari 17 % 5 adalah …", ["2", "3", "1", "0"], 0, "17 dibagi 5 adalah 3 sisa 2, dan % mengambil sisanya, yaitu 2."],
+["Pemrograman Python", "Hasil dari 17 // 5 pada Python adalah …", ["3.4", "3", "2", "4"], 1, "Operator // adalah pembagian bulat: 17 // 5 = 3."],
+["Pemrograman Python", "Hasil dari perintah print(\"Ha\" + \"Ha\") adalah …", ["HaHa", "Ha Ha", "2", "Kesalahan"], 0, "Tanda + pada string menggabungkan teks menjadi HaHa."],
+["Pemrograman Python", "Kesalahan pada penulisan program yang menyebabkan program tidak berjalan sebagaimana mestinya disebut …", ["Fitur", "Variabel", "Komentar", "Bug"], 3, "Bug adalah kesalahan pada program; proses memperbaikinya disebut debugging."],
+["Pemrograman Python", "Pada Python, spasi di awal baris (indentasi) berfungsi untuk …", ["Mempercantik tampilan saja", "Mengakhiri program", "Menandai blok perintah, misalnya isi dari if dan for", "Membuat komentar"], 2, "Indentasi menentukan kelompok perintah dalam Python; salah spasi dapat mengubah arti program."],
+["Pemrograman Python", "Nilai variabel dapat diubah selama program berjalan. Pernyataan ini …", ["Salah, nilai variabel selalu tetap", "Benar, variabel memang dirancang untuk menyimpan nilai yang berubah", "Hanya berlaku untuk string", "Hanya berlaku di Scratch"], 1, "Variabel bersifat dinamis, misalnya skor yang terus bertambah selama permainan."],
+["Pemrograman Python", "Perintah yang tepat untuk menampilkan teks Selamat Belajar adalah …", ["print(\"Selamat Belajar\")", "print(Selamat Belajar)", "tampilkan \"Selamat Belajar\"", "input(\"Selamat Belajar\")"], 0, "Teks pada print() harus diapit tanda kutip agar dikenali sebagai string."],
+["Kriptografi & Hak Cipta", "Pada sandi Caesar dengan pergeseran 2, huruf B berubah menjadi …", ["C", "E", "F", "D"], 3, "B digeser 2 langkah: B → C → D."],
+["Kriptografi & Hak Cipta", "Pada sandi Caesar dengan pergeseran 5, huruf A berubah menjadi …", ["E", "G", "D", "F"], 3, "A digeser 5 langkah: A → B → C → D → E → F."],
+["Kriptografi & Hak Cipta", "Pada sandi Caesar, besar pergeseran huruf berperan sebagai …", ["Judul pesan", "Nama pengirim", "Kunci sandi", "Tanda tangan"], 2, "Tanpa mengetahui besar pergeseran (kunci), pesan sandi sulit dibaca."],
+["Kriptografi & Hak Cipta", "Pesan asli sebelum disandikan disebut teks biasa (plainteks), sedangkan hasil sandiannya disebut …", ["Kunci", "Cipherteks", "Algoritma", "Dekripsi"], 1, "Cipherteks adalah pesan yang sudah disandikan dan tidak dapat dibaca langsung."],
+["Kriptografi & Hak Cipta", "Lisensi Creative Commons memungkinkan pencipta untuk …", ["Membagikan karyanya kepada publik dengan syarat-syarat tertentu yang ia pilih", "Menjual karyanya dengan harga tertinggi", "Menghapus hak ciptanya selamanya", "Melarang semua orang melihat karyanya"], 0, "Creative Commons memberi pilihan bagi pencipta untuk berbagi karya dengan ketentuan, misalnya wajib mencantumkan nama pencipta."],
+["Kriptografi & Hak Cipta", "Menggunakan foto karya orang lain untuk tugas sekolah dengan mencantumkan sumbernya adalah sikap yang …", ["Melanggar hak cipta", "Disebut plagiarisme", "Dilarang dalam semua keadaan", "Menghargai karya pencipta dan dibenarkan untuk keperluan belajar"], 3, "Untuk keperluan pendidikan dengan mencantumkan sumber, penggunaan karya adalah bentuk penghargaan kepada pencipta."],
+["Kriptografi & Hak Cipta", "Plagiarisme adalah tindakan …", ["Mengambil karya orang lain dan mengakuinya sebagai karya sendiri", "Membuat karya sendiri", "Mencantumkan sumber bacaan", "Meminta izin kepada pencipta"], 0, "Plagiarisme mencuri pengakuan atas karya orang lain dan merupakan pelanggaran etika serta hak cipta."],
+["Kriptografi & Hak Cipta", "Berikut ini yang termasuk data pribadi yang sebaiknya tidak dibagikan di media sosial adalah …", ["Nomor HP pribadi dan alamat rumah lengkap", "Hobi dan cita-cita", "Mata pelajaran favorit", "Warna kesukaan"], 0, "Nomor HP dan alamat lengkap adalah data sensitif yang dapat disalahgunakan pihak tidak bertanggung jawab."],
+["Kriptografi & Hak Cipta", "Oversharing di media sosial dapat berbahaya karena …", ["Membuat akun cepat terkenal", "Informasi pribadi dapat dimanfaatkan orang jahat, misalnya untuk penipuan", "Menghabiskan kuota saja", "Membuat foto menjadi buram"], 1, "Terlalu banyak membagikan detail pribadi membuka peluang penipuan dan kejahatan."],
+["Kriptografi & Hak Cipta", "Lisensi pada perangkat lunak berfungsi mengatur …", ["Warna tampilan program", "Hak dan izin penggunaan program oleh penggunanya", "Kecepatan program", "Ukuran berkas program"], 1, "Lisensi menentukan bagaimana program boleh digunakan, disalin, atau dibagikan."],
+["Kriptografi & Hak Cipta", "Jika ingin memakai lagu orang lain dalam video tugas, tindakan yang benar adalah …", ["Langsung memakai tanpa keterangan", "Mengaku lagu itu ciptaan sendiri", "Menghapus nama penciptanya", "Meminta izin atau memakai lagu berlisensi bebas pakai dan mencantumkan sumbernya"], 3, "Menghargai hak cipta berarti meminta izin/menggunakan karya berlisensi yang sesuai dan mencantumkan sumber."],
+["Kriptografi & Hak Cipta", "Tujuan utama kriptografi dalam kehidupan sehari-hari adalah …", ["Membuat pesan sulit diketik", "Mempercepat pengiriman pesan", "Menjaga kerahasiaan dan keamanan informasi, misalnya pada pesan dan transaksi daring", "Menghapus pesan lama"], 2, "Kriptografi melindungi informasi penting, dari percakapan pribadi sampai transaksi perbankan."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>
