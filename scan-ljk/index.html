@@ -8,7 +8,7 @@
 <body>
 <!-- ============================================================
   SCAN LJK UJIAN — Aplikasi satu file (HTML + CSS + JS) untuk Widget HTML/JS Blogger
-  Backend: Supabase (PostgreSQL). PWA 1 file. Glassmorphism + Soft Friendly Dashboard.
+  Backend: Google Apps Script + Google Sheets (diganti dari Supabase). PWA 1 file. Glassmorphism + Soft Friendly Dashboard.
   ============================================================ -->
 <link rel="manifest" id="pwaManifest" href="data:application/manifest+json,%7B%22name%22%3A%22Scan%20LJK%20Ujian%22%2C%22short_name%22%3A%22Scan%20LJK%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22any%22%2C%22background_color%22%3A%22%23FDE8C8%22%2C%22theme_color%22%3A%22%232E2576%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522110%2522%2520fill%253D%2522%25232E2576%2522/%253E%253Crect%2520x%253D%2522140%2522%2520y%253D%252290%2522%2520width%253D%2522232%2522%2520height%253D%2522332%2522%2520rx%253D%252228%2522%2520fill%253D%2522%2523fff%2522/%253E%253Cg%2520fill%253D%2522%25232E2576%2522%253E%253Ccircle%2520cx%253D%2522200%2522%2520cy%253D%2522170%2522%2520r%253D%252220%2522/%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522170%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253Ccircle%2520cx%253D%2522312%2522%2520cy%253D%2522170%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253Ccircle%2520cx%253D%2522200%2522%2520cy%253D%2522250%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522250%2522%2520r%253D%252220%2522/%253E%253Ccircle%2520cx%253D%2522312%2522%2520cy%253D%2522250%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253C/g%253E%253Crect%2520x%253D%2522120%2522%2520y%253D%2522330%2522%2520width%253D%2522272%2522%2520height%253D%252214%2522%2520rx%253D%25227%2522%2520fill%253D%2522%2523F5B335%2522/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,11 +184,9 @@ position:fixed;inset:0;z-index:2147483000;background:var(--outer);font-family:'P
 
 <script type="module">
 /* ===================== KONFIGURASI APLIKASI ===================== */
-const IS_PREVIEW = true; // Set false JIKA SUDAH TERHUBUNG KE SUPABASE
-// PASTE SUPABASE URL & ANON KEY ANDA DI SINI
-const SUPABASE_URL = "URL_SUPABASE_ANDA";
-const SUPABASE_ANON_KEY = "ANON_KEY_ANDA";
-const SUPABASE_ESM = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const IS_PREVIEW = false; // Produksi: terhubung ke backend GAS
+// URL WEB APP GOOGLE APPS SCRIPT (backend pengganti Supabase) diisi saat produksi
+const GAS_URL = "https://script.google.com/macros/s/AKfycbx1lmqGjC166hEht0llCOtn7E9TtPhHeweR1iHV8CIEz30HfRuPJGaFJ8qwK6rSV4Jb/exec";
 
 /* ===================== UTIL ===================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -286,28 +284,39 @@ function uniqueCheck(key, r) {
   const t = TBL[key]; const dup = (f) => MEM[t].some(x => x[f] === r[f] && x.id !== r.id);
   if ((key === 'guru' && dup('username')) || (key === 'siswa' && dup('nis')) || (key === 'kelas' && dup('nama')) || (key === 'ljk' && dup('kode_qr'))) { const e = new Error('duplicate'); e.code = '23505'; throw e; }
 }
+/* ----- Transport ke backend Google Apps Script (pengganti Supabase) ----- */
+async function gasCall(payload) {
+  const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
+  const j = await res.json();
+  if (!j.ok) { const e = new Error(j.error || 'Kesalahan server'); if (j.code) e.code = j.code; throw e; }
+  return j.data;
+}
+function gasToken() {
+  try {
+    if (S.user && S.user.token) return S.user.token;
+    const a = JSON.parse(localStorage.getItem('ljk_admin') || 'null');
+    if (a && a.token) return a.token;
+    const g = JSON.parse(localStorage.getItem('ljk_guru') || 'null');
+    if (g && g.token) return g.token;
+  } catch (e) { }
+  return '';
+}
+
 async function dbAll(key) {
   const t = TBL[key];
   if (IS_PREVIEW) { let r = clone(MEM[t]); if (key === 'guru') r = r.map(({ password, ...x }) => x); return r; }
-  const src = key === 'guru' ? 'guru_public' : t; let out = [], from = 0;
-  for (; ;) {
-    const { data, error } = await sb.from(src).select('*').order('id').range(from, from + 999);
-    if (error) throw error; out = out.concat(data || []);
-    if (!data || data.length < 1000) break; from += 1000;
-  }
-  return out;
+  // Backend GAS: password guru sudah disaring di server (setara view guru_public)
+  return await gasCall({ action: 'all', token: gasToken(), table: t });
 }
 async function dbInsert(key, rows) {
   const t = TBL[key]; const arr = Array.isArray(rows) ? rows : [rows];
   if (IS_PREVIEW) { const out = arr.map(r => ({ id: uid(), created_at: new Date().toISOString(), ...r })); out.forEach(r => uniqueCheck(key, r)); MEM[t].push(...out); return clone(out); }
-  let out = [];
-  for (let i = 0; i < arr.length; i += 500) { const { data, error } = await sb.from(t).insert(arr.slice(i, i + 500)).select(); if (error) throw error; out = out.concat(data || []); }
-  return out;
+  return await gasCall({ action: 'insert', token: gasToken(), table: t, rows: arr });
 }
 async function dbUpdate(key, id, patch) {
   const t = TBL[key];
   if (IS_PREVIEW) { const r = MEM[t].find(x => x.id === id); if (!r) throw new Error('Data tidak ditemukan'); const nx = { ...r, ...patch }; uniqueCheck(key, nx); Object.assign(r, patch); return; }
-  const { error } = await sb.from(t).update(patch).eq('id', id); if (error) throw error;
+  await gasCall({ action: 'update', token: gasToken(), table: t, id, patch });
 }
 function cascade(key, id) {
   if (key === 'jadwal') ['kunci_jawaban', 'ljk_siswa', 'hasil_scan'].forEach(t => MEM[t] = MEM[t].filter(x => x.jadwal_id !== id));
@@ -318,7 +327,7 @@ function cascade(key, id) {
 async function dbDelete(key, id) {
   const t = TBL[key];
   if (IS_PREVIEW) { MEM[t] = MEM[t].filter(x => x.id !== id); cascade(key, id); return; }
-  const { error } = await sb.from(t).delete().eq('id', id); if (error) throw error;
+  await gasCall({ action: 'delete', token: gasToken(), table: t, id });
 }
 async function reload(keys) {
   for (const k of keys) {
@@ -365,32 +374,27 @@ function seedDummy() {
 async function autoSetupDatabase() {
   if (IS_PREVIEW) { if (MEM.guru.length === 0) seedDummy(); return; }
   try {
-    // Cek tabel kosong -> isi data awal (pengaturan sekolah + 1 akun guru) lewat fungsi RPC di database
-    const { error } = await sb.rpc('bootstrap_defaults');
-    if (error) throw error;
-    const { count, error: e2 } = await sb.from('school_settings').select('id', { count: 'exact', head: true });
-    if (e2) throw e2;
-    if (!count) throw new Error('Tabel school_settings masih kosong');
-  } catch (e) { S.setupError = 'Database belum siap: ' + errMsg(e) + ' — jalankan schema.sql di SQL Editor Supabase.'; }
+    // Cek tabel kosong -> isi data awal (pengaturan sekolah + 1 akun guru) lewat backend GAS
+    const r = await gasCall({ action: 'bootstrap' });
+    if (!r) throw new Error('Respons backend kosong');
+  } catch (e) { S.setupError = 'Database belum siap: ' + errMsg(e) + ' — periksa URL backend GAS (GAS_URL) di kode aplikasi.'; }
 }
 
 /* ===================== AUTENTIKASI ===================== */
 function setSession(u) {
   S.user = u;
-  try { if (u.role === 'guru') localStorage.setItem('ljk_guru', JSON.stringify(u)); else localStorage.removeItem('ljk_guru'); } catch (e) { }
+  try {
+    if (u.role === 'guru') { localStorage.setItem('ljk_guru', JSON.stringify(u)); localStorage.removeItem('ljk_admin'); }
+    else if (u.role === 'admin') { localStorage.setItem('ljk_admin', JSON.stringify(u)); localStorage.removeItem('ljk_guru'); }
+  } catch (e) { }
 }
 async function loginAdmin(email, pass) {
   if (IS_PREVIEW) {
     if (email.trim().toLowerCase() === MEM.adminAuth.email && pass === MEM.adminAuth.password) return setSession({ role: 'admin', nama: 'Administrator', email });
     throw new Error('Email atau password admin salah');
   }
-  await sb.auth.signOut();
-  const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password: pass });
-  if (error) throw new Error('Email atau password admin salah');
-  await sb.rpc('claim_first_admin');
-  const { data: a } = await sb.from('admin_users').select('id,nama').eq('id', data.user.id).maybeSingle();
-  if (!a) { await sb.auth.signOut(); throw new Error('Akun ini bukan admin aplikasi'); }
-  setSession({ role: 'admin', id: data.user.id, nama: a.nama || 'Administrator', email });
+  const r = await gasCall({ action: 'login_admin', email: email.trim(), password: pass });
+  setSession({ role: 'admin', id: r.user.id, nama: r.user.nama || 'Administrator', email, token: r.token });
 }
 async function loginGuru(username, pass) {
   if (IS_PREVIEW) {
@@ -398,19 +402,16 @@ async function loginGuru(username, pass) {
     if (!g) throw new Error('Username atau password guru salah');
     return setSession({ role: 'guru', id: g.id, nama: g.nama, nip: g.nip, username: g.username });
   }
-  await sb.auth.signOut();
-  const { data, error } = await sb.rpc('login_guru', { p_username: username.trim(), p_password: pass });
-  if (error) throw error;
-  if (!data || !data.length) throw new Error('Username atau password guru salah');
-  const g = data[0]; setSession({ role: 'guru', id: g.id, nama: g.nama, nip: g.nip, username: g.username });
+  const r = await gasCall({ action: 'login_guru', username: username.trim(), password: pass });
+  const g = r.user; setSession({ role: 'guru', id: g.id, nama: g.nama, nip: g.nip, username: g.username, token: r.token });
 }
 async function restoreSession() {
   if (IS_PREVIEW) return;
   try {
-    const { data } = await sb.auth.getSession();
-    if (data?.session) {
-      const { data: a } = await sb.from('admin_users').select('id,nama').eq('id', data.session.user.id).maybeSingle();
-      if (a) return setSession({ role: 'admin', id: a.id, nama: a.nama || 'Administrator', email: data.session.user.email });
+    const a = JSON.parse(localStorage.getItem('ljk_admin') || 'null');
+    if (a?.token) {
+      try { await gasCall({ action: 'me', token: a.token }); S.user = a; return; }
+      catch (e) { localStorage.removeItem('ljk_admin'); }
     }
     const g = JSON.parse(localStorage.getItem('ljk_guru') || 'null');
     if (g?.id) S.user = g;
@@ -418,7 +419,10 @@ async function restoreSession() {
 }
 async function logout() {
   stopCam(); S.scanR = null;
-  try { if (!IS_PREVIEW) await sb.auth.signOut(); localStorage.removeItem('ljk_guru'); } catch (e) { }
+  try {
+    if (!IS_PREVIEW) { const tk = gasToken(); if (tk) gasCall({ action: 'logout', token: tk }).catch(() => { }); }
+    localStorage.removeItem('ljk_guru'); localStorage.removeItem('ljk_admin');
+  } catch (e) { }
   S.user = null; S.page = 'dashboard'; S.q = ''; closeModal(); render();
 }
 
@@ -1211,11 +1215,8 @@ function setupPWA() {
 async function init() {
   $('#root').innerHTML = `<div class="login"><div style="text-align:center"><div class="spin"></div>Memuat aplikasi…</div></div>`;
   setupPWA(); bindEvents();
-  if (!IS_PREVIEW) {
-    if (SUPABASE_URL.includes('URL_SUPABASE') || SUPABASE_ANON_KEY.includes('ANON_KEY')) { S.setupError = 'Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian atas kode, atau set IS_PREVIEW = true.'; }
-    else { try { const { createClient } = await import(SUPABASE_ESM); sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } }); } catch (e) { S.setupError = 'Gagal memuat Supabase: ' + e.message; } }
-  }
-  if (IS_PREVIEW || sb) { await autoSetupDatabase(); await restoreSession(); if (S.user) { try { await loadAll(); } catch (e) { S.user = null; S.setupError = 'Gagal memuat data: ' + errMsg(e); } } }
+  if (!IS_PREVIEW && GAS_URL.includes('ISI_URL')) { S.setupError = 'Isi GAS_URL (URL Web App Google Apps Script) di bagian atas kode, atau set IS_PREVIEW = true.'; }
+  if (IS_PREVIEW || !GAS_URL.includes('ISI_URL')) { await autoSetupDatabase(); await restoreSession(); if (S.user) { try { await loadAll(); } catch (e) { S.user = null; S.setupError = 'Gagal memuat data: ' + errMsg(e); } } }
   S.ready = true; render();
 }
 init();
