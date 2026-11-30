@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan LJK Ujian</title>
+</head>
+<body>
+<!-- ============================================================
+  SCAN LJK UJIAN — Aplikasi satu file (HTML + CSS + JS) untuk Widget HTML/JS Blogger
+  Backend: Supabase (PostgreSQL). PWA 1 file. Glassmorphism + Soft Friendly Dashboard.
+  ============================================================ -->
+<link rel="manifest" id="pwaManifest" href="data:application/manifest+json,%7B%22name%22%3A%22Scan%20LJK%20Ujian%22%2C%22short_name%22%3A%22Scan%20LJK%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22any%22%2C%22background_color%22%3A%22%23FDE8C8%22%2C%22theme_color%22%3A%22%232E2576%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522110%2522%2520fill%253D%2522%25232E2576%2522/%253E%253Crect%2520x%253D%2522140%2522%2520y%253D%252290%2522%2520width%253D%2522232%2522%2520height%253D%2522332%2522%2520rx%253D%252228%2522%2520fill%253D%2522%2523fff%2522/%253E%253Cg%2520fill%253D%2522%25232E2576%2522%253E%253Ccircle%2520cx%253D%2522200%2522%2520cy%253D%2522170%2522%2520r%253D%252220%2522/%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522170%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253Ccircle%2520cx%253D%2522312%2522%2520cy%253D%2522170%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253Ccircle%2520cx%253D%2522200%2522%2520cy%253D%2522250%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522250%2522%2520r%253D%252220%2522/%253E%253Ccircle%2520cx%253D%2522312%2522%2520cy%253D%2522250%2522%2520r%253D%252220%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%25232E2576%2522%2520stroke-width%253D%25228%2522/%253E%253C/g%253E%253Crect%2520x%253D%2522120%2522%2520y%253D%2522330%2522%2520width%253D%2522272%2522%2520height%253D%252214%2522%2520rx%253D%25227%2522%2520fill%253D%2522%2523F5B335%2522/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2E2576">
+<style>
+#ljkApp{--outer:#FDE8C8;--bg:#F5F5FF;--card:#fff;--pri:#2E2576;--pri2:#463bb0;--ink:#2B2160;--muted:#9A9AB8;--amber:#F5B335;--rose:#E8505B;--cyan:#7FD6E8;--violet:#6C5CE7;--green:#22C55E;--hero:#FFC47D;--line:#E8E8F5;
+position:fixed;inset:0;z-index:2147483000;background:var(--outer);font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);font-size:14px;line-height:1.5;overflow:hidden}
+#ljkApp *,#ljkApp *::before,#ljkApp *::after{box-sizing:border-box}
+#ljkApp h1,#ljkApp h2,#ljkApp h3,#ljkApp h4,#ljkApp p{margin:0}
+#ljkApp button,#ljkApp input,#ljkApp select,#ljkApp textarea{font:inherit;color:inherit}
+#ljkApp button{cursor:pointer;border:0;background:none}
+#ljkApp svg{flex-shrink:0}
+#ljkApp .lu{display:inline-block;vertical-align:middle}
+#ljkApp .ico svg,#ljkApp .ib svg,#ljkApp .logo svg,#ljkApp .nav svg,#ljkApp .bnav svg{display:block}
+#ljkApp .deco{position:absolute;border-radius:48px;background:#FFDCA8;opacity:.6}
+#ljkApp .d1{width:62%;height:70%;left:8%;top:12%;transform:rotate(-3deg)}
+#ljkApp .d2{width:58%;height:66%;right:6%;top:18%;transform:rotate(4deg);opacity:.4}
+#ljkApp .shell{position:absolute;inset:20px;background:var(--bg);border-radius:32px;display:flex;overflow:hidden;box-shadow:0 24px 70px rgba(46,37,118,.14)}
+#ljkApp .side{width:72px;margin:16px 0 16px 16px;background:var(--pri);border-radius:32px;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:6px;flex-shrink:0}
+#ljkApp .logo{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--pri);display:grid;place-items:center}
+#ljkApp .logot{color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em;margin:4px 0 14px}
+#ljkApp .nav{width:calc(100% - 16px);height:46px;border-radius:23px;color:#c9c5f2;display:grid;place-items:center;position:relative;transition:.2s}
+#ljkApp .nav:hover{color:#fff;background:rgba(255,255,255,.08)}
+#ljkApp .nav.on{background:var(--bg);color:var(--pri);width:calc(100% + 0px);border-radius:23px 0 0 23px;margin-left:16px;margin-right:-1px;width:calc(100% - 0px)}
+#ljkApp .nav.on::after{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;background:var(--bg)}
+#ljkApp .grow{flex:1}
+#ljkApp .main{flex:1;min-width:0;overflow:auto;padding:24px 28px 32px;scroll-behavior:smooth}
+#ljkApp .top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+#ljkApp .search{flex:1;max-width:560px;position:relative}
+#ljkApp .search input{width:100%;height:46px;border-radius:999px;border:0;background:#fff;padding:0 18px 0 46px;box-shadow:0 4px 18px rgba(46,37,118,.05);outline:none}
+#ljkApp .search svg.s{position:absolute;left:16px;top:13px;color:var(--muted)}
+#ljkApp .tr{margin-left:auto;display:flex;align-items:center;gap:12px;position:relative}
+#ljkApp .ib{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative;color:var(--ink)}
+#ljkApp .ib .dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--rose);border:2px solid #fff}
+#ljkApp .user{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border-radius:999px;background:#fff;cursor:pointer}
+#ljkApp .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F5B335,#E8505B);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+#ljkApp .user b{font-weight:600;font-size:13px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ljkApp .user small{display:block;color:var(--muted);font-size:11px;margin-top:-3px}
+#ljkApp .menu{position:absolute;right:0;top:50px;background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(46,37,118,.18);padding:8px;min-width:200px;z-index:20}
+#ljkApp .menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:12px}
+#ljkApp .menu button:hover{background:var(--bg)}
+#ljkApp .row2{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-bottom:26px}
+#ljkApp .hero{background:var(--hero);border-radius:28px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:170px;overflow:hidden}
+#ljkApp .hero h2{font-size:26px;font-weight:700;margin-bottom:8px}
+#ljkApp .hero p{max-width:300px;font-size:13px}
+#ljkApp .card{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:28px;padding:22px;box-shadow:0 8px 28px rgba(46,37,118,.06)}
+#ljkApp .card h3{font-size:15px;font-weight:700;margin-bottom:10px}
+#ljkApp .sec{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}
+#ljkApp .sec h2{font-size:20px;font-weight:700}
+#ljkApp .sec a,#ljkApp .link{font-size:12px;font-weight:600;color:var(--pri);cursor:pointer;background:none}
+#ljkApp .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px}
+#ljkApp .stat{display:block;text-align:left;width:100%;transition:.2s}
+#ljkApp .stat:hover{transform:translateY(-2px)}
+#ljkApp .stat .t{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+#ljkApp .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+#ljkApp .stat b{font-size:15px;font-weight:700}
+#ljkApp .stat small{color:var(--muted);font-size:12px;display:block}
+#ljkApp .pbar{height:5px;border-radius:99px;background:#EEEEFA;overflow:hidden;margin-top:6px}
+#ljkApp .pbar i{display:block;height:100%;border-radius:99px;transition:width .8s}
+#ljkApp .pl{display:flex;justify-content:space-between;font-size:11px;font-weight:600}
+#ljkApp .row3{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#ljkApp .qk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ljkApp .qkb{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 14px;text-align:left;box-shadow:0 4px 14px rgba(46,37,118,.05);font-weight:500;font-size:13px;transition:.2s}
+#ljkApp .qkb:hover{transform:translateY(-2px)}
+#ljkApp .qkb span.b{margin-left:auto}
+#ljkApp .bdg{display:inline-flex;align-items:center;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:700;background:#EEEEFA;color:var(--pri);white-space:nowrap}
+#ljkApp .bdg.a{background:#FFF1D3;color:#B97C00}#ljkApp .bdg.r{background:#FFE1E4;color:#C0303C}#ljkApp .bdg.c{background:#D9F4FA;color:#0E7C93}#ljkApp .bdg.g{background:#D8F7E3;color:#13823A}#ljkApp .bdg.p{background:var(--pri);color:#fff}
+#ljkApp .navy{background:var(--pri);color:#fff;border-radius:28px;padding:22px 26px}
+#ljkApp .navy h3{font-size:19px;font-weight:600;color:#fff;margin-bottom:6px}
+#ljkApp .navy select{background:transparent;border:0;color:#c9c5f2;font-size:12px;outline:none;max-width:200px}
+#ljkApp .navy select option{color:#2B2160}
+#ljkApp .navs{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;margin-top:8px}
+#ljkApp .navs .l div{display:flex;gap:18px;justify-content:space-between;margin:10px 0;font-size:13px;color:#c9c5f2;min-width:150px}
+#ljkApp .navs .l b{color:#fff;font-weight:700;font-size:15px}
+#ljkApp .leg{font-size:11px;display:grid;gap:6px;color:#e5e2ff}
+#ljkApp .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+#ljkApp .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+#ljkApp .phead h2{font-size:24px;font-weight:700}
+#ljkApp .phead p{color:var(--muted);font-size:13px}
+#ljkApp .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#ljkApp .btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;background:var(--pri);color:#fff;font-weight:600;font-size:13px;transition:.2s;white-space:nowrap}
+#ljkApp .btn:hover{background:var(--pri2);transform:translateY(-1px)}
+#ljkApp .btn.amber{background:var(--amber);color:#3b2a00}
+#ljkApp .btn.ghost{background:#fff;color:var(--pri);box-shadow:0 3px 12px rgba(46,37,118,.07)}
+#ljkApp .btn.danger{background:var(--rose)}
+#ljkApp .btn.sm{height:34px;padding:0 14px;font-size:12px}
+#ljkApp .btn[disabled]{opacity:.45;pointer-events:none}
+#ljkApp .btn.ico-b{width:34px;padding:0;justify-content:center}
+#ljkApp .inp{width:100%;height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 16px;outline:none;transition:.2s}
+#ljkApp textarea.inp{height:auto;border-radius:18px;padding:12px 16px}
+#ljkApp .inp:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(108,92,231,.12)}
+#ljkApp label.f{display:block;font-size:12px;font-weight:600;margin-bottom:12px}
+#ljkApp label.f span{display:block;margin:0 0 5px 6px;color:#5d5890}
+#ljkApp .fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#ljkApp .fg .full{grid-column:1/-1}
+#ljkApp .tw{overflow:auto;border-radius:28px;background:rgba(255,255,255,.9);box-shadow:0 8px 28px rgba(46,37,118,.06)}
+#ljkApp table{width:100%;border-collapse:collapse;min-width:620px}
+#ljkApp th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+#ljkApp td{padding:12px 16px;border-bottom:1px solid #F0F0FA;font-size:13px;vertical-align:middle}
+#ljkApp tr:last-child td{border-bottom:0}
+#ljkApp tbody tr:hover{background:#FAFAFF}
+#ljkApp td.ac{text-align:right;white-space:nowrap}
+#ljkApp .empty{padding:44px 20px;text-align:center;color:var(--muted)}
+#ljkApp .pager{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 6px;font-size:12px;color:var(--muted)}
+#ljkApp .jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+#ljkApp .jc h3{font-size:16px;margin:8px 0 2px}
+#ljkApp .jc .m{color:var(--muted);font-size:12px;display:grid;gap:2px;margin:6px 0 12px}
+#ljkApp .jc .ba{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#ljkApp .ovl{position:absolute;inset:0;background:rgba(30,22,80,.45);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:14px;overflow:auto}
+#ljkApp .modal{background:#fff;border-radius:30px;padding:26px;width:100%;max-width:580px;max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+#ljkApp .modal.lg{max-width:1060px}#ljkApp .modal.sm{max-width:400px}
+#ljkApp .modal h3{font-size:19px;margin-bottom:14px}
+#ljkApp .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px}
+#ljkApp .macts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#ljkApp .tabs2{display:inline-flex;background:#EEEEFA;border-radius:999px;padding:4px;gap:2px;margin-bottom:14px;flex-wrap:wrap}
+#ljkApp .tabs2 button{padding:8px 18px;border-radius:999px;font-weight:600;font-size:13px;color:#6b6699}
+#ljkApp .tabs2 button.on{background:var(--pri);color:#fff}
+#ljkApp .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+#ljkApp .chip{padding:7px 16px;border-radius:99px;background:#EEEEFA;font-weight:600;font-size:12px}
+#ljkApp .chip.on{background:var(--amber);color:#3b2a00}
+#ljkApp .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0}
+#ljkApp .vgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(10,auto);grid-auto-columns:max-content;gap:6px 10px;margin:12px 0;overflow-x:auto;padding-bottom:6px}
+#ljkApp .kq{display:flex;align-items:center;gap:6px;background:var(--bg);padding:6px 10px;border-radius:99px}
+#ljkApp .vgrid .kq{gap:4px;padding:5px 8px}#ljkApp .vgrid .bub{width:25px;height:25px}
+#ljkApp .kq b{width:24px;font-size:12px;text-align:right;color:#6b6699}
+#ljkApp .bub{width:28px;height:28px;border-radius:50%;border:1.5px solid #c9c5f2;background:#fff;font-size:11px;font-weight:700;color:#6b6699}
+#ljkApp .bub.on{background:var(--pri);border-color:var(--pri);color:#fff}
+#ljkApp .qa{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:var(--bg);font-size:12px}
+#ljkApp .qa b{width:24px;text-align:right}
+#ljkApp .qa select{border:1px solid var(--line);border-radius:8px;padding:3px;background:#fff;flex:1;min-width:0}
+#ljkApp .qa.ok{background:#DDF8E7}#ljkApp .qa.no{background:#FFE3E6}#ljkApp .qa.em{background:#FFF3D6}
+#ljkApp .qa small{color:var(--muted);font-size:10px;white-space:nowrap}
+#ljkApp .sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+#ljkApp .sg .card{padding:14px 16px}#ljkApp .sg small{color:var(--muted);font-size:11px;display:block}#ljkApp .sg b{font-size:22px;font-weight:700}
+#ljkApp .scangrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+#ljkApp .vid{position:relative;background:#14102f;border-radius:22px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;color:#c9c5f2}
+#ljkApp .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ljkApp .vid .gd{position:absolute;inset:3%;border:3px dashed rgba(255,255,255,.55);border-radius:10px;pointer-events:none}
+#ljkApp .vid.a4{aspect-ratio:210/297;width:100%;max-width:400px;margin:0 auto}
+#ljkApp .vid canvas.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ljkApp .vid .st{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;background:rgba(20,16,47,.72);color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600}
+#ljkApp .vid.ok .gd{border-color:#22C55E;border-style:solid}
+#ljkApp .ovc{width:100%;max-width:520px;border-radius:18px;border:1px solid var(--line);display:block;margin:auto;background:#fff}
+#ljkApp .warn{background:#FFF3D6;color:#7a5200;border-radius:16px;padding:10px 14px;font-size:12px;margin-bottom:8px}
+#ljkApp .info{background:#EEF0FF;border-radius:16px;padding:10px 14px;font-size:12px;margin-bottom:12px}
+#ljkApp .login{position:absolute;inset:0;display:grid;place-items:center;padding:16px;overflow:auto}
+#ljkApp .lcard{position:relative;background:rgba(255,255,255,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.8);border-radius:36px;padding:34px 30px;width:100%;max-width:410px;box-shadow:0 30px 80px rgba(46,37,118,.18);text-align:center}
+#ljkApp .lcard .logo{margin:0 auto 12px;width:56px;height:56px;background:var(--pri);color:#fff}
+#ljkApp .lcard h1{font-size:24px;font-weight:800}#ljkApp .lcard p{color:#6b6699;font-size:13px;margin:4px 0 18px}
+#ljkApp .lcard form{text-align:left}#ljkApp .lcard .btn{width:100%;justify-content:center;height:46px;margin-top:6px}
+#ljkApp .hint{font-size:11px;color:#6b6699;margin-top:14px;background:#FFF1D3;border-radius:14px;padding:8px 12px;text-align:left}
+#ljkApp .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:var(--pri);color:#fff;padding:12px 22px;border-radius:99px;z-index:90;font-weight:600;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#ljkApp .toast.err{background:var(--rose)}
+#ljkApp .busy{position:absolute;inset:0;background:rgba(245,245,255,.8);backdrop-filter:blur(3px);z-index:80;display:grid;place-items:center;font-weight:600}
+#ljkApp .spin{width:38px;height:38px;border:4px solid #d9d6f5;border-top-color:var(--pri);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#ljkApp .bnav{display:none;position:absolute;left:12px;right:12px;bottom:12px;height:64px;background:rgba(46,37,118,.94);backdrop-filter:blur(14px);border-radius:30px;box-shadow:0 14px 36px rgba(46,37,118,.4);z-index:30;align-items:center;justify-content:space-around;padding:0 8px}
+#ljkApp .bnav button{color:#c9c5f2;width:52px;height:48px;border-radius:24px;display:grid;place-items:center;font-size:9px}
+#ljkApp .bnav button.on{background:#fff;color:var(--pri)}
+#ljkApp .bnav button.cen{background:var(--amber);color:#3b2a00;width:56px;height:56px;margin-top:-22px;box-shadow:0 8px 20px rgba(245,179,53,.5)}
+#ljkApp .more{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ljkApp .more button{display:flex;gap:10px;align-items:center;padding:14px;border-radius:20px;background:var(--bg);font-weight:600;font-size:13px}
+#ljkApp .rb{display:flex;align-items:center;gap:8px;margin:3px 0}
+#ljkApp .rb .bar{flex:1;height:8px;background:#EEEEFA;border-radius:99px;overflow:hidden}#ljkApp .rb .bar i{display:block;height:100%}
+#ljkApp .rb small{width:34px;color:var(--muted);font-size:11px}#ljkApp .rb span{width:44px;font-size:11px;font-weight:700;text-align:right}
+@media(max-width:1100px){#ljkApp .g4{grid-template-columns:repeat(2,1fr)}#ljkApp .scangrid,#ljkApp .row2,#ljkApp .row3{grid-template-columns:1fr}}
+@media(max-width:900px){#ljkApp .shell{inset:0;border-radius:0}#ljkApp .side{display:none}#ljkApp .bnav{display:flex}#ljkApp .main{padding:16px 14px 112px}#ljkApp .user b,#ljkApp .user small{display:none}#ljkApp .user{padding:4px}#ljkApp .fg{grid-template-columns:1fr}#ljkApp .hero h2{font-size:21px}#ljkApp .deco{display:none}#ljkApp .navs{justify-content:center}}
+@media(max-width:520px){#ljkApp .g4{gap:12px}#ljkApp .card{padding:16px;border-radius:22px}#ljkApp .qk{grid-template-columns:1fr}#ljkApp .hero svg{display:none}}
+</style>
+
+<div id="ljkApp"><div class="deco d1"></div><div class="deco d2"></div><div id="root"></div></div>
+
+<script type="module">
+/* ===================== KONFIGURASI APLIKASI ===================== */
+const IS_PREVIEW = true; // Set false JIKA SUDAH TERHUBUNG KE SUPABASE
+// PASTE SUPABASE URL & ANON KEY ANDA DI SINI
+const SUPABASE_URL = "URL_SUPABASE_ANDA";
+const SUPABASE_ANON_KEY = "ANON_KEY_ANDA";
+const SUPABASE_ESM = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+/* ===================== UTIL ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+const clone = o => JSON.parse(JSON.stringify(o));
+const ICONS = {"alert-triangle": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "bar-chart-3": "<path d=\"M3 3v18h18\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "book-open": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "calendar": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "calendar-clock": "<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"4.5\"/><path d=\"M17.5 15.5v2l1 1\"/>", "calendar-days": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>", "calendar-plus": "<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><path d=\"M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8\"/><path d=\"M3 10h18\"/><path d=\"M19 16v6\"/><path d=\"M16 19h6\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/>", "eye": "<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "file-spreadsheet": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>", "flask-conical": "<path d=\"M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2\"/><path d=\"M8.5 2h7\"/><path d=\"M7 16h10\"/>", "image-up": "<path d=\"M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M14 19.5l3-3 3 3\"/><path d=\"M17 22v-5.5\"/>", "inbox": "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "layout-dashboard": "<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>", "pencil": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z\"/><path d=\"m15 5 4 4\"/>", "plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>", "printer": "<path d=\"M6 9V2h12v7\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect width=\"12\" height=\"8\" x=\"6\" y=\"14\"/>", "save": "<path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2\"/><path d=\"M17 21v-8H7v8\"/><path d=\"M7 3v5h8\"/>", "scan-line": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "trash-2": "<path d=\"M3 6h18\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "user-cog": "<circle cx=\"18\" cy=\"15\" r=\"3\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M10 15H6a4 4 0 0 0-4 4v2\"/><path d=\"m21.7 16.4-.9-.3\"/><path d=\"m15.2 13.9-.9-.3\"/><path d=\"m16.6 18.7.3-.9\"/><path d=\"m19.1 12.2.3-.9\"/><path d=\"m19.6 18.7-.4-1\"/><path d=\"m16.8 12.3-.4-1\"/><path d=\"m14.3 16.6 1-.4\"/><path d=\"m20.7 13.8 1-.4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "video": "<path d=\"m22 8-6 4 6 4z\"/><rect width=\"14\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/>", "wand-2": "<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"/><path d=\"m14 7 3 3\"/><path d=\"M5 6v4\"/><path d=\"M19 14v4\"/><path d=\"M10 2v2\"/><path d=\"M7 8H3\"/><path d=\"M21 16h-4\"/><path d=\"M11 3H9\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+ICONS['school'] = '<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/>';
+const ic = (n, s = 20) => `<svg class="lu" xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" >${ICONS[n] || ''}</svg>`;
+const LET = 'ABCDE';
+const pad = (n, l = 3) => String(n ?? '').padStart(l, '0');
+const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const fmtDate = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+const num = (v, d = 1) => (v === null || v === undefined || isNaN(v)) ? '-' : (Math.round(v * 10 ** d) / 10 ** d).toString().replace('.', ',');
+const initials = n => String(n || '?').split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+const LIBS = {
+  lucide: 'https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js',
+  jsqr: 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+  qrcode: 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
+  xlsx: 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+};
+const _ls = {};
+const loadScript = u => _ls[u] || (_ls[u] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = u; s.onload = res; s.onerror = () => { delete _ls[u]; rej(new Error('Gagal memuat library dari internet')); }; document.head.appendChild(s); }));
+const icons = () => { };
+function toast(msg, type = 'ok', ms = 2800) {
+  $('#ljkApp .toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast ' + (type === 'err' ? 'err' : ''); t.textContent = msg;
+  $('#ljkApp').appendChild(t); setTimeout(() => t.remove(), ms);
+}
+function setBusy(on, msg = 'Memproses…') {
+  $('#ljkApp .busy')?.remove();
+  if (!on) return;
+  const b = document.createElement('div'); b.className = 'busy'; b.innerHTML = `<div style="text-align:center"><div class="spin"></div>${esc(msg)}</div>`;
+  $('#ljkApp').appendChild(b);
+}
+function errMsg(e) {
+  if (!e) return 'Terjadi kesalahan';
+  if (e.code === '23505' || /duplicate|unique/i.test(e.message || '')) return 'Data duplikat: NIS, username, nama kelas, atau kode sudah dipakai.';
+  if (e.code === '23503') return 'Data masih dipakai data lain (mis. kelas masih dipakai siswa/jadwal).';
+  if (e.code === '42501' || /row-level security/i.test(e.message || '')) return 'Akses ditolak oleh kebijakan RLS. Periksa SQL & login Anda.';
+  return e.message || String(e);
+}
+async function guard(fn, busyMsg) {
+  try { if (busyMsg) setBusy(true, busyMsg); return await fn(); }
+  catch (e) { console.error(e); toast(errMsg(e), 'err', 5000); return false; }
+  finally { if (busyMsg) setBusy(false); }
+}
+function openModal(html, lg = false) {
+  closeModal();
+  const el = document.createElement('div'); el.className = 'ovl'; el.id = 'modal';
+  el.innerHTML = `<div class="modal ${lg ? 'lg' : ''}">${html}</div>`;
+  el.addEventListener('mousedown', e => { if (e.target === el) closeModal(); });
+  $('#ljkApp').appendChild(el); icons();
+}
+function setModal(html) { const m = $('#modal .modal'); if (m) { m.innerHTML = html; icons(); } else openModal(html, true); }
+function closeModal() { $('#modal')?.remove(); if (S.ui.jd) S.ui.jd = null; }
+function confirmBox(msg, okText = 'Hapus') {
+  return new Promise(res => {
+    const el = document.createElement('div'); el.className = 'ovl'; el.style.zIndex = 70;
+    el.innerHTML = `<div class="modal sm"><h3>Konfirmasi</h3><p>${esc(msg)}</p><div class="macts"><button class="btn ghost" data-r="0">Batal</button><button class="btn danger" data-r="1">${esc(okText)}</button></div></div>`;
+    el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b || e.target === el) { el.remove(); res(b?.dataset.r === '1'); } });
+    $('#ljkApp').appendChild(el);
+  });
+}
+function download(name, text, type = 'text/csv') {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+function parseCSV(text) {
+  const first = text.split(/\r?\n/)[0] || ''; const sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  const rows = []; let cur = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === sep) { cur.push(f); f = ''; }
+    else if (c === '\n') { cur.push(f); rows.push(cur); cur = []; f = ''; } else if (c !== '\r') f += c;
+  }
+  if (f.length || cur.length) { cur.push(f); rows.push(cur); }
+  return rows.filter(r => r.some(x => x.trim() !== ''));
+}
+
+/* ===================== STATE ===================== */
+const S = {
+  user: null, page: 'dashboard', q: '', ready: false, setupError: '',
+  ui: { pg: {}, lrole: 'admin', kelasF: '', dashJ: '', rekap: { mode: 'ujian', j: '', kelas: '', siswa: '' }, scanJ: '', scanMode: 'cam', autoCap: true, jd: null, menu: false },
+  data: { guru: [], kelas: [], siswa: [], jadwal: [], kunci: [], ljk: [], hasil: [], settings: {} }
+};
+let sb = null;
+
+/* ===================== LAPISAN DATA (Preview memori / Supabase) ===================== */
+const TBL = { guru: 'guru', kelas: 'kelas', siswa: 'siswa', jadwal: 'jadwal', kunci: 'kunci_jawaban', ljk: 'ljk_siswa', hasil: 'hasil_scan', settings: 'school_settings' };
+const MEM = { guru: [], kelas: [], siswa: [], jadwal: [], kunci_jawaban: [], ljk_siswa: [], hasil_scan: [], school_settings: [], adminAuth: { email: 'admin@sekolah.id', password: 'admin123' } };
+function uniqueCheck(key, r) {
+  const t = TBL[key]; const dup = (f) => MEM[t].some(x => x[f] === r[f] && x.id !== r.id);
+  if ((key === 'guru' && dup('username')) || (key === 'siswa' && dup('nis')) || (key === 'kelas' && dup('nama')) || (key === 'ljk' && dup('kode_qr'))) { const e = new Error('duplicate'); e.code = '23505'; throw e; }
+}
+async function dbAll(key) {
+  const t = TBL[key];
+  if (IS_PREVIEW) { let r = clone(MEM[t]); if (key === 'guru') r = r.map(({ password, ...x }) => x); return r; }
+  const src = key === 'guru' ? 'guru_public' : t; let out = [], from = 0;
+  for (; ;) {
+    const { data, error } = await sb.from(src).select('*').order('id').range(from, from + 999);
+    if (error) throw error; out = out.concat(data || []);
+    if (!data || data.length < 1000) break; from += 1000;
+  }
+  return out;
+}
+async function dbInsert(key, rows) {
+  const t = TBL[key]; const arr = Array.isArray(rows) ? rows : [rows];
+  if (IS_PREVIEW) { const out = arr.map(r => ({ id: uid(), created_at: new Date().toISOString(), ...r })); out.forEach(r => uniqueCheck(key, r)); MEM[t].push(...out); return clone(out); }
+  let out = [];
+  for (let i = 0; i < arr.length; i += 500) { const { data, error } = await sb.from(t).insert(arr.slice(i, i + 500)).select(); if (error) throw error; out = out.concat(data || []); }
+  return out;
+}
+async function dbUpdate(key, id, patch) {
+  const t = TBL[key];
+  if (IS_PREVIEW) { const r = MEM[t].find(x => x.id === id); if (!r) throw new Error('Data tidak ditemukan'); const nx = { ...r, ...patch }; uniqueCheck(key, nx); Object.assign(r, patch); return; }
+  const { error } = await sb.from(t).update(patch).eq('id', id); if (error) throw error;
+}
+function cascade(key, id) {
+  if (key === 'jadwal') ['kunci_jawaban', 'ljk_siswa', 'hasil_scan'].forEach(t => MEM[t] = MEM[t].filter(x => x.jadwal_id !== id));
+  if (key === 'siswa') ['ljk_siswa', 'hasil_scan'].forEach(t => MEM[t] = MEM[t].filter(x => x.siswa_id !== id));
+  if (key === 'guru') MEM.jadwal.forEach(j => { if (j.guru_id === id) j.guru_id = null; });
+  if (key === 'ljk') MEM.hasil_scan = MEM.hasil_scan.filter(x => x.ljk_id !== id);
+}
+async function dbDelete(key, id) {
+  const t = TBL[key];
+  if (IS_PREVIEW) { MEM[t] = MEM[t].filter(x => x.id !== id); cascade(key, id); return; }
+  const { error } = await sb.from(t).delete().eq('id', id); if (error) throw error;
+}
+async function reload(keys) {
+  for (const k of keys) {
+    const rows = await dbAll(k);
+    if (k === 'settings') S.data.settings = rows[0] || {}; else S.data[k] = rows;
+  }
+  decorate();
+}
+const kelasName = id => S.data.kelas.find(k => k.id === id)?.nama || '';
+function decorate() { S.data.siswa.forEach(x => x.kelas = kelasName(x.kelas_id)); S.data.jadwal.forEach(x => x.kelas = kelasName(x.kelas_id)); }
+const loadAll = () => reload(['settings', 'guru', 'kelas', 'siswa', 'jadwal', 'kunci', 'ljk', 'hasil']);
+
+/* ----- Data dummy (hanya untuk IS_PREVIEW = true, TIDAK masuk ke Supabase) ----- */
+let _seed = 7; const rnd = () => (_seed = (_seed * 16807) % 2147483647) / 2147483647;
+const randKey = (n, k) => Array.from({ length: n }, () => LET[Math.floor(rnd() * k)]);
+function genKode() {
+  const al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const b = new Uint8Array(8); crypto.getRandomValues(b);
+  return 'LJK-' + [...b].map(x => al[x % al.length]).join('');
+}
+function seedDummy() {
+  const mk = (arr, f) => arr.map(f);
+  MEM.school_settings = [{ id: 1, nama_sekolah: 'SMA Negeri 1 Contoh', npsn: '10101010', alamat: 'Jl. Pendidikan No. 1', kota: 'Jambi', tahun_ajaran: '2026/2027', semester: 'Ganjil', kepala_sekolah: 'Drs. Ahmad Fauzi, M.Pd.', nip_kepala: '196801011994031002', kkm_default: 75, logo: '' }];
+  MEM.kelas = [{ id: uid(), nama: 'X IPA 1', keterangan: 'Kelas 10 IPA 1', created_at: new Date().toISOString() }, { id: uid(), nama: 'X IPA 2', keterangan: 'Kelas 10 IPA 2', created_at: new Date().toISOString() }];
+  MEM.guru = mk([['198001012005011001', 'Budi Santoso, S.Pd.', 'guru'], ['198205122008012003', 'Siti Aminah, M.Pd.', 'siti'], ['197912302006041002', 'Agus Pratama, S.Si.', 'agus']], g => ({ id: uid(), nip: g[0], nama: g[1], username: g[2], password: 'guru123', aktif: true, created_at: new Date().toISOString() }));
+  const nm = ['Ahmad Rizky', 'Aisyah Putri', 'Bagas Pratama', 'Citra Lestari', 'Dimas Saputra', 'Eka Wulandari', 'Fajar Nugroho', 'Gita Permata', 'Hana Safitri', 'Irfan Hakim', 'Jihan Amelia', 'Kevin Ramadhan', 'Lestari Dewi', 'Muhammad Iqbal', 'Nabila Zahra', 'Oka Wijaya', 'Putri Ayu', 'Rafi Maulana', 'Salsabila Nur', 'Tegar Wicaksono', 'Umar Faruq', 'Vina Oktaviani', 'Wahyu Hidayat', 'Yasmin Kamila'];
+  MEM.siswa = nm.map((n, i) => ({ id: uid(), nis: String(2026001 + i), nisn: '00' + (71234500 + i), nama: n, kelas_id: i < 12 ? MEM.kelas[0].id : MEM.kelas[1].id, jenis_kelamin: i % 3 === 1 || i % 5 === 2 ? 'P' : 'L', aktif: true, created_at: new Date().toISOString() }));
+  const g1 = MEM.guru[0].id, g2 = MEM.guru[1].id;
+  const j1 = { id: uid(), nama_ujian: 'UH Matematika Bab 3', jenis: 'UH', guru_id: g1, kelas_id: MEM.kelas[0].id, kkm: 75, tanggal: todayISO(), jam_mulai: '08:00', jam_selesai: '09:30', jumlah_soal: 20, jumlah_opsi: 5, skor_benar: 1, skor_salah: 0, skor_kosong: 0, status: 'aktif', created_at: new Date().toISOString() };
+  const j2 = { id: uid(), nama_ujian: 'UTS Bahasa Indonesia', jenis: 'UTS', guru_id: g2, kelas_id: MEM.kelas[1].id, kkm: 72, tanggal: addDays(7), jam_mulai: '10:00', jam_selesai: '11:30', jumlah_soal: 30, jumlah_opsi: 4, skor_benar: 1, skor_salah: 0, skor_kosong: 0, status: 'aktif', created_at: new Date().toISOString() };
+  MEM.jadwal = [j1, j2];
+  const kA = randKey(20, 5), kB = randKey(20, 5);
+  MEM.kunci_jawaban = [{ id: uid(), jadwal_id: j1.id, paket: 'A', jawaban: kA }, { id: uid(), jadwal_id: j1.id, paket: 'B', jawaban: kB }, { id: uid(), jadwal_id: j2.id, paket: 'A', jawaban: randKey(30, 4) }];
+  MEM.siswa.filter(s => s.kelas_id === MEM.kelas[0].id).forEach((s, i) => {
+    const l = { id: uid(), jadwal_id: j1.id, siswa_id: s.id, paket: i % 2 ? 'B' : 'A', nomor_ljk: i + 1, kode_qr: genKode() }; MEM.ljk_siswa.push(l);
+    if (i < 8) {
+      const key = l.paket === 'A' ? kA : kB; const ans = key.map(k => rnd() < 0.2 ? (rnd() < 0.3 ? '' : LET[Math.floor(rnd() * 5)]) : k);
+      const sc = scoreAnswers(ans, key, j1);
+      MEM.hasil_scan.push({ id: uid(), ljk_id: l.id, jadwal_id: j1.id, siswa_id: s.id, jawaban: ans, ...sc, scanned_by: 'Budi Santoso, S.Pd.', scanned_at: new Date().toISOString() });
+    }
+  });
+}
+
+/* ===================== AUTO SETUP DATABASE ===================== */
+async function autoSetupDatabase() {
+  if (IS_PREVIEW) { if (MEM.guru.length === 0) seedDummy(); return; }
+  try {
+    // Cek tabel kosong -> isi data awal (pengaturan sekolah + 1 akun guru) lewat fungsi RPC di database
+    const { error } = await sb.rpc('bootstrap_defaults');
+    if (error) throw error;
+    const { count, error: e2 } = await sb.from('school_settings').select('id', { count: 'exact', head: true });
+    if (e2) throw e2;
+    if (!count) throw new Error('Tabel school_settings masih kosong');
+  } catch (e) { S.setupError = 'Database belum siap: ' + errMsg(e) + ' — jalankan schema.sql di SQL Editor Supabase.'; }
+}
+
+/* ===================== AUTENTIKASI ===================== */
+function setSession(u) {
+  S.user = u;
+  try { if (u.role === 'guru') localStorage.setItem('ljk_guru', JSON.stringify(u)); else localStorage.removeItem('ljk_guru'); } catch (e) { }
+}
+async function loginAdmin(email, pass) {
+  if (IS_PREVIEW) {
+    if (email.trim().toLowerCase() === MEM.adminAuth.email && pass === MEM.adminAuth.password) return setSession({ role: 'admin', nama: 'Administrator', email });
+    throw new Error('Email atau password admin salah');
+  }
+  await sb.auth.signOut();
+  const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password: pass });
+  if (error) throw new Error('Email atau password admin salah');
+  await sb.rpc('claim_first_admin');
+  const { data: a } = await sb.from('admin_users').select('id,nama').eq('id', data.user.id).maybeSingle();
+  if (!a) { await sb.auth.signOut(); throw new Error('Akun ini bukan admin aplikasi'); }
+  setSession({ role: 'admin', id: data.user.id, nama: a.nama || 'Administrator', email });
+}
+async function loginGuru(username, pass) {
+  if (IS_PREVIEW) {
+    const g = MEM.guru.find(x => x.username === username.trim() && x.password === pass && x.aktif !== false);
+    if (!g) throw new Error('Username atau password guru salah');
+    return setSession({ role: 'guru', id: g.id, nama: g.nama, nip: g.nip, username: g.username });
+  }
+  await sb.auth.signOut();
+  const { data, error } = await sb.rpc('login_guru', { p_username: username.trim(), p_password: pass });
+  if (error) throw error;
+  if (!data || !data.length) throw new Error('Username atau password guru salah');
+  const g = data[0]; setSession({ role: 'guru', id: g.id, nama: g.nama, nip: g.nip, username: g.username });
+}
+async function restoreSession() {
+  if (IS_PREVIEW) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data?.session) {
+      const { data: a } = await sb.from('admin_users').select('id,nama').eq('id', data.session.user.id).maybeSingle();
+      if (a) return setSession({ role: 'admin', id: a.id, nama: a.nama || 'Administrator', email: data.session.user.email });
+    }
+    const g = JSON.parse(localStorage.getItem('ljk_guru') || 'null');
+    if (g?.id) S.user = g;
+  } catch (e) { }
+}
+async function logout() {
+  stopCam(); S.scanR = null;
+  try { if (!IS_PREVIEW) await sb.auth.signOut(); localStorage.removeItem('ljk_guru'); } catch (e) { }
+  S.user = null; S.page = 'dashboard'; S.q = ''; closeModal(); render();
+}
+
+/* ===================== SKOR & HELPER DOMAIN ===================== */
+function scoreAnswers(ans, key, j) {
+  let b = 0, s = 0, k = 0;
+  for (let i = 0; i < j.jumlah_soal; i++) {
+    const a = ans[i] || ''; if (a === '') k++; else if (a === key[i]) b++; else s++;
+  }
+  const total = b * Number(j.skor_benar) + s * Number(j.skor_salah) + k * Number(j.skor_kosong);
+  const max = j.jumlah_soal * Number(j.skor_benar || 1);
+  const nilai = Math.max(0, Math.min(100, max ? total / max * 100 : 0));
+  return { benar: b, salah: s, kosong: k, nilai: Math.round(nilai * 100) / 100 };
+}
+const D = () => S.data;
+const kelasSorted = () => D().kelas.slice().sort((a, b) => a.nama.localeCompare(b.nama, 'id', { numeric: true }));
+const guruOf = id => D().guru.find(g => g.id === id);
+const siswaOf = id => D().siswa.find(s => s.id === id);
+const isAdmin = () => S.user?.role === 'admin';
+const visJadwal = () => isAdmin() ? D().jadwal : D().jadwal.filter(j => j.guru_id === S.user.id);
+const ljkOf = jid => D().ljk.filter(l => l.jadwal_id === jid);
+const hasilOf = jid => D().hasil.filter(h => h.jadwal_id === jid);
+const kunciOf = (jid, paket) => D().kunci.find(k => k.jadwal_id === jid && k.paket === paket)?.jawaban || [];
+const kkmOf = j => j.kkm ?? D().settings.kkm_default ?? 75;
+const greet = () => { const h = new Date().getHours(); return h < 11 ? 'pagi' : h < 15 ? 'siang' : h < 18 ? 'sore' : 'malam'; };
+function paginate(arr, key, size = 15) {
+  const tp = Math.max(1, Math.ceil(arr.length / size)); const p = Math.max(1, Math.min(S.ui.pg[key] || 1, tp)); S.ui.pg[key] = p;
+  const html = `<div class="pager"><span>${arr.length} data</span>${arr.length > size ? `<button class="btn sm ghost" data-act="pg" data-k="${key}" data-p="${p - 1}" ${p <= 1 ? 'disabled' : ''}>‹</button><span>${p} / ${tp}</span><button class="btn sm ghost" data-act="pg" data-k="${key}" data-p="${p + 1}" ${p >= tp ? 'disabled' : ''}>›</button>` : ''}</div>`;
+  return { rows: arr.slice((p - 1) * size, p * size), html, start: (p - 1) * size };
+}
+const head = (t, sub, acts = '') => `<div class="phead"><div><h2>${t}</h2><p>${sub}</p></div><div class="acts">${acts}</div></div>`;
+const empty = (m) => `<div class="empty">${ic('inbox', 34)}<p style="margin-top:8px">${m}</p></div>`;
+const matchQ = (arr) => { const q = S.q.trim().toLowerCase(); return q ? arr.join(' ').toLowerCase().includes(q) : true; };
+function donut(segs, size = 170, th = 24, big = '', small = '') {
+  const r = (size - th) / 2, c = 2 * Math.PI * r, cx = size / 2, tot = segs.reduce((a, s) => a + s.v, 0); let off = 0, arcs = '';
+  if (tot > 0) segs.forEach(s => { if (!s.v) return; const len = s.v / tot * c, dash = Math.max(len - 4, .1); arcs += `<circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${s.c}" stroke-width="${th}" stroke-linecap="round" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-off - 2}" transform="rotate(-90 ${cx} ${cx})"/>`; off += len; });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="${th}"/>${arcs}<circle cx="${cx}" cy="${cx}" r="${r - th / 2 - 6}" fill="#F5F5FF"/><text x="${cx}" y="${cx + 2}" text-anchor="middle" font-size="22" font-weight="800" fill="#2B2160">${big}</text><text x="${cx}" y="${cx + 18}" text-anchor="middle" font-size="10" fill="#E8505B">${small}</text></svg>`;
+}
+
+/* ===================== GEOMETRI LJK (dipakai cetak & scan) ===================== */
+const G = { S: 4, W: 840, H: 1188, x0: 16, colW: 37, px: 5.6, py: 9, y0: 122, per: 10, r: 2.3 };
+const bx = (q, j) => G.x0 + G.colW * Math.floor(q / G.per) + 9.5 + G.px * j;
+const by = q => G.y0 + G.py * (q % G.per);
+async function ljkSVG(l) {
+  await loadScript(LIBS.qrcode);
+  const j = D().jadwal.find(x => x.id === l.jadwal_id), s = siswaOf(l.siswa_id), set = D().settings;
+  const n = j.jumlah_soal, k = j.jumlah_opsi;
+  const R = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000"/>`;
+  const T = (x, y, t, sz = 3.2, w = 'normal', a = 'start', f = '#000') => `<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" text-anchor="${a}" fill="${f}" font-family="Arial,Helvetica,sans-serif">${esc(t)}</text>`;
+  let g = `<rect width="210" height="297" fill="#fff"/>` + R(8, 8, 8, 8) + R(194, 8, 8, 8) + R(8, 281, 8, 8) + R(192, 279, 12, 12);
+  const tx = set.logo ? 38 : 20;
+  if (set.logo) g += `<image href="${esc(set.logo)}" x="20" y="17" width="14" height="14" preserveAspectRatio="xMidYMid meet"/>`;
+  g += T(tx, 22.5, String(set.nama_sekolah || 'NAMA SEKOLAH').toUpperCase().slice(0, 48), 4.4, 'bold');
+  g += T(tx, 28, 'LEMBAR JAWABAN KOMPUTER (LJK)', 3.4, 'bold');
+  g += T(tx, 32.5, `Tahun Ajaran ${set.tahun_ajaran || '-'} • Semester ${set.semester || '-'}`, 2.7);
+  g += `<line x1="20" y1="37" x2="150" y2="37" stroke="#000" stroke-width="0.4"/>`;
+  g += T(20, 43, String(j.nama_ujian).slice(0, 52), 3.6, 'bold');
+  g += T(20, 48, `Kelas ${j.kelas || ''} • ${fmtDate(j.tanggal)}`.slice(0, 80), 2.9);
+  g += `<rect x="20" y="52" width="132" height="35" fill="none" stroke="#000" stroke-width="0.35" rx="1.5"/>`;
+  [['Nama', s.nama.slice(0, 44)], ['NIS', s.nis], ['Kelas', s.kelas], ['Paket / No. LJK', `${l.paket} / ${pad(l.nomor_ljk)}`]].forEach((r, i) => { g += T(23, 59 + i * 7.2, r[0], 3.1) + T(52, 59 + i * 7.2, ': ' + r[1], 3.3, 'bold'); });
+  const qr = qrcode(0, 'M'); qr.addData(l.kode_qr); qr.make(); const cnt = qr.getModuleCount(), mod = 34 / cnt;
+  for (let r = 0; r < cnt; r++) for (let c = 0; c < cnt; c++) if (qr.isDark(r, c)) g += `<rect x="${(158 + c * mod).toFixed(3)}" y="${(20 + r * mod).toFixed(3)}" width="${(mod + 0.03).toFixed(3)}" height="${(mod + 0.03).toFixed(3)}" fill="#000"/>`;
+  g += T(175, 58, l.kode_qr, 2.6, 'normal', 'middle') + T(175, 68, 'PAKET ' + l.paket, 4.2, 'bold', 'middle') + T(175, 75, 'No. ' + pad(l.nomor_ljk), 3, 'normal', 'middle');
+  g += T(20, 94, 'PETUNJUK: Gunakan pensil 2B. Hitamkan bulatan jawaban secara penuh. Hapus bersih jika mengganti jawaban.', 2.6);
+  g += T(20, 98.5, 'Jangan melipat/mengotori LJK dan jangan menulis di area penanda hitam pada keempat sudut.', 2.6);
+  for (let c = 0; c * G.per < n; c++) { for (let jj = 0; jj < k; jj++) g += T(bx(c * G.per, jj), by(c * G.per) - 5.2, LET[jj], 3, 'bold', 'middle'); }
+  for (let q = 0; q < n; q++) {
+    g += T(G.x0 + G.colW * Math.floor(q / G.per) + 5.8, by(q) + 1.1, String(q + 1), 3.2, 'normal', 'end');
+    for (let jj = 0; jj < k; jj++) g += `<circle cx="${bx(q, jj).toFixed(2)}" cy="${by(q).toFixed(2)}" r="${G.r}" fill="none" stroke="#000" stroke-width="0.3"/>`;
+  }
+  g += `<line x1="20" y1="252" x2="80" y2="252" stroke="#000" stroke-width="0.3"/><line x1="120" y1="252" x2="180" y2="252" stroke="#000" stroke-width="0.3"/>`;
+  g += T(50, 256, 'Tanda tangan siswa', 2.8, 'normal', 'middle') + T(150, 256, 'Pengawas ujian', 2.8, 'normal', 'middle');
+  g += T(105, 273, 'Cetak dengan skala 100% (Actual size) pada kertas A4 — Aplikasi Scan LJK', 2.3, 'normal', 'middle', '#555');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm">${g}</svg>`;
+}
+async function printLJK(list) {
+  if (!list.length) return toast('Tidak ada LJK untuk dicetak', 'err');
+  const ok = await guard(async () => {
+    const sheets = []; for (const l of list) sheets.push(await ljkSVG(l));
+    printHTML('LJK', sheets.map(s => `<div class="sheet">${s}</div>`).join(''), `.sheet{width:210mm;height:297mm;page-break-after:always;overflow:hidden}.sheet svg{display:block}@media screen{body{background:#ddd}.sheet{margin:10px auto;background:#fff;box-shadow:0 2px 10px #0003}}`);
+    return true;
+  }, 'Menyiapkan LJK…');
+  return ok;
+}
+function printHTML(title, body, css = '') {
+  const w = window.open('', '_blank');
+  if (!w) return toast('Popup diblokir browser. Izinkan popup untuk mencetak.', 'err', 4500);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:${css.includes('.sheet') ? '0' : '12mm'}}html,body{margin:0;font-family:Arial,sans-serif;font-size:12px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #444;padding:4px 6px;text-align:left}th{background:#eee}${css}</style></head><body>${body}<script>window.onload=function(){setTimeout(function(){window.print()},500)}<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ===================== HALAMAN ===================== */
+const MENU = [
+  { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', roles: ['admin', 'guru'] },
+  { id: 'guru', label: 'Data Guru', icon: 'user-cog', roles: ['admin'] },
+  { id: 'kelas', label: 'Kelas', icon: 'school', roles: ['admin', 'guru'] },
+  { id: 'siswa', label: 'Data Siswa', icon: 'users', roles: ['admin', 'guru'] },
+  { id: 'jadwal', label: 'Jadwal', icon: 'calendar-days', roles: ['admin', 'guru'] },
+  { id: 'scan', label: 'Scan LJK', icon: 'scan-line', roles: ['admin', 'guru'] },
+  { id: 'rekap', label: 'Rekap', icon: 'bar-chart-3', roles: ['admin', 'guru'] },
+  { id: 'pengaturan', label: 'Pengaturan', icon: 'settings', roles: ['admin'] }
+];
+const myMenu = () => MENU.filter(m => m.roles.includes(S.user.role));
+
+/* ---------- Dashboard ---------- */
+function pgDashboard() {
+  const d = D(), js = visJadwal(), ids = new Set(js.map(j => j.id));
+  const ljk = d.ljk.filter(l => ids.has(l.jadwal_id)), hs = d.hasil.filter(h => ids.has(h.jadwal_id));
+  const aktif = a => a.length ? Math.round(a.filter(x => x.aktif !== false).length / a.length * 100) : 0;
+  const kelasPakai = d.kelas.length ? Math.round(d.kelas.filter(k => d.siswa.some(x => x.kelas_id === k.id)).length / d.kelas.length * 100) : 0;
+  const scanPct = ljk.length ? Math.round(hs.length / ljk.length * 100) : 0;
+  const cards = [
+    { t: 'Data Guru', s: `${d.guru.length} guru terdaftar`, p: aktif(d.guru), pl: 'aktif', c: '#6C5CE7', bg: '#ECE9FF', i: 'user-cog', go: isAdmin() ? 'guru' : 'dashboard' },
+    { t: 'Data Siswa', s: `${d.siswa.length} siswa`, p: aktif(d.siswa), pl: 'aktif', c: '#F5B335', bg: '#FFF1D3', i: 'users', go: 'siswa' },
+    { t: 'Data Kelas', s: `${d.kelas.length} kelas`, p: kelasPakai, pl: 'berisi siswa', c: '#7FD6E8', bg: '#D9F4FA', i: 'school', go: 'kelas' },
+    { t: 'Jadwal Ujian', s: `${js.length} ujian • ${ljk.length} LJK`, p: scanPct, pl: 'sudah discan', c: '#E8505B', bg: '#FFE1E4', i: 'calendar-days', go: 'jadwal' }
+  ];
+  const sel = S.ui.dashJ; const hsel = sel ? hs.filter(h => h.jadwal_id === sel) : hs;
+  const vals = hsel.map(h => Number(h.nilai));
+  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  const bins = [{ n: '≥ 85', c: '#7FD6E8', f: v => v >= 85 }, { n: '70 – 84', c: '#F5B335', f: v => v >= 70 && v < 85 }, { n: '55 – 69', c: '#B8A9FF', f: v => v >= 55 && v < 70 }, { n: '< 55', c: '#E8505B', f: v => v < 55 }];
+  const segs = bins.map(b => ({ v: vals.filter(b.f).length, c: b.c, n: b.n }));
+  const up = js.filter(j => j.status !== 'selesai' && j.tanggal >= todayISO()).sort((a, b) => a.tanggal.localeCompare(b.tanggal)).slice(0, 3);
+  const belum = ljk.length - hs.length;
+  return `
+  <div class="row2">
+    <div class="hero"><div><h2>Selamat ${greet()}, ${esc(S.user.nama.split(' ')[0])}!</h2><p>Atur jadwal, cetak LJK, lalu scan lembar jawaban siswa dengan kamera. Nilai langsung dihitung otomatis.</p></div>
+      <svg width="170" height="130" viewBox="0 0 200 150"><rect x="30" y="14" width="100" height="126" rx="12" fill="#fff"/><rect x="42" y="26" width="40" height="6" rx="3" fill="#2E2576"/>${[0, 1, 2, 3, 4].map(r => [0, 1, 2, 3].map(c => `<circle cx="${52 + c * 17}" cy="${50 + r * 17}" r="5" fill="${(r * 3 + c) % 4 === 1 ? '#2E2576' : 'none'}" stroke="#2E2576" stroke-width="1.5"/>`).join('')).join('')}<rect x="112" y="60" width="64" height="84" rx="12" fill="#6C5CE7"/><rect x="118" y="70" width="52" height="62" rx="6" fill="#F5F5FF"/><rect x="118" y="96" width="52" height="3" fill="#E8505B"/><circle cx="156" cy="40" r="16" fill="#22C55E"/><path d="M148 40l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="card"><div class="sec" style="margin-bottom:8px"><h3 style="margin:0">Ujian Terdekat</h3><button class="link" data-act="go" data-p="jadwal">Lihat semua</button></div>
+      ${up.length ? up.map(j => `<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0FA"><div class="ico" style="width:42px;height:42px;background:#FFF1D3;color:#B97C00">${ic('calendar-clock', 18)}</div><div style="flex:1;min-width:0"><b style="font-size:13px">${esc(j.nama_ujian)}</b><small style="display:block;color:var(--muted)">${fmtDate(j.tanggal)} • ${esc(j.kelas)} • ${j.jumlah_soal} soal</small></div><span class="bdg a">${esc(j.jenis || '')}</span></div>`).join('') : `<p style="color:var(--muted);padding:14px 0">Belum ada ujian mendatang. Buat jadwal baru di menu Jadwal.</p>`}
+    </div></div>
+  <div class="sec"><h2>Ringkasan Data</h2></div>
+  <div class="g4">${cards.map(c => `<button class="card stat" data-act="go" data-p="${c.go}"><div class="t"><div class="ico" style="background:${c.bg};color:${c.c}">${ic(c.i, 22)}</div><div><b>${c.t}</b><small>${c.s}</small></div></div><div class="pl"><span style="color:var(--muted)">${c.pl}</span><span>${c.p}%</span></div><div class="pbar"><i style="width:${c.p}%;background:${c.c}"></i></div></button>`).join('')}</div>
+  <div class="row3">
+    <div><div class="sec"><h2>Akses Cepat</h2></div><div class="qk">
+      <button class="qkb" data-act="go" data-p="scan"><span class="ico" style="width:34px;height:34px;background:#ECE9FF;color:#6C5CE7">${ic('scan-line', 16)}</span>Scan LJK<span class="b"><span class="bdg a">${belum} belum</span></span></button>
+      <button class="qkb" data-act="jadwalForm"><span class="ico" style="width:34px;height:34px;background:#FFF1D3;color:#B97C00">${ic('calendar-plus', 16)}</span>Buat Jadwal Ujian<span class="b"><span class="bdg c">${js.length}</span></span></button>
+      <button class="qkb" data-act="go" data-p="rekap"><span class="ico" style="width:34px;height:34px;background:#D9F4FA;color:#0E7C93">${ic('bar-chart-3', 16)}</span>Rekap Nilai<span class="b"><span class="bdg g">${hs.length} hasil</span></span></button>
+      <button class="qkb" data-act="go" data-p="siswa"><span class="ico" style="width:34px;height:34px;background:#FFE1E4;color:#C0303C">${ic('users', 16)}</span>Data Siswa<span class="b"><span class="bdg r">${d.siswa.length}</span></span></button>
+      ${isAdmin() ? `<button class="qkb" data-act="go" data-p="pengaturan"><span class="ico" style="width:34px;height:34px;background:#EEEEFA;color:#2E2576">${ic('settings', 16)}</span>Pengaturan Sekolah<span class="b"><span class="bdg p">ADMIN</span></span></button>` : ''}
+      <button class="qkb" data-act="notif"><span class="ico" style="width:34px;height:34px;background:#D8F7E3;color:#13823A">${ic('bell', 16)}</span>Pemberitahuan</button>
+    </div></div>
+    <div class="navy"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Statistik Nilai</h3>${ic('bar-chart-3', 20)}</div>
+      <select data-bind="dashJ"><option value="">Semua ujian ▾</option>${js.map(j => `<option value="${j.id}" ${sel === j.id ? 'selected' : ''}>${esc(j.nama_ujian)}</option>`).join('')}</select>
+      <div class="navs"><div class="l"><div><span>Rata-rata</span><b>${num(avg)}</b></div><div><span>Tertinggi</span><b>${vals.length ? num(Math.max(...vals)) : '-'}</b></div><div><span>Terendah</span><b>${vals.length ? num(Math.min(...vals)) : '-'}</b></div></div>
+      ${donut(segs, 168, 22, vals.length ? num(avg, 0) : '–', vals.length ? 'rata-rata' : 'belum ada nilai')}
+      <div class="leg">${segs.map(s => `<span><i style="background:${s.c}"></i>${s.n} (${s.v})</span>`).join('')}</div></div></div>
+  </div>`;
+}
+
+/* ---------- Data Guru ---------- */
+function pgGuru() {
+  const rows = D().guru.filter(g => matchQ([g.nip, g.nama, g.username])), pg = paginate(rows, 'guru');
+  return head('Data Guru', 'Akun guru yang dapat login & mengelola ujiannya sendiri',
+    `<button class="btn ghost" data-act="tpl" data-t="guru">${ic('download', 16)}Template CSV</button><label class="btn ghost">${ic('upload', 16)}Impor CSV<input type="file" accept=".csv,text/csv" hidden data-bind="csv" data-t="guru"></label><button class="btn" data-act="guruForm">${ic('plus', 16)}Tambah Guru</button>`) +
+    `<div class="tw"><table><thead><tr><th>#</th><th>NIP</th><th>Nama</th><th>Username</th><th>Status</th><th></th></tr></thead><tbody>${pg.rows.map((g, i) => `<tr><td>${pg.start + i + 1}</td><td>${esc(g.nip)}</td><td><b>${esc(g.nama)}</b></td><td>${esc(g.username)}</td><td><span class="bdg ${g.aktif === false ? 'r' : 'g'}">${g.aktif === false ? 'Nonaktif' : 'Aktif'}</span></td><td class="ac"><button class="btn sm ghost ico-b" title="Ubah" data-act="guruForm" data-id="${g.id}">${ic('pencil', 14)}</button> <button class="btn sm danger ico-b" title="Hapus" data-act="del" data-k="guru" data-id="${g.id}">${ic('trash-2', 14)}</button></td></tr>`).join('')}</tbody></table>${rows.length ? '' : empty('Belum ada data guru')}${pg.html}</div>`;
+}
+function guruForm(id) {
+  const g = id ? D().guru.find(x => x.id === id) : {};
+  openModal(`<h3>${id ? 'Ubah' : 'Tambah'} Guru</h3><form data-form="guru"><input type="hidden" name="id" value="${id || ''}"><div class="fg">
+    <label class="f"><span>NIP</span><input class="inp" name="nip" value="${esc(g.nip)}"></label>
+    <label class="f"><span>Nama lengkap *</span><input class="inp" name="nama" required value="${esc(g.nama)}"></label>
+    <label class="f"><span>Username *</span><input class="inp" name="username" required value="${esc(g.username)}" autocomplete="off"></label>
+    <label class="f"><span>Password ${id ? '(kosongkan jika tidak diubah)' : '*'}</span><input class="inp" name="password" type="text" ${id ? '' : 'required'} autocomplete="off"></label>
+    <label class="f"><span>Status</span><select class="inp" name="aktif"><option value="1" ${g.aktif !== false ? 'selected' : ''}>Aktif</option><option value="0" ${g.aktif === false ? 'selected' : ''}>Nonaktif</option></select></label></div>
+    <div class="macts"><button type="button" class="btn ghost" data-act="closeModal">Batal</button><button class="btn">Simpan</button></div></form>`);
+}
+
+/* ---------- Data Siswa ---------- */
+const kelasList = () => kelasSorted().map(k => k.nama);
+function pgSiswa() {
+  const kf = S.ui.kelasF; const rows = D().siswa.filter(s => (!kf || s.kelas === kf) && matchQ([s.nis, s.nisn, s.nama, s.kelas])), pg = paginate(rows, 'siswa');
+  const adm = isAdmin();
+  return head('Data Siswa', adm ? 'Kelola data siswa per kelas' : 'Daftar siswa (hanya lihat)',
+    `<select class="inp" style="width:180px" data-bind="kelasF"><option value="">Semua kelas</option>${kelasList().map(k => `<option ${k === kf ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select>` +
+    (adm ? `<button class="btn ghost" data-act="tpl" data-t="siswa">${ic('download', 16)}Template CSV</button><label class="btn ghost">${ic('upload', 16)}Impor CSV<input type="file" accept=".csv,text/csv" hidden data-bind="csv" data-t="siswa"></label><button class="btn" data-act="siswaForm">${ic('plus', 16)}Tambah Siswa</button>` : '')) +
+    `<div class="tw"><table><thead><tr><th>#</th><th>NIS</th><th>NISN</th><th>Nama</th><th>Kelas</th><th>L/P</th><th>Status</th>${adm ? '<th></th>' : ''}</tr></thead><tbody>${pg.rows.map((s, i) => `<tr><td>${pg.start + i + 1}</td><td>${esc(s.nis)}</td><td>${esc(s.nisn)}</td><td><b>${esc(s.nama)}</b></td><td><span class="bdg c">${esc(s.kelas)}</span></td><td>${esc(s.jenis_kelamin)}</td><td><span class="bdg ${s.aktif === false ? 'r' : 'g'}">${s.aktif === false ? 'Nonaktif' : 'Aktif'}</span></td>${adm ? `<td class="ac"><button class="btn sm ghost ico-b" title="Ubah" data-act="siswaForm" data-id="${s.id}">${ic('pencil', 14)}</button> <button class="btn sm danger ico-b" title="Hapus" data-act="del" data-k="siswa" data-id="${s.id}">${ic('trash-2', 14)}</button></td>` : ''}</tr>`).join('')}</tbody></table>${rows.length ? '' : empty('Belum ada data siswa')}${pg.html}</div>`;
+}
+function siswaForm(id) {
+  const s = id ? siswaOf(id) : {};
+  openModal(`<h3>${id ? 'Ubah' : 'Tambah'} Siswa</h3><form data-form="siswa"><input type="hidden" name="id" value="${id || ''}"><div class="fg">
+    <label class="f"><span>NIS *</span><input class="inp" name="nis" required value="${esc(s.nis)}"></label>
+    <label class="f"><span>NISN</span><input class="inp" name="nisn" value="${esc(s.nisn)}"></label>
+    <label class="f full"><span>Nama lengkap *</span><input class="inp" name="nama" required value="${esc(s.nama)}"></label>
+    <label class="f"><span>Kelas *</span><select class="inp" name="kelas_id" required><option value="">Pilih kelas</option>${kelasSorted().map(k => `<option value="${k.id}" ${k.id === s.kelas_id ? 'selected' : ''}>${esc(k.nama)}</option>`).join('')}</select>${D().kelas.length ? '' : '<small style="color:#C0303C;margin-left:6px">Belum ada kelas. Tambahkan di menu Kelas.</small>'}</label>
+    <label class="f"><span>Jenis kelamin</span><select class="inp" name="jenis_kelamin"><option value="L" ${s.jenis_kelamin !== 'P' ? 'selected' : ''}>Laki-laki</option><option value="P" ${s.jenis_kelamin === 'P' ? 'selected' : ''}>Perempuan</option></select></label>
+    <label class="f"><span>Status</span><select class="inp" name="aktif"><option value="1" ${s.aktif !== false ? 'selected' : ''}>Aktif</option><option value="0" ${s.aktif === false ? 'selected' : ''}>Nonaktif</option></select></label></div>
+    <div class="macts"><button type="button" class="btn ghost" data-act="closeModal">Batal</button><button class="btn">Simpan</button></div></form>`);
+}
+
+/* ---------- Kelas ---------- */
+function pgKelas() {
+  const rows = kelasSorted().filter(k => matchQ([k.nama, k.keterangan])), pg = paginate(rows, 'kelas'), adm = isAdmin();
+  return head('Kelas', adm ? 'Kelola daftar kelas — dipakai pada data siswa dan jadwal' : 'Daftar kelas (hanya lihat)', adm ? `<button class="btn" data-act="kelasForm">${ic('plus', 16)}Tambah Kelas</button>` : '') +
+    `<div class="tw"><table><thead><tr><th>#</th><th>Nama Kelas</th><th>Keterangan</th><th>Siswa</th><th>Ujian</th>${adm ? '<th></th>' : ''}</tr></thead><tbody>${pg.rows.map((k, i) => { const ns = D().siswa.filter(x => x.kelas_id === k.id); return `<tr><td>${pg.start + i + 1}</td><td><span class="bdg c">${esc(k.nama)}</span></td><td>${esc(k.keterangan)}</td><td>${ns.filter(x => x.aktif !== false).length} aktif <small style="color:var(--muted)">/ ${ns.length}</small></td><td>${D().jadwal.filter(j => j.kelas_id === k.id).length}</td>${adm ? `<td class="ac"><button class="btn sm ghost ico-b" title="Ubah" data-act="kelasForm" data-id="${k.id}">${ic('pencil', 14)}</button> <button class="btn sm danger ico-b" title="Hapus" data-act="del" data-k="kelas" data-id="${k.id}">${ic('trash-2', 14)}</button></td>` : ''}</tr>`; }).join('')}</tbody></table>${rows.length ? '' : empty('Belum ada kelas. Klik “Tambah Kelas”.')}${pg.html}</div>`;
+}
+function kelasForm(id) {
+  const k = id ? D().kelas.find(x => x.id === id) : {};
+  openModal(`<h3>${id ? 'Ubah' : 'Tambah'} Kelas</h3><form data-form="kelas"><input type="hidden" name="id" value="${id || ''}"><div class="fg">
+    <label class="f full"><span>Nama kelas *</span><input class="inp" name="nama" required value="${esc(k.nama)}" placeholder="mis. X IPA 1"></label>
+    <label class="f full"><span>Keterangan</span><input class="inp" name="keterangan" value="${esc(k.keterangan)}" placeholder="mis. Wali kelas: Bu Siti"></label></div>
+    <div class="macts"><button type="button" class="btn ghost" data-act="closeModal">Batal</button><button class="btn">Simpan</button></div></form>`);
+}
+
+/* ---------- Jadwal ---------- */
+function pgJadwal() {
+  const rows = visJadwal().filter(j => matchQ([j.nama_ujian, j.kelas, j.jenis])).sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || '')), pg = paginate(rows, 'jadwal', 12);
+  return head('Jadwal Ujian', 'Atur ujian, kunci jawaban dan LJK setiap siswa', `<button class="btn" data-act="jadwalForm">${ic('plus', 16)}Buat Jadwal</button>`) +
+    (rows.length ? `<div class="jg">${pg.rows.map(j => {
+      const l = ljkOf(j.id).length, h = hasilOf(j.id).length, p = l ? Math.round(h / l * 100) : 0, kk = D().kunci.filter(k => k.jadwal_id === j.id).length;
+      return `<div class="card jc"><div style="display:flex;justify-content:space-between;gap:8px"><span class="bdg p">${esc(j.jenis)}</span><span class="bdg ${j.status === 'selesai' ? 'g' : 'a'}">${j.status === 'selesai' ? 'Selesai' : 'Aktif'}</span></div>
+      <h3>${esc(j.nama_ujian)}</h3><div class="m"><span>${ic('school', 12)} Kelas ${esc(j.kelas)} • KKM ${kkmOf(j)}</span><span>${ic('calendar', 12)} ${fmtDate(j.tanggal)} • ${esc(j.jam_mulai || '')}–${esc(j.jam_selesai || '')}</span><span>${ic('user', 12)} ${esc(guruOf(j.guru_id)?.nama || '-')}</span><span>${j.jumlah_soal} soal • opsi A–${LET[j.jumlah_opsi - 1]} • ${kk} paket kunci</span></div>
+      <div class="pl"><span style="color:var(--muted)">LJK discan</span><span>${h}/${l}</span></div><div class="pbar"><i style="width:${p}%;background:var(--violet)"></i></div>
+      <div class="ba"><button class="btn sm" data-act="jdOpen" data-id="${j.id}">${ic('key-round', 14)}Kunci & LJK</button><button class="btn sm ghost" data-act="jadwalForm" data-id="${j.id}">${ic('pencil', 14)}Ubah</button><button class="btn sm danger ico-b" data-act="del" data-k="jadwal" data-id="${j.id}">${ic('trash-2', 14)}</button></div></div>`;
+    }).join('')}</div>${pg.html}` : `<div class="tw">${empty('Belum ada jadwal ujian. Klik “Buat Jadwal”.')}</div>`);
+}
+function jadwalForm(id) {
+  const j = id ? D().jadwal.find(x => x.id === id) : { jenis: 'UH', kkm: D().settings.kkm_default ?? 75, kelas_id: '', jumlah_soal: 40, jumlah_opsi: 5, skor_benar: 1, skor_salah: 0, skor_kosong: 0, tanggal: todayISO(), jam_mulai: '07:30', jam_selesai: '09:00', status: 'aktif', guru_id: isAdmin() ? '' : S.user.id };
+  openModal(`<h3>${id ? 'Ubah' : 'Buat'} Jadwal Ujian</h3><form data-form="jadwal"><input type="hidden" name="id" value="${id || ''}"><div class="fg">
+    <label class="f full"><span>Nama ujian *</span><input class="inp" name="nama_ujian" required value="${esc(j.nama_ujian)}" placeholder="mis. UH Matematika Bab 3"></label>
+    <label class="f"><span>Jenis</span><select class="inp" name="jenis">${['UH', 'UTS', 'UAS', 'Tryout', 'Lainnya'].map(x => `<option ${x === j.jenis ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label class="f"><span>KKM *</span><input class="inp" type="number" min="0" max="100" name="kkm" required value="${j.kkm ?? D().settings.kkm_default ?? 75}"></label>
+    ${isAdmin() ? `<label class="f"><span>Guru pengampu *</span><select class="inp" name="guru_id" required><option value="">Pilih guru</option>${D().guru.map(g => `<option value="${g.id}" ${g.id === j.guru_id ? 'selected' : ''}>${esc(g.nama)}</option>`).join('')}</select></label>` : `<input type="hidden" name="guru_id" value="${S.user.id}">`}
+    <label class="f"><span>Kelas *</span><select class="inp" name="kelas_id" required><option value="">Pilih kelas</option>${kelasSorted().map(k => `<option value="${k.id}" ${k.id === j.kelas_id ? 'selected' : ''}>${esc(k.nama)}</option>`).join('')}</select>${D().kelas.length ? '' : '<small style="color:#C0303C;margin-left:6px">Belum ada kelas. Tambahkan di menu Kelas.</small>'}</label>
+    <label class="f"><span>Tanggal</span><input class="inp" type="date" name="tanggal" value="${j.tanggal || ''}"></label>
+    <label class="f"><span>Jam mulai</span><input class="inp" type="time" name="jam_mulai" value="${(j.jam_mulai || '').slice(0, 5)}"></label>
+    <label class="f"><span>Jam selesai</span><input class="inp" type="time" name="jam_selesai" value="${(j.jam_selesai || '').slice(0, 5)}"></label>
+    <label class="f"><span>Jumlah soal (1–50) *</span><input class="inp" type="number" min="1" max="50" name="jumlah_soal" required value="${j.jumlah_soal}"></label>
+    <label class="f"><span>Jumlah opsi</span><select class="inp" name="jumlah_opsi"><option value="5" ${j.jumlah_opsi == 5 ? 'selected' : ''}>5 (A–E)</option><option value="4" ${j.jumlah_opsi == 4 ? 'selected' : ''}>4 (A–D)</option></select></label>
+    <label class="f"><span>Skor benar</span><input class="inp" type="number" step="0.25" name="skor_benar" value="${j.skor_benar}"></label>
+    <label class="f"><span>Skor salah</span><input class="inp" type="number" step="0.25" name="skor_salah" value="${j.skor_salah}"></label>
+    <label class="f"><span>Skor kosong</span><input class="inp" type="number" step="0.25" name="skor_kosong" value="${j.skor_kosong}"></label>
+    <label class="f"><span>Status</span><select class="inp" name="status"><option value="aktif" ${j.status !== 'selesai' ? 'selected' : ''}>Aktif</option><option value="selesai" ${j.status === 'selesai' ? 'selected' : ''}>Selesai</option></select></label></div>
+    <div class="macts"><button type="button" class="btn ghost" data-act="closeModal">Batal</button><button class="btn">Simpan</button></div></form>`);
+}
+
+/* ----- Detail Jadwal: Kunci jawaban & LJK siswa ----- */
+function jdOpen(id) {
+  const j = D().jadwal.find(x => x.id === id); const draft = {};
+  D().kunci.filter(k => k.jadwal_id === id).forEach(k => { draft[k.paket] = Array.from({ length: j.jumlah_soal }, (_, i) => k.jawaban[i] || ''); });
+  if (!Object.keys(draft).length) draft.A = Array(j.jumlah_soal).fill('');
+  openModal('', true);
+  S.ui.jd = { id, tab: 'kunci', paket: Object.keys(draft).sort()[0], draft, pola: 'alt' };
+  jdRender();
+}
+function jdRender() {
+  const jd = S.ui.jd; if (!jd) return; const j = D().jadwal.find(x => x.id === jd.id); if (!j) return closeModal();
+  const body = jd.tab === 'kunci' ? jdKunci(j) : jdLjk(j);
+  setModal(`<div class="mh"><div><h3 style="margin:0">${esc(j.nama_ujian)}</h3><small style="color:var(--muted)">Kelas ${esc(j.kelas)} • ${j.jumlah_soal} soal • A–${LET[j.jumlah_opsi - 1]}</small></div><button class="btn sm ghost ico-b" data-act="closeModal">${ic('x', 16)}</button></div>
+  <div class="tabs2" style="margin-top:12px"><button class="${jd.tab === 'kunci' ? 'on' : ''}" data-act="jdTab" data-t="kunci">Kunci Jawaban</button><button class="${jd.tab === 'ljk' ? 'on' : ''}" data-act="jdTab" data-t="ljk">LJK Setiap Siswa</button></div>${body}`);
+}
+function jdKunci(j) {
+  const jd = S.ui.jd, ps = Object.keys(jd.draft).sort(), arr = jd.draft[jd.paket], k = j.jumlah_opsi, used = ljkOf(j.id).some(l => l.paket === jd.paket);
+  return `<div class="chips">${ps.map(p => `<button class="chip ${p === jd.paket ? 'on' : ''}" data-act="jdPaket" data-p="${p}">Paket ${p}</button>`).join('')}${ps.length < 4 ? `<button class="chip" data-act="jdAddPaket">+ Paket</button>` : ''}${ps.length > 1 ? `<button class="chip" style="background:#FFE1E4;color:#C0303C" data-act="jdDelPaket" ${used ? 'title="Paket dipakai LJK siswa"' : ''}>Hapus Paket ${jd.paket}</button>` : ''}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="inp" id="jdPaste" style="max-width:420px" placeholder="Tempel kunci cepat, mis. ABCDEABCDE…"><button class="btn sm ghost" data-act="jdPaste">Terapkan</button><span class="bdg a" id="jdCount">${arr.filter(Boolean).length}/${j.jumlah_soal} terisi</span></div>
+  <div class="vgrid">${arr.map((a, q) => `<div class="kq"><b>${q + 1}</b>${LET.slice(0, k).split('').map(L => `<button type="button" class="bub ${a === L ? 'on' : ''}" data-act="jdKey" data-q="${q}" data-l="${L}">${L}</button>`).join('')}</div>`).join('')}</div>
+  <div class="macts"><button class="btn amber" data-act="jdSaveKey">${ic('save', 16)}Simpan Kunci Jawaban</button></div>`;
+}
+function jdLjk(j) {
+  const jd = S.ui.jd, ls = ljkOf(j.id).map(l => ({ l, s: siswaOf(l.siswa_id) })).filter(x => x.s).sort((a, b) => a.l.nomor_ljk - b.l.nomor_ljk), ps = Object.keys(jd.draft).sort();
+  const sisK = D().siswa.filter(s => s.kelas_id === j.kelas_id && s.aktif !== false).length, have = new Set(ls.map(x => x.s.id)), missing = D().siswa.filter(s => s.kelas_id === j.kelas_id && s.aktif !== false && !have.has(s.id)).length;
+  return `<div class="info">Kelas <b>${esc(j.kelas)}</b> memiliki <b>${sisK}</b> siswa aktif • LJK terdaftar <b>${ls.length}</b> • belum dibuatkan <b>${missing}</b>. Paket tersedia: <b>${ps.join(', ')}</b> (kelola di tab Kunci Jawaban, simpan dulu sebelum membuat LJK).</div>
+  <div class="acts" style="margin-bottom:12px"><select class="inp" style="width:230px" data-bind="jdPola"><option value="alt" ${jd.pola === 'alt' ? 'selected' : ''}>Pola paket: selang-seling</option><option value="first" ${jd.pola === 'first' ? 'selected' : ''}>Pola paket: semua ${ps[0]}</option><option value="rand" ${jd.pola === 'rand' ? 'selected' : ''}>Pola paket: acak</option></select>
+  <button class="btn amber" data-act="jdGen" ${missing ? '' : 'disabled'}>${ic('wand-2', 16)}Buat LJK (${missing} siswa)</button><button class="btn" data-act="jdPrintAll" ${ls.length ? '' : 'disabled'}>${ic('printer', 16)}Cetak Semua LJK</button></div>
+  <div class="tw" style="max-height:52vh"><table><thead><tr><th>No. LJK</th><th>NIS</th><th>Nama</th><th>Paket</th><th>Status</th><th></th></tr></thead><tbody>${ls.map(({ l, s }) => { const h = D().hasil.find(x => x.ljk_id === l.id); return `<tr><td>${pad(l.nomor_ljk)}</td><td>${esc(s.nis)}</td><td><b>${esc(s.nama)}</b></td><td><select class="inp" style="height:34px;width:84px" data-bind="ljkPaket" data-id="${l.id}">${ps.map(p => `<option ${p === l.paket ? 'selected' : ''}>${p}</option>`).join('')}</select></td><td>${h ? `<span class="bdg g">Nilai ${num(h.nilai)}</span>` : '<span class="bdg a">Belum discan</span>'}</td><td class="ac"><button class="btn sm ghost" data-act="jdPrint" data-id="${l.id}">${ic('printer', 14)}Cetak</button> <button class="btn sm danger ico-b" data-act="jdDelLjk" data-id="${l.id}">${ic('trash-2', 14)}</button></td></tr>`; }).join('')}</tbody></table>${ls.length ? '' : empty('Belum ada LJK. Klik “Buat LJK”.')}</div>`;
+}
+
+/* ---------- Scan LJK ---------- */
+let CVP = null;
+function loadOpenCV() {
+  if (CVP) return CVP;
+  CVP = new Promise((res, rej) => {
+    const urls = ['https://docs.opencv.org/4.8.0/opencv.js', 'https://docs.opencv.org/4.x/opencv.js']; let ui = 0;
+    const ready = () => window.cv && window.cv.Mat;
+    if (ready()) return res();
+    const next = () => {
+      if (ui >= urls.length) { CVP = null; return rej(new Error('Gagal memuat OpenCV.js. Periksa koneksi internet.')); }
+      const s = document.createElement('script'); s.async = true; s.src = urls[ui++];
+      s.onerror = () => { s.remove(); next(); };
+      s.onload = () => {
+        let t = 0, thenDone = false;
+        const iv = setInterval(() => {
+          t++; if (ready()) { clearInterval(iv); return res(); }
+          if (window.cv && typeof window.cv.then === 'function' && !thenDone) { thenDone = true; window.cv.then(m => { if (m && m.Mat) window.cv = m; }); }
+          if (t > 400) { clearInterval(iv); CVP = null; rej(new Error('OpenCV.js tidak siap, coba muat ulang halaman.')); }
+        }, 150);
+      };
+      document.head.appendChild(s);
+    }; next();
+  });
+  return CVP;
+}
+function findMarkers(gray, w, h, T) {
+  const blur = T(new cv.Mat()); cv.GaussianBlur(gray, blur, new cv.Size(5, 5), 0);
+  const bin = T(new cv.Mat()); let bs = Math.max(51, Math.round(Math.min(w, h) / 10)); if (bs % 2 === 0) bs++;
+  cv.adaptiveThreshold(blur, bin, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV, bs, 12);
+  const cons = T(new cv.MatVector()), hier = T(new cv.Mat());
+  cv.findContours(bin, cons, hier, cv.RETR_LIST, cv.CHAIN_APPROX_SIMPLE);
+  const tot = w * h, cand = [];
+  for (let i = 0; i < cons.size(); i++) {
+    const c = cons.get(i);
+    try {
+      const area = cv.contourArea(c); if (area < tot * 0.00006 || area > tot * 0.02) continue;
+      const rr = cv.minAreaRect(c), rw = rr.size.width, rh = rr.size.height; if (!rw || !rh) continue;
+      if (Math.min(rw, rh) / Math.max(rw, rh) < 0.6 || area / (rw * rh) < 0.8) continue;
+      const r = cv.boundingRect(c), cx0 = r.x + r.width / 2, cy0 = r.y + r.height / 2;
+      const pts = [[.57, 0], [-.57, 0], [0, .57], [0, -.57], [.4, .4], [-.4, .4], [.4, -.4], [-.4, -.4]]; let ink = 0;
+      pts.forEach(([fx, fy]) => { const x = Math.round(cx0 + fx * r.width / 2), y = Math.round(cy0 + fy * r.height / 2); if (x >= 0 && y >= 0 && x < w && y < h && bin.ucharAt(y, x) > 0) ink++; });
+      if (ink < 7) continue;
+      const m = cv.moments(c); cand.push({ x: m.m10 / m.m00, y: m.m01 / m.m00, area });
+    } finally { c.delete(); }
+  }
+  cand.sort((a, b) => b.area - a.area); const top = cand.slice(0, 9); let best = null;
+  const sortCW = q => { const cx = q.reduce((a, p) => a + p.x, 0) / 4, cy = q.reduce((a, p) => a + p.y, 0) / 4; return q.slice().sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx)); };
+  const polyArea = q => { let a = 0; for (let i = 0; i < 4; i++) { const p = q[i], n = q[(i + 1) % 4]; a += p.x * n.y - n.x * p.y; } return Math.abs(a) / 2; };
+  for (let a = 0; a < top.length; a++) for (let b = a + 1; b < top.length; b++) for (let c = b + 1; c < top.length; c++) for (let d = c + 1; d < top.length; d++) {
+    const q = [top[a], top[b], top[c], top[d]], ar = q.map(p => p.area).sort((x, y) => x - y);
+    if (ar[2] / ar[0] > 1.9) continue; const sm = (ar[0] + ar[1] + ar[2]) / 3, ratio = ar[3] / sm; if (ratio < 1.5 || ratio > 3.6) continue;
+    const pa = polyArea(sortCW(q)); if (!best || pa > best.pa) best = { q, pa };
+  }
+  if (!best) return null;
+  const cw = sortCW(best.q); let k = 0; cw.forEach((p, i) => { if (p.area > cw[k].area) k = i; });
+  return [cw[(k + 2) % 4], cw[(k + 3) % 4], cw[k], cw[(k + 1) % 4]]; // TL, TR, BR(besar), BL
+}
+async function analyzeImage(srcCanvas) {
+  await loadOpenCV(); await loadScript(LIBS.jsqr);
+  const trash = []; const T = m => (trash.push(m), m);
+  try {
+    const sc = Math.min(1, 1800 / Math.max(srcCanvas.width, srcCanvas.height));
+    const c0 = document.createElement('canvas'); c0.width = Math.round(srcCanvas.width * sc); c0.height = Math.round(srcCanvas.height * sc);
+    c0.getContext('2d').drawImage(srcCanvas, 0, 0, c0.width, c0.height);
+    const src = T(cv.imread(c0)), gray = T(new cv.Mat()); cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+    const p = findMarkers(gray, c0.width, c0.height, T);
+    if (!p) throw new Error('Penanda hitam di 4 sudut LJK tidak terdeteksi. Pastikan seluruh lembar masuk frame, kertas datar, dan pencahayaan merata.');
+    const sp = T(cv.matFromArray(4, 1, cv.CV_32FC2, p.flatMap(o => [o.x, o.y])));
+    const dp = T(cv.matFromArray(4, 1, cv.CV_32FC2, [12 * G.S, 12 * G.S, 198 * G.S, 12 * G.S, 198 * G.S, 285 * G.S, 12 * G.S, 285 * G.S]));
+    const M = T(cv.getPerspectiveTransform(sp, dp)), wc = T(new cv.Mat()), wg = T(new cv.Mat()), sz = new cv.Size(G.W, G.H);
+    cv.warpPerspective(src, wc, M, sz, cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255, 255, 255, 255));
+    cv.warpPerspective(gray, wg, M, sz, cv.INTER_LINEAR, cv.BORDER_CONSTANT, new cv.Scalar(255));
+    const warp = document.createElement('canvas'); cv.imshow(warp, wc);
+    const bl = T(new cv.Mat()), bin = T(new cv.Mat()); cv.GaussianBlur(wg, bl, new cv.Size(3, 3), 0);
+    cv.adaptiveThreshold(bl, bin, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY_INV, 41, 12);
+    const dq = cnv => { const id = cnv.getContext('2d').getImageData(0, 0, cnv.width, cnv.height); const r = jsQR(id.data, id.width, id.height, { inversionAttempts: 'attemptBoth' }); return r ? r.data : null; };
+    const qr = dq(warp) || dq(c0);
+    return { warp, bin: new Uint8Array(bin.data), qr };
+  } finally { trash.forEach(m => { try { m.delete(); } catch (e) { } }); }
+}
+function readBubbles(bin, n, k) {
+  const R = Math.round(1.3 * G.S), offs = []; for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (dx * dx + dy * dy <= R * R) offs.push([dx, dy]);
+  const out = [];
+  for (let q = 0; q < n; q++) {
+    const row = [];
+    for (let j = 0; j < k; j++) {
+      const cx = Math.round(bx(q, j) * G.S), cy = Math.round(by(q) * G.S); let best = 1;
+      for (const sy of [-2, 0, 2]) for (const sx of [-2, 0, 2]) {
+        let c = 0; for (const [dx, dy] of offs) { const x = cx + sx + dx, y = cy + sy + dy; if (x >= 0 && y >= 0 && x < G.W && y < G.H && bin[y * G.W + x]) c++; }
+        best = Math.min(best, c / offs.length);
+      }
+      row.push(best);
+    }
+    out.push(row);
+  }
+  return out;
+}
+function decideRow(row) {
+  const mx = Math.max(...row); if (mx < 0.35) return '';
+  const marked = row.map((v, i) => v >= Math.max(0.35, mx * 0.72) ? i : -1).filter(i => i >= 0);
+  return marked.length > 1 ? '*' : LET[marked[0]];
+}
+const scanJ = () => visJadwal().find(j => j.id === S.ui.scanJ);
+function stopCam() { LIVE.on = false; clearTimeout(LIVE.t); try { S.cam?.getTracks().forEach(t => t.stop()); } catch (e) { } S.cam = null; }
+const A4R = 210 / 297, LIVE = { on: false, t: 0, stable: 0, last: null, cool: 0, busy: false };
+/* Potong frame video sesuai area yang terlihat di kotak A4 (object-fit: cover, di tengah) */
+function cropFrame(outW) {
+  const v = $('#camVideo'); if (!v || !v.videoWidth) return null;
+  const vw = v.videoWidth, vh = v.videoHeight; let sw, sh, sx, sy;
+  if (vw / vh > A4R) { sh = vh; sw = vh * A4R; sx = (vw - sw) / 2; sy = 0; } else { sw = vw; sh = vw / A4R; sx = 0; sy = (vh - sh) / 2; }
+  const c = document.createElement('canvas'); c.width = Math.round(outW || sw); c.height = Math.round((outW || sw) / A4R);
+  c.getContext('2d').drawImage(v, sx, sy, sw, sh, 0, 0, c.width, c.height); return c;
+}
+async function startCam() {
+  stopCam();
+  try {
+    S.cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+    const v = $('#camVideo'); if (v) { v.srcObject = S.cam; await v.play(); $('#camHint')?.remove(); }
+    liveStart();
+  } catch (e) { toast('Kamera tidak dapat diakses: ' + (e.message || e.name) + '. Gunakan opsi Unggah Foto.', 'err', 5000); }
+}
+function snap() {
+  const c = cropFrame(); if (!c) return toast('Kamera belum aktif', 'err'); handleCanvas(c);
+}
+/* Deteksi 4 kotak sudut secara langsung di pratinjau kamera (auto-crop & auto-ambil) */
+async function liveStart() {
+  const stat = $('#camStat'); if (stat) { stat.style.display = 'block'; stat.textContent = 'Memuat pemindai…'; }
+  try { await loadOpenCV(); } catch (e) { if (stat) stat.textContent = 'Deteksi otomatis tidak tersedia — gunakan tombol Ambil & Proses'; return; }
+  if (!S.cam) return; LIVE.on = true; LIVE.stable = 0; LIVE.last = null; LIVE.cool = Date.now() + 800; liveTick();
+}
+function liveDraw(pts, w, h, state) {
+  const ov = $('#camOv'); if (!ov) return; if (ov.width !== w) { ov.width = w; ov.height = h; }
+  const x = ov.getContext('2d'); x.clearRect(0, 0, w, h);
+  if (!pts) return;
+  x.lineWidth = 3; x.strokeStyle = state === 'ok' ? '#22C55E' : '#F5B335'; x.fillStyle = 'rgba(34,197,94,.14)';
+  x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.closePath(); x.fill(); x.stroke();
+  pts.forEach(p => { x.beginPath(); x.arc(p.x, p.y, 7, 0, 7); x.fillStyle = state === 'ok' ? '#22C55E' : '#F5B335'; x.fill(); });
+}
+function liveTick() {
+  if (!LIVE.on || !S.cam || S.page !== 'scan') return;
+  LIVE.t = setTimeout(liveTick, 240);
+  if (LIVE.busy || S.scanR || !$('#camVideo')) return; LIVE.busy = true;
+  const trash = []; const T = m => (trash.push(m), m);
+  try {
+    const c = cropFrame(480); if (!c) return; const w = c.width, h = c.height;
+    const src = T(cv.imread(c)), gray = T(new cv.Mat()); cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+    const p = findMarkers(gray, w, h, T), stat = $('#camStat'), box = $('#camBox');
+    if (!p) { LIVE.stable = 0; LIVE.last = null; liveDraw(null, w, h); box?.classList.remove('ok'); if (stat) stat.textContent = 'Arahkan kamera: 4 kotak hitam sudut LJK harus terlihat'; return; }
+    const moved = LIVE.last ? Math.max(...p.map((o, i) => Math.hypot(o.x - LIVE.last[i].x, o.y - LIVE.last[i].y))) : 999;
+    LIVE.stable = moved < 7 ? LIVE.stable + 1 : 1; LIVE.last = p.map(o => ({ x: o.x, y: o.y }));
+    const ready = LIVE.stable >= 5; liveDraw(p, w, h, ready ? 'ok' : 'wait'); box?.classList.toggle('ok', ready);
+    if (stat) stat.textContent = ready ? (S.ui.autoCap ? 'Terdeteksi, memproses…' : 'Terdeteksi — tekan Ambil & Proses') : 'Sudut terdeteksi — tahan kamera stabil…';
+    if (ready && S.ui.autoCap && Date.now() > LIVE.cool) { LIVE.cool = Date.now() + 2500; LIVE.stable = 0; const full = cropFrame(); if (full) handleCanvas(full); }
+  } catch (e) { console.warn('live', e); } finally { trash.forEach(m => { try { m.delete(); } catch (e) { } }); LIVE.busy = false; }
+}
+function handleFile(file) {
+  if (!file) return; const img = new Image();
+  img.onload = () => { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); URL.revokeObjectURL(img.src); handleCanvas(c); };
+  img.onerror = () => toast('File gambar tidak dapat dibaca', 'err'); img.src = URL.createObjectURL(file);
+}
+async function handleCanvas(c) {
+  const j = scanJ(); if (!j) return toast('Pilih jadwal ujian terlebih dulu', 'err');
+  if (!ljkOf(j.id).length) return toast('Jadwal ini belum punya LJK siswa. Buat dulu di menu Jadwal.', 'err');
+  try {
+    setBusy(true, 'Memuat pemindai & memproses gambar…');
+    const a = await analyzeImage(c), fills = readBubbles(a.bin, j.jumlah_soal, j.jumlah_opsi), answers = fills.map(decideRow), warn = [];
+    const flat = fills.flat().sort((x, y) => x - y); if (flat[flat.length >> 1] > 0.25) warn.push('Banyak bulatan terbaca gelap: periksa bayangan/pencahayaan lalu scan ulang.');
+    let ljk = null;
+    if (a.qr) { ljk = D().ljk.find(l => l.kode_qr === a.qr); if (!ljk) warn.push(`QR terbaca (${a.qr}) tetapi tidak terdaftar.`); else if (ljk.jadwal_id !== j.id) { warn.push('LJK ini milik ujian lain. Pilih jadwal yang sesuai.'); ljk = null; } }
+    else warn.push('QR tidak terbaca. Pilih siswa secara manual di bawah.');
+    setResult({ ljk, answers, warp: a.warp, warn });
+  } catch (e) { console.error(e); toast(errMsg(e), 'err', 6000); } finally { setBusy(false); }
+}
+function simulateScan() {
+  const j = scanJ(); if (!j) return toast('Pilih jadwal ujian terlebih dulu', 'err');
+  const ls = ljkOf(j.id).filter(l => !D().hasil.some(h => h.ljk_id === l.id)); if (!ls.length) return toast('Semua LJK sudah punya hasil / belum ada LJK', 'err');
+  const ljk = ls[Math.floor(Math.random() * ls.length)], key = kunciOf(j.id, ljk.paket);
+  const answers = Array.from({ length: j.jumlah_soal }, (_, i) => Math.random() < 0.22 ? (Math.random() < 0.3 ? '' : LET[Math.floor(Math.random() * j.jumlah_opsi)]) : (key[i] || ''));
+  setResult({ ljk, answers, warp: null, warn: ['Mode simulasi (Preview): jawaban dibuat acak dari kunci, tanpa gambar.'] });
+}
+function setResult(r) {
+  const j = scanJ(); r.key = r.ljk ? kunciOf(j.id, r.ljk.paket) : null; S.scanR = r; renderResult();
+  $('#scanResult')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function calcR() { const j = scanJ(), r = S.scanR; return r.key && r.key.length ? scoreAnswers(r.answers, r.key, j) : null; }
+function renderResult() {
+  const box = $('#scanResult'); if (!box) return; const r = S.scanR, j = scanJ();
+  if (!r || !j) { box.innerHTML = ''; return; }
+  const s = r.ljk ? siswaOf(r.ljk.siswa_id) : null, ex = r.ljk ? D().hasil.find(h => h.ljk_id === r.ljk.id) : null;
+  const opts = ljkOf(j.id).sort((a, b) => a.nomor_ljk - b.nomor_ljk).map(l => { const sw = siswaOf(l.siswa_id); return `<option value="${l.id}" ${r.ljk?.id === l.id ? 'selected' : ''}>${pad(l.nomor_ljk)} - ${esc(sw?.nama)} (${l.paket})${D().hasil.some(h => h.ljk_id === l.id) ? ' ✓' : ''}</option>`; }).join('');
+  box.innerHTML = `<div class="card" style="margin-top:20px"><div class="sec"><h2 style="font-size:18px">Hasil Pemindaian</h2><button class="btn sm ghost" data-act="scanCancel">${ic('x', 14)}Batal</button></div>
+  ${r.warn.map(w => `<div class="warn">${ic('alert-triangle', 14)} ${esc(w)}</div>`).join('')}
+  <div class="scangrid"><div>${r.warp ? '' : '<p style="color:var(--muted);font-size:12px;margin-bottom:6px">Gambar tidak tersedia (simulasi).</p>'}<canvas id="ovCanvas" class="ovc"></canvas><p style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center">Gambar sudah dipotong & diluruskan otomatis (auto-crop) dari 4 kotak sudut.<br>Hijau = benar • Merah = salah • Cincin hijau = kunci jawaban</p></div>
+  <div><label class="f"><span>Siswa / LJK</span><select class="inp" data-bind="scanLjk"><option value="">— pilih siswa —</option>${opts}</select></label>
+  ${s ? `<div class="info"><b>${esc(s.nama)}</b> • NIS ${esc(s.nis)} • ${esc(s.kelas)} • Paket ${r.ljk.paket}${ex ? `<br><span style="color:#C0303C">Sudah pernah discan (nilai ${num(ex.nilai)}). Menyimpan akan menimpa hasil lama.</span>` : ''}</div>` : '<div class="warn">Pilih siswa agar kunci jawaban dapat dipakai.</div>'}
+  <div class="sg" id="scanSum"></div>
+  <p style="font-size:12px;font-weight:700;margin-bottom:6px">Koreksi manual jawaban</p>
+  <div class="vgrid" id="qaGrid">${r.answers.map((a, q) => `<div class="qa" data-q="${q}"><b>${q + 1}</b><select data-bind="ans" data-q="${q}"><option value="">–</option>${LET.slice(0, j.jumlah_opsi).split('').map(L => `<option ${a === L ? 'selected' : ''}>${L}</option>`).join('')}<option value="*" ${a === '*' ? 'selected' : ''}>Ganda</option></select><small>${r.key ? 'K:' + (r.key[q] || '?') : ''}</small></div>`).join('')}</div>
+  <div class="macts"><button class="btn ghost" data-act="scanCancel">Scan ulang</button><button class="btn amber" data-act="scanSave" ${s ? '' : 'disabled'}>${ic('save', 16)}Simpan Hasil</button></div></div></div></div>`;
+  icons(); refreshResult();
+}
+function refreshResult() {
+  const r = S.scanR, j = scanJ(); if (!r || !j) return; const sc = calcR();
+  const sum = $('#scanSum'); if (sum) sum.innerHTML = sc ? `<div class="card"><small>Benar</small><b style="color:#13823A">${sc.benar}</b></div><div class="card"><small>Salah</small><b style="color:#C0303C">${sc.salah}</b></div><div class="card"><small>Kosong</small><b>${sc.kosong}</b></div><div class="card"><small>Nilai</small><b style="color:${sc.nilai >= kkmOf(j) ? '#13823A' : '#C0303C'}">${num(sc.nilai)}</b></div>` : '';
+  $$('#qaGrid .qa').forEach(el => { const q = +el.dataset.q, a = r.answers[q]; el.className = 'qa ' + (!r.key ? '' : a === '' ? 'em' : a === r.key[q] ? 'ok' : 'no'); });
+  const cv2 = $('#ovCanvas'); if (!cv2) return; cv2.width = G.W; cv2.height = G.H; const ctx = cv2.getContext('2d');
+  if (r.warp) ctx.drawImage(r.warp, 0, 0); else { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, G.W, G.H); }
+  for (let q = 0; q < j.jumlah_soal; q++) for (let k = 0; k < j.jumlah_opsi; k++) {
+    const x = bx(q, k) * G.S, y = by(q) * G.S, L = LET[k], a = r.answers[q], key = r.key ? r.key[q] : null;
+    if (!r.warp) { ctx.beginPath(); ctx.arc(x, y, G.r * G.S, 0, 7); ctx.strokeStyle = '#999'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.fillStyle = '#999'; ctx.font = '12px sans-serif'; ctx.fillText(L, x - 4, y + 4); }
+    if (a === L || a === '*') { ctx.beginPath(); ctx.arc(x, y, G.r * G.S * 0.9, 0, 7); ctx.fillStyle = key ? (a === key ? 'rgba(34,197,94,.55)' : 'rgba(232,80,91,.55)') : 'rgba(108,92,231,.5)'; ctx.fill(); }
+    if (key === L && a !== key) { ctx.beginPath(); ctx.arc(x, y, G.r * G.S * 1.15, 0, 7); ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 3; ctx.stroke(); }
+  }
+}
+async function saveResult() {
+  const r = S.scanR, j = scanJ(); if (!r?.ljk) return toast('Pilih siswa dulu', 'err');
+  if (!r.key || !r.key.some(Boolean)) return toast('Kunci jawaban paket ' + r.ljk.paket + ' belum diisi', 'err');
+  const sc = calcR(), ex = D().hasil.find(h => h.ljk_id === r.ljk.id);
+  if (ex && !(await confirmBox(`LJK ini sudah punya hasil (nilai ${num(ex.nilai)}). Timpa dengan nilai ${num(sc.nilai)}?`, 'Timpa'))) return;
+  const row = { ljk_id: r.ljk.id, jadwal_id: j.id, siswa_id: r.ljk.siswa_id, jawaban: r.answers, ...sc, scanned_by: S.user.nama, scanned_at: new Date().toISOString() };
+  const ok = await guard(async () => { if (ex) await dbUpdate('hasil', ex.id, row); else await dbInsert('hasil', [row]); await reload(['hasil']); return true; }, 'Menyimpan…');
+  if (ok) { toast(`Tersimpan: ${siswaOf(r.ljk.siswa_id)?.nama} — nilai ${num(sc.nilai)}`); S.scanR = null; LIVE.cool = Date.now() + 2500; LIVE.stable = 0; const keep = S.ui.scanMode === 'cam' && S.cam; renderView(); if (keep) startCam(); }
+}
+function pgScan() {
+  const js = visJadwal().filter(j => j.status !== 'selesai' || j.id === S.ui.scanJ); if (!S.ui.scanJ && js.length) S.ui.scanJ = js[0].id;
+  const j = scanJ(), ls = j ? ljkOf(j.id) : [], hs = j ? hasilOf(j.id) : [];
+  const recent = hs.slice().sort((a, b) => (b.scanned_at || '').localeCompare(a.scanned_at || '')).slice(0, 8);
+  return head('Scan LJK', 'Pindai lembar jawaban dengan kamera atau unggah foto', IS_PREVIEW ? `<button class="btn ghost" data-act="simScan">${ic('flask-conical', 16)}Simulasi Scan (Preview)</button>` : '') +
+    `<div class="card" style="margin-bottom:20px"><div class="fg"><label class="f" style="margin:0"><span>Ujian yang dipindai</span><select class="inp" data-bind="scanJ">${js.map(x => `<option value="${x.id}" ${x.id === S.ui.scanJ ? 'selected' : ''}>${esc(x.nama_ujian)} — ${esc(x.kelas)}</option>`).join('')}</select></label>
+    <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap"><span class="bdg c">${ls.length} LJK</span><span class="bdg g">${hs.length} discan</span><span class="bdg a">${ls.length - hs.length} belum</span></div></div></div>
+    ${!j ? `<div class="tw">${empty('Belum ada jadwal ujian aktif.')}</div>` : `
+    <div class="scangrid"><div class="card"><div class="tabs2"><button class="${S.ui.scanMode === 'cam' ? 'on' : ''}" data-act="scanMode" data-m="cam">${ic('camera', 14)} Kamera</button><button class="${S.ui.scanMode === 'file' ? 'on' : ''}" data-act="scanMode" data-m="file">${ic('upload', 14)} Unggah Foto</button></div>
+      ${S.ui.scanMode === 'cam' ? `<div class="vid a4" id="camBox"><video id="camVideo" playsinline muted></video><canvas class="ov" id="camOv"></canvas><div class="gd"></div><span id="camHint">Kamera belum aktif</span><div class="st" id="camStat" style="display:none"></div></div><div class="acts" style="margin-top:12px;justify-content:center"><button class="btn ghost" data-act="camStart">${ic('video', 16)}Aktifkan Kamera</button><button class="btn amber" data-act="camSnap">${ic('scan-line', 16)}Ambil & Proses</button><button class="btn ghost" data-act="autoToggle" id="autoBtn">${S.ui.autoCap ? 'Auto-ambil: ON' : 'Auto-ambil: OFF'}</button></div>` :
+        `<div class="vid" style="aspect-ratio:auto;padding:34px 16px;text-align:center"><div>${ic('image-up', 40)}<p style="margin:8px 0 14px">Pilih foto LJK (JPG/PNG) atau ambil foto dengan kamera HP</p><label class="btn amber">${ic('upload', 16)}Pilih Foto<input type="file" accept="image/*" capture="environment" hidden data-bind="scanFile"></label></div></div>`}
+      <div class="info" style="margin:14px 0 0"><b>Tips:</b> seluruh lembar harus terlihat termasuk 4 kotak hitam di sudut, kertas datar, cahaya merata tanpa bayangan, dan kamera tegak lurus ke kertas. Cetak LJK dengan skala 100%.</div></div>
+      <div class="card"><h3>Terakhir discan</h3>${recent.length ? recent.map(h => `<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #F0F0FA"><span><b>${esc(siswaOf(h.siswa_id)?.nama || '-')}</b><small style="display:block;color:var(--muted)">${h.benar} benar • ${h.salah} salah • ${h.kosong} kosong</small></span><span class="bdg ${h.nilai >= kkmOf(j) ? 'g' : 'r'}">${num(h.nilai)}</span></div>`).join('') : '<p style="color:var(--muted)">Belum ada hasil scan untuk ujian ini.</p>'}</div></div>
+    <div id="scanResult"></div>`}`;
+}
+
+/* ---------- Rekap ---------- */
+function rekapRows(j) {
+  return ljkOf(j.id).map(l => { const s = siswaOf(l.siswa_id), h = D().hasil.find(x => x.ljk_id === l.id); return { l, s, h }; }).filter(x => x.s).sort((a, b) => a.s.kelas.localeCompare(b.s.kelas) || a.s.nama.localeCompare(b.s.nama));
+}
+function pgRekap() {
+  const R = S.ui.rekap, js = visJadwal();
+  if (!R.j && js.length) R.j = js[0].id;
+  const modeTabs = `<div class="tabs2"><button class="${R.mode === 'ujian' ? 'on' : ''}" data-act="rkMode" data-m="ujian">Per Ujian</button><button class="${R.mode === 'siswa' ? 'on' : ''}" data-act="rkMode" data-m="siswa">Per Siswa</button></div>`;
+  if (R.mode === 'siswa') {
+    const sis = D().siswa.filter(s => !R.kelas || s.kelas === R.kelas); const sid = R.siswa || '';
+    const hs = sid ? D().hasil.filter(h => h.siswa_id === sid && visJadwal().some(j => j.id === h.jadwal_id)) : [];
+    return head('Rekap Nilai', 'Riwayat nilai per siswa', '') + modeTabs + `<div class="fg" style="max-width:640px"><label class="f"><span>Kelas</span><select class="inp" data-bind="rkKelas"><option value="">Semua kelas</option>${kelasList().map(k => `<option ${k === R.kelas ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label>
+    <label class="f"><span>Siswa</span><select class="inp" data-bind="rkSiswa"><option value="">— pilih siswa —</option>${sis.map(s => `<option value="${s.id}" ${s.id === sid ? 'selected' : ''}>${esc(s.nama)}</option>`).join('')}</select></label></div>
+    <div class="tw"><table><thead><tr><th>Ujian</th><th>Kelas</th><th>Tanggal</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Nilai</th><th>Ket.</th></tr></thead><tbody>${hs.map(h => { const j = D().jadwal.find(x => x.id === h.jadwal_id); return `<tr><td><b>${esc(j.nama_ujian)}</b></td><td>${esc(j.kelas)}</td><td>${fmtDate(j.tanggal)}</td><td>${h.benar}</td><td>${h.salah}</td><td>${h.kosong}</td><td><b>${num(h.nilai)}</b></td><td><span class="bdg ${h.nilai >= kkmOf(j) ? 'g' : 'r'}">${h.nilai >= kkmOf(j) ? 'Tuntas' : 'Belum tuntas'}</span></td></tr>`; }).join('')}</tbody></table>${hs.length ? '' : empty(sid ? 'Siswa ini belum memiliki hasil scan' : 'Pilih siswa untuk melihat nilai')}</div>`;
+  }
+  const j = js.find(x => x.id === R.j);
+  if (!j) return head('Rekap Nilai', 'Rekap hasil ujian', '') + modeTabs + `<div class="tw">${empty('Belum ada jadwal ujian.')}</div>`;
+  let rows = rekapRows(j).filter(x => (!R.kelas || x.s.kelas === R.kelas) && matchQ([x.s.nama, x.s.nis, x.s.kelas]));
+  const kkm = kkmOf(j), done = rows.filter(x => x.h), vals = done.map(x => Number(x.h.nilai)), pg = paginate(rows, 'rekap', 20);
+  const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null, tuntas = vals.filter(v => v >= kkm).length;
+  // analisis butir soal
+  const ia = Array.from({ length: j.jumlah_soal }, (_, q) => { let b = 0, t = 0; done.forEach(x => { const key = kunciOf(j.id, x.l.paket); if (!key.length) return; t++; if ((x.h.jawaban || [])[q] === key[q]) b++; }); return { q, p: t ? b / t * 100 : null }; });
+  return head('Rekap Nilai', `${esc(j.nama_ujian)} • KKM ${kkm}`, `<button class="btn ghost" data-act="rkXlsx">${ic('file-spreadsheet', 16)}Excel</button><button class="btn" data-act="rkPrint">${ic('printer', 16)}Cetak / PDF</button>`) + modeTabs +
+    `<div class="fg" style="max-width:720px"><label class="f"><span>Ujian</span><select class="inp" data-bind="rkJ">${js.map(x => `<option value="${x.id}" ${x.id === j.id ? 'selected' : ''}>${esc(x.nama_ujian)} — ${esc(x.kelas)}</option>`).join('')}</select></label>
+    <label class="f"><span>Filter kelas</span><select class="inp" data-bind="rkKelas"><option value="">Semua</option>${[...new Set(rekapRows(j).map(x => x.s.kelas))].map(k => `<option ${k === R.kelas ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></label></div>
+    <div class="sg"><div class="card"><small>Peserta</small><b>${rows.length}</b></div><div class="card"><small>Sudah discan</small><b>${done.length}</b></div><div class="card"><small>Rata-rata</small><b>${num(avg)}</b></div><div class="card"><small>Tertinggi</small><b>${vals.length ? num(Math.max(...vals)) : '-'}</b></div><div class="card"><small>Terendah</small><b>${vals.length ? num(Math.min(...vals)) : '-'}</b></div><div class="card"><small>Tuntas</small><b>${done.length ? Math.round(tuntas / done.length * 100) + '%' : '-'}</b></div></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>NIS</th><th>Nama</th><th>Kelas</th><th>Paket</th><th>Benar</th><th>Salah</th><th>Kosong</th><th>Nilai</th><th>Ket.</th><th></th></tr></thead><tbody>${pg.rows.map((x, i) => `<tr><td>${pg.start + i + 1}</td><td>${esc(x.s.nis)}</td><td><b>${esc(x.s.nama)}</b></td><td>${esc(x.s.kelas)}</td><td>${x.l.paket}</td>${x.h ? `<td>${x.h.benar}</td><td>${x.h.salah}</td><td>${x.h.kosong}</td><td><b>${num(x.h.nilai)}</b></td><td><span class="bdg ${x.h.nilai >= kkm ? 'g' : 'r'}">${x.h.nilai >= kkm ? 'Tuntas' : 'Belum'}</span></td><td class="ac"><button class="btn sm ghost" data-act="rkDetail" data-id="${x.l.id}">${ic('eye', 14)}Detail</button></td>` : `<td colspan="4" style="color:var(--muted)">Belum discan</td><td><span class="bdg a">–</span></td><td></td>`}</tr>`).join('')}</tbody></table>${rows.length ? '' : empty('Belum ada LJK untuk ujian ini')}${pg.html}</div>
+    ${done.length ? `<div class="card" style="margin-top:20px"><h3>Analisis Butir Soal <small style="font-weight:500;color:var(--muted)">(% siswa menjawab benar)</small></h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 24px">${ia.map(x => `<div class="rb"><small>No ${x.q + 1}</small><div class="bar"><i style="width:${x.p || 0}%;background:${x.p >= 70 ? '#22C55E' : x.p >= 30 ? '#F5B335' : '#E8505B'}"></i></div><span>${num(x.p, 0)}%</span></div>`).join('')}</div><p style="font-size:11px;color:var(--muted);margin-top:10px">Hijau = mudah (≥70%) • Kuning = sedang • Merah = sukar (&lt;30%)</p></div>` : ''}`;
+}
+function rkDetail(lid) {
+  const l = D().ljk.find(x => x.id === lid), j = D().jadwal.find(x => x.id === l.jadwal_id), h = D().hasil.find(x => x.ljk_id === lid), s = siswaOf(l.siswa_id), key = kunciOf(j.id, l.paket);
+  openModal(`<div class="mh"><h3 style="margin:0">${esc(s.nama)}</h3><button class="btn sm ghost ico-b" data-act="closeModal">${ic('x', 16)}</button></div><p style="color:var(--muted);margin-bottom:12px">${esc(j.nama_ujian)} • Paket ${l.paket} • Nilai <b>${num(h.nilai)}</b> (${h.benar} benar, ${h.salah} salah, ${h.kosong} kosong)</p>
+  <div class="vgrid">${(h.jawaban || []).map((a, q) => `<div class="qa ${a === '' ? 'em' : a === key[q] ? 'ok' : 'no'}"><b>${q + 1}</b><span>${a === '*' ? 'Ganda' : a || '–'}</span><small>K:${key[q] || '?'}</small></div>`).join('')}</div>`);
+}
+async function rkExport(kind) {
+  const j = visJadwal().find(x => x.id === S.ui.rekap.j); if (!j) return;
+  const R = S.ui.rekap, rows = rekapRows(j).filter(x => !R.kelas || x.s.kelas === R.kelas), kkm = kkmOf(j), set = D().settings;
+  const head = ['No', 'NIS', 'Nama', 'Kelas', 'Paket', 'Benar', 'Salah', 'Kosong', 'Nilai', 'Keterangan'];
+  const data = rows.map((x, i) => [i + 1, x.s.nis, x.s.nama, x.s.kelas, x.l.paket, x.h?.benar ?? '', x.h?.salah ?? '', x.h?.kosong ?? '', x.h ? Number(x.h.nilai) : '', x.h ? (x.h.nilai >= kkm ? 'Tuntas' : 'Belum tuntas') : 'Belum discan']);
+  if (kind === 'xlsx') {
+    await guard(async () => { await loadScript(LIBS.xlsx); const ws = XLSX.utils.aoa_to_sheet([[set.nama_sekolah || ''], [`Rekap ${j.nama_ujian} — Kelas ${j.kelas}`], [`KKM ${kkm}`], [], head, ...data]); ws['!cols'] = [{ wch: 5 }, { wch: 12 }, { wch: 32 }, { wch: 12 }, { wch: 7 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 16 }]; const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Rekap'); XLSX.writeFile(wb, `Rekap_${j.nama_ujian.replace(/[^\w]+/g, '_')}.xlsx`); }, 'Membuat Excel…');
+  } else {
+    printHTML('Rekap ' + j.nama_ujian, `<h2 style="margin:0">${esc(set.nama_sekolah || '')}</h2><p style="margin:2px 0">${esc(set.alamat || '')}</p><hr><h3 style="margin:6px 0">Rekap Nilai — ${esc(j.nama_ujian)}</h3><p>Kelas: ${esc(j.kelas)} • Tanggal: ${fmtDate(j.tanggal)} • KKM: ${kkm}</p><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${data.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><p style="margin-top:30px;text-align:right">${esc(set.kota || '')}, ${fmtDate(todayISO())}<br>Kepala Sekolah<br><br><br><br><b>${esc(set.kepala_sekolah || '')}</b><br>NIP. ${esc(set.nip_kepala || '-')}</p>`);
+  }
+}
+
+/* ---------- Pengaturan Sekolah ---------- */
+function pgPengaturan() {
+  const s = D().settings;
+  return head('Pengaturan Sekolah', 'Identitas sekolah dipakai pada LJK dan laporan rekap', '') +
+    `<div class="row3"><form class="card" data-form="settings"><h3>Identitas Sekolah</h3><div class="fg">
+    <label class="f full"><span>Nama sekolah *</span><input class="inp" name="nama_sekolah" required value="${esc(s.nama_sekolah)}"></label>
+    <label class="f"><span>NPSN</span><input class="inp" name="npsn" value="${esc(s.npsn)}"></label><label class="f"><span>Kota</span><input class="inp" name="kota" value="${esc(s.kota)}"></label>
+    <label class="f full"><span>Alamat</span><input class="inp" name="alamat" value="${esc(s.alamat)}"></label>
+    <label class="f"><span>Tahun ajaran</span><input class="inp" name="tahun_ajaran" value="${esc(s.tahun_ajaran)}" placeholder="2026/2027"></label>
+    <label class="f"><span>Semester</span><select class="inp" name="semester"><option ${s.semester === 'Ganjil' ? 'selected' : ''}>Ganjil</option><option ${s.semester === 'Genap' ? 'selected' : ''}>Genap</option></select></label>
+    <label class="f"><span>Kepala sekolah</span><input class="inp" name="kepala_sekolah" value="${esc(s.kepala_sekolah)}"></label><label class="f"><span>NIP kepala sekolah</span><input class="inp" name="nip_kepala" value="${esc(s.nip_kepala)}"></label>
+    <label class="f"><span>KKM default</span><input class="inp" type="number" min="0" max="100" name="kkm_default" value="${s.kkm_default ?? 75}"></label>
+    <label class="f full"><span>Link logo sekolah (URL gambar)</span><input class="inp" type="url" name="logo" value="${esc(s.logo)}" placeholder="https://contoh.com/logo.png"><small style="display:block;color:var(--muted);margin:5px 0 0 6px">Tempel link langsung ke gambar (.png/.jpg). Kosongkan jika tidak memakai logo.</small></label></div>
+    <div style="display:flex;align-items:center;gap:14px">${s.logo ? `<img src="${esc(s.logo)}" alt="logo" onerror="this.style.display='none'" style="height:56px;border-radius:12px;border:1px solid var(--line)">` : '<small style="color:var(--muted)">Belum ada logo</small>'}<span style="flex:1"></span><button class="btn">${ic('save', 16)}Simpan</button></div></form>
+    <div style="display:grid;gap:20px;align-content:start">
+    <div class="card"><h3>Status Aplikasi</h3><p style="font-size:13px">Mode: <span class="bdg ${IS_PREVIEW ? 'a' : 'g'}">${IS_PREVIEW ? 'PREVIEW (data dummy, tidak tersimpan)' : 'Terhubung Supabase'}</span></p><p style="font-size:12px;color:var(--muted);margin-top:8px">Pengguna: ${esc(S.user.nama)} (${S.user.role}).</p></div></div></div>`;
+}
+/* ---------- Notifikasi ---------- */
+function notif() {
+  const js = visJadwal(), t = todayISO(), items = [];
+  js.filter(j => j.tanggal === t && j.status !== 'selesai').forEach(j => items.push({ i: 'calendar-clock', c: '#FFF1D3', t: `Ujian hari ini: ${j.nama_ujian}`, s: `${j.kelas} • ${j.jam_mulai || ''}` }));
+  js.forEach(j => { const b = ljkOf(j.id).length - hasilOf(j.id).length; if (b > 0 && j.tanggal <= t && j.status !== 'selesai') items.push({ i: 'scan-line', c: '#ECE9FF', t: `${b} LJK belum discan`, s: j.nama_ujian }); });
+  js.forEach(j => { if (j.status !== 'selesai' && !D().kunci.some(k => k.jadwal_id === j.id && k.jawaban.some(Boolean))) items.push({ i: 'key-round', c: '#FFE1E4', t: 'Kunci jawaban belum diisi', s: j.nama_ujian }); });
+  openModal(`<div class="mh"><h3 style="margin:0">Pemberitahuan</h3><button class="btn sm ghost ico-b" data-act="closeModal">${ic('x', 16)}</button></div>${items.length ? items.map(x => `<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #F0F0FA"><div class="ico" style="width:40px;height:40px;background:${x.c}">${ic(x.i, 18)}</div><div><b style="font-size:13px">${esc(x.t)}</b><small style="display:block;color:var(--muted)">${esc(x.s)}</small></div></div>`).join('') : '<p style="color:var(--muted);padding:16px 0">Tidak ada pemberitahuan.</p>'}`);
+}
+
+/* ===================== SHELL & RENDER ===================== */
+const PAGES = { dashboard: pgDashboard, guru: pgGuru, kelas: pgKelas, siswa: pgSiswa, jadwal: pgJadwal, scan: pgScan, rekap: pgRekap, pengaturan: pgPengaturan };
+function loginView() {
+  const r = S.ui.lrole;
+  return `<div class="login"><div class="lcard"><div class="logo">${ic('scan-line', 28)}</div><h1>Scan LJK Ujian</h1><p>Koreksi lembar jawaban otomatis untuk sekolah</p>
+  <div class="tabs2"><button class="${r === 'admin' ? 'on' : ''}" data-act="lrole" data-r="admin">Admin</button><button class="${r === 'guru' ? 'on' : ''}" data-act="lrole" data-r="guru">Guru</button></div>
+  <form data-form="login"><label class="f"><span>${r === 'admin' ? 'Email admin' : 'Username guru'}</span><input class="inp" name="u" required autocomplete="username" ${r === 'admin' ? 'type="email"' : ''}></label><label class="f"><span>Password</span><input class="inp" name="p" type="password" required autocomplete="current-password"></label><button class="btn">Masuk</button></form>
+  ${S.setupError ? `<div class="hint" style="background:#FFE1E4;color:#9b1c28">${esc(S.setupError)}</div>` : ''}
+  ${IS_PREVIEW ? `<div class="hint"><b>Mode Preview</b> — data dummy.<br>Admin: <code>admin@sekolah.id</code> / <code>admin123</code><br>Guru: <code>guru</code> / <code>guru123</code></div>` : ''}</div></div>`;
+}
+function shellView() {
+  const m = myMenu(), u = S.user, mob = [m.find(x => x.id === 'dashboard'), m.find(x => x.id === 'jadwal'), m.find(x => x.id === 'scan'), m.find(x => x.id === 'rekap')];
+  return `<div class="shell"><aside class="side"><div class="logo">${ic('scan-line', 20)}</div><div class="logot">LJK</div>${m.map(x => `<button class="nav ${S.page === x.id ? 'on' : ''}" title="${x.label}" data-act="go" data-p="${x.id}">${ic(x.icon, 21)}</button>`).join('')}<div class="grow"></div><button class="nav" title="Keluar" data-act="logout">${ic('log-out', 21)}</button></aside>
+  <main class="main" id="mainScroll"><div class="top"><div class="search">${ic('search', 18).replace('<svg ', '<svg class="s" ')}<input id="gSearch" placeholder="Cari data / menu…" value="${esc(S.q)}" autocomplete="off"></div>
+  <div class="tr"><button class="ib" title="Pemberitahuan" data-act="notif">${ic('bell', 18)}<span class="dot"></span></button><div class="user" data-act="umenu"><div class="av">${esc(initials(u.nama))}</div><div><b>${esc(u.nama)}</b><small>${u.role === 'admin' ? 'Administrator' : 'Guru'}</small></div>${ic('chevron-down', 16)}</div>
+  ${S.ui.menu ? `<div class="menu"><button data-act="notif">${ic('bell', 16)}Pemberitahuan</button><button data-act="logout">${ic('log-out', 16)}Keluar</button></div>` : ''}</div></div>
+  <div id="view"></div></main>
+  <nav class="bnav"><button class="${S.page === 'dashboard' ? 'on' : ''}" data-act="go" data-p="dashboard">${ic('layout-dashboard', 20)}</button><button class="${S.page === 'jadwal' ? 'on' : ''}" data-act="go" data-p="jadwal">${ic('calendar-days', 20)}</button><button class="cen" data-act="go" data-p="scan">${ic('scan-line', 26)}</button><button class="${S.page === 'rekap' ? 'on' : ''}" data-act="go" data-p="rekap">${ic('bar-chart-3', 20)}</button><button data-act="more">${ic('layout-grid', 20)}</button></nav></div>`;
+}
+function render() {
+  const root = $('#root');
+  if (!S.user) { root.innerHTML = loginView(); icons(); return; }
+  root.innerHTML = shellView(); renderView();
+}
+function renderView() {
+  const v = $('#view'); if (!v) return;
+  if (!myMenu().some(x => x.id === S.page)) S.page = 'dashboard';
+  v.innerHTML = PAGES[S.page](); icons();
+  if (S.page === 'scan') { if (S.scanR) renderResult(); const vv = $('#camVideo'); if (vv && S.cam && S.ui.scanMode === 'cam') { vv.srcObject = S.cam; vv.play().catch(() => { }); $('#camHint')?.remove(); } } else stopCam();
+}
+function go(p) { stopCam(); S.page = p; S.q = ''; S.ui.pg = {}; S.ui.menu = false; S.scanR = null; render(); $('#mainScroll')?.scrollTo(0, 0); }
+
+/* ===================== AKSI (event delegation) ===================== */
+const ACT = {
+  go: d => { closeModal(); go(d.p); },
+  closeModal: () => closeModal(),
+  logout: () => logout(),
+  umenu: () => { S.ui.menu = !S.ui.menu; render(); },
+  more: () => openModal(`<div class="mh"><h3 style="margin:0">Menu Lainnya</h3><button class="btn sm ghost ico-b" data-act="closeModal">${ic('x', 16)}</button></div><div class="more">${myMenu().filter(x => !['dashboard', 'jadwal', 'scan', 'rekap'].includes(x.id)).map(x => `<button data-act="go" data-p="${x.id}">${ic(x.icon, 20)}${x.label}</button>`).join('')}<button data-act="notif">${ic('bell', 20)}Pemberitahuan</button><button data-act="logout" style="color:#C0303C">${ic('log-out', 20)}Keluar</button></div>`),
+  notif: () => { S.ui.menu = false; notif(); },
+  lrole: d => { S.ui.lrole = d.r; render(); },
+  pg: d => { S.ui.pg[d.k] = +d.p; renderView(); },
+  guruForm: d => guruForm(d.id), siswaForm: d => siswaForm(d.id), kelasForm: d => kelasForm(d.id), jadwalForm: d => jadwalForm(d.id),
+  del: async d => {
+    const msg = { guru: 'Hapus guru ini? Jadwal yang diampu tidak ikut terhapus.', siswa: 'Hapus siswa ini beserta LJK dan nilainya?', kelas: 'Hapus kelas ini?', jadwal: 'Hapus jadwal ini beserta kunci jawaban, LJK siswa, dan nilainya?' }[d.k];
+    if (d.k === 'kelas') { const ns = D().siswa.filter(x => x.kelas_id === d.id).length, nj = D().jadwal.filter(x => x.kelas_id === d.id).length; if (ns || nj) return toast(`Kelas masih dipakai ${ns} siswa dan ${nj} jadwal. Pindahkan atau hapus dulu.`, 'err', 5000); }
+    if (!(await confirmBox(msg))) return;
+    const ok = await guard(async () => { await dbDelete(d.k, d.id); await reload(['guru', 'kelas', 'siswa', 'jadwal', 'kunci', 'ljk', 'hasil']); return true; }, 'Menghapus…');
+    if (ok) { toast('Data dihapus'); renderView(); }
+  },
+  tpl: d => d.t === 'guru' ? download('template_guru.csv', 'nip,nama,username,password\n198001012005011001,Budi Santoso,budi,guru123\n') : download('template_siswa.csv', 'nis,nisn,nama,kelas,jk\n2026001,0071234501,Ahmad Rizky,X IPA 1,L\n'),
+  /* jadwal detail */
+  jdOpen: d => jdOpen(d.id), jdTab: d => { S.ui.jd.tab = d.t; jdRender(); },
+  jdPaket: d => { S.ui.jd.paket = d.p; jdRender(); },
+  jdAddPaket: () => { const jd = S.ui.jd, j = D().jadwal.find(x => x.id === jd.id), ps = Object.keys(jd.draft); const n = 'ABCD'.split('').find(x => !ps.includes(x)); jd.draft[n] = Array(j.jumlah_soal).fill(''); jd.paket = n; jdRender(); },
+  jdDelPaket: async () => {
+    const jd = S.ui.jd; if (ljkOf(jd.id).some(l => l.paket === jd.paket)) return toast('Paket masih dipakai LJK siswa. Ubah paket siswa dulu.', 'err');
+    delete jd.draft[jd.paket]; jd.paket = Object.keys(jd.draft).sort()[0]; jdRender();
+  },
+  jdKey: d => {
+    const jd = S.ui.jd, arr = jd.draft[jd.paket], q = +d.q; arr[q] = arr[q] === d.l ? '' : d.l;
+    $$(`[data-act="jdKey"][data-q="${q}"]`).forEach(b => b.classList.toggle('on', b.dataset.l === arr[q]));
+    const j = D().jadwal.find(x => x.id === jd.id); $('#jdCount').textContent = `${arr.filter(Boolean).length}/${j.jumlah_soal} terisi`;
+  },
+  jdPaste: () => {
+    const jd = S.ui.jd, j = D().jadwal.find(x => x.id === jd.id), raw = ($('#jdPaste').value || '').toUpperCase().replace(/[^A-E]/g, '');
+    if (!raw) return toast('Isi kunci dengan huruf A–E', 'err');
+    jd.draft[jd.paket] = Array.from({ length: j.jumlah_soal }, (_, i) => { const c = raw[i] || ''; return LET.indexOf(c) < j.jumlah_opsi ? c : ''; }); jdRender();
+  },
+  jdSaveKey: async () => {
+    const jd = S.ui.jd, j = D().jadwal.find(x => x.id === jd.id);
+    const ok = await guard(async () => {
+      for (const p of Object.keys(jd.draft)) {
+        const arr = jd.draft[p].slice(0, j.jumlah_soal); while (arr.length < j.jumlah_soal) arr.push('');
+        const ex = D().kunci.find(x => x.jadwal_id === j.id && x.paket === p);
+        if (ex) await dbUpdate('kunci', ex.id, { jawaban: arr }); else await dbInsert('kunci', { jadwal_id: j.id, paket: p, jawaban: arr });
+      }
+      for (const ex of D().kunci.filter(x => x.jadwal_id === j.id && !(x.paket in jd.draft))) await dbDelete('kunci', ex.id);
+      await reload(['kunci']); return true;
+    }, 'Menyimpan kunci…');
+    if (ok) toast('Kunci jawaban tersimpan');
+  },
+  jdGen: async () => {
+    const jd = S.ui.jd, j = D().jadwal.find(x => x.id === jd.id), ps = Object.keys(jd.draft).sort();
+    const have = new Set(ljkOf(j.id).map(l => l.siswa_id)), sis = D().siswa.filter(s => s.kelas_id === j.kelas_id && s.aktif !== false && !have.has(s.id)).sort((a, b) => a.nama.localeCompare(b.nama));
+    let no = Math.max(0, ...ljkOf(j.id).map(l => l.nomor_ljk || 0)); const used = new Set(D().ljk.map(l => l.kode_qr));
+    const rows = sis.map((s, i) => { let kode; do { kode = genKode(); } while (used.has(kode)); used.add(kode); return { jadwal_id: j.id, siswa_id: s.id, paket: jd.pola === 'alt' ? ps[i % ps.length] : jd.pola === 'rand' ? ps[Math.floor(Math.random() * ps.length)] : ps[0], nomor_ljk: ++no, kode_qr: kode }; });
+    const ok = await guard(async () => { await dbInsert('ljk', rows); await reload(['ljk']); return true; }, 'Membuat LJK…');
+    if (ok) { toast(`${rows.length} LJK dibuat`); jdRender(); }
+  },
+  jdPrintAll: () => printLJK(ljkOf(S.ui.jd.id).sort((a, b) => a.nomor_ljk - b.nomor_ljk)),
+  jdPrint: d => printLJK([D().ljk.find(l => l.id === d.id)]),
+  jdDelLjk: async d => { if (!(await confirmBox('Hapus LJK siswa ini beserta nilainya?'))) return; const ok = await guard(async () => { await dbDelete('ljk', d.id); await reload(['ljk', 'hasil']); return true; }); if (ok) jdRender(); },
+  /* scan */
+  scanMode: d => { stopCam(); S.ui.scanMode = d.m; renderView(); if (d.m === 'cam') startCam(); },
+  camStart: () => startCam(), camSnap: () => snap(), simScan: () => simulateScan(),
+  scanCancel: () => { S.scanR = null; LIVE.cool = Date.now() + 1500; LIVE.stable = 0; renderResult(); },
+  autoToggle: () => { S.ui.autoCap = !S.ui.autoCap; const b = $('#autoBtn'); if (b) b.textContent = S.ui.autoCap ? 'Auto-ambil: ON' : 'Auto-ambil: OFF'; },
+  scanSave: () => saveResult(),
+  /* rekap */
+  rkMode: d => { S.ui.rekap.mode = d.m; S.ui.pg = {}; renderView(); },
+  rkDetail: d => rkDetail(d.id), rkXlsx: () => rkExport('xlsx'), rkPrint: () => rkExport('print'),
+};
+const BIND = {
+  dashJ: v => { S.ui.dashJ = v; renderView(); },
+  kelasF: v => { S.ui.kelasF = v; S.ui.pg.siswa = 1; renderView(); },
+  jdPola: v => { S.ui.jd.pola = v; },
+  ljkPaket: async (v, el) => { const ok = await guard(async () => { await dbUpdate('ljk', el.dataset.id, { paket: v }); const l = D().ljk.find(x => x.id === el.dataset.id); if (l) l.paket = v; return true; }); if (ok) toast('Paket diperbarui'); },
+  scanJ: v => { S.ui.scanJ = v; S.scanR = null; renderView(); },
+  scanFile: (v, el) => { const f = el.files[0]; el.value = ''; handleFile(f); },
+  scanLjk: v => { const r = S.scanR, j = scanJ(); r.ljk = D().ljk.find(l => l.id === v) || null; r.key = r.ljk ? kunciOf(j.id, r.ljk.paket) : null; renderResult(); },
+  ans: (v, el) => { S.scanR.answers[+el.dataset.q] = v; refreshResult(); },
+  rkJ: v => { S.ui.rekap.j = v; S.ui.rekap.kelas = ''; S.ui.pg.rekap = 1; renderView(); },
+  rkKelas: v => { S.ui.rekap.kelas = v; S.ui.rekap.siswa = ''; S.ui.pg.rekap = 1; renderView(); },
+  rkSiswa: v => { S.ui.rekap.siswa = v; renderView(); },
+  csv: async (v, el) => {
+    const f = el.files[0], t = el.dataset.t; el.value = ''; if (!f) return;
+    const rows = parseCSV(await f.text()); if (rows.length < 2) return toast('CSV kosong', 'err');
+    const hd = rows[0].map(x => x.trim().toLowerCase()), col = n => hd.indexOf(n), body = rows.slice(1);
+    const ok = await guard(async () => {
+      if (t === 'siswa') {
+        if (col('nis') < 0 || col('nama') < 0 || col('kelas') < 0) throw new Error('Header CSV harus memuat: nis, nama, kelas (opsional: nisn, jk)');
+        const exist = new Set(D().siswa.map(s => s.nis)), seen = new Set();
+        const raw = body.map(r => ({ nis: (r[col('nis')] || '').trim(), nisn: (r[col('nisn')] || '').trim(), nama: (r[col('nama')] || '').trim(), kn: (r[col('kelas')] || '').trim(), jenis_kelamin: /^p/i.test((r[col('jk')] || '').trim()) ? 'P' : 'L', aktif: true })).filter(s => s.nis && s.nama && s.kn && !exist.has(s.nis) && !seen.has(s.nis) && seen.add(s.nis));
+        if (!raw.length) throw new Error('Tidak ada baris baru yang valid (NIS mungkin sudah ada)');
+        const map = new Map(D().kelas.map(k => [k.nama.toLowerCase(), k.id])), baru = [...new Set(raw.map(r => r.kn).filter(n => !map.has(n.toLowerCase())))];
+        if (baru.length) { const made = await dbInsert('kelas', baru.map(nama => ({ nama }))); made.forEach(k => map.set(k.nama.toLowerCase(), k.id)); await reload(['kelas']); }
+        const out = raw.map(({ kn, ...r }) => ({ ...r, kelas_id: map.get(kn.toLowerCase()) }));
+        await dbInsert('siswa', out); await reload(['siswa']); return out.length;
+      } else {
+        if (col('nama') < 0 || col('username') < 0 || col('password') < 0) throw new Error('Header CSV harus memuat: nama, username, password (opsional: nip)');
+        const exist = new Set(D().guru.map(g => g.username)), seen = new Set();
+        const out = body.map(r => ({ nip: (r[col('nip')] || '').trim(), nama: (r[col('nama')] || '').trim(), username: (r[col('username')] || '').trim(), password: (r[col('password')] || '').trim(), aktif: true })).filter(g => g.nama && g.username && g.password && !exist.has(g.username) && !seen.has(g.username) && seen.add(g.username));
+        if (!out.length) throw new Error('Tidak ada baris baru yang valid (username mungkin sudah ada)'); await dbInsert('guru', out); await reload(['guru']); return out.length;
+      }
+    }, 'Mengimpor…');
+    if (ok) { toast(`${ok} data diimpor`); renderView(); }
+  }
+};
+const FORMS = {
+  login: async fd => {
+    const ok = await guard(async () => { if (S.ui.lrole === 'admin') await loginAdmin(fd.u, fd.p); else await loginGuru(fd.u, fd.p); await loadAll(); return true; }, 'Masuk…');
+    if (ok) { S.page = 'dashboard'; render(); } return false;
+  },
+  guru: async fd => {
+    const o = { nip: fd.nip.trim(), nama: fd.nama.trim(), username: fd.username.trim(), aktif: fd.aktif === '1' }; if (fd.password) o.password = fd.password;
+    return guard(async () => { if (fd.id) await dbUpdate('guru', fd.id, o); else await dbInsert('guru', o); await reload(['guru']); return true; });
+  },
+  siswa: async fd => {
+    const o = { nis: fd.nis.trim(), nisn: fd.nisn.trim(), nama: fd.nama.trim(), kelas_id: fd.kelas_id, jenis_kelamin: fd.jenis_kelamin, aktif: fd.aktif === '1' };
+    return guard(async () => { if (fd.id) await dbUpdate('siswa', fd.id, o); else await dbInsert('siswa', o); await reload(['siswa']); return true; });
+  },
+  kelas: async fd => {
+    const o = { nama: fd.nama.trim(), keterangan: fd.keterangan.trim() };
+    return guard(async () => { if (fd.id) await dbUpdate('kelas', fd.id, o); else await dbInsert('kelas', o); await reload(['kelas']); return true; });
+  },
+  jadwal: async fd => {
+    const n = Math.max(1, Math.min(50, +fd.jumlah_soal || 1));
+    const o = { nama_ujian: fd.nama_ujian.trim(), jenis: fd.jenis, kkm: Math.max(0, Math.min(100, +fd.kkm || 0)), guru_id: fd.guru_id || null, kelas_id: fd.kelas_id, tanggal: fd.tanggal || null, jam_mulai: fd.jam_mulai || null, jam_selesai: fd.jam_selesai || null, jumlah_soal: n, jumlah_opsi: +fd.jumlah_opsi, skor_benar: +fd.skor_benar, skor_salah: +fd.skor_salah, skor_kosong: +fd.skor_kosong, status: fd.status };
+    return guard(async () => {
+      if (fd.id) {
+        const old = D().jadwal.find(x => x.id === fd.id);
+        if ((old.jumlah_soal !== n || old.jumlah_opsi !== o.jumlah_opsi) && hasilOf(old.id).length && !(await confirmBox('Jumlah soal/opsi diubah padahal sudah ada hasil scan. Nilai lama tidak dihitung ulang. Lanjutkan?', 'Lanjutkan'))) return false;
+        await dbUpdate('jadwal', fd.id, o);
+        for (const k of D().kunci.filter(x => x.jadwal_id === fd.id)) { const arr = Array.from({ length: n }, (_, i) => { const c = k.jawaban[i] || ''; return LET.indexOf(c) < o.jumlah_opsi ? c : ''; }); await dbUpdate('kunci', k.id, { jawaban: arr }); }
+      } else await dbInsert('jadwal', o);
+      await reload(['jadwal', 'kunci']); return true;
+    });
+  },
+  settings: async fd => {
+    const o = { nama_sekolah: fd.nama_sekolah.trim(), npsn: fd.npsn.trim(), alamat: fd.alamat.trim(), kota: fd.kota.trim(), tahun_ajaran: fd.tahun_ajaran.trim(), semester: fd.semester, kepala_sekolah: fd.kepala_sekolah.trim(), nip_kepala: fd.nip_kepala.trim(), kkm_default: +fd.kkm_default || 75, logo: (fd.logo || '').trim() };
+    const ok = await guard(async () => { if (D().settings.id) await dbUpdate('settings', D().settings.id, o); else await dbInsert('settings', { id: 1, ...o }); await reload(['settings']); return true; });
+    if (ok) { toast('Pengaturan tersimpan'); renderView(); } return false;
+  }
+};
+function bindEvents() {
+  const app = $('#ljkApp');
+  app.addEventListener('click', e => {
+    const t = e.target.closest('[data-act]'); if (!t) { if (S.ui.menu && !e.target.closest('.menu')) { S.ui.menu = false; $('.menu')?.remove(); } return; }
+    const fn = ACT[t.dataset.act]; if (fn) { e.preventDefault(); fn(t.dataset, t); }
+  });
+  app.addEventListener('change', e => { const t = e.target.closest('[data-bind]'); if (t && BIND[t.dataset.bind] && (t.tagName === 'SELECT' || t.type === 'file')) BIND[t.dataset.bind](t.value, t); });
+  app.addEventListener('submit', async e => {
+    const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault();
+    const fd = Object.fromEntries(new FormData(f)); const done = await FORMS[f.dataset.form](fd);
+    if (done && f.closest('#modal')) { closeModal(); toast('Data tersimpan'); renderView(); }
+  });
+  let tm; app.addEventListener('input', e => {
+    if (e.target.id !== 'gSearch') return; S.q = e.target.value; clearTimeout(tm);
+    tm = setTimeout(() => { S.ui.pg = {}; renderView(); }, 180);
+  });
+  app.addEventListener('keydown', e => {
+    if (e.target.id === 'gSearch' && e.key === 'Enter' && S.q.trim()) { const m = myMenu().find(x => x.label.toLowerCase().includes(S.q.trim().toLowerCase())); if (m && ['dashboard', 'scan', 'pengaturan'].includes(S.page)) go(m.id); }
+    if (e.key === 'Escape') closeModal();
+  });
+}
+
+/* ===================== PWA 1 FILE ===================== */
+function setupPWA() {
+  try {
+    const l = $('#pwaManifest'); if (l && l.parentElement !== document.head) document.head.appendChild(l);
+    document.documentElement.style.overflow = 'hidden'; document.body && (document.body.style.overflow = 'hidden');
+    if ('serviceWorker' in navigator) {
+      const sw = `const C='ljk-scan-v1';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.hostname.includes('supabase.co'))return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c)).catch(()=>{});return r}).catch(()=>caches.match(e.request)))});`;
+      const url = URL.createObjectURL(new Blob([sw], { type: 'text/javascript' }));
+      navigator.serviceWorker.register(url).catch(() => { /* browser menolak SW dari blob/hosting ini; aplikasi tetap berjalan normal */ });
+    }
+  } catch (e) { }
+}
+
+/* ===================== INISIALISASI ===================== */
+async function init() {
+  $('#root').innerHTML = `<div class="login"><div style="text-align:center"><div class="spin"></div>Memuat aplikasi…</div></div>`;
+  setupPWA(); bindEvents();
+  if (!IS_PREVIEW) {
+    if (SUPABASE_URL.includes('URL_SUPABASE') || SUPABASE_ANON_KEY.includes('ANON_KEY')) { S.setupError = 'Isi SUPABASE_URL dan SUPABASE_ANON_KEY di bagian atas kode, atau set IS_PREVIEW = true.'; }
+    else { try { const { createClient } = await import(SUPABASE_ESM); sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } }); } catch (e) { S.setupError = 'Gagal memuat Supabase: ' + e.message; } }
+  }
+  if (IS_PREVIEW || sb) { await autoSetupDatabase(); await restoreSession(); if (S.user) { try { await loadAll(); } catch (e) { S.user = null; S.setupError = 'Gagal memuat data: ' + errMsg(e); } } }
+  S.ready = true; render();
+}
+init();
+</script>
+
+</body>
+</html>
