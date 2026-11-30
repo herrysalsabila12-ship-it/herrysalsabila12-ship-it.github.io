@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman Informatika Kelas 8 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="sekolah">SMP Tarung Riwut • Kelas 8 • Semester 1</div>
+    <h1>Rangkuman <span class="hl">Informatika</span></h1>
+    <p>Catatan belajar seru sebelum ulangan — baca, pahami, lalu taklukkan 50 soalnya! 💪</p>
+    <div class="sub2">~ naik level dari kelas 7, kamu pasti bisa ~</div>
+  </div>
+
+  <div class="progress-card">
+    <div class="lbl"><span>📈 Kemajuan belajarmu</span><span id="prog-text">0 dari 6 bab</span></div>
+    <div class="pbar"><div id="prog-fill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a class="t1" href="#bab1"><span class="no">BAB 1</span><span class="em">🧩</span>Berpikir Komputasional Lanjutan</a>
+    <a class="t2" href="#bab2"><span class="no">BAB 2</span><span class="em">🔢</span>Sistem Bilangan</a>
+    <a class="t3" href="#bab3"><span class="no">BAB 3</span><span class="em">⚙️</span>Sistem Komputer Lanjutan</a>
+    <a class="t4" href="#bab4"><span class="no">BAB 4</span><span class="em">🌐</span>Jaringan Komputer</a>
+    <a class="t5" href="#bab5"><span class="no">BAB 5</span><span class="em">📊</span>Analisis Data</a>
+    <a class="t6" href="#bab6"><span class="no">BAB 6</span><span class="em">🐱</span>Pemrograman Visual (Scratch)</a>
+  </nav>
+
+  <!-- ================= BAB 1 ================= -->
+  <article class="note" id="bab1">
+    <div class="head" style="background:var(--c1);"><div class="bab">Bab 1 • Berpikir Komputasional Lanjutan</div><h2>🧩 Fungsi &amp; Struktur Data</h2></div>
+    <div class="body">
+      <h3>🧰 Fungsi (Function)</h3>
+      <p><b class="k">Fungsi</b> adalah kumpulan perintah yang <b>dikelompokkan dan diberi nama</b>, sehingga dapat <b>dipanggil berulang kali</b> tanpa menulis ulang perintahnya.</p>
+      <div class="ingat"><span class="em">🍳</span><span>Bayangkan fungsi seperti <b>resep</b>: ditulis sekali, lalu dipakai berkali-kali kapan pun dibutuhkan. Program jadi lebih rapi dan mudah diperbaiki!</span></div>
+      <h3>📋 List</h3>
+      <p><b class="k">List</b> adalah kumpulan data yang tersusun <b>berurutan</b>. Setiap data memiliki <b>indeks</b> (nomor urut posisi) untuk mengaksesnya. Contoh: daftar nama siswa dalam satu kelas.</p>
+      <h3>🥞 Stack vs 🚶 Queue — Pasangan Penting!</h3>
+      <table class="mini">
+        <tr><th></th><th>Stack (tumpukan)</th><th>Queue (antrean)</th></tr>
+        <tr><td><b>Prinsip</b></td><td><b>LIFO</b> — yang terakhir masuk, pertama keluar</td><td><b>FIFO</b> — yang pertama masuk, pertama keluar</td></tr>
+        <tr><td><b>Contoh</b></td><td>Tumpukan piring/buku; fitur <b>Undo</b> (Ctrl+Z)</td><td>Antrean di loket, antrean kasir</td></tr>
+      </table>
+      <div class="kotak"><span class="t">⭐ Cara mengingat</span><b>Stack = piring</b> 🍽️ — piring terakhir yang ditumpuk pasti diambil duluan. <b>Queue = antrean</b> 🚶 — yang datang pertama dilayani pertama. Fitur <b>Undo</b> memakai stack karena tindakan terakhirlah yang pertama dibatalkan!</div>
+      <h3>🔍 Pencarian Biner (Binary Search)</h3>
+      <p>Cara mencari data pada kumpulan data yang <b>sudah terurut</b>: periksa data di <b>tengah</b>, lalu lanjutkan pencarian ke separuh kiri atau kanan. Jauh lebih cepat daripada memeriksa satu per satu dari awal!</p>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="1"> Bab 1 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 2 ================= -->
+  <article class="note" id="bab2">
+    <div class="head" style="background:var(--c2);"><div class="bab">Bab 2 • Sistem Bilangan</div><h2>🔢 Biner, Oktal &amp; Heksadesimal</h2></div>
+    <div class="body">
+      <p>Komputer memakai <b class="k">biner</b> karena komponen elektroniknya hanya mengenal dua keadaan: <b>hidup (1)</b> dan <b>mati (0)</b>. Selain biner, ada oktal dan heksadesimal yang dipakai untuk menulis bilangan biner yang panjang secara lebih ringkas.</p>
+      <table class="mini">
+        <tr><th>Sistem</th><th>Basis</th><th>Simbol yang dipakai</th></tr>
+        <tr><td><b>Desimal</b></td><td>10</td><td>0 – 9</td></tr>
+        <tr><td><b>Biner</b></td><td>2</td><td>0, 1</td></tr>
+        <tr><td><b>Oktal</b></td><td>8</td><td>0 – 7</td></tr>
+        <tr><td><b>Heksadesimal</b></td><td>16</td><td>0 – 9 dan <b>A=10, B=11, C=12, D=13, E=14, F=15</b></td></tr>
+      </table>
+      <h3>🔄 Biner → Desimal</h3>
+      <p>Kalikan setiap digit dengan nilai posisinya (dari kanan: 1, 2, 4, 8, 16, …), lalu jumlahkan.</p>
+      <div class="kotak"><span class="t">⭐ Contoh: biner 1101</span>(1 × 8) + (1 × 4) + (0 × 2) + (1 × 1) = 8 + 4 + 0 + 1 = <b>13</b> ✅<br>Biner 1111 = 8 + 4 + 2 + 1 = <b>15</b></div>
+      <h3>🔄 Desimal → Biner</h3>
+      <p>Bagi bilangan dengan 2 terus-menerus, catat sisanya, lalu <b>baca sisa dari bawah ke atas</b>.</p>
+      <div class="kotak"><span class="t">⭐ Contoh: desimal 25</span>25 ÷ 2 = 12 sisa <b>1</b> • 12 ÷ 2 = 6 sisa <b>0</b> • 6 ÷ 2 = 3 sisa <b>0</b> • 3 ÷ 2 = 1 sisa <b>1</b> • 1 ÷ 2 = 0 sisa <b>1</b><br>Dibaca dari bawah: <b>11001</b> ✅ (cek: 16 + 8 + 1 = 25 ✓)</div>
+      <h3>🔄 Oktal &amp; Heksa → Desimal</h3>
+      <ul>
+        <li>Oktal <b>17</b> = (1 × 8) + 7 = <b>15</b></li>
+        <li>Heksa <b>FF</b> = (15 × 16) + 15 = 240 + 15 = <b>255</b></li>
+      </ul>
+      <div class="ingat"><span class="em">🧠</span><span>Kunci bab ini: nilai posisi biner itu <b>1, 2, 4, 8, 16</b> (selalu ×2), dan huruf heksa <b>A sampai F berarti 10 sampai 15</b>.</span></div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="2"> Bab 2 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 3 ================= -->
+  <article class="note" id="bab3">
+    <div class="head" style="background:var(--c3);"><div class="bab">Bab 3 • Sistem Komputer Lanjutan</div><h2>⚙️ Utilitas, Berkas &amp; Spesifikasi</h2></div>
+    <div class="body">
+      <h3>🧰 Perangkat Lunak Utilitas</h3>
+      <p><b class="k">Utilitas</b> adalah program pendukung untuk merawat dan melindungi sistem. Contohnya:</p>
+      <ul>
+        <li><b>Antivirus</b> — memindai dan membersihkan virus 🛡️</li>
+        <li><b>WinRAR / aplikasi kompres</b> — memperkecil ukuran berkas dan menggabungkannya menjadi arsip (.zip/.rar) 🗜️</li>
+      </ul>
+      <h3>🏷️ Ekstensi Berkas — Kenali dari Ekor Namanya!</h3>
+      <table class="mini">
+        <tr><th>Ekstensi</th><th>Jenis berkas</th></tr>
+        <tr><td><b>.docx</b></td><td>Dokumen Microsoft Word 📄</td></tr>
+        <tr><td><b>.xlsx</b></td><td>Lembar kerja Microsoft Excel 📊</td></tr>
+        <tr><td><b>.pptx</b></td><td>Presentasi Microsoft PowerPoint 🎤</td></tr>
+        <tr><td><b>.jpg / .png / .gif</b></td><td>Gambar 🖼️</td></tr>
+        <tr><td><b>.mp3</b></td><td>Audio / musik 🎵</td></tr>
+      </table>
+      <h3>📈 Membaca Spesifikasi</h3>
+      <ul>
+        <li>Kecepatan prosesor diukur dalam <b class="k">GHz</b> — semakin besar, semakin cepat memproses perintah.</li>
+        <li><b>Webcam</b> adalah perangkat <b>input</b> untuk menangkap gambar dan video (misalnya panggilan video).</li>
+        <li><b>Folder</b> berfungsi mengorganisasikan berkas — seperti map untuk mengelompokkan kertas 📂</li>
+      </ul>
+      <h3>☁️ Penyimpanan Awan (Cloud Storage)</h3>
+      <p>Layanan seperti <b>Google Drive</b> menyimpan berkas di <b>server internet</b>, sehingga berkas bisa dibuka dari perangkat mana pun yang terhubung — tidak takut hilang saat HP/laptop rusak!</p>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="3"> Bab 3 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 4 ================= -->
+  <article class="note" id="bab4">
+    <div class="head" style="background:var(--c4);"><div class="bab">Bab 4 • Jaringan Komputer</div><h2>🌐 Topologi &amp; Perangkat Jaringan</h2></div>
+    <div class="body">
+      <h3>🕸️ 3 Topologi Jaringan</h3>
+      <p><b>Topologi</b> adalah pola/bentuk cara komputer-komputer terhubung dalam jaringan:</p>
+      <div class="kotak"><span class="t">⭐ Star (bintang)</span>Semua komputer terhubung ke <b>satu perangkat pusat (switch/hub)</b>.<br>💻 💻 💻<br>↘ ↓ ↙<br><b>[ SWITCH ]</b><br>Kelebihan: jika satu kabel komputer rusak, komputer lain <b>tetap bisa berkomunikasi</b>.</div>
+      <ul>
+        <li><b>Bus</b> — semua komputer terhubung ke <b>satu kabel utama (backbone)</b> 🚌</li>
+        <li><b>Ring</b> — komputer terhubung melingkar seperti <b>cincin</b> 💍</li>
+      </ul>
+      <h3>🔌 Perangkat Jaringan</h3>
+      <table class="mini">
+        <tr><th>Perangkat</th><th>Fungsi</th></tr>
+        <tr><td><b>Modem</b></td><td>Menghubungkan jaringan lokal ke <b>internet</b> (melalui ISP)</td></tr>
+        <tr><td><b>Router</b></td><td>Menghubungkan jaringan yang berbeda, mengatur jalur data, membagikan satu koneksi internet ke banyak perangkat</td></tr>
+        <tr><td><b>Switch</b></td><td>Perangkat pusat LAN — meneruskan data ke komputer tujuan</td></tr>
+        <tr><td><b>NIC</b> (kartu jaringan)</td><td>Perangkat pada komputer agar dapat terhubung ke jaringan</td></tr>
+        <tr><td><b>Kabel UTP</b></td><td>Kabel standar jaringan LAN (dengan konektor RJ45)</td></tr>
+      </table>
+      <h3>🏠 Alamat IP &amp; Server–Client</h3>
+      <ul>
+        <li><b class="k">Alamat IP</b> — identitas unik setiap perangkat dalam jaringan, seperti alamat rumah, agar data sampai ke tujuan yang tepat.</li>
+        <li><b class="k">Server</b> — komputer yang <b>menyediakan</b> layanan (berkas, situs web). <b>Client</b> — komputer yang <b>meminta &amp; menggunakan</b> layanan itu.</li>
+      </ul>
+      <div class="ingat"><span class="em">🧠</span><span>Cara mengingat perangkat: <b>modem = pintu ke internet</b>, <b>router = polisi lalu lintas antarjaringan</b>, <b>switch = pusat penghubung di dalam satu jaringan</b>.</span></div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="4"> Bab 4 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 5 ================= -->
+  <article class="note" id="bab5">
+    <div class="head" style="background:var(--c5);"><div class="bab">Bab 5 • Analisis Data</div><h2>📊 Fungsi-Fungsi Pengolah Angka</h2></div>
+    <div class="body">
+      <p>Di kelas 8, analisis data dilakukan dengan <b>fungsi</b> pada aplikasi pengolah angka (seperti Microsoft Excel). Hafalkan 5 fungsi inti ini:</p>
+      <table class="mini">
+        <tr><th>Fungsi</th><th>Kegunaan &amp; Contoh</th></tr>
+        <tr><td><b>SUM</b></td><td>Menjumlahkan data → <b>=SUM(A1:A10)</b></td></tr>
+        <tr><td><b>AVERAGE</b></td><td>Menghitung rata-rata → <b>=AVERAGE(A1:A5)</b></td></tr>
+        <tr><td><b>MAX</b></td><td>Mencari nilai <b>terbesar</b></td></tr>
+        <tr><td><b>MIN</b></td><td>Mencari nilai <b>terkecil</b></td></tr>
+        <tr><td><b>COUNT</b></td><td>Menghitung <b>banyaknya sel</b> yang berisi angka</td></tr>
+      </table>
+      <div class="kotak"><span class="t">⭐ Contoh membaca rumus</span><b>=AVERAGE(A1:A5)</b> dibaca: "hitung rata-rata dari sel A1 sampai A5". Tanda <b>=</b> di awal berarti rumus, dan <b>A1:A5</b> adalah rentang selnya.</div>
+      <h3>↕️ Sort &amp; Filter</h3>
+      <ul>
+        <li><b>Sort Ascending</b> — mengurutkan data dari <b>terkecil ke terbesar</b> (A→Z, 0→9). Lawannya: Sort Descending.</li>
+        <li><b>Filter</b> — menampilkan hanya data yang memenuhi <b>kriteria tertentu</b>, misalnya hanya siswa kelas 8A 🔍</li>
+      </ul>
+      <h3>🥧 Diagram Lingkaran</h3>
+      <p>Diagram lingkaran (pie chart) paling tepat untuk menunjukkan <b class="k">persentase atau bagian-bagian dari satu keseluruhan</b> — misalnya persentase jumlah siswa tiap kelas terhadap seluruh siswa.</p>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="5"> Bab 5 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= BAB 6 ================= -->
+  <article class="note" id="bab6">
+    <div class="head" style="background:var(--c6);"><div class="bab">Bab 6 • Pemrograman Visual (Scratch)</div><h2>🐱 Menyusun Blok, Menjadi Program</h2></div>
+    <div class="body">
+      <p><b>Scratch</b> adalah bahasa pemrograman visual: kita menyusun <b>blok-blok perintah</b> seperti puzzle untuk menggerakkan karakter.</p>
+      <ul>
+        <li><b class="k">Sprite</b> — objek/karakter yang diprogram (misalnya kucing 🐱). <b>Stage</b> adalah panggungnya, <b>backdrop</b> adalah latar panggung.</li>
+        <li><b class="k">Blok Kejadian (Events)</b> — pemicu awal program, contohnya blok <b>"when green flag clicked"</b> (ketika bendera hijau diklik) 🚩</li>
+        <li><b class="k">Perulangan</b> — blok <b>repeat</b> (mengulang sejumlah kali) dan <b>forever</b> (mengulang terus) untuk menjalankan perintah berkali-kali tanpa menulis berulang 🔁</li>
+        <li><b class="k">Percabangan</b> — blok <b>if ... then</b>: perintah di dalamnya hanya berjalan <b>jika syaratnya terpenuhi</b> 🔀</li>
+        <li><b class="k">Variabel</b> — tempat menyimpan nilai yang <b>dapat berubah</b> selama program berjalan, misalnya variabel <b>skor</b> pada permainan 🏆</li>
+      </ul>
+      <div class="kotak"><span class="t">⭐ Tiga struktur penting program</span><b>Urutan</b> (perintah dijalankan berurutan) → <b>Percabangan</b> (memilih berdasarkan syarat) → <b>Perulangan</b> (mengulang perintah). Hampir semua program dibangun dari tiga struktur ini!</div>
+    </div>
+    <label class="paham"><input type="checkbox" class="done-chk" data-bab="6"> Bab 6 sudah kupahami ✅</label>
+  </article>
+
+  <!-- ================= CEK KILAT ================= -->
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membuka jawaban — jujur ya, jangan mengintip dulu! 👀</p>
+
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c1);">BAB 1</span><br>Fitur Undo (Ctrl+Z) memakai struktur data stack atau queue?</div><div class="a"><b>Stack</b> — karena tindakan terakhir yang pertama dibatalkan (prinsip LIFO).</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c2);">BAB 2</span><br>Bilangan biner 1101 sama dengan desimal berapa?</div><div class="a"><b>13</b> — (1 × 8) + (1 × 4) + (0 × 2) + (1 × 1) = 13.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c2);">BAB 2</span><br>Desimal 25 jika ditulis dalam biner menjadi?</div><div class="a"><b>11001</b> — 16 + 8 + 1 = 25.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c3);">BAB 3</span><br>Ekstensi .docx, .xlsx, dan .mp3 — berkas apa saja itu?</div><div class="a"><b>.docx</b> = dokumen Word, <b>.xlsx</b> = lembar kerja Excel, <b>.mp3</b> = audio/musik.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c4);">BAB 4</span><br>Pada topologi star, semua komputer terhubung ke apa?</div><div class="a">Ke <b>satu perangkat pusat</b>, yaitu switch atau hub.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c5);">BAB 5</span><br>Fungsi apa yang menghitung rata-rata, dan fungsi apa yang menjumlahkan data?</div><div class="a"><b>AVERAGE</b> untuk rata-rata, <b>SUM</b> untuk menjumlahkan.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+  <div class="flash"><div class="q"><span class="tag" style="background:var(--c6);">BAB 6</span><br>Apa itu variabel dalam pemrograman? Berikan contohnya!</div><div class="a"><b>Tempat menyimpan nilai yang dapat berubah</b> selama program berjalan — contohnya variabel <b>skor</b> pada permainan.</div><div class="tap">👆 ketuk untuk membuka jawaban</div></div>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta">
+    <h2>Sudah Siap Ulangan? 🎯</h2>
+    <p>Kalau 6 bab sudah ditandai paham dan cek kilatnya bisa kamu jawab, berarti kamu siap menghadapi 50 soal Ulangan Informatika Kelas 8 Semester 1. Semangat!</p>
+    <a href="https://herrysalsabila12-ship-it.github.io/ulangan-informatika-kelas8/">Mulai Ulangan ▶</a>
+  </div>
+
+  <p class="foot">Rangkuman Informatika Kelas 8 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_info8_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 6 bab";
+  document.getElementById("prog-fill").style.width = (done / 6 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+</body>
+</html>
