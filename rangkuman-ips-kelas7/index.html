@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman IPS Kelas 7 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="brand">
+    <div class="brand-emoji">🗺️</div>
+    <h1>Rangkuman IPS<br>Kelas 7 — Semester 1</h1>
+    <p class="school">SMP Tarung Riwut • Bahan belajar siswa</p>
+    <p class="tagline">Enam bab ringkas bergaya catatan: kondisi geografis Indonesia, flora-fauna, sumber daya alam, kependudukan, dan interaksi sosial — lengkap dengan penanda paham dan kartu cek kilat. Selamat belajar! 🌿</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Kemajuan belajarku</span><span id="ptext">0 dari 6 bab</span></div>
+    <div class="pbar"><div id="pfill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#bab1">🌏 Geografis</a>
+    <a href="#bab2">🦁 Flora-Fauna</a>
+    <a href="#bab3">⛏️ Sumber Daya</a>
+    <a href="#bab4">👥 Kependudukan</a>
+    <a href="#bab5">🤝 Interaksi</a>
+    <a href="#bab6">🔄 Bentuk Interaksi</a>
+  </nav>
+
+  <article class="note c1" id="bab1">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 1</span> Kondisi Geografis Indonesia</h2>
+    <h3>Letak Astronomis</h3>
+    <p>Indonesia terletak pada <mark>6°LU–11°LS dan 95°BT–141°BT</mark>. Karena berada di sekitar khatulistiwa, Indonesia beriklim <b>tropis</b>: suhu hangat sepanjang tahun dengan dua musim, hujan dan kemarau.</p>
+    <h3>Letak Geografis</h3>
+    <p>Di antara <mark>Benua Asia dan Benua Australia</mark>, serta <mark>Samudra Hindia dan Samudra Pasifik</mark>. Posisi silang ini membuat Indonesia strategis sebagai jalur perdagangan dunia.</p>
+    <h3>Pengaruh Letak</h3>
+    <ul>
+      <li>Rentang bujur yang panjang → tiga daerah waktu: <b>WIB, WITA, WIT</b>.</li>
+      <li><b>Angin muson barat</b> (Okt–Apr) membawa hujan; <b>muson timur</b> (Apr–Okt) membawa kemarau.</li>
+      <li>Negara kepulauan → budaya bahari dan transportasi laut antarpulau berkembang.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Cuaca ≠ iklim! <b>Cuaca</b> = keadaan udara waktu singkat & wilayah sempit. <b>Iklim</b> = rata-rata cuaca waktu lama & wilayah luas.</div>
+    <label class="done"><input type="checkbox" data-bab="1"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c2" id="bab2">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 2</span> Persebaran Flora & Fauna</h2>
+    <p>Iklim tropis dengan curah hujan tinggi dan matahari sepanjang tahun membuat Indonesia kaya hutan hujan tropis dan makhluk hidup.</p>
+    <h3>Tiga Tipe Fauna</h3>
+    <table>
+      <tr><th>Tipe</th><th>Wilayah</th><th>Contoh</th></tr>
+      <tr><td>Asiatis</td><td>Barat (Sumatra, Jawa, Kalimantan)</td><td>Gajah, harimau, badak, orangutan</td></tr>
+      <tr><td>Peralihan</td><td>Tengah (Sulawesi, Nusa Tenggara)</td><td>Anoa, komodo, babirusa, maleo</td></tr>
+      <tr><td>Australis</td><td>Timur (Papua)</td><td>Kanguru pohon, kasuari, cendrawasih</td></tr>
+    </table>
+    <ul>
+      <li><b>Garis Wallace</b> memisahkan Asiatis ↔ peralihan.</li>
+      <li><b>Garis Weber</b> memisahkan peralihan ↔ Australis.</li>
+      <li>Fauna peralihan banyak yang <b>endemik</b> (hanya ada di Indonesia).</li>
+      <li>Flora juga beragam: Rafflesia arnoldii di Sumatra adalah contoh tumbuhan endemik langka.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Ingat urutan dari barat ke timur: <b>Asiatis — Wallace — Peralihan — Weber — Australis</b>.</div>
+    <label class="done"><input type="checkbox" data-bab="2"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c3" id="bab3">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 3</span> Sumber Daya Alam & Kemaritiman</h2>
+    <h3>Dua Golongan SDA</h3>
+    <table>
+      <tr><th>Golongan</th><th>Contoh</th></tr>
+      <tr><td>Dapat diperbarui</td><td>Air, tumbuhan, hasil hutan, ikan</td></tr>
+      <tr><td>Tidak dapat diperbarui</td><td>Minyak bumi, batu bara, gas alam, emas</td></tr>
+    </table>
+    <ul>
+      <li><b>Hutan</b>: kayu, rotan, getah + menjaga air dan mencegah erosi.</li>
+      <li><b>Tambang</b>: minyak bumi (bahan bakar), batu bara, timah, bauksit, emas.</li>
+      <li><b>Laut</b>: dua pertiga wilayah Indonesia — ikan, garam, rumput laut, jalur pelayaran dunia.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Manfaatkan SDA secara bijaksana agar lestari untuk generasi mendatang. Hutan gundul ditanami kembali melalui <b>reboisasi</b>.</div>
+    <label class="done"><input type="checkbox" data-bab="3"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c4" id="bab4">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 4</span> Dinamika Kependudukan</h2>
+    <ul>
+      <li>Indonesia berpenduduk terbesar <b>keempat di dunia</b> (setelah India, Tiongkok, Amerika Serikat).</li>
+      <li>Persebaran <b>tidak merata</b>: Pulau Jawa paling padat, daerah lain masih jarang.</li>
+      <li>Tiga faktor dinamika penduduk: <mark>kelahiran, kematian, dan migrasi</mark>.</li>
+    </ul>
+    <h3>Piramida Penduduk</h3>
+    <p>Gambaran komposisi penduduk menurut usia dan jenis kelamin. Bentuk <b>limas (ekspansif)</b> = penduduk usia muda lebih banyak — ciri negara berkembang seperti Indonesia.</p>
+    <h3>Perpindahan Penduduk</h3>
+    <ul>
+      <li><b>Urbanisasi</b>: desa → kota (mencari pekerjaan).</li>
+      <li><b>Transmigrasi</b>: pindah ke daerah jarang penduduk dengan bantuan pemerintah.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Persebaran tak merata berdampak dua arah: daerah padat kekurangan lahan & pekerjaan, daerah jarang kekurangan tenaga kerja.</div>
+    <label class="done"><input type="checkbox" data-bab="4"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c5" id="bab5">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 5</span> Interaksi Sosial</h2>
+    <p><b>Interaksi sosial</b> adalah hubungan timbal balik antara individu dengan individu, individu dengan kelompok, dan kelompok dengan kelompok.</p>
+    <h3>Syarat Terjadinya</h3>
+    <ul>
+      <li><b>Kontak sosial</b> — hubungan langsung (bertemu, bersalaman) atau tidak langsung (telepon, pesan).</li>
+      <li><b>Komunikasi</b> — pesan tersampaikan dan dipahami pihak lain.</li>
+    </ul>
+    <h3>Sosialisasi</h3>
+    <p>Proses belajar nilai dan norma masyarakat. Agen pertamanya adalah <mark>keluarga</mark>, lalu sekolah, teman sebaya, dan media.</p>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Tidak ada kontak + tidak ada komunikasi = <b>tidak terjadi interaksi sosial</b>. Membaca buku sendirian bukan interaksi sosial!</div>
+    <label class="done"><input type="checkbox" data-bab="5"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c6" id="bab6">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 6</span> Bentuk-Bentuk Interaksi Sosial</h2>
+    <h3>Asosiatif (Menyatukan) 🤝</h3>
+    <table>
+      <tr><th>Bentuk</th><th>Makna</th><th>Contoh</th></tr>
+      <tr><td>Kerja sama</td><td>Berusaha bersama mencapai tujuan</td><td>Gotong royong, piket kelas</td></tr>
+      <tr><td>Akomodasi</td><td>Meredakan pertentangan</td><td>Mediasi, kompromi</td></tr>
+      <tr><td>Asimilasi</td><td>Dua budaya melebur jadi budaya baru</td><td>Musik keroncong</td></tr>
+      <tr><td>Akulturasi</td><td>Budaya asing diterima, budaya asli tetap</td><td>Masjid berarsitektur lokal</td></tr>
+    </table>
+    <h3>Disosiatif (Memisahkan) ⚡</h3>
+    <ul>
+      <li><b>Persaingan</b>: berebut tujuan secara sportif tanpa kekerasan (lomba, seleksi).</li>
+      <li><b>Kontravensi</b>: penolakan tersembunyi — gosip, hasutan, fitnah.</li>
+      <li><b>Pertentangan/konflik</b>: disertai ancaman/kekerasan untuk menjatuhkan lawan.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Bedakan: <b>asimilasi</b> melebur jadi baru; <b>akulturasi</b> berpadu tapi jati diri asli tidak hilang. Mediasi = penyelesaian konflik dibantu pihak ketiga yang netral.</div>
+    <label class="done"><input type="checkbox" data-bab="6"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+  <div class="flash-grid">
+    <div class="flash"><div class="flash-in"><div class="flash-f">Berapa letak astronomis Indonesia?</div><div class="flash-b">6°LU–11°LS dan 95°BT–141°BT</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Garis apa yang memisahkan fauna Asiatis dan peralihan?</div><div class="flash-b">Garis Wallace (Weber memisahkan peralihan dan Australis)</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Sebutkan contoh fauna peralihan!</div><div class="flash-b">Anoa, komodo, babirusa, maleo</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa tiga faktor dinamika penduduk?</div><div class="flash-b">Kelahiran, kematian, dan migrasi</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa dua syarat interaksi sosial?</div><div class="flash-b">Kontak sosial dan komunikasi</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa beda asimilasi dan akulturasi?</div><div class="flash-b">Asimilasi melebur menjadi budaya baru; akulturasi menerima unsur asing tanpa menghilangkan budaya asli</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Perpindahan desa ke kota disebut apa?</div><div class="flash-b">Urbanisasi (antarpulau dengan bantuan pemerintah = transmigrasi)</div></div></div>
+  </div>
+
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 6 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman IPS Kelas 7 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_ips7_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 6 bab";
+  document.getElementById("prog-fill").style.width = (done / 6 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+
+<script>
+"use strict";
+var LAT = [
+["Kondisi Geografis Indonesia", "Indonesia dilalui garis khatulistiwa sehingga beriklim …", ["Subtropis", "Sedang", "Tropis", "Kutub"], 2, "Letak di sekitar khatulistiwa membuat Indonesia beriklim tropis."],
+["Kondisi Geografis Indonesia", "Batas letak astronomis Indonesia pada garis lintang adalah …", ["0°–11°LU", "6°LS–11°LS", "6°LU–11°LS", "10°LU–10°LS"], 2, "Lintang Indonesia membentang dari 6°LU sampai 11°LS."],
+["Kondisi Geografis Indonesia", "Batas letak astronomis Indonesia pada garis bujur adalah …", ["90°BT–140°BT", "100°BT–150°BT", "95°BB–141°BB", "95°BT–141°BT"], 3, "Bujur Indonesia adalah 95°BT–141°BT."],
+["Kondisi Geografis Indonesia", "WIT (Waktu Indonesia Timur) berlaku di wilayah …", ["Sumatra dan Jawa", "Bali dan Kalimantan", "Papua dan Maluku", "Sulawesi dan NTT"], 2, "WIT mencakup Papua dan Maluku, dua jam lebih awal dari WIB."],
+["Kondisi Geografis Indonesia", "Selisih waktu antara WIB dan WITA adalah …", ["1 jam", "30 menit", "2 jam", "3 jam"], 0, "WITA lebih awal 1 jam dari WIB; WIT lebih awal 2 jam dari WIB."],
+["Kondisi Geografis Indonesia", "Angin muson timur bertiup dari Benua Australia membawa udara kering sehingga Indonesia mengalami …", ["Musim kemarau", "Musim hujan", "Musim salju", "Banjir bandang"], 0, "Muson timur (sekitar April–Oktober) menyebabkan musim kemarau."],
+["Kondisi Geografis Indonesia", "Musim hujan di Indonesia umumnya terjadi pada bulan …", ["Juni–Agustus", "Oktober–April", "Mei–Juni", "Sepanjang tahun tanpa pola"], 1, "Muson barat yang lembap bertiup sekitar Oktober–April."],
+["Kondisi Geografis Indonesia", "Letak geografis yang strategis membuat Indonesia menjadi …", ["Daerah terisolasi", "Wilayah tanpa pelabuhan", "Negara beriklim dingin", "Jalur perdagangan dan pelayaran dunia"], 3, "Posisi silang dua benua dan dua samudra menjadikan Indonesia jalur lalu lintas dunia."],
+["Kondisi Geografis Indonesia", "Cuaca hari ini di Kasongan hujan. Pernyataan tentang cuaca bersifat …", ["Berlaku untuk puluhan tahun", "Keadaan udara dalam waktu singkat dan wilayah tertentu", "Sama dengan iklim", "Berlaku untuk seluruh benua"], 1, "Cuaca diamati dalam waktu singkat pada wilayah yang terbatas."],
+["Kondisi Geografis Indonesia", "Iklim suatu daerah ditentukan berdasarkan …", ["Cuaca satu hari", "Ramalan cuaca mingguan", "Suhu pada siang hari saja", "Rata-rata cuaca dalam waktu yang lama, sekitar 30 tahun"], 3, "Iklim adalah pola rata-rata cuaca jangka panjang."],
+["Kondisi Geografis Indonesia", "Indonesia disebut negara kepulauan karena …", ["Terdiri atas belasan ribu pulau besar dan kecil", "Hanya memiliki dua pulau", "Semua wilayahnya berupa daratan menyatu", "Tidak memiliki laut"], 0, "Indonesia memiliki lebih dari 17.000 pulau."],
+["Kondisi Geografis Indonesia", "Dampak positif kondisi kepulauan bagi Indonesia adalah …", ["Sulit berkomunikasi selamanya", "Kekayaan laut dan budaya yang beragam", "Tidak ada perdagangan", "Penduduk semakin sedikit"], 1, "Laut yang luas dan keragaman antarpulau adalah kekayaan bangsa."],
+["Kondisi Geografis Indonesia", "Sinar matahari di Indonesia tersedia …", ["Hanya 3 bulan setahun", "Hanya saat musim kemarau", "Sepanjang tahun", "Tidak pernah ada"], 2, "Sebagai negara tropis, Indonesia disinari matahari sepanjang tahun."],
+["Kondisi Geografis Indonesia", "Suhu udara rata-rata di daerah tropis cenderung …", ["Sangat dingin", "Di bawah nol derajat", "Hangat sepanjang tahun", "Berubah sangat ekstrem"], 2, "Daerah tropis bersuhu hangat, rata-rata sekitar 26–28°C di dataran rendah."],
+["Kondisi Geografis Indonesia", "Provinsi di Pulau Jawa umumnya menggunakan zona waktu …", ["WIB", "WITA", "WIT", "Waktu Greenwich"], 0, "Jawa, Sumatra, dan Kalimantan bagian barat menggunakan WIB."],
+["Kondisi Geografis Indonesia", "Pulau Bali menggunakan zona waktu …", ["WIB", "WIT", "Waktu Asia Tengah", "WITA"], 3, "Bali, Kalimantan bagian timur/selatan, Sulawesi, dan Nusa Tenggara menggunakan WITA."],
+["Kondisi Geografis Indonesia", "Perbedaan waktu antardaerah di Indonesia disebabkan oleh perbedaan …", ["Garis lintang", "Ketinggian gunung", "Jumlah penduduk", "Garis bujur"], 3, "Semakin ke timur garis bujurnya, waktu setempat semakin awal."],
+["Kondisi Geografis Indonesia", "Keuntungan letak geografis Indonesia di bidang ekonomi adalah …", ["Tidak ada kapal asing yang lewat", "Ekspor menjadi mustahil", "Harga barang selalu termahal", "Menjadi jalur transit perdagangan internasional"], 3, "Banyak kapal dagang dunia melintasi perairan Indonesia, membuka peluang ekonomi."],
+["Flora & Fauna", "Garis Weber memisahkan fauna tipe …", ["Asiatis dan peralihan", "Asiatis dan Australis", "Peralihan dan Australis", "Afrika dan Asia"], 2, "Weber berada di antara wilayah peralihan dan Australis."],
+["Flora & Fauna", "Hewan berikut yang termasuk fauna Asiatis adalah …", ["Komodo", "Kasuari", "Kanguru", "Orangutan"], 3, "Orangutan hidup di Sumatra dan Kalimantan (wilayah Asiatis)."],
+["Flora & Fauna", "Babirusa adalah fauna tipe …", ["Asiatis", "Peralihan", "Australis", "Eropa"], 1, "Babirusa hidup di Sulawesi, wilayah peralihan."],
+["Flora & Fauna", "Burung cendrawasih yang terkenal indah berasal dari wilayah …", ["Papua", "Jawa", "Sumatra", "Bali"], 0, "Cendrawasih adalah fauna Australis dari Papua."],
+["Flora & Fauna", "Maleo adalah burung endemik dari …", ["Sulawesi", "Papua", "Kalimantan", "Jawa"], 0, "Maleo berasal dari Sulawesi (tipe peralihan)."],
+["Flora & Fauna", "Hewan berkantung seperti kanguru pohon di Indonesia ditemukan di wilayah …", ["Barat", "Tengah", "Timur (Papua)", "Selatan"], 2, "Hewan berkantung adalah ciri fauna Australis di timur."],
+["Flora & Fauna", "Fauna endemik artinya hewan yang …", ["Hidup di semua negara", "Sudah punah", "Hanya ditemukan di wilayah tertentu", "Hidup di laut dalam"], 2, "Contohnya komodo yang hanya ada di Indonesia."],
+["Flora & Fauna", "Tapir termasuk fauna tipe …", ["Peralihan", "Asiatis", "Australis", "Antartika"], 1, "Tapir hidup di Sumatra, wilayah Asiatis."],
+["Flora & Fauna", "Tumbuhan Rafflesia arnoldii terkenal karena …", ["Merupakan bunga terbesar di dunia", "Bunganya sangat kecil", "Hidup di gurun", "Beracun bagi semua hewan"], 0, "Rafflesia adalah bunga raksasa yang langka dan dilindungi."],
+["Flora & Fauna", "Hutan hujan tropis Indonesia banyak terdapat di …", ["Gurun pasir", "Daerah bersalju", "Puncak gunung tertinggi saja", "Sumatra, Kalimantan, dan Papua"], 3, "Curah hujan tinggi di wilayah tersebut menumbuhkan hutan hujan tropis lebat."],
+["Flora & Fauna", "Salah satu manfaat keanekaragaman flora dan fauna adalah …", ["Tidak bermanfaat sama sekali", "Menghambat kehidupan manusia", "Hanya untuk pajangan", "Menjadi sumber bahan obat, pangan, dan daya tarik wisata"], 3, "Keanekaragaman hayati menopang kehidupan dan ekonomi masyarakat."],
+["Flora & Fauna", "Upaya melindungi fauna langka Indonesia adalah dengan …", ["Memburunya untuk dijual", "Mengubah hutan menjadi lahan kosong", "Memeliharanya tanpa izin", "Membuat suaka margasatwa dan taman nasional"], 3, "Kawasan konservasi melindungi hewan langka dari kepunahan."],
+["Flora & Fauna", "Komodo dilindungi karena …", ["Jumlahnya banyak sekali", "Berbahaya bagi semua orang", "Hidup di banyak negara", "Hanya ada di Indonesia dan jumlahnya terbatas"], 3, "Komodo adalah reptil purba endemik yang populasinya terbatas."],
+["Flora & Fauna", "Perbedaan fauna barat dan timur Indonesia dipengaruhi oleh …", ["Jumlah penduduk", "Bahasa daerah", "Sistem pemerintahan", "Sejarah geologi dan terpisahnya daratan oleh laut dalam"], 3, "Dahulu daratan barat menyatu dengan Asia dan timur dengan Australia, dipisahkan laut dalam di tengah."],
+["Flora & Fauna", "Anggrek adalah contoh kekayaan … Indonesia", ["Fauna", "Tambang", "Hasil laut", "Flora"], 3, "Anggrek adalah tumbuhan (flora) hias yang banyak jenisnya di Indonesia."],
+["Flora & Fauna", "Badak bercula satu yang sangat langka hidup di …", ["Papua", "Sulawesi", "Bali", "Ujung Kulon, Jawa"], 3, "Badak jawa dilindungi di Taman Nasional Ujung Kulon."],
+["Sumber Daya Alam", "Air termasuk sumber daya alam yang dapat diperbarui karena …", ["Jumlahnya tidak terbatas tanpa usaha", "Dibuat oleh pabrik", "Mengalami siklus alami sehingga tersedia kembali", "Tidak pernah berkurang"], 2, "Siklus air (penguapan–hujan) membuat air tersedia kembali secara alami."],
+["Sumber Daya Alam", "Batu bara termasuk SDA tidak terbarukan karena …", ["Cepat tumbuh kembali", "Selalu tersedia di sungai", "Terbentuk selama jutaan tahun dan akan habis bila terus ditambang", "Dapat ditanam kembali"], 2, "Bahan bakar fosil terbentuk sangat lama sehingga tidak dapat diperbarui dalam waktu singkat."],
+["Sumber Daya Alam", "Hasil hutan bukan kayu yang dimanfaatkan manusia adalah …", ["Rotan dan damar", "Emas dan perak", "Minyak bumi", "Garam"], 0, "Rotan, damar, dan getah adalah hasil hutan bukan kayu."],
+["Sumber Daya Alam", "Fungsi hutan bagi lingkungan antara lain …", ["Menahan air hujan dan mencegah erosi", "Menyebabkan banjir", "Menghabiskan sumber air", "Membuat udara kotor"], 0, "Akar pohon menahan tanah dan menyerap air hujan."],
+["Sumber Daya Alam", "Minyak bumi setelah diolah dapat menjadi …", ["Beras dan gula", "Bensin, solar, dan avtur", "Kain dan benang", "Kaca dan plastik saja"], 1, "Kilang minyak mengolah minyak mentah menjadi berbagai bahan bakar."],
+["Sumber Daya Alam", "Bauksit adalah bahan baku untuk membuat …", ["Emas batangan", "Aluminium", "Bensin", "Semen"], 1, "Bauksit diolah menjadi aluminium untuk pesawat, kendaraan, dan peralatan."],
+["Sumber Daya Alam", "Timah banyak ditambang di daerah …", ["Papua Pegunungan", "Jawa Barat", "Bali", "Bangka Belitung"], 3, "Kepulauan Bangka Belitung terkenal sebagai penghasil timah."],
+["Sumber Daya Alam", "Potensi perikanan Indonesia besar karena …", ["Wilayah laut luas dan kaya biota", "Lautnya sempit", "Tidak ada nelayan", "Semua ikan berasal dari impor"], 0, "Dua pertiga wilayah Indonesia adalah laut yang kaya ikan."],
+["Sumber Daya Alam", "Garam diperoleh masyarakat pesisir dengan cara …", ["Menambang di gunung", "Menyaring air sungai", "Menguapkan air laut di tambak garam", "Memanen dari pohon"], 2, "Air laut dijemur hingga menguap dan menyisakan kristal garam."],
+["Sumber Daya Alam", "Rumput laut dibudidayakan oleh masyarakat …", ["Pegunungan", "Pesisir pantai", "Pedalaman hutan", "Perkotaan"], 1, "Rumput laut tumbuh di perairan pantai yang dangkal."],
+["Sumber Daya Alam", "Penggunaan SDA secara berlebihan tanpa menjaga kelestarian akan menyebabkan …", ["Kerusakan lingkungan dan kelangkaan di masa depan", "SDA semakin melimpah", "Harga semakin murah selamanya", "Tidak ada akibat apa pun"], 0, "Eksploitasi berlebih merusak alam dan merugikan generasi mendatang."],
+["Sumber Daya Alam", "Menanam kembali pohon di hutan yang gundul disebut …", ["Deforestasi", "Reboisasi", "Urbanisasi", "Irigasi"], 1, "Reboisasi memulihkan fungsi hutan yang rusak."],
+["Sumber Daya Alam", "Sumber energi alternatif yang ramah lingkungan adalah …", ["Tenaga surya dan angin", "Batu bara", "Minyak bumi", "Gas alam saja"], 0, "Energi terbarukan seperti matahari dan angin tidak menghasilkan polusi besar."],
+["Sumber Daya Alam", "Indonesia dilalui jalur pegunungan aktif sehingga kaya akan …", ["Gunung berapi dan potensi panas bumi", "Gurun pasir", "Es abadi", "Danau garam"], 0, "Posisi pada pertemuan lempeng membuat Indonesia kaya gunung berapi dan energi geotermal."],
+["Sumber Daya Alam", "Salah satu cara menghemat SDA tak terbarukan adalah …", ["Membiarkan lampu menyala sepanjang hari", "Menggunakan energi seperlunya dan beralih ke energi terbarukan", "Membakar sampah plastik setiap hari", "Menambang sebanyak-banyaknya"], 1, "Penghematan memperpanjang ketersediaan SDA untuk masa depan."],
+["Sumber Daya Alam", "Terumbu karang bermanfaat bagi kehidupan laut karena …", ["Menjadi tempat hidup dan berkembang biak ikan", "Menghalangi semua kapal", "Membuat laut menjadi keruh", "Tidak memiliki manfaat"], 0, "Terumbu karang adalah rumah bagi banyak biota laut."],
+["Dinamika Kependudukan", "Jumlah penduduk suatu daerah dapat bertambah karena …", ["Kematian dan perpindahan keluar", "Tidak ada kelahiran", "Semua penduduk pindah", "Kelahiran dan kedatangan penduduk baru"], 3, "Kelahiran dan imigrasi menambah jumlah penduduk."],
+["Dinamika Kependudukan", "Angka kelahiran yang tinggi menyebabkan …", ["Penduduk cepat berkurang", "Penduduk usia muda semakin banyak", "Tidak ada perubahan", "Semua penduduk menjadi lansia"], 1, "Kelahiran tinggi memperbesar proporsi penduduk muda (piramida ekspansif)."],
+["Dinamika Kependudukan", "Piramida penduduk yang menyempit di bagian bawah dan melebar di atas menunjukkan …", ["Penduduk muda dominan", "Kelahiran sangat tinggi", "Penduduk tua lebih banyak (piramida konstruktif)", "Tidak ada penduduk lansia"], 2, "Itu ciri negara maju dengan kelahiran rendah dan harapan hidup tinggi."],
+["Dinamika Kependudukan", "Pulau dengan penduduk paling sedikit kepadatannya di antara pilihan berikut adalah …", ["Jawa", "Sumatra", "Bali", "Papua"], 3, "Papua luas wilayahnya besar tetapi penduduknya relatif sedikit."],
+["Dinamika Kependudukan", "Faktor yang mendorong orang melakukan urbanisasi adalah …", ["Harapan memperoleh pekerjaan dan penghidupan lebih baik di kota", "Lapangan kerja di desa sangat banyak", "Kota melarang pendatang", "Tidak ada transportasi ke kota"], 0, "Kota menawarkan pekerjaan, pendidikan, dan fasilitas yang lebih lengkap."],
+["Dinamika Kependudukan", "Dampak negatif urbanisasi bagi kota adalah …", ["Bertambahnya tenaga kerja", "Munculnya permukiman kumuh dan pengangguran bila tidak tertampung", "Fasilitas kota semakin lengkap", "Harga tanah menurun"], 1, "Arus masuk yang besar tanpa lapangan kerja cukup menimbulkan masalah sosial."],
+["Dinamika Kependudukan", "Dampak negatif urbanisasi bagi desa adalah …", ["Terlalu banyak penduduk", "Sawah semakin luas", "Kekurangan tenaga kerja muda yang produktif", "Tidak ada dampak"], 2, "Banyak pemuda pindah ke kota sehingga desa kekurangan tenaga produktif."],
+["Dinamika Kependudukan", "Sensus penduduk dilakukan pemerintah untuk …", ["Menghitung jumlah hewan ternak", "Mengetahui jumlah dan keadaan penduduk secara berkala", "Menentukan harga barang", "Mengatur musim tanam"], 1, "Sensus (biasanya tiap 10 tahun) menjadi dasar perencanaan pembangunan."],
+["Dinamika Kependudukan", "Komposisi penduduk dapat dikelompokkan berdasarkan …", ["Usia, jenis kelamin, pekerjaan, dan pendidikan", "Warna kulit saja", "Hobi saja", "Makanan kesukaan"], 0, "Pengelompokan penduduk membantu pemerintah merencanakan layanan yang tepat."],
+["Dinamika Kependudukan", "Penduduk usia produktif berada pada rentang usia …", ["0–14 tahun", "Di atas 65 tahun", "15–64 tahun", "Semua usia"], 2, "Usia 15–64 tahun dianggap produktif; di luar itu termasuk usia tidak produktif."],
+["Dinamika Kependudukan", "Banyaknya penduduk usia tidak produktif menjadi beban bagi penduduk produktif. Hal ini terkait dengan …", ["Angka kelahiran saja", "Luas wilayah", "Angka ketergantungan (dependency ratio)", "Jumlah pulau"], 2, "Rasio ketergantungan menunjukkan beban yang ditanggung penduduk produktif."],
+["Dinamika Kependudukan", "Transmigrasi bertujuan untuk …", ["Memadatkan Pulau Jawa", "Mengurangi jumlah penduduk kota besar di luar negeri", "Melarang penduduk berpindah", "Memeratakan persebaran penduduk dan membuka daerah baru"], 3, "Program transmigrasi memindahkan penduduk dari daerah padat ke daerah yang masih jarang."],
+["Dinamika Kependudukan", "Imigrasi adalah …", ["Keluarnya penduduk ke negara lain", "Perpindahan antarkota", "Masuknya penduduk dari negara lain ke suatu negara", "Kelahiran penduduk"], 2, "Imigrasi masuk; emigrasi keluar dari suatu negara."],
+["Dinamika Kependudukan", "Emigrasi adalah …", ["Masuknya penduduk dari luar negeri", "Keluarnya penduduk ke negara lain", "Perpindahan dari desa ke kota", "Kematian penduduk"], 1, "Emigran adalah orang yang meninggalkan negaranya untuk menetap di negara lain."],
+["Dinamika Kependudukan", "Kualitas penduduk dapat ditingkatkan melalui …", ["Membatasi anak bersekolah", "Mengabaikan gizi anak", "Pendidikan dan layanan kesehatan yang baik", "Menutup puskesmas"], 2, "Pendidikan dan kesehatan yang baik menciptakan penduduk yang berkualitas."],
+["Dinamika Kependudukan", "Jumlah penduduk yang besar dapat menjadi modal pembangunan apabila …", ["Berkualitas dan memiliki keterampilan", "Tidak bersekolah", "Tidak memiliki pekerjaan", "Tersebar tanpa perencanaan"], 0, "Penduduk yang terdidik dan terampil adalah sumber daya pembangunan."],
+["Interaksi Sosial", "Hubungan timbal balik antara dua pihak yang saling memengaruhi disebut …", ["Interaksi sosial", "Isolasi", "Meditasi", "Imigrasi"], 0, "Interaksi sosial selalu melibatkan aksi dan reaksi antarpihak."],
+["Interaksi Sosial", "Berjabat tangan dengan guru saat bertemu adalah contoh …", ["Kontak sosial tidak langsung", "Kontak sosial langsung", "Bukan kontak sosial", "Komunikasi satu arah saja"], 1, "Kontak langsung terjadi melalui pertemuan fisik."],
+["Interaksi Sosial", "Mengirim pesan singkat kepada teman melalui telepon genggam termasuk kontak …", ["Langsung", "Tidak langsung", "Primer", "Fisik"], 1, "Ada alat perantara (telepon), sehingga kontak bersifat tidak langsung/sekunder."],
+["Interaksi Sosial", "Komunikasi dikatakan berhasil apabila …", ["Penerima memahami maksud pesan yang disampaikan", "Pesan tidak sampai", "Pengirim berbicara sendiri", "Tidak ada tanggapan sama sekali"], 0, "Pemahaman bersama adalah inti keberhasilan komunikasi."],
+["Interaksi Sosial", "Bahasa tubuh, seperti anggukan kepala, termasuk bentuk …", ["Kontak fisik", "Sosialisasi", "Konflik", "Komunikasi nonverbal"], 3, "Komunikasi nonverbal menggunakan gerak dan isyarat, bukan kata-kata."],
+["Interaksi Sosial", "Interaksi antara dua kelas yang bertanding sepak bola termasuk hubungan …", ["Individu dengan individu", "Individu dengan kelompok", "Bukan interaksi", "Kelompok dengan kelompok"], 3, "Kedua pihak adalah kelompok (tim/kelas) yang saling berinteraksi."],
+["Interaksi Sosial", "Seorang siswa menyampaikan pendapat dalam diskusi kelas. Ia sedang melakukan …", ["Interaksi sosial melalui komunikasi lisan", "Kontak tanpa komunikasi", "Sosialisasi oleh keluarga", "Mobilitas sosial"], 0, "Berbicara dan ditanggapi adalah komunikasi dalam interaksi sosial."],
+["Interaksi Sosial", "Sosialisasi yang berlangsung di sekolah dilakukan oleh agen …", ["Keluarga saja", "Guru dan teman sebaya di lingkungan sekolah", "Media massa saja", "Tetangga"], 1, "Di sekolah, guru dan teman menjadi agen sosialisasi bagi siswa."],
+["Interaksi Sosial", "Teman sebaya berpengaruh dalam sosialisasi karena anak belajar …", ["Hanya pelajaran sekolah", "Menghindari semua orang", "Bergaul, bekerja sama, dan memahami aturan kelompok", "Hidup menyendiri"], 2, "Kelompok teman sebaya mengajarkan kerja sama dan norma pergaulan."],
+["Interaksi Sosial", "Media massa sebagai agen sosialisasi dapat memberikan pengaruh …", ["Positif maupun negatif, sehingga perlu disaring", "Hanya positif", "Tidak berpengaruh", "Hanya untuk orang dewasa"], 0, "Media membawa nilai baru; pengguna perlu bijak menyaringnya."],
+["Interaksi Sosial", "Nilai adalah …", ["Harga suatu barang", "Aturan tertulis pemerintah", "Anggapan tentang baik-buruk dan pantas-tidak pantas dalam masyarakat", "Jumlah penduduk"], 2, "Nilai menjadi pedoman menilai perilaku dalam masyarakat."],
+["Interaksi Sosial", "Norma adalah …", ["Kebiasaan pribadi yang bebas", "Hukum alam", "Aturan atau kaidah yang mengatur perilaku anggota masyarakat", "Pendapat satu orang"], 2, "Norma mengatur perilaku agar kehidupan masyarakat tertib."],
+["Interaksi Sosial", "Anak yang dibesarkan dalam keluarga yang jujur cenderung meniru kejujuran. Hal ini menunjukkan peran keluarga dalam …", ["Migrasi", "Produksi barang", "Perdagangan", "Sosialisasi nilai"], 3, "Keluarga menanamkan nilai pertama melalui keteladanan."],
+["Interaksi Sosial", "Apabila tidak ada tanggapan dari pihak lain, maka suatu hubungan …", ["Belum dapat disebut interaksi sosial karena tidak ada timbal balik", "Pasti disebut interaksi", "Disebut kerja sama", "Disebut konflik"], 0, "Interaksi mensyaratkan aksi-reaksi dari kedua pihak."],
+["Interaksi Sosial", "Contoh interaksi individu dengan kelompok adalah …", ["Dua sahabat mengobrol", "Dua regu bermain voli", "Seorang ketua kelas memimpin rapat kelas", "Seorang anak membaca buku"], 2, "Ketua kelas (individu) berinteraksi dengan anggota kelas (kelompok)."],
+["Interaksi Sosial", "Teknologi membuat interaksi sosial masa kini …", ["Semakin sulit dilakukan", "Tidak lagi membutuhkan komunikasi", "Hanya bisa dilakukan di sekolah", "Dapat dilakukan jarak jauh tanpa bertatap muka langsung"], 3, "Telepon dan internet memungkinkan interaksi lintas jarak dan waktu."],
+["Bentuk Interaksi Sosial", "Gotong royong membersihkan lingkungan termasuk bentuk interaksi …", ["Disosiatif", "Konflik", "Asosiatif berupa kerja sama", "Kontravensi"], 2, "Kerja sama adalah bentuk asosiatif yang menyatukan masyarakat."],
+["Bentuk Interaksi Sosial", "Dua siswa yang sama-sama belajar giat untuk menjadi juara kelas menunjukkan …", ["Konflik", "Persaingan yang sehat", "Kontravensi", "Akomodasi"], 1, "Persaingan sportif tanpa kekerasan termasuk disosiatif ringan yang dapat berdampak positif."],
+["Bentuk Interaksi Sosial", "Menyebarkan gosip buruk tentang teman termasuk …", ["Kerja sama", "Kontravensi", "Asimilasi", "Mediasi"], 1, "Kontravensi adalah penolakan tersembunyi, misalnya gosip dan hasutan."],
+["Bentuk Interaksi Sosial", "Perkelahian antarpelajar merupakan contoh …", ["Pertentangan (konflik)", "Akomodasi", "Asimilasi", "Akulturasi"], 0, "Konflik disertai kekerasan untuk menjatuhkan pihak lawan."],
+["Bentuk Interaksi Sosial", "Musik keroncong yang merupakan perpaduan budaya Portugis dan Indonesia adalah contoh …", ["Akulturasi murni", "Kontravensi", "Asimilasi", "Kompetisi"], 2, "Asimilasi meleburkan dua budaya menjadi kebudayaan baru."],
+["Bentuk Interaksi Sosial", "Bentuk masjid yang menyerupai arsitektur candi/rumah adat setempat menunjukkan …", ["Asimilasi", "Akulturasi", "Konflik budaya", "Persaingan"], 1, "Unsur budaya luar berpadu tanpa menghilangkan ciri budaya asli: akulturasi."],
+["Bentuk Interaksi Sosial", "Kompromi sebagai akomodasi dilakukan dengan cara …", ["Satu pihak memaksakan kehendak", "Mengabaikan masalah", "Melibatkan kekerasan", "Kedua pihak saling mengurangi tuntutan untuk mencapai kesepakatan"], 3, "Dalam kompromi, kedua pihak sama-sama mengalah sebagian."],
+["Bentuk Interaksi Sosial", "Apabila pihak yang bertikai menyerahkan penyelesaian kepada pengadilan, bentuk akomodasi itu disebut …", ["Mediasi", "Arbitrasi", "Kompromi", "Toleransi"], 1, "Arbitrasi: pihak ketiga yang berwenang memberi keputusan yang mengikat."],
+["Bentuk Interaksi Sosial", "Perbedaan mediasi dan arbitrasi adalah pada mediasi pihak ketiga …", ["Memberi keputusan yang mengikat", "Selalu memenangkan satu pihak", "Hanya menengahi, keputusan tetap di tangan pihak yang bertikai", "Tidak berperan apa pun"], 2, "Mediator bersifat penengah netral tanpa kewenangan memutuskan."],
+["Bentuk Interaksi Sosial", "Sikap toleransi dalam kehidupan bermasyarakat termasuk usaha menjaga …", ["Perpecahan", "Kerukunan dan persatuan di tengah perbedaan", "Persaingan tidak sehat", "Konflik berkepanjangan"], 1, "Toleransi adalah bentuk akomodasi untuk hidup rukun dalam perbedaan."],
+["Bentuk Interaksi Sosial", "Kerja sama antara dua perusahaan untuk membangun jembatan disebut …", ["Joint venture (usaha patungan)", "Koalisi sesaat", "Kontravensi", "Bargaining tanpa tujuan"], 0, "Joint venture adalah kerja sama dua pihak dalam satu usaha bersama."],
+["Bentuk Interaksi Sosial", "Tawar-menawar antara penjual dan pembeli di pasar termasuk proses …", ["Bargaining (posisi tawar)", "Asimilasi", "Konflik", "Koersi"], 0, "Bargaining adalah usaha mencapai kesepakatan melalui tawar-menawar."],
+["Bentuk Interaksi Sosial", "Koersi adalah bentuk akomodasi yang dilakukan dengan …", ["Musyawarah mufakat", "Paksaan dari pihak yang lebih kuat", "Tawar-menawar", "Mediasi netral"], 1, "Koersi menyelesaikan pertentangan melalui tekanan/paksaan."],
+["Bentuk Interaksi Sosial", "Dampak positif persaingan dalam belajar adalah …", ["Menimbulkan permusuhan", "Memotivasi siswa belajar lebih giat", "Membuat siswa mencontek", "Menghilangkan semangat"], 1, "Persaingan sehat mendorong prestasi tanpa merugikan orang lain."],
+["Bentuk Interaksi Sosial", "Konflik yang tidak diselesaikan dengan baik dapat menyebabkan …", ["Persatuan semakin kuat", "Perpecahan dan kerusakan dalam masyarakat", "Kerja sama meningkat", "Tidak ada akibat"], 1, "Konflik berkepanjangan merusak hubungan sosial dan harta benda."],
+["Bentuk Interaksi Sosial", "Kegiatan bakti sosial bersama warga berbeda agama menunjukkan interaksi asosiatif berupa …", ["Kontravensi", "Persaingan", "Konflik", "Kerja sama"], 3, "Bekerja bersama untuk tujuan kemanusiaan adalah kerja sama."],
+["Bentuk Interaksi Sosial", "Stalemate adalah keadaan akomodasi ketika …", ["Satu pihak menang mutlak", "Pihak ketiga memutuskan perkara", "Kekuatan pihak yang bertikai seimbang sehingga pertentangan berhenti dengan sendirinya", "Kedua pihak berdamai dengan perayaan"], 2, "Pada stalemate, tidak ada pihak yang mampu mengalahkan pihak lain."],
+["Bentuk Interaksi Sosial", "Gencatan senjata dalam peperangan termasuk akomodasi karena …", ["Mengakhiri semua hubungan", "Menghapus kedua pihak", "Memulai perang baru", "Menghentikan pertentangan untuk sementara waktu"], 3, "Gencatan senjata adalah penghentian konflik sementara demi membuka jalan perdamaian."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>

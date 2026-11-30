@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman IPS Kelas 9 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="brand">
+    <div class="brand-emoji">🌐</div>
+    <h1>Rangkuman IPS<br>Kelas 9 — Semester 1</h1>
+    <p class="school">SMP Tarung Riwut • Bahan belajar siswa</p>
+    <p class="tagline">Enam bab ringkas bergaya catatan: perubahan sosial, modernisasi, globalisasi, kearifan lokal, uang & lembaga keuangan, dan ekonomi digital — lengkap dengan penanda paham dan kartu cek kilat. Selamat belajar! 🌿</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Kemajuan belajarku</span><span id="ptext">0 dari 6 bab</span></div>
+    <div class="pbar"><div id="pfill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#bab1">🔄 Perubahan Sosial</a>
+    <a href="#bab2">🏙️ Modernisasi</a>
+    <a href="#bab3">🌍 Globalisasi</a>
+    <a href="#bab4">🏺 Kearifan Lokal</a>
+    <a href="#bab5">🏦 Uang & Bank</a>
+    <a href="#bab6">📱 Ekonomi Digital</a>
+  </nav>
+
+  <article class="note c1" id="bab1">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 1</span> Perubahan Sosial Budaya</h2>
+    <p>Perubahan pada unsur kebudayaan dan pola kehidupan masyarakat. Bentuk-bentuknya:</p>
+    <table>
+      <tr><th>Dari Segi</th><th>Bentuk</th><th>Contoh</th></tr>
+      <tr><td>Kecepatan</td><td>Evolusi (lambat) • Revolusi (cepat)</td><td>Perubahan bahasa • perubahan sistem pemerintahan</td></tr>
+      <tr><td>Kesengajaan</td><td>Direncanakan • tidak direncanakan</td><td>Program pembangunan • dampak bencana alam</td></tr>
+      <tr><td>Besar pengaruh</td><td>Kecil • besar</td><td>Model pakaian • industrialisasi</td></tr>
+    </table>
+    <ul>
+      <li><b>Pendorong</b>: kontak dengan budaya lain, pendidikan maju, toleransi, penemuan baru, perubahan jumlah penduduk.</li>
+      <li><b>Penghambat</b>: adat yang sangat kuat, prasangka pada hal baru, kepentingan tertanam (vested interest).</li>
+      <li><b>Dampak negatif</b>: kesenjangan antara yang cepat beradaptasi dan yang tertinggal.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Penemuan baru (discovery → invention) adalah faktor internal pendorong perubahan, misalnya penemuan mesin dan internet.</div>
+    <label class="done"><input type="checkbox" data-bab="1"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c2" id="bab2">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 2</span> Modernisasi</h2>
+    <p>Proses perubahan menuju tatanan yang <b>lebih maju</b>: cara berpikir rasional dan ilmiah, penggunaan teknologi, serta efisiensi dalam bekerja.</p>
+    <h3>Ciri Manusia Modern</h3>
+    <ul>
+      <li>Terbuka terhadap perubahan dan pengalaman baru.</li>
+      <li>Berorientasi ke masa depan dan berani berencana.</li>
+      <li>Menghargai waktu, ilmu pengetahuan, dan prestasi.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Modernisasi ≠ westernisasi! <b>Westernisasi</b> = meniru gaya hidup Barat secara berlebihan. Modernisasi tetap berpijak pada nilai dan budaya sendiri.</div>
+    <label class="done"><input type="checkbox" data-bab="2"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c3" id="bab3">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 3</span> Globalisasi</h2>
+    <p>Proses menyatunya dunia dalam berbagai bidang sehingga <mark>batas antarnegara semakin kabur</mark>. Pendorong utamanya: kemajuan teknologi informasi, komunikasi, dan transportasi.</p>
+    <table>
+      <tr><th>Dampak Positif</th><th>Dampak Negatif</th></tr>
+      <tr><td>Informasi cepat dan mudah</td><td>Gaya hidup konsumtif</td></tr>
+      <tr><td>Pasar produk lokal mendunia</td><td>Budaya lokal tergerus</td></tr>
+      <tr><td>Kemajuan IPTEK dan kerja sama</td><td>Ketergantungan pada produk asing</td></tr>
+    </table>
+    <ul>
+      <li>Wujud ekonomi: perdagangan bebas dan perusahaan multinasional.</li>
+      <li>Saluran yang paling terasa bagi siswa: <b>internet dan media sosial</b>.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Sikap menghadapi globalisasi: <b>selektif</b> — terima yang baik dan sesuai budaya bangsa, tolak yang merusak jati diri.</div>
+    <label class="done"><input type="checkbox" data-bab="3"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c4" id="bab4">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 4</span> Kearifan Lokal</h2>
+    <p>Nilai dan kebiasaan bijak masyarakat setempat yang diwariskan turun-temurun — menjadi <b>benteng dan penyaring</b> budaya bangsa di era globalisasi.</p>
+    <table>
+      <tr><th>Contoh</th><th>Daerah</th><th>Makna</th></tr>
+      <tr><td>Subak</td><td>Bali</td><td>Pengairan sawah bersama yang adil</td></tr>
+      <tr><td>Sasi</td><td>Maluku</td><td>Larangan memanen hasil alam sebelum waktunya</td></tr>
+      <tr><td>Awig-awig</td><td>Lombok & Bali</td><td>Aturan adat tertulis masyarakat</td></tr>
+      <tr><td>Gotong royong</td><td>Seluruh Indonesia</td><td>Kebersamaan dan tolong-menolong</td></tr>
+    </table>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Pelestarian: ajarkan budaya daerah di sekolah, gelar festival budaya, dan banggakan produk serta bahasa daerah.</div>
+    <label class="done"><input type="checkbox" data-bab="4"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c5" id="bab5">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 5</span> Uang & Lembaga Keuangan</h2>
+    <h3>Fungsi Uang</h3>
+    <ul>
+      <li><b>Fungsi asli</b>: alat tukar dan satuan hitung.</li>
+      <li><b>Fungsi turunan</b>: alat pembayaran, penyimpan nilai, penimbun kekayaan, pendorong ekonomi.</li>
+      <li><b>Uang kartal</b>: kertas & logam yang beredar. <b>Uang giral</b>: simpanan yang dipindahkan via cek/giro.</li>
+    </ul>
+    <h3>Lembaga Keuangan</h3>
+    <table>
+      <tr><th>Lembaga</th><th>Tugas/Ciri</th></tr>
+      <tr><td>Bank Indonesia</td><td>Bank sentral: kebijakan moneter, kestabilan rupiah & sistem pembayaran</td></tr>
+      <tr><td>Bank umum</td><td>Menghimpun tabungan, giro, deposito; menyalurkan kredit</td></tr>
+      <tr><td>BPR</td><td>Wilayah sempit, tidak melayani lalu lintas pembayaran (giro)</td></tr>
+      <tr><td>Asuransi</td><td>Perlindungan finansial atas risiko</td></tr>
+      <tr><td>Pegadaian</td><td>Pinjaman dengan jaminan barang berharga</td></tr>
+      <tr><td>Koperasi simpan pinjam</td><td>Berazas kekeluargaan, untuk kesejahteraan anggota</td></tr>
+    </table>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Bank sentral <b>tidak</b> melayani tabungan masyarakat umum — itu tugas bank umum. Kredit bank membantu modal usaha masyarakat.</div>
+    <label class="done"><input type="checkbox" data-bab="5"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c6" id="bab6">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 6</span> Ekonomi Digital & Literasi Finansial</h2>
+    <ul>
+      <li><b>E-money & e-wallet</b>: pembayaran tanpa tunai (cashless) lewat kartu/HP.</li>
+      <li><b>QRIS</b>: satu kode QR untuk pembayaran dari berbagai aplikasi dan bank.</li>
+      <li><b>E-commerce</b>: jual-beli daring — pasar lebih luas tanpa banyak toko fisik.</li>
+      <li><b>Risiko digital</b>: penipuan daring dan pencurian data — jaga kata sandi dan kode OTP!</li>
+    </ul>
+    <h3>Literasi Finansial</h3>
+    <p>Kemampuan memahami dan mengelola keuangan dengan bijak:</p>
+    <ul>
+      <li>Buat <b>anggaran</b>; bedakan kebutuhan dan keinginan.</li>
+      <li><b>Menabung</b> sebagian uang saku secara rutin.</li>
+      <li>Catat pengeluaran agar keuangan terkendali.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kode OTP dan kata sandi bersifat rahasia — bank atau pihak resmi tidak pernah memintanya. Jangan pernah membagikannya!</div>
+    <label class="done"><input type="checkbox" data-bab="6"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+  <div class="flash-grid">
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa beda revolusi dan evolusi?</div><div class="flash-b">Revolusi cepat dan mendasar; evolusi lambat dan bertahap</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa beda modernisasi dan westernisasi?</div><div class="flash-b">Modernisasi menuju kemajuan dengan tetap berakar pada budaya sendiri; westernisasi meniru gaya Barat secara berlebihan</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Sebutkan dua contoh kearifan lokal!</div><div class="flash-b">Subak (Bali), sasi (Maluku), awig-awig (Lombok/Bali), gotong royong</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa fungsi asli uang?</div><div class="flash-b">Alat tukar dan satuan hitung</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Siapa bank sentral Indonesia dan apa tugasnya?</div><div class="flash-b">Bank Indonesia — menetapkan kebijakan moneter dan menjaga kestabilan nilai rupiah</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Mengapa BPR berbeda dari bank umum?</div><div class="flash-b">Wilayah usahanya lebih sempit dan tidak melayani lalu lintas pembayaran seperti giro</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa yang dimaksud literasi finansial?</div><div class="flash-b">Kemampuan memahami dan mengelola keuangan dengan bijak, misalnya beranggaran, menabung, dan mencatat pengeluaran</div></div></div>
+  </div>
+
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 6 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman IPS Kelas 9 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_ips9_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 6 bab";
+  document.getElementById("prog-fill").style.width = (done / 6 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+
+<script>
+"use strict";
+var LAT = [
+["Perubahan Sosial", "Perubahan sosial budaya selalu terjadi karena masyarakat bersifat …", ["Dinamis (terus bergerak dan berubah)", "Statis", "Menolak hal baru", "Tidak pernah berinteraksi"], 0, "Masyarakat selalu mengalami perubahan seiring waktu dan kebutuhan."],
+["Perubahan Sosial", "Perubahan mode pakaian dari tahun ke tahun termasuk perubahan …", ["Besar", "Kecil", "Revolusi", "Struktural"], 1, "Perubahan kecil tidak mengubah struktur dasar masyarakat."],
+["Perubahan Sosial", "Beralihnya masyarakat agraris menjadi masyarakat industri termasuk perubahan …", ["Besar", "Kecil", "Tidak direncanakan selalu", "Tanpa pengaruh"], 0, "Industrialisasi mengubah mata pencaharian, nilai, dan struktur masyarakat secara mendasar."],
+["Perubahan Sosial", "Perubahan yang terjadi akibat bencana alam termasuk perubahan yang …", ["Tidak direncanakan", "Direncanakan", "Selalu kecil", "Selalu menguntungkan"], 0, "Bencana datang tanpa dikehendaki dan memaksa masyarakat berubah."],
+["Perubahan Sosial", "Program Keluarga Berencana adalah contoh perubahan yang …", ["Tidak direncanakan", "Terjadi karena bencana", "Berasal dari luar negeri", "Direncanakan oleh pemerintah"], 3, "KB dirancang untuk mengendalikan pertumbuhan penduduk."],
+["Perubahan Sosial", "Discovery adalah …", ["Penemuan unsur budaya yang benar-benar baru", "Penggunaan penemuan baru oleh masyarakat luas", "Penolakan terhadap penemuan", "Penemuan kembali barang hilang"], 0, "Discovery adalah penemuan unsur baru; bila diterapkan masyarakat menjadi invention."],
+["Perubahan Sosial", "Ketika penemuan baru mulai dipakai dan mengubah kehidupan masyarakat, tahap itu disebut …", ["Discovery", "Invention", "Difusi", "Akulturasi"], 1, "Contoh: penemuan internet (discovery) lalu digunakan luas mengubah komunikasi (invention)."],
+["Perubahan Sosial", "Penyebaran unsur budaya dari satu masyarakat ke masyarakat lain disebut …", ["Difusi", "Asimilasi internal", "Revolusi", "Evolusi"], 0, "Difusi terjadi melalui perdagangan, migrasi, dan media."],
+["Perubahan Sosial", "Faktor internal pendorong perubahan sosial adalah …", ["Penemuan baru dan perubahan jumlah penduduk", "Pengaruh budaya asing", "Peperangan antarnegara", "Bencana di negara lain"], 0, "Faktor internal berasal dari dalam masyarakat itu sendiri."],
+["Perubahan Sosial", "Faktor eksternal pendorong perubahan sosial adalah …", ["Ketidakpuasan masyarakat", "Penemuan baru", "Pemberontakan dalam negeri", "Pengaruh kebudayaan masyarakat lain dan bencana alam"], 3, "Faktor eksternal datang dari luar masyarakat, misalnya kontak budaya asing."],
+["Perubahan Sosial", "Sikap masyarakat yang menghargai hal baru dan mudah menerima perubahan disebut sikap …", ["Tradisional tertutup", "Prasangka", "Fanatik", "Terbuka (open minded)"], 3, "Keterbukaan mempercepat terjadinya perubahan sosial."],
+["Perubahan Sosial", "Keadaan masyarakat yang terlalu lama puas dengan keadaan dapat menghambat perubahan karena …", ["Mendorong inovasi", "Menambah penemuan baru", "Tidak ada keinginan memperbaiki kehidupan", "Mempercepat pembangunan"], 2, "Kepuasan berlebihan membuat masyarakat enggan berubah."],
+["Perubahan Sosial", "Perubahan sosial dapat menimbulkan disorganisasi sosial apabila …", ["Perubahan terlalu cepat sehingga nilai lama hilang sebelum nilai baru terbentuk", "Semua unsur berubah serentak dan seimbang", "Masyarakat siap menerima perubahan", "Pendidikan masyarakat tinggi"], 0, "Kesenjangan kecepatan berubah antarbagian masyarakat menimbulkan ketidakteraturan sementara."],
+["Perubahan Sosial", "Cultural lag (ketertinggalan budaya) terjadi ketika …", ["Budaya material dan nonmaterial berubah sama cepat", "Semua budaya berhenti berubah", "Budaya asing ditolak seluruhnya", "Budaya material berubah lebih cepat daripada nilai dan norma"], 3, "Contoh: teknologi media sosial maju pesat, tetapi etika bermedia sosial tertinggal."],
+["Perubahan Sosial", "Salah satu dampak positif perubahan sosial adalah …", ["Hilangnya semua norma", "Perpecahan masyarakat", "Meningkatnya kesejahteraan melalui kemajuan teknologi", "Kemunduran pendidikan"], 2, "Perubahan membawa kemajuan di berbagai bidang kehidupan."],
+["Perubahan Sosial", "Generasi tua yang sulit mengikuti teknologi baru menunjukkan adanya …", ["Revolusi industri", "Kesenjangan antargenerasi", "Asimilasi budaya", "Difusi sempurna"], 1, "Perbedaan kecepatan beradaptasi menimbulkan kesenjangan generasi."],
+["Perubahan Sosial", "Pemberontakan dan konflik dalam masyarakat dapat menjadi pendorong perubahan karena …", ["Selalu merugikan tanpa hasil", "Menghentikan semua perubahan", "Tidak berhubungan dengan perubahan", "Memaksa lahirnya tatanan dan aturan baru"], 3, "Konflik besar kadang melahirkan perubahan mendasar, meski berbiaya tinggi."],
+["Perubahan Sosial", "Perubahan kurikulum pendidikan di sekolah merupakan perubahan yang …", ["Direncanakan untuk meningkatkan mutu pendidikan", "Tidak direncanakan", "Terjadi karena bencana", "Berasal dari budaya asing seluruhnya"], 0, "Perubahan kurikulum dirancang pemerintah berdasarkan kebutuhan zaman."],
+["Modernisasi", "Modernisasi berasal dari kata modo yang berarti …", ["Masa lalu", "Tradisi kuno", "Penolakan", "Cara terbaru/terkini"], 3, "Modern berarti terkini; modernisasi adalah proses menuju keadaan yang lebih maju dan terkini."],
+["Modernisasi", "Syarat utama terjadinya modernisasi adalah …", ["Perubahan cara berpikir menjadi rasional dan ilmiah", "Menolak ilmu pengetahuan", "Menghapus semua adat", "Meniru negara lain sepenuhnya"], 0, "Tanpa perubahan pola pikir, kemajuan teknologi tidak akan berarti."],
+["Modernisasi", "Contoh modernisasi di bidang pertanian adalah …", ["Mengolah sawah dengan cangkul saja", "Menanam tanpa perhitungan musim", "Melarang penggunaan pupuk", "Penggunaan traktor dan bibit unggul"], 3, "Mekanisasi dan teknologi pertanian meningkatkan hasil panen."],
+["Modernisasi", "Contoh modernisasi di bidang pendidikan adalah …", ["Pembelajaran dengan media digital dan internet", "Belajar tanpa buku selamanya", "Menghapus peran guru", "Menutup perpustakaan"], 0, "Teknologi memperluas cara dan sumber belajar."],
+["Modernisasi", "Dampak negatif modernisasi yang mungkin terjadi adalah …", ["Efisiensi meningkat", "Kesenjangan sosial dan lunturnya nilai kebersamaan bila tidak diimbangi nilai moral", "Kemajuan IPTEK", "Produktivitas naik"], 1, "Modernisasi perlu diimbangi nilai agar tidak menimbulkan ketimpangan dan individualisme."],
+["Modernisasi", "Sikap konsumtif akibat modernisasi ditandai dengan …", ["Membeli sesuai kebutuhan", "Menabung secara rutin", "Membeli barang bukan karena kebutuhan melainkan gengsi dan tren", "Membuat anggaran belanja"], 2, "Konsumerisme adalah dampak negatif yang perlu dikendalikan."],
+["Modernisasi", "Manusia modern menghargai waktu, ditunjukkan dengan sikap …", ["Sering terlambat", "Menunda pekerjaan", "Disiplin dan memanfaatkan waktu secara efektif", "Bekerja tanpa rencana"], 2, "Ketepatan waktu adalah ciri masyarakat modern."],
+["Modernisasi", "Modernisasi di bidang transportasi ditandai dengan …", ["Kendaraan semakin lambat", "Hilangnya semua jalan raya", "Sarana angkutan yang cepat, aman, dan massal", "Kembali ke hewan angkut"], 2, "Kereta cepat dan transportasi daring adalah contohnya."],
+["Modernisasi", "Perbedaan utama modernisasi dan westernisasi terletak pada …", ["Penggunaan teknologi", "Modernisasi berakar pada nilai sendiri, westernisasi meniru Barat secara berlebihan", "Keduanya sama persis", "Tempat terjadinya"], 1, "Negara dapat modern tanpa menjadi kebarat-baratan."],
+["Modernisasi", "Pembangunan pabrik dan kawasan industri di suatu daerah menunjukkan proses …", ["Industrialisasi sebagai bagian modernisasi", "Tradisionalisasi", "Isolasi ekonomi", "Kemunduran"], 0, "Industrialisasi mengubah masyarakat agraris menuju industri."],
+["Modernisasi", "Agar modernisasi berhasil, masyarakat perlu memiliki …", ["Sikap tertutup", "SDM berkualitas dan sikap terbuka terhadap inovasi", "Penolakan terhadap pendidikan", "Ketergantungan pada negara lain"], 1, "Pendidikan dan keterbukaan adalah modal modernisasi."],
+["Modernisasi", "Contoh sikap tradisional yang menghambat modernisasi adalah …", ["Berani mencoba cara baru", "Belajar teknologi", "Menolak mesin karena menganggap cara lama selalu paling benar", "Merencanakan masa depan"], 2, "Fanatisme pada cara lama menghambat kemajuan."],
+["Modernisasi", "Modernisasi membawa perubahan pada lembaga keluarga, misalnya …", ["Keluarga besar selalu tinggal serumah", "Hilangnya ikatan keluarga sepenuhnya", "Tidak ada perubahan", "Munculnya keluarga inti dan peran perempuan yang bekerja di luar rumah"], 3, "Pola keluarga menyesuaikan dengan kehidupan modern."],
+["Modernisasi", "Efisiensi dalam modernisasi berarti …", ["Mencapai hasil maksimal dengan waktu dan biaya yang hemat", "Bekerja lebih lama tanpa hasil", "Membuang banyak sumber daya", "Menghindari teknologi"], 0, "Teknologi membantu pekerjaan selesai lebih cepat dan hemat."],
+["Modernisasi", "Perkembangan kota dengan gedung tinggi dan pusat bisnis menunjukkan modernisasi di bidang …", ["Pertanian tradisional", "Perikanan", "Kehutanan", "Pembangunan dan tata ruang kota"], 3, "Urbanisasi dan pembangunan kota adalah wajah modernisasi."],
+["Modernisasi", "Sikap yang tepat menyikapi modernisasi adalah …", ["Mengambil kemajuan dengan tetap menjaga nilai budaya dan moral bangsa", "Menolak semua perubahan", "Meniru semua gaya hidup luar", "Menghapus tradisi seluruhnya"], 0, "Modernisasi yang sehat berpijak pada kepribadian bangsa."],
+["Globalisasi", "Istilah globalisasi menggambarkan dunia yang seolah menjadi …", ["Terpisah jauh", "Satu kampung global (global village)", "Tidak berhubungan", "Kembali ke masa lalu"], 1, "Jarak dan waktu terasa menyempit karena teknologi."],
+["Globalisasi", "Faktor utama pendorong globalisasi adalah kemajuan …", ["Pertanian tradisional", "Teknologi informasi, komunikasi, dan transportasi", "Surat pos", "Perdagangan barter"], 1, "Internet dan transportasi cepat menghubungkan seluruh dunia."],
+["Globalisasi", "Contoh globalisasi di bidang budaya adalah …", ["Setiap negara menutup diri", "Makanan cepat saji dan musik asing dikenal di berbagai negara", "Bahasa daerah hilang seluruhnya secara pasti", "Tidak ada pertukaran budaya"], 1, "Budaya populer menyebar lintas negara melalui media."],
+["Globalisasi", "Contoh globalisasi di bidang politik adalah …", ["Setiap negara mengisolasi diri", "Berhentinya diplomasi", "Perang antarnegara", "Kerja sama negara dalam PBB dan perjanjian internasional"], 3, "Masalah global seperti iklim ditangani bersama melalui organisasi dunia."],
+["Globalisasi", "Dampak positif globalisasi bagi pelajar adalah …", ["Tidak perlu belajar lagi", "Akses ilmu dan informasi dari seluruh dunia menjadi mudah", "Semua buku menjadi tidak berguna", "Pendidikan semakin tertutup"], 1, "Internet membuka sumber belajar tanpa batas."],
+["Globalisasi", "Dampak negatif globalisasi di bidang sosial adalah …", ["Meningkatnya kerja sama", "Komunikasi semakin mudah", "Pertukaran budaya yang sehat", "Individualisme dan berkurangnya kepedulian terhadap lingkungan sekitar"], 3, "Kesibukan dengan gawai dapat mengurangi interaksi langsung dengan sekitar."],
+["Globalisasi", "Produk lokal dapat menembus pasar global apabila …", ["Tidak dipromosikan sama sekali", "Harganya paling mahal tanpa kualitas", "Hanya dijual di desa", "Kualitasnya baik dan dipasarkan secara daring"], 3, "E-commerce membuka pasar dunia bagi UMKM."],
+["Globalisasi", "Persaingan global menuntut sumber daya manusia Indonesia untuk …", ["Berhenti belajar", "Menolak semua hal baru", "Menguasai ilmu, bahasa asing, dan keterampilan teknologi", "Bergantung pada tenaga asing"], 2, "SDM unggul adalah kunci memenangkan persaingan global."],
+["Globalisasi", "Berita dari belahan dunia lain dapat diketahui dalam hitungan detik karena …", ["Surat kabar mingguan", "Kabar dari mulut ke mulut", "Media massa dan internet yang terhubung global", "Radio lokal saja"], 2, "Arus informasi global bergerak sangat cepat."],
+["Globalisasi", "Salah satu tantangan globalisasi bagi budaya Indonesia adalah …", ["Budaya asing yang masuk tanpa saringan dapat menggeser budaya lokal", "Budaya lokal semakin kuat otomatis", "Tidak ada tantangan", "Semua budaya menjadi sama baiknya"], 0, "Generasi muda perlu mencintai budaya sendiri agar tidak tergerus."],
+["Globalisasi", "Sikap selektif terhadap budaya asing berarti …", ["Menerima yang positif dan sesuai dengan nilai bangsa, menolak yang negatif", "Menolak semuanya", "Meniru semuanya", "Mengabaikan budaya sendiri"], 0, "Pancasila menjadi saringan budaya asing yang masuk."],
+["Globalisasi", "Perusahaan multinasional adalah perusahaan yang …", ["Beroperasi di banyak negara", "Hanya beroperasi di satu desa", "Tidak memiliki kantor", "Hanya menjual produk lokal"], 0, "Contohnya perusahaan teknologi dan makanan yang cabangnya di seluruh dunia."],
+["Globalisasi", "Globalisasi membuat batas negara dalam bidang informasi menjadi …", ["Semakin tebal", "Semakin kabur karena informasi mengalir bebas", "Tidak dapat ditembus sama sekali", "Hanya untuk pemerintah"], 1, "Informasi lintas negara sulit dibendung di era internet."],
+["Globalisasi", "Kerja sama internasional mengatasi perubahan iklim menunjukkan …", ["Masalah global memerlukan penyelesaian bersama antarnegara", "Globalisasi tidak berpengaruh", "Setiap negara mampu sendiri", "Iklim tidak berhubungan dengan manusia"], 0, "Isu lingkungan adalah contoh persoalan yang hanya bisa diatasi secara global."],
+["Globalisasi", "Meningkatnya penggunaan bahasa Inggris di dunia menunjukkan globalisasi di bidang …", ["Pertanian", "Bahasa dan komunikasi", "Pertambangan", "Transportasi darat"], 1, "Bahasa Inggris menjadi bahasa pergaulan internasional."],
+["Globalisasi", "Agar tidak tertinggal di era globalisasi, bangsa Indonesia harus …", ["Menutup diri dari dunia", "Melupakan budaya sendiri", "Meningkatkan kualitas pendidikan dan penguasaan teknologi", "Menolak perdagangan internasional"], 2, "Pendidikan dan teknologi adalah bekal menghadapi persaingan dunia."],
+["Kearifan Lokal", "Kearifan lokal disebut juga dengan istilah …", ["Budaya global", "Budaya populer", "Local wisdom", "Westernisasi"], 2, "Local wisdom adalah kearifan yang tumbuh dari masyarakat setempat."],
+["Kearifan Lokal", "Kearifan lokal diwariskan melalui …", ["Internet saja", "Generasi ke generasi secara turun-temurun", "Buku impor", "Peraturan negara asing"], 1, "Nilai dan kebiasaan baik diwariskan dari leluhur."],
+["Kearifan Lokal", "Tujuan utama sasi di Maluku adalah …", ["Melarang nelayan melaut selamanya", "Menjaga kelestarian hasil alam dengan larangan panen pada waktu tertentu", "Menambah hasil panen setiap hari", "Mengusir pendatang"], 1, "Setelah masa sasi berakhir, panen dilakukan bersama (buka sasi)."],
+["Kearifan Lokal", "Nilai yang diajarkan oleh sistem subak adalah …", ["Persaingan bebas", "Keadilan dan gotong royong dalam mengelola air", "Kepemilikan pribadi atas sungai", "Individualisme"], 1, "Petani Bali mengatur air secara demokratis dan religius."],
+["Kearifan Lokal", "Rumah gadang di Sumatra Barat mencerminkan kearifan lokal dalam bidang …", ["Perdagangan internasional", "Teknologi modern", "Pertambangan", "Arsitektur dan kehidupan sosial masyarakat Minangkabau"], 3, "Bentuk dan fungsi rumah gadang sesuai adat dan lingkungan setempat."],
+["Kearifan Lokal", "Tradisi gotong royong di berbagai daerah Indonesia memiliki nama lokal yang berbeda, hal ini menunjukkan …", ["Gotong royong hanya ada di satu daerah", "Perbedaan selalu menimbulkan konflik", "Nilai yang sama hidup dalam beragam budaya daerah", "Budaya daerah tidak penting"], 2, "Misalnya mapalus di Minahasa dan sambatan di Jawa — nilai kebersamaan yang sama."],
+["Kearifan Lokal", "Kearifan lokal dapat menjadi daya tarik wisata budaya apabila …", ["Dilestarikan dan dikenalkan kepada wisatawan secara tepat", "Dihilangkan dari kehidupan masyarakat", "Diganti budaya asing", "Disembunyikan dari publik"], 0, "Festival budaya dan desa wisata mengangkat kearifan lokal."],
+["Kearifan Lokal", "Ancaman terhadap kearifan lokal di era globalisasi adalah …", ["Generasi muda semakin bangga budaya sendiri", "Budaya asing yang lebih populer membuat budaya lokal ditinggalkan", "Festival budaya semakin banyak", "Bahasa daerah diajarkan di sekolah"], 1, "Tanpa pelestarian aktif, tradisi dapat punah."],
+["Kearifan Lokal", "Peran siswa dalam melestarikan kearifan lokal adalah …", ["Mengejek pakaian adat daerah lain", "Melupakan bahasa daerah", "Hanya mengikuti budaya asing", "Mempelajari dan mempraktikkan budaya daerah serta bangga menggunakannya"], 3, "Pelestarian dimulai dari generasi muda yang mengenal budayanya."],
+["Kearifan Lokal", "Awig-awig mengatur kehidupan masyarakat adat termasuk dalam hal …", ["Harga saham", "Pengelolaan lingkungan dan sanksi bagi pelanggar adat", "Pembuatan undang-undang negara", "Perdagangan internasional"], 1, "Awig-awig adalah hukum adat tertulis di Lombok dan Bali."],
+["Kearifan Lokal", "Kearifan lokal dalam bidang lingkungan mengajarkan manusia untuk …", ["Mengeksploitasi alam sebesar-besarnya", "Hidup selaras dan menjaga kelestarian alam", "Menebang semua hutan", "Mengabaikan keseimbangan ekosistem"], 1, "Banyak tradisi lokal lahir dari pengalaman menjaga alam."],
+["Kearifan Lokal", "Menggunakan produk dan makanan tradisional daerah adalah bentuk …", ["Penolakan kemajuan", "Pemborosan", "Keterbelakangan", "Pelestarian dan kebanggaan terhadap kearifan lokal"], 3, "Mencintai produk lokal memperkuat budaya dan ekonomi daerah."],
+["Kearifan Lokal", "Kearifan lokal berfungsi sebagai identitas bangsa karena …", ["Membuat semua daerah sama persis", "Menghapus perbedaan daerah", "Menunjukkan kekhasan dan jati diri masyarakat Indonesia", "Hanya dikenal wisatawan"], 2, "Keberagaman kearifan lokal membentuk kekayaan identitas nasional."],
+["Kearifan Lokal", "Dalam menghadapi globalisasi, kearifan lokal berperan sebagai …", ["Penghambat yang harus dihapus", "Hiasan museum saja", "Aturan yang tidak relevan lagi", "Filter untuk menyaring budaya asing yang masuk"], 3, "Nilai lokal yang kuat membuat masyarakat tidak mudah terombang-ambing budaya luar."],
+["Kearifan Lokal", "Contoh kearifan lokal dalam bidang kesehatan tradisional adalah …", ["Obat impor tanpa resep", "Menolak semua pengobatan", "Jamu dan pengobatan herbal warisan leluhur", "Teknologi rumah sakit modern"], 2, "Jamu adalah warisan pengetahuan herbal Nusantara."],
+["Kearifan Lokal", "Pemerintah dan masyarakat melestarikan budaya melalui …", ["Melarang pertunjukan tradisional", "Festival budaya, muatan lokal di sekolah, dan penetapan warisan budaya", "Menutup museum", "Menghapus bahasa daerah"], 1, "Berbagai upaya bersama menjaga budaya tetap hidup."],
+["Uang & Lembaga Keuangan", "Sebelum mengenal uang, masyarakat melakukan pertukaran barang dengan barang yang disebut …", ["Kredit", "Barter", "Investasi", "Gadai"], 1, "Barter sulit karena kebutuhan kedua pihak harus sama-sama cocok."],
+["Uang & Lembaga Keuangan", "Uang muncul untuk mengatasi kesulitan barter, terutama masalah …", ["Terlalu banyaknya barang", "Tidak adanya pasar", "Sulitnya menemukan orang yang kebutuhannya saling cocok", "Mahalnya transportasi saja"], 2, "Uang diterima semua pihak sebagai perantara pertukaran."],
+["Uang & Lembaga Keuangan", "Uang berfungsi sebagai satuan hitung artinya uang digunakan untuk …", ["Menyimpan kekayaan", "Membayar utang masa lalu", "Alat spekulasi", "Menentukan nilai atau harga suatu barang"], 3, "Harga barang dinyatakan dalam satuan uang, misalnya Rp10.000."],
+["Uang & Lembaga Keuangan", "Membayar SPP sekolah dengan uang menunjukkan fungsi uang sebagai …", ["Satuan hitung", "Penimbun kekayaan", "Alat pembayaran", "Barang koleksi"], 2, "Uang digunakan untuk melunasi kewajiban pembayaran."],
+["Uang & Lembaga Keuangan", "Uang giral adalah uang yang berupa …", ["Uang logam", "Uang kertas", "Simpanan di bank yang dapat dipindahkan dengan cek atau transfer", "Saldo di dompet kulit"], 2, "Uang giral tidak berwujud fisik seperti kartal."],
+["Uang & Lembaga Keuangan", "Lembaga yang berwenang mencetak dan mengedarkan uang rupiah adalah …", ["Kementerian Keuangan", "Bank umum", "Bank Indonesia", "Perum Peruri atas perintah bank sentral sesuai undang-undang"], 2, "Hak mencetak dan mengedarkan uang berada pada bank sentral, Bank Indonesia."],
+["Uang & Lembaga Keuangan", "Menjaga kestabilan nilai rupiah adalah tugas dari …", ["Bank umum", "BPR", "Pegadaian", "Bank Indonesia"], 3, "Kestabilan rupiah dijaga melalui kebijakan moneter."],
+["Uang & Lembaga Keuangan", "Tabungan dan deposito termasuk cara bank umum …", ["Menghimpun dana dari masyarakat", "Menyalurkan kredit", "Mencetak uang", "Menetapkan kebijakan moneter"], 0, "Dana masyarakat yang terkumpul disalurkan kembali sebagai kredit."],
+["Uang & Lembaga Keuangan", "Bunga yang diberikan bank kepada penabung merupakan …", ["Denda keterlambatan", "Pajak tabungan", "Imbalan atas simpanan nasabah", "Biaya administrasi"], 2, "Nasabah memperoleh bunga sebagai balas jasa simpanan."],
+["Uang & Lembaga Keuangan", "Kredit modal kerja dari bank membantu pedagang untuk …", ["Berlibur ke luar negeri", "Mengembangkan usaha dan membeli stok barang", "Berhenti berjualan", "Membayar denda"], 1, "Kredit produktif menggerakkan usaha masyarakat."],
+["Uang & Lembaga Keuangan", "Otoritas Jasa Keuangan (OJK) bertugas …", ["Mencetak uang", "Memberi kredit kepada siswa", "Mengelola pasar tradisional", "Mengatur dan mengawasi lembaga keuangan seperti bank dan asuransi"], 3, "OJK melindungi konsumen jasa keuangan melalui pengawasan."],
+["Uang & Lembaga Keuangan", "Asuransi kesehatan memberikan manfaat berupa …", ["Keuntungan pasti setiap bulan", "Pinjaman tanpa jaminan", "Perlindungan biaya pengobatan bila peserta sakit", "Tabungan berjangka"], 2, "Peserta membayar premi untuk perlindungan risiko kesehatan."],
+["Uang & Lembaga Keuangan", "Premi dalam asuransi adalah …", ["Uang ganti rugi", "Bunga bank", "Denda keterlambatan", "Iuran yang dibayar peserta kepada perusahaan asuransi"], 3, "Premi dibayar berkala sebagai imbalan perlindungan."],
+["Uang & Lembaga Keuangan", "Dana pensiun bertujuan untuk …", ["Membiayai liburan pegawai", "Menjamin penghasilan pekerja setelah tidak lagi bekerja", "Memberi pinjaman konsumtif", "Menggantikan gaji bulanan saat aktif"], 1, "Dana pensiun dikumpulkan selama masa kerja untuk hari tua."],
+["Uang & Lembaga Keuangan", "Koperasi memperoleh modal terutama dari …", ["Pajak negara", "Utang luar negeri", "Simpanan dan iuran para anggota", "Sumbangan perusahaan asing"], 2, "Koperasi dimiliki anggota sehingga modalnya berasal dari anggota."],
+["Uang & Lembaga Keuangan", "Sisa Hasil Usaha (SHU) dalam koperasi dibagikan kepada …", ["Para anggota sesuai jasa dan partisipasinya", "Pemerintah", "Bank sentral", "Pengurus saja tanpa aturan"], 0, "SHU adalah keuntungan koperasi yang dibagikan secara adil kepada anggota."],
+["Uang & Lembaga Keuangan", "Pasar modal adalah tempat jual beli …", ["Sayuran segar", "Barang bekas", "Valuta asing saja", "Saham dan obligasi sebagai investasi jangka panjang"], 3, "Melalui pasar modal, masyarakat dapat berinvestasi pada perusahaan."],
+["Ekonomi Digital & Literasi", "Dompet digital (e-wallet) menyimpan uang dalam bentuk …", ["Uang kertas di dalam HP", "Saldo elektronik yang dapat digunakan bertransaksi", "Koin logam virtual", "Cek kertas"], 1, "Contohnya aplikasi pembayaran yang saldonya diisi ulang (top up)."],
+["Ekonomi Digital & Literasi", "Keuntungan pembayaran digital adalah …", ["Selalu memerlukan uang pas", "Tidak memerlukan telepon genggam", "Hanya bisa di kota besar", "Praktis, cepat, dan tercatat otomatis"], 3, "Riwayat transaksi tercatat sehingga mudah dilacak."],
+["Ekonomi Digital & Literasi", "Kode OTP bersifat rahasia karena berfungsi sebagai …", ["Nomor antrean bank", "Kode promosi belanja", "Kunci verifikasi kepemilikan akun", "Nomor telepon pengguna"], 2, "Siapa pun yang mengetahui OTP dapat mengambil alih akun — jangan bagikan!"],
+["Ekonomi Digital & Literasi", "Penipuan yang mengatasnamakan bank melalui pesan palsu disebut …", ["Phishing", "Investasi", "Tabungan", "Promosi resmi"], 0, "Phishing memancing korban memasukkan data rahasia di situs/pesan palsu."],
+["Ekonomi Digital & Literasi", "Ciri pesan penipuan daring antara lain …", ["Mendesak, menakut-nakuti, dan meminta data rahasia atau OTP", "Berasal dari alamat resmi yang jelas", "Memberi informasi tanpa meminta apa pun", "Ditulis tanpa tautan mencurigakan"], 0, "Jangan klik tautan dan jangan berikan data pada pesan semacam itu."],
+["Ekonomi Digital & Literasi", "Marketplace adalah platform yang …", ["Mempertemukan banyak penjual dan pembeli secara daring", "Hanya menjual barang bekas", "Menggantikan semua bank", "Hanya untuk permainan"], 0, "Marketplace seperti pasar yang beroperasi di internet."],
+["Ekonomi Digital & Literasi", "UMKM memperoleh manfaat dari ekonomi digital berupa …", ["Kewajiban membuka banyak cabang", "Penjualan yang semakin sempit", "Pasar yang lebih luas dan biaya promosi yang lebih murah", "Tidak ada manfaat"], 2, "Toko daring menjangkau pembeli lintas daerah."],
+["Ekonomi Digital & Literasi", "Sebelum berbelanja daring, sikap bijak yang perlu dilakukan adalah …", ["Langsung membayar tanpa memeriksa", "Memilih harga termahal", "Memeriksa reputasi penjual dan ulasan pembeli", "Mengabaikan ongkos kirim"], 2, "Ulasan dan rating membantu menilai kepercayaan penjual."],
+["Ekonomi Digital & Literasi", "Literasi finansial membantu seseorang menghindari …", ["Menabung", "Membuat anggaran", "Berinvestasi sehat", "Utang konsumtif dan penipuan keuangan"], 3, "Pemahaman keuangan melindungi dari keputusan uang yang merugikan."],
+["Ekonomi Digital & Literasi", "Dana darurat sebaiknya disiapkan untuk …", ["Membeli barang tren", "Dipinjamkan ke semua teman", "Menghadapi kebutuhan mendesak yang tidak terduga", "Dihabiskan saat gajian"], 2, "Dana darurat memberi rasa aman saat terjadi hal tak terduga."],
+["Ekonomi Digital & Literasi", "Kebutuhan adalah sesuatu yang …", ["Harus dipenuhi agar dapat hidup layak, seperti makanan dan tempat tinggal", "Diinginkan untuk gaya hidup", "Selalu berharga mahal", "Hanya untuk orang dewasa"], 0, "Keinginan berbeda dari kebutuhan; dahulukan kebutuhan."],
+["Ekonomi Digital & Literasi", "Contoh keinginan (bukan kebutuhan) bagi pelajar adalah …", ["Buku pelajaran", "Gawai keluaran terbaru padahal gawai lama masih berfungsi", "Seragam sekolah", "Alat tulis"], 1, "Membeli karena tren termasuk keinginan yang sebaiknya ditunda."],
+["Ekonomi Digital & Literasi", "Prinsip pengelolaan keuangan yang baik adalah …", ["Pengeluaran lebih besar dari pemasukan", "Selalu berutang untuk kebutuhan harian", "Tidak mencatat keuangan", "Pengeluaran tidak melebihi pemasukan dan menyisihkan tabungan"], 3, "Hidup di bawah kemampuan adalah kunci keuangan sehat."],
+["Ekonomi Digital & Literasi", "Menabung di bank bagi pelajar bermanfaat untuk …", ["Uang cepat habis", "Menghindari semua kegiatan ekonomi", "Membuat uang berkurang", "Keamanan uang dan belajar disiplin keuangan"], 3, "Tabungan pelajar melatih kebiasaan mengelola uang sejak dini."],
+["Ekonomi Digital & Literasi", "Investasi yang aman untuk pemula sebaiknya dimulai dengan …", ["Meminjam uang untuk investasi berisiko tinggi", "Memahami risiko dan memilih produk resmi yang diawasi OJK", "Mengikuti ajakan keuntungan besar tanpa periksa", "Menaruh semua uang di satu tempat tidak resmi"], 1, "Waspadai investasi bodong yang menjanjikan keuntungan tidak wajar."],
+["Ekonomi Digital & Literasi", "Ciri investasi bodong adalah …", ["Menjanjikan keuntungan sangat besar dalam waktu singkat tanpa risiko", "Diawasi OJK dan berizin", "Memberikan laporan yang transparan", "Risikonya dijelaskan dengan jujur"], 0, "Keuntungan tidak wajar tanpa risiko adalah tanda bahaya penipuan."],
+["Ekonomi Digital & Literasi", "Transaksi dengan QRIS dilakukan dengan cara …", ["Menulis cek manual", "Menukar barang langsung", "Memindai kode QR pada penjual dengan aplikasi pembayaran", "Mengirim uang lewat pos"], 2, "Cukup pindai, masukkan nominal, dan konfirmasi pembayaran."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>

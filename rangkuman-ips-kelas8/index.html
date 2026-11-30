@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman IPS Kelas 8 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="brand">
+    <div class="brand-emoji">🌏</div>
+    <h1>Rangkuman IPS<br>Kelas 8 — Semester 1</h1>
+    <p class="school">SMP Tarung Riwut • Bahan belajar siswa</p>
+    <p class="tagline">Enam bab ringkas bergaya catatan: Benua Asia dan interaksi antarnegara, mobilitas sosial, pluralitas, konflik & integrasi, dan perdagangan antarruang — lengkap dengan penanda paham dan kartu cek kilat. Selamat belajar! 🌿</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Kemajuan belajarku</span><span id="ptext">0 dari 6 bab</span></div>
+    <div class="pbar"><div id="pfill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#bab1">🗺️ Benua Asia</a>
+    <a href="#bab2">🌐 Interaksi Negara</a>
+    <a href="#bab3">📈 Mobilitas</a>
+    <a href="#bab4">🎭 Pluralitas</a>
+    <a href="#bab5">🕊️ Konflik & Integrasi</a>
+    <a href="#bab6">🚢 Perdagangan</a>
+  </nav>
+
+  <article class="note c1" id="bab1">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 1</span> Benua Asia & Interaksi Antarnegara</h2>
+    <ul>
+      <li>Asia adalah <mark>benua terluas dan berpenduduk terbanyak</mark> di dunia.</li>
+      <li>Gunung tertinggi dunia: <b>Everest</b> (8.848 mdpl) di Pegunungan Himalaya.</li>
+      <li>Wilayah sangat luas → iklim beragam, dari kutub (Siberia) sampai tropis (Asia Tenggara).</li>
+      <li><b>Jepang</b>: industri maju (otomotif, elektronik), ibu kota Tokyo, rawan gempa (Cincin Api Pasifik).</li>
+      <li><b>Tiongkok</b>: ibu kota Beijing, penduduk >1,4 miliar, kekuatan ekonomi dunia.</li>
+    </ul>
+    <h3>ASEAN</h3>
+    <p>Organisasi kerja sama negara-negara <b>Asia Tenggara</b>, didirikan <mark>8 Agustus 1967 di Bangkok</mark>. Kerja sama ekonominya antara lain melalui kawasan perdagangan bebas <b>AFTA</b>.</p>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Interaksi antarnegara terjadi di banyak bidang: ekonomi (ekspor-impor), politik (ASEAN), sosial-budaya, dan pendidikan (pertukaran pelajar).</div>
+    <label class="done"><input type="checkbox" data-bab="1"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c2" id="bab2">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 2</span> Pengaruh Interaksi Antarnegara</h2>
+    <table>
+      <tr><th>Bidang</th><th>Pengaruh</th></tr>
+      <tr><td>Ekonomi</td><td>Pasar ekspor meluas, investasi & teknologi masuk, devisa bertambah</td></tr>
+      <tr><td>Sosial-budaya</td><td>Budaya asing masuk — memperkaya, tapi dapat menggeser budaya lokal</td></tr>
+      <tr><td>Pendidikan & IPTEK</td><td>Pertukaran pelajar, beasiswa, alih teknologi</td></tr>
+      <tr><td>Politik</td><td>Kerja sama regional dan perdamaian kawasan</td></tr>
+    </table>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Sikap kita: <b>terbuka tetapi selektif</b> — ambil kemajuan dari luar, saring yang bertentangan dengan budaya bangsa.</div>
+    <label class="done"><input type="checkbox" data-bab="2"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c3" id="bab3">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 3</span> Mobilitas Sosial</h2>
+    <p><b>Mobilitas sosial</b> = perpindahan kedudukan sosial seseorang/kelompok dari satu lapisan ke lapisan lain. Beda dengan migrasi (perpindahan tempat tinggal)!</p>
+    <table>
+      <tr><th>Jenis</th><th>Makna</th><th>Contoh</th></tr>
+      <tr><td>Vertikal naik</td><td>Status naik (social climbing)</td><td>Guru menjadi kepala sekolah</td></tr>
+      <tr><td>Vertikal turun</td><td>Status turun (social sinking)</td><td>Pejabat diberhentikan karena korupsi</td></tr>
+      <tr><td>Horizontal</td><td>Pindah ke status setara</td><td>Guru pindah sekolah, jabatan sama</td></tr>
+      <tr><td>Antargenerasi</td><td>Status anak ≠ orang tua</td><td>Anak petani menjadi dokter</td></tr>
+    </table>
+    <ul>
+      <li><b>Saluran mobilitas</b>: pendidikan (utama), organisasi politik, ekonomi, profesi.</li>
+      <li><b>Pendorong</b>: keadaan ekonomi, pendidikan, situasi politik.</li>
+      <li><b>Penghambat</b>: kemiskinan dan diskriminasi.</li>
+      <li><b>Dampak positif</b>: memotivasi orang meningkatkan kualitas diri.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kunci membedakan: naik/turun = <b>vertikal</b>; setara = <b>horizontal</b>; beda generasi = <b>antargenerasi</b>.</div>
+    <label class="done"><input type="checkbox" data-bab="3"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c4" id="bab4">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 4</span> Pluralitas Masyarakat Indonesia</h2>
+    <p>Masyarakat Indonesia bersifat <b>majemuk (plural)</b>: beragam suku, budaya, bahasa, pekerjaan, dan agama — disatukan semboyan <mark>Bhinneka Tunggal Ika</mark>.</p>
+    <ul>
+      <li><b>Agama yang diakui resmi ada 6</b>: Islam, Kristen Protestan, Katolik, Hindu, Buddha, Konghucu.</li>
+      <li><b>Pekerjaan</b> dipengaruhi kondisi alam: pesisir → nelayan; dataran tinggi → petani sayur dan teh.</li>
+      <li>Keberagaman budaya menjadi <b>kekayaan bangsa</b> dan daya tarik wisata.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Sikap menghadapi pluralitas: <b>toleransi</b> — menghormati perbedaan tanpa memaksakan budaya atau keyakinan sendiri.</div>
+    <label class="done"><input type="checkbox" data-bab="4"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c5" id="bab5">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 5</span> Konflik & Integrasi Sosial</h2>
+    <h3>Konflik</h3>
+    <ul>
+      <li><b>Penyebab</b>: perbedaan kepentingan, kebudayaan, dan pandangan yang tidak dikelola.</li>
+      <li><b>Dampak negatif</b>: kerusakan, korban, retaknya persatuan.</li>
+      <li><b>Dampak positif</b> (bila dikelola): mendorong perubahan dan aturan yang lebih baik.</li>
+      <li><b>Penyelesaian</b>: musyawarah dan mediasi oleh pihak netral.</li>
+    </ul>
+    <h3>Integrasi Sosial</h3>
+    <p>Penyatuan unsur masyarakat yang berbeda menjadi <mark>satu kesatuan yang utuh</mark> — tanpa menghilangkan perbedaan. Syaratnya: toleransi, norma bersama, dan kesadaran saling membutuhkan.</p>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Contoh integrasi di sekolah: siswa dari berbagai latar belakang bekerja sama dalam OSIS dan kegiatan bersama.</div>
+    <label class="done"><input type="checkbox" data-bab="5"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c6" id="bab6">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 6</span> Perdagangan Antarpulau & Antarnegara</h2>
+    <ul>
+      <li><b>Tujuan antarpulau</b>: memenuhi kebutuhan daerah yang tidak bisa menghasilkan barang tertentu dan memperluas pasar.</li>
+      <li><b>Ekspor</b> = menjual ke luar negeri; <b>impor</b> = membeli dari luar negeri.</li>
+      <li>Manfaat ekspor: menambah <b>devisa</b> dan lapangan kerja. Ekspor unggulan Indonesia: minyak sawit, kopi, karet, rempah.</li>
+    </ul>
+    <h3>Keunggulan Antarruang</h3>
+    <table>
+      <tr><th>Ruang</th><th>Keunggulan</th></tr>
+      <tr><td>Pesisir/laut</td><td>Perikanan, garam, rumput laut</td></tr>
+      <tr><td>Dataran tinggi</td><td>Teh, kopi, sayuran (udara sejuk)</td></tr>
+      <tr><td>Dataran rendah subur</td><td>Padi dan pertanian pangan</td></tr>
+    </table>
+    <p>Perbedaan keunggulan disebabkan kondisi alam dan SDA yang berbeda. Keterbatasan tiap ruang diatasi dengan <b>perdagangan dan kerja sama</b>; pelabuhan dan bandara adalah pintu penghubungnya.</p>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Tidak ada daerah yang mampu memenuhi semua kebutuhannya sendiri — karena itu interaksi antarruang selalu diperlukan.</div>
+    <label class="done"><input type="checkbox" data-bab="6"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+  <div class="flash-grid">
+    <div class="flash"><div class="flash-in"><div class="flash-f">ASEAN didirikan tahun berapa dan di mana?</div><div class="flash-b">Tahun 1967 di Bangkok, Thailand (Deklarasi Bangkok)</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Guru pindah sekolah dengan jabatan sama — mobilitas apa?</div><div class="flash-b">Mobilitas horizontal (status setara)</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa saluran utama mobilitas sosial?</div><div class="flash-b">Pendidikan</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Berapa agama yang diakui resmi di Indonesia?</div><div class="flash-b">Enam: Islam, Kristen Protestan, Katolik, Hindu, Buddha, Konghucu</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa yang dimaksud integrasi sosial?</div><div class="flash-b">Penyatuan unsur masyarakat yang berbeda menjadi satu kesatuan yang utuh</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa beda ekspor dan impor?</div><div class="flash-b">Ekspor menjual barang ke luar negeri; impor membeli barang dari luar negeri</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Mengapa dataran tinggi unggul untuk teh dan sayuran?</div><div class="flash-b">Karena udaranya sejuk sesuai kebutuhan tanaman tersebut</div></div></div>
+  </div>
+
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 6 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman IPS Kelas 8 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_ips8_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 6 bab";
+  document.getElementById("prog-fill").style.width = (done / 6 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+
+<script>
+"use strict";
+var LAT = [
+["Benua Asia & ASEAN", "Benua Asia dijuluki benua terbesar karena luasnya mencapai sekitar …", ["Seperempat daratan dunia", "Setengah daratan dunia", "Sepertiga daratan dunia", "Sepersepuluh daratan dunia"], 2, "Asia mencakup kurang lebih 30% daratan bumi."],
+["Benua Asia & ASEAN", "Gunung Everest terletak di pegunungan …", ["Himalaya", "Alpen", "Andes", "Rocky"], 0, "Everest berada di Pegunungan Himalaya, perbatasan Nepal dan Tiongkok."],
+["Benua Asia & ASEAN", "Sungai terpanjang di Asia yang mengalir di Tiongkok adalah …", ["Sungai Nil", "Sungai Yangtze", "Sungai Amazon", "Sungai Mekong"], 1, "Sungai Yangtze (Chang Jiang) adalah sungai terpanjang di Asia."],
+["Benua Asia & ASEAN", "Iklim di wilayah Asia bagian utara (Siberia) cenderung …", ["Tropis basah", "Gurun panas", "Sangat dingin (subarktik/kutub)", "Mediterania"], 2, "Semakin ke utara, iklim Asia semakin dingin mendekati kutub."],
+["Benua Asia & ASEAN", "Gurun yang luas di Asia antara lain Gurun …", ["Sahara di Afrika", "Kalahari", "Atacama", "Gobi di Mongolia–Tiongkok"], 3, "Gurun Gobi adalah gurun dingin yang luas di Asia Tengah/Timur."],
+["Benua Asia & ASEAN", "Negara Asia yang berbentuk kepulauan dan rawan gempa selain Indonesia adalah …", ["Jepang dan Filipina", "India dan Pakistan", "Arab Saudi dan Irak", "Kazakhstan dan Mongolia"], 0, "Jepang dan Filipina sama-sama kepulauan pada jalur Cincin Api Pasifik."],
+["Benua Asia & ASEAN", "Ibu kota negara India adalah …", ["Mumbai", "New Delhi", "Kolkata", "Chennai"], 1, "New Delhi adalah ibu kota India, negara berpenduduk terbanyak di dunia saat ini."],
+["Benua Asia & ASEAN", "Negara Asia Tenggara yang tidak pernah dijajah bangsa Eropa adalah …", ["Indonesia", "Thailand", "Malaysia", "Filipina"], 1, "Thailand (dahulu Siam) mempertahankan kemerdekaannya dari penjajahan Eropa."],
+["Benua Asia & ASEAN", "ASEAN beranggotakan negara-negara yang terletak di kawasan …", ["Asia Timur", "Asia Tenggara", "Asia Selatan", "Asia Barat"], 1, "Seluruh anggota ASEAN berada di Asia Tenggara."],
+["Benua Asia & ASEAN", "Salah satu tujuan didirikannya ASEAN adalah …", ["Membentuk pasukan perang bersama", "Menyeragamkan bahasa semua negara", "Menutup perdagangan dengan luar kawasan", "Mempercepat pertumbuhan ekonomi dan menjaga perdamaian kawasan"], 3, "ASEAN bertujuan memajukan ekonomi, sosial-budaya, dan perdamaian regional."],
+["Benua Asia & ASEAN", "Indonesia termasuk negara pendiri ASEAN bersama …", ["Jepang dan Korea", "Malaysia, Singapura, Thailand, dan Filipina", "Tiongkok dan India", "Australia dan Selandia Baru"], 1, "Lima negara pendiri ASEAN menandatangani Deklarasi Bangkok 1967."],
+["Benua Asia & ASEAN", "Sekretariat ASEAN berkedudukan di …", ["Bangkok", "Kuala Lumpur", "Jakarta", "Manila"], 2, "Kantor pusat/sekretariat ASEAN berada di Jakarta, Indonesia."],
+["Benua Asia & ASEAN", "Bahasa resmi yang banyak digunakan dalam perdagangan di Asia Tenggara adalah …", ["Bahasa Arab", "Bahasa Mandarin saja", "Bahasa Inggris", "Bahasa Spanyol"], 2, "Bahasa Inggris menjadi bahasa kerja ASEAN dan perdagangan internasional."],
+["Benua Asia & ASEAN", "Wilayah Asia yang kaya minyak bumi adalah …", ["Asia Tenggara", "Asia Utara", "Asia Barat (Timur Tengah)", "Asia Timur"], 2, "Negara-negara Teluk di Asia Barat adalah produsen minyak utama dunia."],
+["Benua Asia & ASEAN", "Musim hujan di Asia Tenggara dipengaruhi oleh angin …", ["Pasat kering", "Föhn", "Siklon kutub", "Muson"], 3, "Angin muson yang berubah arah tiap setengah tahun mengatur musim di kawasan ini."],
+["Benua Asia & ASEAN", "Negara di Asia Tenggara yang wilayahnya diapit daratan (landlocked) adalah …", ["Laos", "Vietnam", "Kamboja", "Myanmar"], 0, "Laos adalah satu-satunya negara ASEAN yang tidak memiliki laut."],
+["Benua Asia & ASEAN", "Selat Malaka penting bagi perdagangan dunia karena …", ["Memisahkan Asia dan Eropa", "Menghubungkan Laut Merah dan Mediterania", "Jalur menuju Kutub Utara", "Menghubungkan Samudra Hindia dan Samudra Pasifik"], 3, "Selat Malaka adalah jalur pelayaran tersibuk yang dilalui kapal dagang dunia."],
+["Benua Asia & ASEAN", "Karakteristik penduduk Benua Asia adalah …", ["Paling sedikit di dunia", "Hanya terdiri satu suku", "Terbanyak di dunia dengan beragam ras dan budaya", "Semua beriklim dingin"], 2, "Lebih dari separuh penduduk dunia tinggal di Asia."],
+["Interaksi Antarnegara", "Interaksi antarnegara terjadi karena setiap negara …", ["Mampu memenuhi semua kebutuhannya sendiri", "Memiliki keunggulan dan keterbatasan yang berbeda sehingga saling membutuhkan", "Tidak memerlukan negara lain", "Selalu berperang"], 1, "Perbedaan sumber daya dan kemampuan membuat negara saling bekerja sama."],
+["Interaksi Antarnegara", "Contoh interaksi antarnegara di bidang politik adalah …", ["Menjual kopi ke luar negeri", "Indonesia menjadi anggota PBB dan ASEAN", "Pertukaran pelajar", "Festival budaya bersama"], 1, "Keanggotaan dalam organisasi internasional adalah interaksi politik."],
+["Interaksi Antarnegara", "Ekspor kopi Indonesia ke berbagai negara adalah interaksi di bidang …", ["Ekonomi", "Politik", "Budaya", "Pertahanan"], 0, "Perdagangan internasional termasuk interaksi ekonomi."],
+["Interaksi Antarnegara", "Masuknya drama dan musik asing yang digemari remaja adalah pengaruh interaksi di bidang …", ["Ekonomi", "Politik", "Keamanan", "Sosial-budaya"], 3, "Budaya populer menyebar melalui media dan hiburan lintas negara."],
+["Interaksi Antarnegara", "Dampak negatif interaksi antarnegara di bidang budaya adalah …", ["Budaya lokal semakin dikenal dunia", "Munculnya festival budaya", "Bertambahnya wisatawan", "Generasi muda lebih meniru budaya asing dan melupakan budaya sendiri"], 3, "Tanpa sikap selektif, budaya lokal dapat tergerus budaya asing."],
+["Interaksi Antarnegara", "Kerja sama antarnegara dalam menanggulangi bencana alam menunjukkan interaksi di bidang …", ["Perdagangan saja", "Persaingan senjata", "Sosial-kemanusiaan", "Pariwisata"], 2, "Bantuan kemanusiaan lintas negara adalah wujud solidaritas internasional."],
+["Interaksi Antarnegara", "Alih teknologi dari negara maju bermanfaat bagi Indonesia untuk …", ["Meningkatkan kemampuan produksi dan ilmu pengetahuan", "Menghentikan industri dalam negeri", "Bergantung selamanya pada luar negeri", "Mengurangi pendidikan"], 0, "Transfer teknologi mempercepat kemajuan industri dan SDM."],
+["Interaksi Antarnegara", "AFTA bertujuan untuk …", ["Melarang perdagangan antarnegara ASEAN", "Menyeragamkan mata uang ASEAN", "Membentuk tentara ASEAN", "Meningkatkan perdagangan antarnegara ASEAN dengan mengurangi hambatan tarif"], 3, "AFTA (ASEAN Free Trade Area) adalah kawasan perdagangan bebas ASEAN."],
+["Interaksi Antarnegara", "Wisatawan asing yang berkunjung ke Bali memberikan pengaruh ekonomi berupa …", ["Berkurangnya pendapatan daerah", "Tutupnya hotel dan restoran", "Bertambahnya devisa dan lapangan kerja bagi masyarakat", "Tidak ada pengaruh"], 2, "Pariwisata internasional menggerakkan ekonomi lokal."],
+["Interaksi Antarnegara", "Pertukaran pelajar antarnegara memberikan manfaat …", ["Menghilangkan identitas bangsa pelajar", "Menghentikan pendidikan di dalam negeri", "Menambah wawasan, bahasa, dan pengalaman budaya bagi pelajar", "Tidak ada manfaat"], 2, "Pelajar belajar ilmu sekaligus budaya negara lain."],
+["Interaksi Antarnegara", "Salah satu pengaruh interaksi antarnegara di bidang keamanan adalah …", ["Kerja sama memberantas kejahatan lintas negara", "Setiap negara menutup perbatasan selamanya", "Berhentinya hubungan diplomatik", "Persaingan senjata nuklir"], 0, "Kejahatan transnasional ditangani melalui kerja sama keamanan."],
+["Interaksi Antarnegara", "Hubungan diplomatik antarnegara diwujudkan dengan …", ["Memutus semua komunikasi", "Melarang warga berkunjung", "Saling menempatkan duta besar/kedutaan", "Menutup pelabuhan"], 2, "Kedutaan besar adalah perwakilan resmi suatu negara di negara lain."],
+["Interaksi Antarnegara", "Ketergantungan berlebihan pada produk impor dapat berdampak …", ["Industri dalam negeri semakin kuat", "Harga produk lokal naik wajar", "Industri dalam negeri tertekan dan devisa terkuras", "Tidak berdampak apa pun"], 2, "Impor berlebihan melemahkan produsen lokal; impor sebaiknya untuk kebutuhan yang belum bisa diproduksi."],
+["Interaksi Antarnegara", "Produk Indonesia yang dikenal di pasar dunia antara lain …", ["Minyak sawit, kopi, dan tekstil", "Es dan salju", "Mobil salju", "Tidak ada produk"], 0, "Komoditas perkebunan dan manufaktur Indonesia bersaing di pasar global."],
+["Interaksi Antarnegara", "Sikap bangsa Indonesia dalam interaksi antarnegara sebaiknya …", ["Menutup diri sepenuhnya", "Mengikuti semua budaya asing", "Terbuka dan selektif dengan tetap berpegang pada kepentingan nasional", "Menolak semua teknologi luar"], 2, "Politik luar negeri bebas aktif: terbuka bekerja sama tanpa kehilangan jati diri."],
+["Interaksi Antarnegara", "Konferensi Asia-Afrika tahun 1955 di Bandung menunjukkan peran Indonesia dalam …", ["Perdagangan bebas", "Persaingan senjata", "Pariwisata dunia", "Perdamaian dan kerja sama negara-negara Asia-Afrika"], 3, "KAA memperjuangkan kemerdekaan dan perdamaian negara-negara berkembang."],
+["Mobilitas Sosial", "Perpindahan status sosial dari satu lapisan ke lapisan lain disebut …", ["Mobilitas sosial", "Migrasi", "Urbanisasi", "Sosialisasi"], 0, "Mobilitas sosial menyangkut kedudukan/status, bukan tempat tinggal."],
+["Mobilitas Sosial", "Seorang petani yang menjadi anggota DPR mengalami mobilitas …", ["Horizontal", "Vertikal naik", "Vertikal turun", "Antargenerasi turun"], 1, "Kedudukan sosialnya naik ke lapisan yang lebih tinggi."],
+["Mobilitas Sosial", "Seorang pengusaha bangkrut hingga menjadi buruh mengalami mobilitas …", ["Vertikal naik", "Vertikal turun", "Horizontal", "Antargenerasi"], 1, "Statusnya menurun: social sinking."],
+["Mobilitas Sosial", "Perawat yang pindah rumah sakit dengan jabatan yang sama mengalami mobilitas …", ["Vertikal", "Antargenerasi", "Horizontal", "Intragenerasi"], 2, "Tidak ada perubahan tingkat status, hanya tempat — horizontal."],
+["Mobilitas Sosial", "Mobilitas intragenerasi adalah perubahan status yang dialami …", ["Antara orang tua dan anak", "Antarkelompok besar", "Seluruh masyarakat sekaligus", "Seseorang selama masa hidupnya sendiri"], 3, "Intragenerasi terjadi dalam satu generasi/riwayat hidup seseorang."],
+["Mobilitas Sosial", "Contoh mobilitas antargenerasi naik adalah …", ["Anak sopir menjadi sopir juga", "Anak buruh tani berhasil menjadi guru", "Guru pindah sekolah", "Petani berganti tanaman"], 1, "Status anak melampaui status orang tuanya."],
+["Mobilitas Sosial", "Pendidikan disebut saluran mobilitas karena …", ["Menjamin semua orang menjadi pejabat", "Membekali ilmu dan ijazah untuk memperoleh kedudukan lebih baik", "Tidak memerlukan usaha", "Hanya untuk orang kaya"], 1, "Pendidikan membuka akses pekerjaan dan status yang lebih tinggi."],
+["Mobilitas Sosial", "Organisasi politik dapat menjadi saluran mobilitas karena …", ["Anggotanya otomatis kaya", "Melalui organisasi, seseorang dapat mencapai kedudukan dalam pemerintahan", "Tidak memerlukan kemampuan", "Hanya berisi satu keluarga"], 1, "Partai/organisasi politik adalah tangga menuju jabatan publik."],
+["Mobilitas Sosial", "Kemampuan ekonomi yang membaik dapat mendorong mobilitas karena …", ["Tidak berhubungan dengan status", "Membuat orang berhenti bekerja", "Menurunkan status sosial", "Membuka akses pendidikan dan usaha yang lebih baik"], 3, "Ekonomi yang kuat memperluas pilihan untuk naik lapisan."],
+["Mobilitas Sosial", "Diskriminasi menghambat mobilitas sosial karena …", ["Menutup peluang seseorang berdasarkan latar belakang tertentu", "Memberi kesempatan sama kepada semua orang", "Meningkatkan persaingan sehat", "Membuka akses pendidikan"], 0, "Perlakuan tidak adil berdasarkan suku/agama/golongan menghalangi orang berkembang."],
+["Mobilitas Sosial", "Sistem lapisan terbuka (open stratification) memungkinkan …", ["Setiap orang berpeluang naik atau turun lapisan sesuai usaha dan kemampuan", "Status hanya berdasarkan keturunan", "Tidak ada perubahan status sama sekali", "Status ditentukan tempat lahir"], 0, "Masyarakat modern umumnya berlapisan terbuka, berbeda dengan sistem kasta yang tertutup."],
+["Mobilitas Sosial", "Sistem kasta adalah contoh lapisan sosial yang …", ["Tertutup karena status diperoleh sejak lahir dan sulit diubah", "Terbuka", "Selalu berubah setiap tahun", "Berdasarkan prestasi"], 0, "Dalam sistem kasta, kedudukan seseorang ditentukan kelahirannya."],
+["Mobilitas Sosial", "Dampak positif mobilitas sosial bagi masyarakat adalah …", ["Timbulnya konflik status", "Kecemasan berlebihan", "Orang terdorong berprestasi dan mengisi jabatan sesuai kemampuan", "Perpecahan keluarga"], 2, "Mobilitas yang sehat menempatkan orang sesuai kompetensinya."],
+["Mobilitas Sosial", "Dampak negatif mobilitas sosial yang terlalu cepat dapat berupa …", ["Kecemasan dan konflik karena perubahan status", "Semua orang menjadi puas", "Tidak ada dampak", "Hilangnya lapisan sosial"], 0, "Perubahan status yang mendadak dapat menimbulkan tekanan dan konflik peran."],
+["Mobilitas Sosial", "Faktor pendorong mobilitas sosial antara lain …", ["Kemiskinan dan diskriminasi", "Pembatasan kesempatan", "Adat yang menutup perubahan", "Keadaan ekonomi, politik, dan kemudahan memperoleh pendidikan"], 3, "Situasi yang terbuka mendorong orang berpindah lapisan."],
+["Mobilitas Sosial", "Seseorang yang bekerja sebagai karyawan lalu membuka usaha sendiri dan sukses menunjukkan mobilitas melalui saluran …", ["Keturunan", "Ekonomi/wirausaha", "Pernikahan saja", "Keberuntungan undian"], 1, "Kegiatan ekonomi dan kewirausahaan adalah saluran mobilitas."],
+["Mobilitas Sosial", "Pernikahan dengan orang berkedudukan tinggi dapat menjadi saluran mobilitas karena …", ["Dapat mengangkat status sosial seseorang dalam masyarakat", "Tidak berpengaruh pada status", "Selalu menurunkan status", "Dilarang dalam masyarakat"], 0, "Dalam beberapa masyarakat, perkawinan memengaruhi kedudukan sosial seseorang."],
+["Mobilitas Sosial", "Untuk mencapai mobilitas vertikal naik, sikap yang diperlukan adalah …", ["Pasrah tanpa usaha", "Belajar dan bekerja keras meningkatkan kemampuan", "Menunggu keberuntungan saja", "Menolak semua perubahan"], 1, "Usaha dan kompetensi adalah kunci naik lapisan dalam sistem terbuka."],
+["Pluralitas Masyarakat", "Pluralitas berasal dari kata yang berarti …", ["Jamak/beragam", "Tunggal", "Seragam", "Terpisah"], 0, "Pluralitas berarti kemajemukan atau keberagaman."],
+["Pluralitas Masyarakat", "Keberagaman suku bangsa di Indonesia disebabkan oleh …", ["Perintah pemerintah saja", "Iklim yang sama di semua daerah", "Letak geografis kepulauan dan sejarah migrasi serta perdagangan", "Tidak ada penyebab"], 2, "Kepulauan yang terpisah-pisah menumbuhkan budaya yang beragam."],
+["Pluralitas Masyarakat", "Contoh pluralitas dalam bidang budaya adalah …", ["Satu jenis pakaian untuk semua daerah", "Beragam tarian, rumah adat, dan bahasa daerah", "Satu bahasa daerah saja", "Satu jenis makanan nasional"], 1, "Setiap daerah memiliki kesenian dan adatnya sendiri."],
+["Pluralitas Masyarakat", "Bahasa persatuan yang menyatukan keberagaman bahasa daerah adalah …", ["Bahasa Indonesia", "Bahasa Jawa", "Bahasa Melayu pasar saja", "Bahasa Inggris"], 0, "Bahasa Indonesia memungkinkan komunikasi antarsuku di seluruh Indonesia."],
+["Pluralitas Masyarakat", "Keberagaman agama di Indonesia dilindungi oleh …", ["Aturan adat setempat saja", "Tidak ada jaminan", "Kebijakan sekolah", "Kebebasan beragama yang dijamin UUD 1945"], 3, "Pasal 29 UUD 1945 menjamin kebebasan memeluk agama dan beribadah."],
+["Pluralitas Masyarakat", "Hari raya Nyepi dirayakan oleh umat …", ["Islam", "Hindu", "Buddha", "Konghucu"], 1, "Nyepi adalah Tahun Baru Saka umat Hindu, terutama di Bali."],
+["Pluralitas Masyarakat", "Hari raya Waisak dirayakan oleh umat …", ["Kristen", "Hindu", "Buddha", "Islam"], 2, "Waisak memperingati kelahiran, pencerahan, dan wafatnya Buddha Gautama."],
+["Pluralitas Masyarakat", "Sikap toleransi beragama ditunjukkan dengan …", ["Mengganggu ibadah agama lain", "Memaksa teman mengikuti agama kita", "Mengejek perayaan agama lain", "Menghormati teman yang sedang beribadah sesuai agamanya"], 3, "Toleransi berarti menghormati keyakinan orang lain."],
+["Pluralitas Masyarakat", "Keberagaman pekerjaan di desa dan kota berbeda karena dipengaruhi …", ["Perintah satu orang", "Kondisi lingkungan dan kebutuhan masyarakat setempat", "Jumlah televisi", "Tidak ada alasan"], 1, "Lingkungan alam dan sosial membentuk jenis pekerjaan yang tersedia."],
+["Pluralitas Masyarakat", "Manfaat pluralitas bagi bangsa Indonesia adalah …", ["Menimbulkan perpecahan", "Membuat komunikasi mustahil", "Menghambat persatuan selamanya", "Saling melengkapi dan memperkaya kebudayaan nasional"], 3, "Keberagaman yang dikelola dengan baik menjadi kekuatan bangsa."],
+["Pluralitas Masyarakat", "Ancaman dari pluralitas yang tidak dikelola dengan baik adalah …", ["Konflik antarkelompok dan perpecahan", "Persatuan semakin kuat", "Budaya semakin kaya", "Wisata semakin ramai"], 0, "Fanatisme sempit dan intoleransi dapat memecah belah masyarakat majemuk."],
+["Pluralitas Masyarakat", "Etnosentrisme adalah sikap …", ["Menghargai semua budaya", "Mempelajari budaya lain", "Bekerja sama antarbudaya", "Menganggap budaya sendiri paling baik dan merendahkan budaya lain"], 3, "Etnosentrisme menghambat kerukunan dalam masyarakat majemuk."],
+["Pluralitas Masyarakat", "Semboyan Bhinneka Tunggal Ika berarti …", ["Satu suku untuk semua", "Beragam dan terpecah belah", "Berbeda-beda tetapi tetap satu jua", "Sama dalam segala hal"], 2, "Semboyan ini menegaskan persatuan di tengah keberagaman."],
+["Pluralitas Masyarakat", "Contoh menghargai keberagaman di sekolah adalah …", ["Hanya berteman dengan yang sedaerah", "Mengejek logat teman", "Mengikuti kegiatan bersama teman dari berbagai latar belakang", "Menolak kerja kelompok campuran"], 2, "Pergaulan lintas latar belakang memperkuat persatuan."],
+["Konflik & Integrasi", "Konflik berasal dari kata Latin yang berarti …", ["Berdamai", "Saling memukul/bertentangan", "Bekerja sama", "Bermusyawarah"], 1, "Conflictus berarti perbenturan atau pertentangan."],
+["Konflik & Integrasi", "Perbedaan kepentingan dapat menimbulkan konflik, misalnya …", ["Siswa belajar bersama", "Dua kelompok memperebutkan lahan yang sama", "Warga gotong royong", "Pedagang melayani pembeli"], 1, "Perebutan sumber daya yang terbatas sering menjadi sumber konflik."],
+["Konflik & Integrasi", "Konflik antarpribadi terjadi antara …", ["Negara dan negara", "Kelompok besar saja", "Individu dengan individu", "Pemerintah dan rakyat saja"], 2, "Contohnya perselisihan antara dua orang teman."],
+["Konflik & Integrasi", "Kekerasan dalam konflik berdampak …", ["Menyelesaikan masalah dengan baik", "Meningkatkan persatuan", "Merugikan semua pihak dan merusak hubungan sosial", "Membuat komunikasi lancar"], 2, "Kekerasan bukan penyelesaian; ia memperdalam luka sosial."],
+["Konflik & Integrasi", "Salah satu cara mencegah konflik di masyarakat adalah …", ["Menyebarkan berita bohong", "Memaksakan pendapat", "Mengucilkan kelompok lain", "Mengembangkan sikap toleransi dan saling menghargai"], 3, "Pencegahan konflik dimulai dari sikap menghargai perbedaan."],
+["Konflik & Integrasi", "Mediasi dilakukan apabila pihak yang berkonflik …", ["Mampu berdamai sendiri dengan cepat", "Ingin memperbesar konflik", "Menolak semua penyelesaian", "Membutuhkan pihak ketiga netral untuk menengahi"], 3, "Mediator membantu komunikasi hingga tercapai kesepakatan."],
+["Konflik & Integrasi", "Integrasi nasional adalah penyatuan …", ["Seluruh wilayah menjadi satu kota", "Berbagai kelompok sosial-budaya dalam satu kesatuan bangsa", "Semua bahasa menjadi satu bahasa daerah", "Semua agama menjadi satu"], 1, "Integrasi nasional menyatukan keberagaman dalam Negara Kesatuan Republik Indonesia."],
+["Konflik & Integrasi", "Faktor yang mendorong integrasi sosial adalah …", ["Perbedaan yang dipertajam", "Isolasi antarkelompok", "Fanatisme kelompok", "Toleransi, perkawinan campuran, dan sikap terbuka"], 3, "Interaksi yang intens dan toleran mempercepat penyatuan masyarakat."],
+["Konflik & Integrasi", "Faktor penghambat integrasi sosial adalah …", ["Fanatisme kelompok dan prasangka terhadap kelompok lain", "Kesadaran persatuan", "Musyawarah bersama", "Kegiatan lintas budaya"], 0, "Prasangka dan fanatisme membuat kelompok sulit menyatu."],
+["Konflik & Integrasi", "Norma dan nilai bersama berperan dalam integrasi karena …", ["Menjadi pedoman bersama yang menyatukan perilaku masyarakat", "Tidak berpengaruh", "Hanya berlaku untuk satu kelompok", "Menggantikan semua hukum"], 0, "Kesepakatan nilai membuat masyarakat bertindak dalam satu kerangka."],
+["Konflik & Integrasi", "Contoh integrasi di lingkungan masyarakat adalah …", ["Setiap kelompok menutup diri", "Warga berbeda suku dan agama bergotong royong membangun balai warga", "Warga menolak tetangga baru", "Kelompok saling mengucilkan"], 1, "Kegiatan bersama lintas perbedaan adalah wujud integrasi."],
+["Konflik & Integrasi", "Konflik yang diselesaikan dengan musyawarah menghasilkan …", ["Permusuhan baru", "Kekerasan lanjutan", "Kesepakatan yang diterima kedua pihak secara damai", "Perpecahan permanen"], 2, "Musyawarah mufakat adalah cara penyelesaian konflik yang sesuai nilai Pancasila."],
+["Konflik & Integrasi", "Peran pemerintah dalam menjaga integrasi antara lain …", ["Menegakkan hukum secara adil dan meratakan pembangunan", "Membiarkan konflik membesar", "Memihak satu kelompok", "Melarang semua perbedaan pendapat"], 0, "Keadilan dan pemerataan memperkuat rasa persatuan."],
+["Konflik & Integrasi", "Setelah konflik selesai, hubungan antarkelompok perlu dipulihkan melalui …", ["Balas dendam", "Rekonsiliasi dan kerja sama kembali", "Pengucilan selamanya", "Penyebaran kebencian"], 1, "Rekonsiliasi memulihkan kepercayaan dan hubungan sosial."],
+["Konflik & Integrasi", "Perbedaan pendapat dalam rapat kelas sebaiknya disikapi dengan …", ["Menghargai pendapat lain dan bermusyawarah", "Marah dan memaksa", "Keluar ruangan tanpa alasan", "Menghasut teman lain"], 0, "Perbedaan pendapat adalah hal wajar yang diselesaikan secara demokratis."],
+["Konflik & Integrasi", "Solidaritas sosial yang kuat membantu integrasi karena …", ["Membuat kelompok semakin tertutup", "Menghilangkan semua norma", "Memperbesar perbedaan", "Menimbulkan rasa senasib dan saling peduli antanggota masyarakat"], 3, "Solidaritas adalah perekat masyarakat."],
+["Perdagangan Antarruang", "Perdagangan adalah kegiatan …", ["Memproduksi barang", "Mengonsumsi barang", "Menyimpan barang", "Jual beli barang dan jasa"], 3, "Perdagangan menyalurkan barang dari produsen ke konsumen."],
+["Perdagangan Antarruang", "Perdagangan antarpulau terjadi karena …", ["Setiap pulau memiliki hasil dan kebutuhan yang berbeda", "Semua pulau menghasilkan barang yang sama", "Tidak ada transportasi laut", "Harga di semua pulau sama"], 0, "Perbedaan hasil antar pulau mendorong pertukaran barang."],
+["Perdagangan Antarruang", "Hasil pertanian dari Jawa dikirim ke luar pulau melalui …", ["Jalan setapak saja", "Tidak pernah dikirim", "Pelabuhan dan jalur transportasi darat-laut", "Sungai kecil saja"], 2, "Infrastruktur transportasi memungkinkan distribusi antarpulau."],
+["Perdagangan Antarruang", "Barang impor adalah barang yang …", ["Dibeli dari luar negeri", "Dijual ke luar negeri", "Diproduksi sendiri", "Dibuang ke laut"], 0, "Impor memenuhi kebutuhan yang belum dapat diproduksi di dalam negeri."],
+["Perdagangan Antarruang", "Apabila ekspor lebih besar daripada impor, negara memperoleh …", ["Kerugian dagang", "Surplus perdagangan dan tambahan devisa", "Utang baru", "Tidak ada pengaruh"], 1, "Surplus berarti nilai ekspor melebihi impor."],
+["Perdagangan Antarruang", "Devisa negara diperoleh terutama dari …", ["Pajak kendaraan saja", "Kegiatan ekspor dan pariwisata internasional", "Denda pelanggaran", "Sumbangan warga"], 1, "Devisa adalah alat pembayaran luar negeri hasil kegiatan ekonomi internasional."],
+["Perdagangan Antarruang", "Keunggulan komparatif suatu daerah berarti daerah itu …", ["Menghasilkan semua barang sendiri", "Tidak memiliki produk apa pun", "Mampu menghasilkan barang tertentu lebih efisien dibanding daerah lain", "Selalu mengimpor barang"], 2, "Daerah fokus pada produk unggulannya lalu berdagang dengan daerah lain."],
+["Perdagangan Antarruang", "Daerah pegunungan yang sejuk unggul dalam menghasilkan …", ["Ikan laut", "Garam", "Sayuran dan teh", "Hasil tambang laut"], 2, "Iklim sejuk cocok untuk hortikultura dataran tinggi."],
+["Perdagangan Antarruang", "Daerah dengan tanah vulkanik subur unggul dalam …", ["Perikanan laut dalam", "Industri kapal", "Pertambangan garam", "Pertanian tanaman pangan dan perkebunan"], 3, "Abu vulkanik menyuburkan tanah untuk pertanian."],
+["Perdagangan Antarruang", "Hambatan perdagangan antarpulau dapat berupa …", ["Banyaknya pelabuhan", "Lancarnya komunikasi", "Murahnya bahan bakar", "Sarana transportasi yang terbatas dan biaya angkut mahal"], 3, "Keterbatasan infrastruktur membuat harga barang antardaerah menjadi mahal."],
+["Perdagangan Antarruang", "Tol laut adalah program pemerintah untuk …", ["Membangun jalan tol di tengah laut", "Memperlancar angkutan barang lewat laut agar harga antardaerah lebih merata", "Melarang kapal asing", "Menutup pelabuhan kecil"], 1, "Tol laut menekan disparitas harga antarwilayah Indonesia."],
+["Perdagangan Antarruang", "Manfaat perdagangan antarnegara bagi konsumen adalah …", ["Pilihan barang semakin beragam", "Barang semakin sedikit", "Harga selalu paling mahal", "Tidak ada manfaat"], 0, "Konsumen dapat memilih produk dari berbagai negara."],
+["Perdagangan Antarruang", "Produk kerajinan Indonesia yang diekspor menunjukkan bahwa perdagangan juga membawa …", ["Budaya Indonesia hilang", "Kerajinan berhenti diproduksi", "Tidak ada pengaruh budaya", "Budaya Indonesia dikenal dunia"], 3, "Produk budaya seperti batik dan ukiran memperkenalkan Indonesia ke dunia."],
+["Perdagangan Antarruang", "Peran distributor dalam perdagangan adalah …", ["Menghasilkan barang", "Mengonsumsi barang", "Menetapkan pajak", "Menyalurkan barang dari produsen kepada konsumen/pengecer"], 3, "Distributor adalah mata rantai penyaluran barang."],
+["Perdagangan Antarruang", "Pasar berfungsi sebagai tempat …", ["Memproduksi barang mentah", "Menyimpan uang negara", "Bertemunya penjual dan pembeli untuk bertransaksi", "Mengatur lalu lintas"], 2, "Di pasar terjadi tawar-menawar dan transaksi jual beli."],
+["Perdagangan Antarruang", "Kemajuan teknologi komunikasi memengaruhi perdagangan karena …", ["Memungkinkan jual beli daring antarpulau dan antarnegara", "Membuat perdagangan berhenti", "Menghilangkan kebutuhan barang", "Membuat semua toko tutup selamanya"], 0, "E-commerce memperluas jangkauan perdagangan tanpa batas ruang."],
+["Pluralitas Masyarakat", "Rumah adat, pakaian adat, dan tarian daerah yang berbeda-beda menunjukkan pluralitas dalam bidang …", ["Agama", "Pekerjaan", "Bahasa saja", "Kebudayaan"], 3, "Setiap daerah memiliki kebudayaan khas yang diwariskan turun-temurun."],
+["Pluralitas Masyarakat", "Sikap yang tepat saat teman berbeda agama merayakan hari besar keagamaannya adalah …", ["Mengucapkan selamat dan menghormati perayaannya", "Mengganggu perayaannya", "Menjauhi teman tersebut", "Mengejek tradisi agamanya"], 0, "Menghormati perayaan agama lain adalah wujud toleransi."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>

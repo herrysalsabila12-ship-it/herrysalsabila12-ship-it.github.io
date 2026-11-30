@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulangan IPS Kelas 8 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --cream2: #F6E7BC; --gold: #F0C93E; --gold2: #F7DE8B;
+    --goldd: #B98A12; --brown: #3B2A1A; --ink: #2E2620; --mut: #8A7648; --line: #EAD9A8;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background: linear-gradient(155deg, #EBD9A8 0%, #DEC491 55%, #D3B57E 100%);
+    padding: 22px 14px 48px; position: relative; overflow-x: hidden;
+  }
+  .daun { position: fixed; z-index: 0; opacity: .16; pointer-events: none; filter: grayscale(20%); }
+  .daun.d1 { font-size: 11rem; top: -30px; left: -40px; transform: rotate(-24deg); }
+  .daun.d2 { font-size: 9rem; bottom: -20px; right: -30px; transform: rotate(140deg); }
+  .daun.d3 { font-size: 6rem; top: 44%; right: -24px; transform: rotate(70deg); opacity: .10; }
+  .wrap { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+  .hidden { display: none !important; }
+  /* ---------- Brand ---------- */
+  .brand { text-align: center; color: var(--brown); margin: 8px 0 20px; }
+  .brand .logo {
+    width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%;
+    background: var(--ink); color: var(--cream); font-size: 2.6rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(59,42,26,.35); border: 3px solid var(--gold2);
+  }
+  .brand .sekolah { font-size: .8rem; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 { font-size: 1.9rem; font-weight: 900; letter-spacing: 1px; margin: 6px 0 4px; color: var(--ink); }
+  .brand h1 .emas { color: #8a6410; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .95rem; letter-spacing: .4px; }
+  /* ---------- Card ---------- */
+  .card {
+    background: var(--paper); border-radius: 26px; padding: 26px 22px;
+    box-shadow: 0 18px 40px rgba(59,42,26,.22); border: 1px solid #F1E3B8;
+  }
+  .card h2 { font-size: 1.3rem; font-weight: 900; color: var(--brown); margin-bottom: 8px; }
+  .sub { color: #6d5b34; line-height: 1.6; font-size: .96rem; margin-bottom: 16px; }
+  .lbl { display: block; font-weight: 800; font-size: .9rem; margin: 14px 0 6px; color: var(--brown); letter-spacing: .3px; }
+  input[type="text"], input[type="password"], select {
+    width: 100%; padding: 13px 15px; font-size: 1.02rem; border: 2px solid var(--line); border-radius: 14px;
+    outline: none; background: var(--cream); font-family: inherit; color: var(--ink);
+  }
+  input:focus, select:focus { border-color: var(--gold); background: #FFFBEF; }
+  .err { color: #9c2b1b; font-weight: 700; min-height: 1.2em; margin-top: 8px; font-size: .92rem; }
+  .btn {
+    display: inline-block; border: none; cursor: pointer; font-family: inherit; font-weight: 900;
+    border-radius: 999px; padding: 13px 22px; font-size: 1rem; letter-spacing: .3px;
+    transition: transform .08s, box-shadow .08s, background .15s; text-align: center;
+  }
+  .btn:active { transform: translateY(3px); }
+  .btn-gold { background: var(--gold); color: var(--brown); box-shadow: 0 5px 0 var(--goldd); width: 100%; margin-top: 16px; font-size: 1.06rem; }
+  .btn-gold:active { box-shadow: 0 2px 0 var(--goldd); }
+  .btn-dark { background: var(--ink); color: var(--cream); box-shadow: 0 5px 0 #171310; }
+  .btn-dark:active { box-shadow: 0 2px 0 #171310; }
+  .btn-cream { background: var(--cream); color: var(--brown); box-shadow: 0 4px 0 var(--line); border: 1px solid var(--line); }
+  .btn-cream:active { box-shadow: 0 1px 0 var(--line); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .note-box { background: var(--cream); border: 2px dashed var(--gold); border-radius: 14px; padding: 12px 15px; margin-top: 18px;
+    font-size: .9rem; line-height: 1.6; color: #6d5322; }
+  .guru-link { display: block; text-align: center; margin-top: 18px; color: #6d5322; font-weight: 800; font-size: .9rem;
+    background: none; border: none; cursor: pointer; font-family: inherit; width: 100%; text-decoration: underline; }
+  /* ---------- Topbar ---------- */
+  .topbar { background: var(--ink); border-radius: 20px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 12px 26px rgba(46,38,32,.3); }
+  .topbar .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill { background: #453a30; color: var(--cream); font-weight: 800; font-size: .82rem; padding: 6px 12px; border-radius: 999px; letter-spacing: .3px; }
+  .pill.timer { background: var(--gold); color: var(--brown); margin-left: auto; font-size: .92rem; }
+  .progress { height: 9px; background: #453a30; border-radius: 999px; margin-top: 11px; overflow: hidden; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); border-radius: 999px; transition: width .3s; }
+  /* ---------- Soal ---------- */
+  .q-badge { display: inline-block; background: var(--ink); color: var(--gold2); font-size: .72rem; font-weight: 900;
+    letter-spacing: 1.6px; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .q-text { font-size: 1.18rem; font-weight: 700; line-height: 1.55; color: var(--ink); margin-bottom: 18px; white-space: pre-wrap; }
+  .opts { display: grid; gap: 11px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; cursor: pointer;
+    background: var(--cream); border: 2px solid var(--line); border-radius: 18px; padding: 13px 15px;
+    font-family: inherit; font-size: 1.02rem; font-weight: 600; color: var(--ink); line-height: 1.45;
+    transition: border-color .12s, background .12s, transform .08s;
+  }
+  .opt:active { transform: scale(.99); }
+  .opt .huruf { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--cream);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: .9rem; margin-top: 1px; }
+  .opt.sel { background: var(--gold2); border-color: var(--goldd); }
+  .opt.sel .huruf { background: var(--brown); color: var(--gold); }
+  .navrow { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+  .navrow .btn { flex: 1 1 auto; padding: 12px 10px; font-size: .94rem; }
+  /* ---------- Hasil ---------- */
+  .score-ring { width: 168px; height: 168px; margin: 8px auto 4px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, var(--gold2), var(--gold) 70%);
+    border: 5px solid var(--goldd); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 14px 30px rgba(185,138,18,.35); color: var(--brown); }
+  .score-ring .angka { font-size: 3.4rem; font-weight: 900; line-height: 1; }
+  .score-ring .dari { font-size: .78rem; font-weight: 900; letter-spacing: 1.6px; margin-top: 4px; }
+  .msg { text-align: center; font-size: 1.12rem; font-weight: 900; color: var(--brown); margin: 12px 0 2px; line-height: 1.5; }
+  .kirim { text-align: center; font-weight: 800; font-size: .92rem; margin-top: 6px; }
+  .kirim.ok { color: #4c7a12; } .kirim.gagal { color: #9c2b1b; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 6px; }
+  .stat { background: var(--cream); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 6px; text-align: center; }
+  .stat .v { font-size: 1.3rem; font-weight: 900; color: var(--brown); }
+  .stat .k { font-size: .72rem; font-weight: 800; letter-spacing: .6px; color: var(--mut); text-transform: uppercase; margin-top: 2px; }
+  /* ---------- Overlay / modal ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(46,38,32,.55); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+  .sheet { background: var(--paper); border-radius: 24px; padding: 22px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35); animation: naik .22s ease; }
+  @keyframes naik { from { transform: translateY(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .sheet h3 { font-size: 1.15rem; font-weight: 900; color: var(--brown); margin-bottom: 8px; }
+  .sheet .sub2 { color: #6d5b34; line-height: 1.55; font-size: .94rem; margin-bottom: 14px; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btns .btn { flex: 1; }
+  .grid-soal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .chip { border: 2px solid var(--line); background: var(--cream); color: var(--brown); font-weight: 800; border-radius: 12px;
+    padding: 9px 0; cursor: pointer; font-family: inherit; font-size: .95rem; }
+  .chip.done { background: var(--gold); border-color: var(--goldd); }
+  .chip.now { outline: 3px solid var(--ink); outline-offset: 1px; }
+  /* ---------- Tabel rekap guru ---------- */
+  .rekap-tools { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+  .rekap-tools .btn { flex: 1 1 auto; padding: 11px 10px; font-size: .92rem; }
+  table.rekap { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  table.rekap th { background: var(--ink); color: var(--cream); text-align: left; padding: 9px 10px; font-size: .8rem; letter-spacing: .4px; }
+  table.rekap td { padding: 8px 10px; border-bottom: 1.5px solid var(--cream2); }
+  table.rekap tr:nth-child(even) td { background: var(--cream); }
+  .kosong { text-align: center; color: var(--mut); font-weight: 700; padding: 18px 0; }
+  @media (max-width: 420px) { .brand h1 { font-size: 1.55rem; } .grid-soal { grid-template-columns: repeat(5, 1fr); } }
+</style>
+</head>
+<body>
+<span class="daun d1">🌿</span><span class="daun d2">🌿</span><span class="daun d3">🍃</span>
+<div class="wrap">
+
+  <!-- ================= LOGIN ================= -->
+  <section id="screen-login">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div class="sekolah">SMP Tarung Riwut</div>
+      <h1>ULANGAN <span class="emas">INFORMATIKA</span></h1>
+      <p>Kelas 8 • Semester 1 • 50 Soal Pilihan Ganda</p>
+    </div>
+    <div class="card">
+      <h2>Selamat datang 👋</h2>
+      <p class="sub">Isi nama lengkap dan pilih kelasmu untuk mulai. Kerjakan dengan jujur dan teliti — nilaimu akan <strong>terkirim otomatis ke database guru</strong> setelah selesai. Waktu pengerjaan <strong>90 menit</strong>.</p>
+      <form id="form-login" autocomplete="off">
+        <label class="lbl" for="inp-nama">Nama Lengkap</label>
+        <input type="text" id="inp-nama" placeholder="mis. Salsabila Putri" maxlength="60">
+        <label class="lbl" for="inp-kelas">Kelas</label>
+        <select id="inp-kelas">
+          <option value="">— Pilih Kelas —</option>
+          <option value="8A">8A</option>
+          <option value="8B">8B</option>
+          <option value="8C">8C</option>
+          <option value="8D">8D</option>
+        </select>
+        <div class="err" id="login-error"></div>
+        <button type="submit" class="btn btn-gold">Mulai Ulangan ▶</button>
+      </form>
+      <div class="note-box">📌 <strong>Perhatian:</strong> jangan keluar dari halaman ulangan atau berpindah aplikasi selama mengerjakan. Setiap kali keluar tercatat sebagai peringatan — pada peringatan ke-5, ulangan <strong>terkunci dan terkirim otomatis</strong> dengan nilai apa adanya, dan nama + kelasmu tidak bisa mengulang di perangkat ini.</div>
+      <button type="button" class="guru-link" id="btn-guru-login">🔐 Mode Guru — lihat &amp; unduh nilai siswa</button>
+    </div>
+  </section>
+
+  <!-- ================= UJIAN ================= -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="row">
+        <span class="pill" id="q-progress-text">Soal 1 / 50</span>
+        <span class="pill" id="q-answered">Terjawab 0</span>
+        <span class="pill" id="q-warn">⚠ Peringatan 0 / 4</span>
+        <span class="pill timer" id="q-timer">⏱ 90:00</span>
+      </div>
+      <div class="progress"><div id="q-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <span class="q-badge" id="q-num-badge">SOAL 1</span>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="navrow">
+        <button type="button" class="btn btn-cream" id="btn-prev">◀ Sebelumnya</button>
+        <button type="button" class="btn btn-cream" id="btn-list">☰ Daftar Soal</button>
+        <button type="button" class="btn btn-cream" id="btn-next">Berikutnya ▶</button>
+        <button type="button" class="btn btn-dark" id="btn-finish">Selesai &amp; Kirim Nilai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HASIL ================= -->
+  <section id="screen-result" class="hidden">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div class="sekolah">SMP Tarung Riwut</div>
+      <h1>ULANGAN <span class="emas">SELESAI</span></h1>
+      <p id="res-nama">—</p>
+    </div>
+    <div class="card">
+      <div class="score-ring">
+        <div class="angka" id="res-skor">0</div>
+        <div class="dari">NILAI AKHIR</div>
+      </div>
+      <div class="msg" id="res-msg">—</div>
+      <div class="kirim" id="res-kirim"></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="v" id="res-benar">0</div><div class="k">Benar</div></div>
+        <div class="stat"><div class="v" id="res-terjawab">0</div><div class="k">Terjawab</div></div>
+        <div class="stat"><div class="v" id="res-waktu">0:00</div><div class="k">Waktu</div></div>
+      </div>
+      <div class="note-box">Nilai di atas sudah tercatat. Bila muncul keterangan nilai <strong>belum terkirim</strong>, segera lapor kepada guru pengawas dan tunjukkan layar ini — jangan menutup halaman sebelum melapor.</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Overlay daftar soal -->
+<div class="overlay hidden" id="overlay-list">
+  <div class="sheet">
+    <h3>☰ Daftar Soal</h3>
+    <p class="sub2">Nomor berwarna emas = sudah dijawab. Ketuk nomor untuk pindah ke soal itu.</p>
+    <div class="grid-soal" id="grid-soal"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-cream" id="btn-close-list">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal konfirmasi selesai -->
+<div class="overlay hidden" id="modal-finish">
+  <div class="sheet">
+    <h3>Kirim nilai sekarang?</h3>
+    <p class="sub2" id="mf-text"></p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-cream" id="mf-cancel">Belum, periksa lagi</button>
+      <button type="button" class="btn btn-dark" id="mf-ok">Ya, kirim nilai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal peringatan keluar halaman -->
+<div class="overlay hidden" id="modal-warn">
+  <div class="sheet">
+    <h3>⚠ Peringatan <span id="mw-num">1</span> dari 4</h3>
+    <p class="sub2">Kamu terdeteksi <strong>keluar dari halaman ulangan</strong> (berpindah aplikasi/tab atau meminimalkan). Tetaplah di halaman ini selama mengerjakan. Pada peringatan ke-5, ulangan akan <strong>terkunci dan terkirim otomatis</strong> dengan nilai apa adanya.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-gold" id="mw-ok" style="margin-top:0;">Siap, saya lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal PIN guru -->
+<div class="overlay hidden" id="modal-guru">
+  <div class="sheet">
+    <h3>🔐 Mode Guru</h3>
+    <p class="sub2">Masukkan PIN guru untuk melihat rekap nilai siswa dari database.</p>
+    <label class="lbl" for="inp-pin">PIN Guru</label>
+    <input type="password" id="inp-pin" placeholder="••••••" maxlength="20" inputmode="numeric">
+    <div class="err" id="pin-error"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-cream" id="mg-cancel">Batal</button>
+      <button type="button" class="btn btn-dark" id="mg-ok">Buka Rekap Nilai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay rekap guru -->
+<div class="overlay hidden" id="overlay-rekap">
+  <div class="sheet">
+    <h3>📊 Rekap Nilai — IPS Kelas 8 Semester 1</h3>
+    <p class="sub2" id="rekap-info">Memuat data dari database…</p>
+    <div class="rekap-tools">
+      <button type="button" class="btn btn-gold" id="btn-download" style="margin-top:0;">⬇ Unduh Nilai (CSV/Excel)</button>
+      <button type="button" class="btn btn-cream" id="btn-refresh">↻ Muat Ulang</button>
+      <button type="button" class="btn btn-cream" id="btn-close-rekap">Tutup</button>
+    </div>
+    <div id="rekap-wrap"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// Format: [pertanyaan, [A,B,C,D], indeks kunci, pembahasan singkat]
+const QUESTIONS = [
+["Benua yang paling luas di dunia adalah …", ["Afrika", "Asia", "Amerika", "Eropa"], 1, "Benua Asia adalah benua terluas, mencakup sekitar sepertiga daratan dunia dan berpenduduk terbanyak."],
+["Salah satu ciri khas Benua Asia adalah …", ["Memiliki gunung tertinggi di dunia, yaitu Gunung Everest", "Semua wilayahnya beriklim dingin", "Tidak memiliki gurun", "Seluruhnya berupa kepulauan"], 0, "Puncak Everest di Pegunungan Himalaya adalah titik tertinggi di dunia (8.848 mdpl)."],
+["Letak Benua Asia yang sangat luas menyebabkan benua ini memiliki …", ["Keragaman iklim dari kutub sampai tropis", "Satu jenis iklim saja", "Iklim yang sama di semua negara", "Tidak ada musim hujan"], 0, "Dari Siberia yang dingin sampai Asia Tenggara yang tropis, iklim Asia sangat beragam."],
+["Negara di Asia yang dikenal sebagai negara industri maju dan rawan gempa karena berada pada jalur Cincin Api Pasifik adalah …", ["Jepang", "India", "Arab Saudi", "Mongolia"], 0, "Jepang adalah negara industri maju di Asia Timur yang sering dilanda gempa dan tsunami."],
+["ASEAN adalah organisasi kerja sama negara-negara di kawasan …", ["Asia Timur", "Asia Tenggara", "Asia Selatan", "Asia Barat"], 1, "ASEAN (Association of Southeast Asian Nations) beranggotakan negara-negara Asia Tenggara, termasuk Indonesia."],
+["ASEAN didirikan pada tahun 1967 melalui …", ["Deklarasi Bangkok", "Piagam Jakarta", "Konferensi Bandung", "Perjanjian Linggarjati"], 0, "ASEAN berdiri 8 Agustus 1967 di Bangkok, Thailand, oleh lima negara pendiri termasuk Indonesia."],
+["Interaksi antarnegara dalam bidang ekonomi dapat berupa kegiatan …", ["Perang dan penjajahan", "Menutup semua pelabuhan", "Perdagangan ekspor-impor antarnegara", "Melarang wisatawan asing"], 2, "Perdagangan internasional adalah bentuk utama interaksi ekonomi antarnegara."],
+["Salah satu pengaruh interaksi antarnegara di bidang budaya adalah …", ["Masuknya budaya asing yang dapat memperkaya atau menggeser budaya lokal", "Hilangnya semua budaya lokal secara pasti", "Budaya setiap negara menjadi sama persis", "Tidak ada perubahan budaya sama sekali"], 0, "Interaksi membawa budaya asing masuk; masyarakat perlu menyaringnya agar budaya lokal tetap lestari."],
+["Kerja sama Indonesia dengan negara lain dalam bidang pendidikan dapat berupa …", ["Pertukaran pelajar dan beasiswa ke luar negeri", "Melarang siswa belajar bahasa asing", "Menutup universitas untuk orang asing", "Menghentikan semua penelitian"], 0, "Program pertukaran pelajar dan beasiswa adalah wujud interaksi antarnegara di bidang pendidikan dan IPTEK."],
+["Mobilitas sosial adalah …", ["Perpindahan penduduk dari desa ke kota", "Perpindahan kedudukan sosial seseorang atau kelompok dari lapisan satu ke lapisan lain", "Perjalanan wisata ke luar negeri", "Perpindahan barang dagangan"], 1, "Mobilitas sosial menyangkut perubahan status/kedudukan sosial, bukan sekadar berpindah tempat tinggal."],
+["Seorang guru yang diangkat menjadi kepala sekolah mengalami mobilitas …", ["Horizontal", "Vertikal naik (social climbing)", "Vertikal turun (social sinking)", "Antargenerasi"], 1, "Kedudukannya naik ke lapisan yang lebih tinggi, sehingga disebut mobilitas vertikal naik."],
+["Seorang pejabat yang diberhentikan karena kasus korupsi dan menjadi warga biasa mengalami mobilitas …", ["Vertikal turun (social sinking)", "Vertikal naik", "Horizontal", "Antargenerasi"], 0, "Status sosialnya menurun ke lapisan yang lebih rendah: mobilitas vertikal turun."],
+["Seorang guru yang pindah mengajar ke sekolah lain dengan jabatan yang sama mengalami mobilitas …", ["Vertikal naik", "Horizontal", "Vertikal turun", "Antargenerasi"], 1, "Mobilitas horizontal adalah perpindahan status yang sederajat/setara, tanpa naik atau turun."],
+["Mobilitas antargenerasi terjadi apabila …", ["Kedudukan anak berbeda dengan kedudukan orang tuanya", "Seseorang pindah kota", "Dua orang bertukar pekerjaan", "Seseorang berganti hobi"], 0, "Contoh antargenerasi: anak seorang petani berhasil menjadi dokter — statusnya berbeda dari generasi orang tuanya."],
+["Saluran mobilitas sosial yang paling umum untuk naik ke lapisan sosial yang lebih tinggi adalah …", ["Keturunan semata", "Keberuntungan undian", "Tempat lahir", "Pendidikan"], 3, "Pendidikan membuka peluang pekerjaan dan kedudukan yang lebih baik, sehingga menjadi saluran utama mobilitas."],
+["Selain pendidikan, organisasi profesi dan organisasi politik termasuk … mobilitas sosial", ["Penghambat", "Saluran", "Dampak", "Syarat mutlak"], 1, "Organisasi politik, ekonomi, dan profesi adalah saluran (channel) tempat mobilitas sosial berlangsung."],
+["Faktor yang dapat menghambat mobilitas sosial adalah …", ["Pendidikan yang merata", "Banyaknya lapangan kerja", "Terbukanya kesempatan belajar", "Diskriminasi dan kemiskinan"], 3, "Kemiskinan membatasi akses pendidikan, dan diskriminasi menutup kesempatan berdasarkan latar belakang tertentu."],
+["Pluralitas masyarakat Indonesia berarti masyarakat Indonesia bersifat …", ["Seragam dan tunggal", "Terpecah belah tanpa persatuan", "Majemuk atau beragam dalam agama, suku, budaya, dan pekerjaan", "Sama dalam segala hal"], 2, "Indonesia majemuk: beragam suku bangsa, agama, bahasa, dan mata pencaharian, disatukan oleh Bhinneka Tunggal Ika."],
+["Jumlah agama yang diakui secara resmi di Indonesia adalah …", ["3 agama", "5 agama", "Tidak terbatas dan tidak diatur", "6 agama"], 3, "Enam agama yang diakui: Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Konghucu."],
+["Keberagaman mata pencaharian di Indonesia dipengaruhi oleh …", ["Perintah pemerintah semata", "Jumlah penduduk yang sedikit", "Kondisi alam dan lingkungan tempat tinggal masyarakat", "Kedekatan dengan negara lain saja"], 2, "Masyarakat pesisir menjadi nelayan, masyarakat dataran tinggi menjadi petani sayur — alam membentuk pekerjaan."],
+["Sikap yang tepat dalam menghadapi pluralitas masyarakat adalah …", ["Merendahkan budaya lain", "Memaksakan budaya sendiri", "Menghindari semua perbedaan", "Menghormati dan bertoleransi terhadap perbedaan"], 3, "Toleransi menjaga persatuan di tengah keberagaman; perbedaan adalah kekayaan bangsa."],
+["Salah satu manfaat keberagaman budaya Indonesia adalah …", ["Menjadi daya tarik wisata dan kekayaan identitas bangsa", "Menimbulkan perpecahan", "Membuat komunikasi mustahil", "Menghambat pembangunan"], 0, "Ragam budaya, kuliner, dan kesenian daerah menjadi daya tarik wisata dan kebanggaan nasional."],
+["Konflik sosial dapat terjadi apabila terdapat …", ["Kesamaan tujuan semua pihak", "Kerja sama yang baik", "Komunikasi yang terbuka", "Perbedaan kepentingan dan ketidakmampuan mengelola perbedaan"], 3, "Konflik lahir dari perbedaan kepentingan, nilai, atau perebutan sumber daya yang tidak dikelola dengan baik."],
+["Dampak negatif konflik sosial bagi masyarakat adalah …", ["Meningkatnya solidaritas", "Tumbuhnya toleransi", "Kerusakan harta benda, korban jiwa, dan retaknya persatuan", "Membaiknya komunikasi"], 2, "Konflik merusak tatanan sosial: menimbulkan kerugian materi, korban, dan perpecahan."],
+["Integrasi sosial adalah proses …", ["Memisahkan kelompok-kelompok masyarakat", "Menghapus semua perbedaan budaya", "Penyatuan unsur-unsur masyarakat yang berbeda menjadi satu kesatuan yang utuh", "Membentuk negara baru"], 2, "Integrasi menyatukan perbedaan tanpa menghilangkannya, sehingga masyarakat berfungsi sebagai satu kesatuan."],
+["Salah satu syarat terwujudnya integrasi sosial adalah …", ["Setiap kelompok merasa budayanya paling unggul", "Paksaan dari pihak yang kuat", "Adanya toleransi dan kesadaran bahwa perbedaan dapat saling melengkapi", "Mengisolasi kelompok minoritas"], 2, "Integrasi tumbuh dari toleransi, norma yang disepakati, dan rasa saling membutuhkan antarkelompok."],
+["Cara yang tepat untuk menyelesaikan konflik dalam masyarakat adalah …", ["Musyawarah dan mediasi dengan pihak penengah yang netral", "Balas dendam", "Menghasut kelompok lain", "Membiarkan konflik membesar"], 0, "Musyawarah dan mediasi menyelesaikan konflik secara damai dan adil bagi kedua pihak."],
+["Perdagangan antarpulau dilakukan terutama untuk …", ["Membuat harga barang semakin mahal", "Memenuhi kebutuhan daerah yang tidak dapat menghasilkan barang tertentu", "Menghabiskan stok barang", "Mengurangi jumlah pedagang"], 1, "Setiap pulau memiliki keunggulan berbeda; perdagangan antarpulau saling melengkapi kebutuhan."],
+["Kegiatan menjual barang ke luar negeri disebut …", ["Impor", "Ekspor", "Distribusi lokal", "Barter"], 1, "Ekspor adalah penjualan barang/jasa ke luar negeri; impor adalah pembelian dari luar negeri."],
+["Contoh keunggulan suatu ruang (daerah) di bidang perikanan adalah …", ["Daerah pegunungan yang dingin", "Daerah gurun yang kering", "Daerah perkotaan padat", "Daerah pesisir dengan laut yang kaya ikan"], 3, "Kondisi alam pesisir memberi keunggulan komparatif untuk perikanan dan hasil laut."],
+["Dataran tinggi di Indonesia memiliki keunggulan untuk kegiatan ekonomi berupa …", ["Pelabuhan kapal besar", "Penangkapan ikan laut", "Perkebunan teh dan sayuran karena udaranya sejuk", "Pertambangan garam"], 2, "Udara sejuk dataran tinggi cocok untuk teh, kopi, dan sayur-mayur."],
+["Manfaat perdagangan antarnegara bagi Indonesia adalah …", ["Membuat produk lokal tidak laku", "Menambah devisa negara dan memperluas pasar produk dalam negeri", "Mengurangi lapangan kerja", "Menghentikan produksi dalam negeri"], 1, "Ekspor menghasilkan devisa dan lapangan kerja; impor memenuhi kebutuhan yang belum dapat diproduksi sendiri."],
+["Keterbatasan suatu ruang dapat diatasi dengan cara …", ["Menutup diri dari daerah lain", "Memaksakan semua kebutuhan diproduksi sendiri", "Melarang penduduk berpindah", "Melakukan perdagangan dan kerja sama dengan ruang lain yang memiliki keunggulan berbeda"], 3, "Tidak ada daerah yang memenuhi semua kebutuhannya sendiri; interaksi antarruang saling menutupi keterbatasan."],
+["Pelabuhan dan bandara berperan penting dalam kegiatan ekonomi antarruang karena berfungsi sebagai …", ["Tempat wisata saja", "Gudang penyimpanan permanen", "Pintu keluar-masuk dan penghubung pengiriman barang antarpulau dan antarnegara", "Kantor pemerintahan"], 2, "Infrastruktur transportasi menghubungkan ruang-ruang sehingga arus barang dan jasa berjalan lancar."],
+["Berikut ini yang merupakan contoh mobilitas sosial vertikal naik adalah …", ["Tukang ojek pindah tempat mangkal", "Guru pindah sekolah dengan jabatan sama", "Siswa berganti ekstrakurikuler", "Buruh tani berhasil menjadi pengusaha sukses"], 3, "Dari lapisan bawah naik menjadi pengusaha sukses adalah social climbing."],
+["Perbedaan mobilitas sosial dan migrasi adalah mobilitas sosial berkaitan dengan perubahan …, sedangkan migrasi berkaitan dengan perpindahan …", ["Tempat tinggal; status sosial", "Status atau kedudukan sosial; tempat tinggal penduduk", "Pekerjaan; hobi", "Pendidikan; kesehatan"], 1, "Mobilitas sosial = perubahan kedudukan sosial; migrasi = perpindahan tempat tinggal penduduk."],
+["Keberagaman pekerjaan di suatu kota besar menunjukkan adanya pluralitas dalam bidang …", ["Agama", "Bahasa", "Mata pencaharian/ekonomi", "Adat istiadat"], 2, "Di kota terdapat beragam profesi: pedagang, dokter, sopir, guru — pluralitas mata pencaharian."],
+["Salah satu faktor pendorong terjadinya mobilitas sosial adalah …", ["Kemiskinan yang berkepanjangan", "Keadaan ekonomi yang memungkinkan seseorang meningkatkan statusnya", "Diskriminasi rasial", "Pembatasan akses pendidikan"], 1, "Perubahan ekonomi, pendidikan, dan situasi politik dapat mendorong orang berpindah lapisan sosial."],
+["ASEAN merupakan contoh interaksi antarnegara dalam bentuk …", ["Peperangan kawasan", "Penjajahan bersama", "Organisasi kerja sama regional", "Persaingan senjata"], 2, "ASEAN adalah organisasi regional untuk kerja sama ekonomi, politik, sosial, dan budaya di Asia Tenggara."],
+["Negara Asia yang terkenal dengan industri otomotif dan elektroniknya serta ibu kota Tokyo adalah …", ["Tiongkok", "Korea Selatan", "Thailand", "Jepang"], 3, "Jepang beribu kota Tokyo dan unggul dalam industri otomotif serta elektronik dunia."],
+["Pengaruh positif interaksi antarnegara bagi Indonesia di bidang ekonomi adalah …", ["Ketergantungan penuh pada produk asing", "Matinya industri dalam negeri", "Berkurangnya lapangan kerja", "Terbukanya pasar ekspor dan masuknya investasi serta teknologi"], 3, "Interaksi membuka pasar, investasi, dan alih teknologi yang mendorong pertumbuhan ekonomi."],
+["Untuk mencegah konflik akibat perbedaan, sikap yang harus dikembangkan dalam masyarakat majemuk adalah …", ["Fanatisme kelompok", "Etnosentrisme", "Mengisolasi diri", "Toleransi dan saling menghargai"], 3, "Toleransi adalah kunci kerukunan dalam masyarakat yang majemuk."],
+["Contoh integrasi sosial di sekolah adalah …", ["Siswa hanya bergaul dengan teman sedaerah", "Setiap kelas menutup diri dari kelas lain", "Seluruh siswa dari berbagai latar belakang bekerja sama dalam kegiatan OSIS", "Siswa menolak teman yang berbeda suku"], 2, "Kegiatan bersama lintas latar belakang menyatukan siswa menjadi satu kesatuan — integrasi."],
+["Ekspor utama Indonesia dari sektor perkebunan antara lain …", ["Minyak sawit dan kopi", "Mobil dan pesawat", "Komputer dan telepon genggam", "Beras dan garam saja"], 0, "Indonesia adalah produsen besar minyak sawit, kopi, karet, dan rempah-rempah untuk pasar dunia."],
+["Apabila suatu daerah kelebihan hasil pertanian sedangkan daerah lain kekurangan, kegiatan yang tepat dilakukan adalah …", ["Membuang kelebihan hasil", "Perdagangan antardaerah agar kebutuhan terpenuhi dan harga stabil", "Melarang petani menanam lagi", "Menyimpan semua hasil di gudang"], 1, "Distribusi antardaerah menyeimbangkan pasokan: daerah surplus membantu daerah yang kekurangan."],
+["Faktor yang memengaruhi perbedaan keunggulan antarruang adalah …", ["Jumlah penduduk yang sama di semua tempat", "Kesuburan tanah, iklim, dan ketersediaan sumber daya alam yang berbeda-beda", "Kebijakan yang memaksa semua daerah sama", "Tidak ada faktor apa pun"], 1, "Setiap ruang memiliki kondisi alam dan sumber daya yang berbeda, sehingga keunggulannya pun berbeda."],
+["Negara berpenduduk sangat banyak di Asia yang beribu kota Beijing dan menjadi salah satu kekuatan ekonomi dunia adalah …", ["India", "Indonesia", "Tiongkok", "Pakistan"], 2, "Tiongkok beribu kota Beijing, berpenduduk lebih dari 1,4 miliar, dan perekonomiannya termasuk terbesar di dunia."],
+["Kerja sama ekonomi ASEAN salah satunya diwujudkan melalui kawasan perdagangan bebas yang dikenal dengan singkatan …", ["OPEC", "APEC", "UNESCO", "AFTA"], 3, "AFTA (ASEAN Free Trade Area) menurunkan hambatan perdagangan antarnegara ASEAN."],
+["Salah satu dampak positif mobilitas sosial bagi seseorang adalah …", ["Mendorongnya meningkatkan kualitas diri dan prestasi agar naik ke lapisan yang lebih baik", "Membuatnya berhenti berusaha", "Menimbulkan konflik berkepanjangan", "Menghilangkan semua status sosial"], 0, "Mobilitas yang terbuka memotivasi orang untuk belajar dan bekerja lebih baik."],
+["Konflik yang dikelola dengan baik dapat memberikan dampak positif berupa …", ["Mendorong perubahan dan penyesuaian aturan ke arah yang lebih baik", "Kerusakan fasilitas umum", "Perpecahan masyarakat", "Hilangnya rasa aman"], 0, "Konflik dapat membuka masalah yang terpendam dan melahirkan kesepakatan baru yang lebih adil."]
+];
+
+const TOTAL = QUESTIONS.length;
+const TIME_LIMIT = 90 * 60;
+const DB_URL = "https://script.google.com/macros/s/AKfycbwwMMzPgBIsI4x7-fDVGQ-CnRH2byAE6igWV6-sciNtXoPX3euLDn7MXXi0naZyvcU/exec";
+const LSKEY = "ulangan_ips8_lock_v1";
+const LETTERS = ["A", "B", "C", "D"];
+
+let nama = "", kelas = "";
+let current = 0;
+let answers = new Array(TOTAL).fill(null);
+let startedAt = 0, timerId = null, timeLeft = TIME_LIMIT, finished = false;
+let warnings = 0, lastWarnAt = 0, modalOpen = false;
+let rekapRows = [], guruPin = "";
+
+const $ = id => document.getElementById(id);
+const screens = { login: $("screen-login"), quiz: $("screen-quiz"), result: $("screen-result") };
+function show(name) {
+  Object.keys(screens).forEach(k => screens[k].classList.toggle("hidden", k !== name));
+  window.scrollTo(0, 0);
+}
+function fmtTime(s) {
+  s = Math.max(0, s);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function lockData() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function lockKey() { return (nama + "|" + kelas).toLowerCase(); }
+
+// ---------- Login ----------
+$("form-login").addEventListener("submit", function (e) {
+  e.preventDefault();
+  nama = $("inp-nama").value.trim();
+  kelas = $("inp-kelas").value;
+  if (!nama) { $("login-error").textContent = "Nama tidak boleh kosong."; return; }
+  if (!kelas) { $("login-error").textContent = "Pilih kelasmu dulu."; return; }
+  if (lockData()[lockKey()]) {
+    $("login-error").textContent = "Nama + kelas ini sudah mengerjakan ulangan di perangkat ini dan terkunci. Hubungi guru pengawas bila ada kendala.";
+    return;
+  }
+  $("login-error").textContent = "";
+  current = 0; answers = new Array(TOTAL).fill(null); finished = false; warnings = 0;
+  timeLeft = TIME_LIMIT; startedAt = Date.now();
+  show("quiz"); renderQuestion();
+  $("q-warn").textContent = "⚠ Peringatan 0 / 4";
+  $("q-timer").textContent = "⏱ " + fmtTime(timeLeft);
+  clearInterval(timerId);
+  timerId = setInterval(function () {
+    timeLeft--;
+    $("q-timer").textContent = "⏱ " + fmtTime(timeLeft);
+    if (timeLeft <= 0) { clearInterval(timerId); finishQuiz(true); }
+  }, 1000);
+});
+
+// ---------- Soal ----------
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  $("q-progress-text").textContent = "Soal " + (current + 1) + " / " + TOTAL;
+  const terjawab = answers.filter(a => a !== null).length;
+  $("q-answered").textContent = "Terjawab " + terjawab;
+  $("q-progress-fill").style.width = (terjawab / TOTAL * 100) + "%";
+  $("q-num-badge").textContent = "INFORMATIKA • SOAL " + (current + 1);
+  $("q-text").textContent = q[0];
+  const box = $("q-opts"); box.innerHTML = "";
+  q[1].forEach(function (opt, i) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (answers[current] === i ? " sel" : "");
+    b.innerHTML = '<span class="huruf">' + LETTERS[i] + '</span><span>' + opt.replace(/</g, "&lt;") + "</span>";
+    b.addEventListener("click", function () {
+      if (finished) return;
+      answers[current] = i;
+      box.querySelectorAll(".opt").forEach(t => t.classList.remove("sel"));
+      b.classList.add("sel");
+      const tj = answers.filter(a => a !== null).length;
+      $("q-answered").textContent = "Terjawab " + tj;
+      $("q-progress-fill").style.width = (tj / TOTAL * 100) + "%";
+    });
+    box.appendChild(b);
+  });
+  $("btn-prev").disabled = current === 0;
+  $("btn-next").disabled = current === TOTAL - 1;
+}
+$("btn-prev").addEventListener("click", function () { if (current > 0) { current--; renderQuestion(); } });
+$("btn-next").addEventListener("click", function () { if (current < TOTAL - 1) { current++; renderQuestion(); } });
+
+// ---------- Daftar soal ----------
+function renderGrid() {
+  const g = $("grid-soal"); g.innerHTML = "";
+  for (let i = 0; i < TOTAL; i++) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip" + (answers[i] !== null ? " done" : "") + (i === current ? " now" : "");
+    c.textContent = (i + 1);
+    c.addEventListener("click", function () { current = i; $("overlay-list").classList.add("hidden"); modalOpen = false; renderQuestion(); });
+    g.appendChild(c);
+  }
+}
+$("btn-list").addEventListener("click", function () { modalOpen = true; renderGrid(); $("overlay-list").classList.remove("hidden"); });
+$("btn-close-list").addEventListener("click", function () { $("overlay-list").classList.add("hidden"); modalOpen = false; lastWarnAt = Date.now(); });
+
+// ---------- Peringatan keluar halaman ----------
+function onLeave() {
+  if (finished || screens.quiz.classList.contains("hidden")) return;
+  if (modalOpen) return;
+  const now = Date.now();
+  if (now - lastWarnAt < 2000) return;
+  lastWarnAt = now;
+  warnings++;
+  if (warnings >= 5) { finishQuiz(true); return; }
+  $("q-warn").textContent = "⚠ Peringatan " + warnings + " / 4";
+  $("mw-num").textContent = warnings;
+  modalOpen = true;
+  $("modal-warn").classList.remove("hidden");
+}
+document.addEventListener("visibilitychange", function () { if (document.hidden) onLeave(); });
+window.addEventListener("blur", onLeave);
+$("mw-ok").addEventListener("click", function () {
+  $("modal-warn").classList.add("hidden"); modalOpen = false; lastWarnAt = Date.now();
+});
+
+// ---------- Selesai & kirim ----------
+$("btn-finish").addEventListener("click", function () {
+  const kosong = answers.filter(a => a === null).length;
+  $("mf-text").textContent = kosong === 0
+    ? "Semua " + TOTAL + " soal sudah dijawab. Kirim nilai ke database guru sekarang? Setelah terkirim, ulangan tidak bisa diulang di perangkat ini."
+    : "Masih ada " + kosong + " soal yang belum dijawab (nilainya 0). Tetap kirim nilai sekarang?";
+  modalOpen = true;
+  $("modal-finish").classList.remove("hidden");
+});
+$("mf-cancel").addEventListener("click", function () { $("modal-finish").classList.add("hidden"); modalOpen = false; lastWarnAt = Date.now(); });
+$("mf-ok").addEventListener("click", function () { $("modal-finish").classList.add("hidden"); modalOpen = false; finishQuiz(false); });
+
+function finishQuiz(auto) {
+  if (finished) return;
+  finished = true;
+  clearInterval(timerId);
+  let benar = 0;
+  QUESTIONS.forEach(function (q, i) { if (answers[i] === q[2]) benar++; });
+  const nilai = Math.round(benar / TOTAL * 100);
+  const used = Math.min(TIME_LIMIT, Math.round((Date.now() - startedAt) / 1000));
+  try {
+    const d = lockData(); d[lockKey()] = { nilai: nilai, benar: benar, waktu: new Date().toISOString(), auto: !!auto };
+    localStorage.setItem(LSKEY, JSON.stringify(d));
+  } catch (e) {}
+  $("res-nama").textContent = nama + " • Kelas " + kelas + " • IPS Semester 1";
+  $("res-skor").textContent = nilai;
+  $("res-msg").textContent = nilai >= 90 ? "🌟 Luar biasa! Pemahaman informatikamu sangat baik!" :
+    nilai >= 75 ? "🎉 Bagus! Kamu memahami materi dengan baik." :
+    nilai >= 60 ? "👍 Cukup baik — terus berlatih ya!" :
+    "💪 Tetap semangat! Pelajari lagi materinya dan jangan menyerah.";
+  if (auto) $("res-msg").textContent = "⏱ Ulangan berakhir (waktu habis / terkunci). " + $("res-msg").textContent;
+  $("res-benar").textContent = benar + " / " + TOTAL;
+  $("res-terjawab").textContent = answers.filter(a => a !== null).length + " / " + TOTAL;
+  $("res-waktu").textContent = fmtTime(used);
+  const kirimEl = $("res-kirim");
+  kirimEl.className = "kirim"; kirimEl.textContent = "⏳ Mengirim nilai ke database guru…";
+  show("result");
+  try {
+    fetch(DB_URL, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ nama: nama, kelas: kelas, benar: benar, total: TOTAL, nilai: nilai })
+    }).then(function () {
+      kirimEl.className = "kirim ok"; kirimEl.textContent = "✅ Nilai terkirim ke database guru.";
+    }).catch(function () {
+      kirimEl.className = "kirim gagal"; kirimEl.textContent = "⚠ Nilai belum terkirim (jaringan bermasalah). Lapor ke guru pengawas dan tunjukkan layar ini.";
+    });
+  } catch (e) {
+    kirimEl.className = "kirim gagal"; kirimEl.textContent = "⚠ Nilai belum terkirim. Lapor ke guru pengawas dan tunjukkan layar ini.";
+  }
+}
+
+// ---------- Mode Guru ----------
+$("btn-guru-login").addEventListener("click", function () {
+  $("pin-error").textContent = ""; $("inp-pin").value = "";
+  modalOpen = true; $("modal-guru").classList.remove("hidden");
+});
+$("mg-cancel").addEventListener("click", function () { $("modal-guru").classList.add("hidden"); modalOpen = false; });
+$("mg-ok").addEventListener("click", function () {
+  const pin = $("inp-pin").value.trim();
+  if (!pin) { $("pin-error").textContent = "PIN tidak boleh kosong."; return; }
+  guruPin = pin;
+  $("pin-error").textContent = "Memeriksa PIN…";
+  loadRekap(true);
+});
+$("btn-refresh").addEventListener("click", function () { loadRekap(false); });
+$("btn-close-rekap").addEventListener("click", function () { $("overlay-rekap").classList.add("hidden"); modalOpen = false; });
+
+function loadRekap(fromPin) {
+  fetch(DB_URL + "?action=rekap&pin=" + encodeURIComponent(guruPin))
+    .then(r => r.json())
+    .then(function (res) {
+      if (!res || !res.ok) {
+        if (fromPin) { $("pin-error").textContent = "PIN salah atau database belum merespons. Coba lagi."; }
+        else { $("rekap-info").textContent = "Gagal memuat ulang data. Periksa jaringan lalu coba lagi."; }
+        return;
+      }
+      $("modal-guru").classList.add("hidden");
+      $("overlay-rekap").classList.remove("hidden");
+      rekapRows = res.rows || [];
+      renderRekap();
+    })
+    .catch(function () {
+      if (fromPin) { $("pin-error").textContent = "Tidak dapat terhubung ke database. Periksa jaringan lalu coba lagi."; }
+      else { $("rekap-info").textContent = "Gagal memuat ulang data. Periksa jaringan lalu coba lagi."; }
+    });
+}
+function renderRekap() {
+  $("rekap-info").textContent = "Total " + rekapRows.length + " siswa sudah mengumpulkan nilai. Terakhir dimuat: " +
+    new Date().toLocaleTimeString("id-ID") + ". Unduh CSV untuk dibuka di Excel.";
+  const wrap = $("rekap-wrap");
+  if (!rekapRows.length) { wrap.innerHTML = '<div class="kosong">Belum ada nilai yang masuk.</div>'; return; }
+  let h = '<table class="rekap"><tr><th>No</th><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Benar</th><th>Nilai</th></tr>';
+  rekapRows.forEach(function (r, i) {
+    h += "<tr><td>" + (i + 1) + "</td><td>" + String(r.waktu).replace(/</g, "&lt;") + "</td><td>" +
+      String(r.nama).replace(/</g, "&lt;") + "</td><td>" + String(r.kelas).replace(/</g, "&lt;") + "</td><td>" +
+      r.benar + " / " + r.total + "</td><td><b>" + r.nilai + "</b></td></tr>";
+  });
+  wrap.innerHTML = h + "</table>";
+}
+function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+$("btn-download").addEventListener("click", function () {
+  if (!rekapRows.length) { $("rekap-info").textContent = "Belum ada data untuk diunduh."; return; }
+  const lines = ["Waktu;Nama;Kelas;Benar;Total;Nilai"];
+  rekapRows.forEach(function (r) {
+    lines.push([csvCell(r.waktu), csvCell(r.nama), csvCell(r.kelas), r.benar, r.total, r.nilai].join(";"));
+  });
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Nilai-IPS-Kelas8-Semester1.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+});
+
+show("login");
+</script>
+</body>
+</html>
