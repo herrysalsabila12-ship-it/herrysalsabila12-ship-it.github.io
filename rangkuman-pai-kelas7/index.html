@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman PAI Kelas 7 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="brand">
+    <div class="brand-emoji">🕌</div>
+    <h1>Rangkuman PAI<br>Kelas 7 — Semester 1</h1>
+    <p class="school">SMP Tarung Riwut • Bahan belajar siswa</p>
+    <p class="tagline">Lima bab yang dijelaskan panjang, lengkap, dan jelas bergaya catatan: Al-Qur'an dan sunah sebagai pedoman hidup, Asmaulhusna, salat dan zikir, tiga macam sujud, dan peradaban Islam di Damaskus — tiap bab setara dua lembar bacaan, lengkap dengan contoh sehari-hari, penanda paham, dan kartu cek kilat. Selamat belajar! 🌙</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Kemajuan belajarku</span><span id="prog-text">0 dari 5 bab</span></div>
+    <div class="pbar"><div id="prog-fill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#bab1">📖 Pedoman Hidup</a>
+    <a href="#bab2">✨ Asmaulhusna</a>
+    <a href="#bab3">🕌 Salat &amp; Zikir</a>
+    <a href="#bab4">🙇 Tiga Macam Sujud</a>
+    <a href="#bab5">🏛️ Damaskus</a>
+  </nav>
+
+  <article class="note c1" id="bab1">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 1</span> Al-Qur'an dan Sunah sebagai Pedoman Hidup</h2>
+    <p>Bayangkan kamu tersesat di kota yang asing tanpa peta dan tanpa petunjuk arah — tentu kamu akan kebingungan dan bisa salah jalan. Hidup manusia pun demikian: tanpa pedoman, manusia tidak tahu dari mana ia berasal, untuk apa ia hidup, dan ke mana ia akan kembali. Allah Swt. yang Maha Pengasih tidak membiarkan manusia berjalan tanpa arah. Dia menurunkan <b>Al-Qur'an</b> sebagai kitab petunjuk, dan mengutus Nabi Muhammad saw. yang seluruh hidupnya menjadi contoh nyata cara mengamalkan kitab itu — contoh itulah yang disebut <b>sunah</b>. Bab ini membahas dua sumber pedoman hidup tersebut, ayat-ayat yang memerintahkannya, serta jalan yang ditempuh umat Islam ketika menghadapi masalah baru, yaitu <b>ijtihad</b>.</p>
+    <h3>Al-Qur'an: Kitab Wahyu Terakhir</h3>
+    <p><b>Al-Qur'an</b> adalah kitab suci yang berisi wahyu Allah Swt. yang diturunkan kepada Nabi Muhammad saw. melalui perantaraan Malaikat Jibril, sebagai pedoman hidup bagi seluruh manusia. Wahyu pertama turun ketika Nabi sedang beribadah di Gua Hira, yaitu <mark>QS. Al-'Alaq ayat 1–5</mark> yang diawali perintah <i>iqra'</i> — bacalah! Perintah membaca sebagai wahyu pertama menunjukkan bahwa Islam sangat menjunjung ilmu pengetahuan. Setelah itu, ayat-ayat Al-Qur'an turun secara berangsur-angsur selama kurang lebih 23 tahun, di Makkah dan di Madinah, hingga sempurna menjadi 114 surah seperti mushaf yang kita baca hari ini.</p>
+    <p>Al-Qur'an memiliki banyak nama yang menggambarkan fungsinya, di antaranya <b>Al-Huda</b> (petunjuk), <b>Al-Furqan</b> (pembeda antara yang benar dan yang salah), dan <b>Asy-Syifa</b> (obat penawar bagi penyakit hati). Isi Al-Qur'an mencakup akidah (keyakinan), ibadah, akhlak, kisah umat terdahulu, serta hukum-hukum yang mengatur kehidupan. Karena diturunkan langsung dari Allah dan dijaga keasliannya, Al-Qur'an menempati kedudukan sebagai <b>sumber hukum Islam yang pertama dan utama</b>. Setiap muslim wajib beriman kepadanya, membacanya, memahami maknanya, dan mengamalkan isinya dalam kehidupan sehari-hari.</p>
+    <h3>Perintah Taat dalam QS. An-Nisa' Ayat 59</h3>
+    <p>Allah berfirman dalam QS. An-Nisa' ayat 59 yang artinya: <i>"Wahai orang-orang yang beriman, taatilah Allah dan taatilah Rasul, serta ulil amri di antara kamu. Kemudian jika kamu berselisih pendapat tentang sesuatu, kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (sunahnya), jika kamu benar-benar beriman kepada Allah dan hari akhir. Yang demikian itu lebih utama bagimu dan lebih baik akibatnya."</i> Ayat ini adalah fondasi bab kita, dan isinya dapat diuraikan menjadi tiga pelajaran besar.</p>
+    <table>
+      <tr><th>Isi Ayat</th><th>Makna</th><th>Contoh Penerapan</th></tr>
+      <tr><td>Taat kepada Allah dan Rasul</td><td>Menjalankan perintah Al-Qur'an dan mengikuti teladan Nabi Muhammad saw.</td><td>Salat lima waktu, jujur, dan berbakti kepada orang tua</td></tr>
+      <tr><td>Taat kepada ulil amri</td><td>Menaati pemimpin dan pemegang kekuasaan selama tidak memerintahkan kemaksiatan</td><td>Menaati peraturan sekolah, tata tertib kelas, dan hukum negara</td></tr>
+      <tr><td>Mengembalikan perselisihan kepada Al-Qur'an dan sunah</td><td>Setiap perbedaan pendapat dicarikan jalan keluarnya berdasarkan dalil, bukan emosi</td><td>Berdiskusi dengan dalil dan kepala dingin saat berbeda pendapat dalam kelompok</td></tr>
+    </table>
+    <p>Perhatikan urutannya: ketaatan kepada Allah dan Rasul bersifat mutlak, sedangkan ketaatan kepada ulil amri (pemimpin, guru, orang tua) bersifat <b>terbatas</b> — hanya selama perintah mereka tidak bertentangan dengan perintah Allah. Apabila seorang pemimpin memerintahkan keburukan, perintah itu tidak boleh diikuti, dan perselisihan diselesaikan dengan kembali kepada Al-Qur'an dan sunah. Dengan cara inilah umat Islam menjaga persatuan tanpa kehilangan pegangan pada kebenaran.</p>
+    <h3>Al-Qur'an Menjelaskan Perselisihan: QS. An-Nahl Ayat 64</h3>
+    <p>Allah juga berfirman dalam QS. An-Nahl ayat 64 yang artinya: <i>"Dan Kami tidak menurunkan Kitab (Al-Qur'an) ini kepadamu (Muhammad), melainkan agar engkau dapat menjelaskan kepada mereka apa yang mereka perselisihkan itu, dan (sebagai) petunjuk serta rahmat bagi orang-orang yang beriman."</i> Ayat ini menjelaskan salah satu tujuan diturunkannya Al-Qur'an: menjadi <b>penjelas dan penengah</b> atas hal-hal yang diperselisihkan manusia. Sejak dahulu manusia berbeda pendapat tentang banyak hal — tentang Tuhan, tentang cara beribadah, tentang halal dan haram. Al-Qur'an hadir memberikan penjelasan yang benar, sekaligus menjadi petunjuk jalan hidup dan rahmat bagi orang yang beriman. Karena itu, setiap kali kita bingung menghadapi perbedaan pendapat dalam masalah agama, langkah pertama yang harus dilakukan adalah membuka Al-Qur'an dan mempelajari penjelasan Nabi Muhammad saw.</p>
+    <h3>Sunah, Hadis, dan Atsar: Tiga Istilah yang Berkerabat</h3>
+    <p>Setelah Al-Qur'an, sumber pedoman kedua adalah segala yang berasal dari Nabi Muhammad saw. Dalam pelajaran ini kita membedakan tiga istilah yang masih berkerabat. <b>Sunah</b> adalah <b>perbuatan</b> Nabi Muhammad saw. — cara beliau salat, makan, tidur, bergaul, dan memimpin, yang semuanya menjadi teladan. <b>Hadis</b> adalah <b>perkataan</b> atau ucapan Nabi Muhammad saw., misalnya sabda beliau, "Sesungguhnya setiap amal itu tergantung pada niatnya." Adapun <b>atsar</b> adalah perkataan atau perbuatan yang berasal dari para <b>sahabat</b> Nabi, yaitu generasi terbaik yang belajar langsung dari beliau. Ada pula ketetapan (<i>taqrir</i>), yaitu sikap Nabi yang membiarkan suatu perbuatan sahabat tanpa melarangnya, yang menunjukkan perbuatan itu dibolehkan.</p>
+    <p>Kedudukan sunah terhadap Al-Qur'an sangat penting. Sunah berfungsi <b>menjelaskan</b> ayat-ayat yang masih umum — Al-Qur'an memerintahkan salat, sunah memerinci jumlah rakaat dan tata caranya; Al-Qur'an memerintahkan zakat, sunah menjelaskan nisab dan kadarnya. Sunah juga <b>menguatkan</b> hukum yang sudah ada dalam Al-Qur'an dan dapat menetapkan hukum untuk hal yang tidak dirinci Al-Qur'an. Tanpa sunah, banyak perintah Al-Qur'an tidak dapat diamalkan dengan benar. Itulah sebabnya umat Islam tidak mungkin berpegang pada Al-Qur'an saja dengan meninggalkan teladan Nabi.</p>
+    <h3>Ijtihad: Jalan Ketika Dalil Tidak Menyebut Secara Jelas</h3>
+    <p>Zaman terus berubah dan masalah baru terus muncul: bagaimana hukumnya transaksi jual beli daring? Bagaimana menentukan awal bulan dengan teleskop modern? Masalah-masalah seperti ini tidak disebutkan satu per satu dalam Al-Qur'an dan sunah. Jalan keluarnya adalah <b>ijtihad</b>, yaitu mencurahkan segala kemampuan untuk menetapkan hukum atas suatu masalah yang belum jelas ketentuannya dalam Al-Qur'an dan sunah. Orang yang berijtihad disebut <b>mujtahid</b>, dan syaratnya berat: menguasai Al-Qur'an dan hadis, bahasa Arab, serta ilmu tentang cara menarik hukum. Karena itu ijtihad adalah tugas para ulama, bukan sembarang orang. Bagi kita sebagai pelajar, sikap yang benar adalah bertanya kepada guru dan ulama — bukan menetapkan hukum sendiri hanya berdasarkan perasaan.</p>
+<h3>Pendalaman: Menjadi Muslim yang Taat Tanpa Kehilangan Akal Sehat</h3>
+<p>Sebagian orang mengira taat berarti mengikuti tanpa berpikir sama sekali. QS. An-Nisa' ayat 59 justru mengajarkan keseimbangan yang indah: taat kepada Allah dan Rasul adalah mutlak, taat kepada manusia bersifat bersyarat, dan setiap perselisihan dikembalikan kepada dalil. Artinya, seorang muslim adalah pribadi yang taat sekaligus kritis — ia patuh pada aturan, tetapi berani menolak perintah yang jelas-jelas salah dengan cara yang baik. Di sekolah, sikap ini tampak ketika kamu menaati tata tertib, menghormati guru, tetapi tidak ikut-ikutan ketika diajak berbuat curang, karena ajakan itu bertentangan dengan perintah Allah. Ketaatan seperti inilah yang membuat masyarakat tertib tanpa mematikan keberanian untuk membela kebenaran. Ingatlah selalu: dalam Islam tidak ada ketaatan kepada makhluk dalam kemaksiatan kepada Sang Pencipta.</p>
+<h3>Contoh Soal &amp; Pembahasan</h3>
+<p><b>Soal:</b> Seorang ketua kelas memerintahkan teman-temannya untuk mencontek bersama saat ulangan agar nilai kelas bagus. Berdasarkan QS. An-Nisa' ayat 59, sikap yang benar adalah …</p>
+<p><b>Pembahasan:</b> Perintah ketua kelas tidak boleh ditaati karena mencontek adalah kemaksiatan yang dilarang Allah. Ketaatan kepada pemimpin (ulil amri) hanya berlaku selama perintahnya tidak bertentangan dengan perintah Allah dan Rasul. Sikap yang benar: menolak dengan sopan dan tetap mengerjakan ulangan dengan jujur.</p>
+<h3>Fakta Menarik: Al-Qur'an Dijaga dengan Dua Cara</h3>
+<p>Sejak zaman Nabi, Al-Qur'an dijaga keasliannya dengan dua cara sekaligus: <b>dihafal</b> oleh ribuan sahabat penghafal dan <b>ditulis</b> oleh para penulis wahyu, di antaranya Zaid bin Tsabit dan Muawiyah bin Abu Sufyan. Tradisi hafalan itu hidup sampai hari ini — jutaan muslim di seluruh dunia, termasuk banyak anak Indonesia, menghafal 30 juz Al-Qur'an persis seperti yang diturunkan 14 abad lalu. Tidak ada kitab lain di dunia yang dihafal oleh sebanyak itu manusia dari berbagai bangsa dan bahasa.</p>
+<h3>Ayo Amati di Sekitar Kita</h3>
+<p>Perhatikan aturan-aturan yang berlaku di rumah dan di sekolahmu minggu ini. Coba kelompokkan: aturan mana yang sejalan dengan perintah agama (misalnya jujur, bersih, tepat waktu) dan adakah aturan atau ajakan yang bertentangan dengan agama? Diskusikan dengan orang tuamu bagaimana sikapmu bila suatu hari diajak melakukan hal yang dilarang Allah oleh orang yang lebih berkuasa darimu.</p>
+<h3>Latihan Pemahaman</h3>
+<p>Jawablah dengan singkat: (1) Kepada siapa saja seorang mukmin diperintahkan taat menurut QS. An-Nisa' ayat 59? <i>(Allah, Rasul, dan ulil amri.)</i> (2) Apa perbedaan hadis dan sunah? <i>(Hadis adalah perkataan Nabi; sunah adalah perbuatan Nabi.)</i> (3) Mengapa ijtihad hanya boleh dilakukan oleh ulama yang memenuhi syarat? <i>(Karena menetapkan hukum agama membutuhkan penguasaan Al-Qur'an, hadis, bahasa Arab, dan ilmu usul fikih agar tidak salah menetapkan hukum.)</i></p>
+<h3>Glosarium Bab 1</h3>
+<ul>
+<li><b>Wahyu:</b> firman Allah yang disampaikan kepada nabi. <b>Ulil amri:</b> pemegang kekuasaan/pemimpin. <b>Sunah:</b> perbuatan Nabi Muhammad saw. <b>Hadis:</b> perkataan Nabi Muhammad saw. <b>Atsar:</b> perkataan atau perbuatan para sahabat. <b>Taqrir:</b> ketetapan Nabi berupa pembiaran terhadap perbuatan sahabat. <b>Ijtihad:</b> pengerahan segala kemampuan untuk menetapkan hukum yang belum jelas dalam Al-Qur'an dan sunah. <b>Mujtahid:</b> orang yang melakukan ijtihad.</li>
+</ul>
+    <h3>Ringkasan Cepat Bab 1</h3>
+    <ul>
+      <li>Al-Qur'an = wahyu Allah kepada Nabi Muhammad saw. lewat Jibril; sumber hukum pertama; wahyu pertama QS. Al-'Alaq 1–5.</li>
+      <li>QS. An-Nisa' 59: taat kepada Allah, Rasul, dan ulil amri (bersyarat); perselisihan dikembalikan kepada Al-Qur'an dan sunah.</li>
+      <li>QS. An-Nahl 64: Al-Qur'an menjelaskan perselisihan serta menjadi petunjuk dan rahmat bagi orang beriman.</li>
+      <li>Hadis = perkataan Nabi; sunah = perbuatan Nabi; atsar = perkataan/perbuatan sahabat; ijtihad = jalan menetapkan hukum baru oleh ulama.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kalimat kunci bab ini: <b>Al-Qur'an adalah petunjuknya, sunah adalah contohnya, dan ijtihad adalah jalan keluarnya untuk masalah baru.</b> Ketaatan kepada manusia selalu dibatasi oleh ketaatan kepada Allah.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="1"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c2" id="bab2">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 2</span> Meneladani Nama dan Sifat Allah untuk Kebaikan Hidup</h2>
+    <p>Setiap hari kita menyebut nama Allah dalam basmalah, azan, dan doa. Namun, apakah kita benar-benar mengenal-Nya? Allah memperkenalkan diri-Nya melalui nama-nama yang indah, yang disebut <b>Asmaulhusna</b> — nama-nama Allah yang paling baik, berjumlah <b>99 nama</b>. Mengenal nama-nama itu bukan sekadar untuk dihafal, melainkan untuk <b>diteladani</b>: sifat-sifat mulia Allah menjadi cermin bagi perilaku kita, tentu sebatas kemampuan manusia sebagai makhluk. Dalam bab ini kita mempelajari empat nama Allah — <b>Al-'Alim, Al-Khabir, As-Sami', dan Al-Bashir</b> — yang semuanya berkaitan dengan pengetahuan dan pengawasan Allah atas segala sesuatu. Keempatnya menumbuhkan satu kesadaran penting dalam hati: kita selalu dilihat, didengar, dan diketahui Allah, sehingga kita pun berhati-hati dalam setiap langkah.</p>
+    <h3>Al-'Alim: Allah Maha Mengetahui</h3>
+    <p><b>Al-'Alim</b> artinya Allah Maha Mengetahui. Pengetahuan Allah meliputi segala sesuatu: yang sudah terjadi, yang sedang terjadi, dan yang akan terjadi; yang tampak maupun yang tersembunyi. Tidak ada satu pun peristiwa di langit dan di bumi yang luput dari pengetahuan-Nya — daun yang gugur di hutan yang jauh, ikan di dasar laut yang gelap, sampai lintasan pikiran yang belum kita ucapkan. Berbeda dengan pengetahuan manusia yang terbatas dan bisa salah, pengetahuan Allah sempurna dan tidak pernah lupa. Allah berfirman dalam QS. Al-Baqarah ayat 29 bahwa Dia Maha Mengetahui segala sesuatu.</p>
+    <p>Bagaimana cara meneladani Al-'Alim? Tentu kita tidak mungkin mengetahui segala sesuatu seperti Allah. Keteladanan kita adalah dengan <b>mencintai ilmu</b>: rajin belajar, gemar membaca, bertanya kepada guru tentang hal yang belum dipahami, dan tidak malu mengakui ketidaktahuan. Siswa yang meneladani Al-'Alim akan bersungguh-sungguh menuntut ilmu karena ia tahu Allah menyukai orang berilmu. Ia juga rendah hati, sebab semakin banyak ia belajar, semakin ia sadar betapa luas ilmu Allah dan betapa sedikit ilmu dirinya. Keyakinan bahwa Allah Maha Mengetahui juga membuat kita tidak berani berbuat curang: mencontek mungkin tidak diketahui guru, tetapi pasti diketahui Allah.</p>
+    <h3>Al-Khabir: Allah Maha Meneliti</h3>
+    <p><b>Al-Khabir</b> artinya Allah Maha Meneliti, atau Maha Waspada. Jika Al-'Alim menekankan <b>luasnya</b> pengetahuan Allah atas segala sesuatu, Al-Khabir menekankan <b>kedalaman dan kerinciannya</b>: Allah mengetahui sampai ke rincian terkecil dan hal yang paling tersembunyi, termasuk niat dan rahasia yang tersimpan di dalam hati manusia. Seseorang mungkin bisa menyembunyikan perbuatannya dari manusia, berpura-pura baik di depan orang lain, tetapi tidak ada topeng yang mampu menipu Al-Khabir. Allah berfirman dalam QS. Al-Mulk ayat 14: "Apakah (pantas) Allah yang menciptakan itu tidak mengetahui? Dan Dia Mahahalus lagi Maha Mengetahui (Khabir)."</p>
+    <table>
+      <tr><th>Nama Allah</th><th>Arti</th><th>Penekanan</th><th>Teladan bagi Kita</th></tr>
+      <tr><td>Al-'Alim</td><td>Maha Mengetahui</td><td>Luasnya pengetahuan Allah atas segala sesuatu</td><td>Rajin belajar dan mencintai ilmu</td></tr>
+      <tr><td>Al-Khabir</td><td>Maha Meneliti</td><td>Rincinya pengetahuan Allah sampai hal tersembunyi</td><td>Teliti, cermat, dan berhati-hati dalam setiap pekerjaan</td></tr>
+      <tr><td>As-Sami'</td><td>Maha Mendengar</td><td>Semua suara dan doa didengar Allah</td><td>Menjaga lisan dan menjadi pendengar yang baik</td></tr>
+      <tr><td>Al-Bashir</td><td>Maha Melihat</td><td>Semua perbuatan terlihat oleh Allah</td><td>Jujur dan menjaga perilaku di mana pun berada</td></tr>
+    </table>
+    <p>Keteladanan terhadap Al-Khabir tampak pada sikap <b>teliti dan cermat</b>. Siswa yang meneladaninya akan memeriksa kembali hasil pekerjaannya sebelum dikumpulkan, meneliti kebenaran berita sebelum menyebarkannya, dan berhati-hati dalam mengambil keputusan. Ia tidak ceroboh, karena ia tahu setiap hal kecil pun diperhatikan Allah. Dalam kehidupan bermasyarakat, sikap teliti ini sangat berharga: banyak masalah timbul karena orang tergesa-gesa menyebarkan kabar bohong. Meneladani Al-Khabir berarti berhenti sejenak, memeriksa, lalu bertindak dengan benar.</p>
+    <h3>As-Sami': Allah Maha Mendengar</h3>
+    <p><b>As-Sami'</b> artinya Allah Maha Mendengar. Allah mendengar segala suara: doa yang diucapkan dengan lantang maupun yang hanya dibisikkan dalam hati, keluhan orang yang terzalimi, sampai suara langkah semut di atas batu pada malam hari. Pendengaran Allah tidak terbatas jarak dan tidak terhalang dinding. Karena itulah seorang muslim tidak pernah merasa doanya sia-sia — sekecil apa pun suara yang memohon, Allah mendengarnya. Dalam Al-Qur'an, nama As-Sami' sering disebut berpasangan dengan Al-Bashir, misalnya pada awal QS. Asy-Syura, untuk menegaskan pengawasan Allah yang sempurna.</p>
+    <p>Meneladani As-Sami' diwujudkan dengan <b>menjaga lisan</b> dan <b>menjadi pendengar yang baik</b>. Karena Allah mendengar semua ucapan kita, kita menjauhi kata-kata kotor, bohong, gosip, dan ucapan yang menyakiti hati orang lain. Sebaliknya, kita menggunakan lisan untuk hal yang baik: berkata jujur, menasihati dengan lembut, membaca Al-Qur'an, dan berzikir. Menjadi pendengar yang baik juga bagian dari teladan ini — mendengarkan penjelasan guru dengan sungguh-sungguh, mendengarkan keluh kesah teman tanpa memotong, dan mendengarkan nasihat orang tua. Orang yang yakin didengar Allah tidak akan sembarangan berbicara, dan orang yang suka mendengarkan kebaikan akan bertambah ilmunya.</p>
+    <h3>Al-Bashir: Allah Maha Melihat</h3>
+    <p><b>Al-Bashir</b> artinya Allah Maha Melihat. Penglihatan Allah menjangkau segala sesuatu: perbuatan yang dilakukan di tempat ramai maupun di tempat yang paling sepi dan gelap. Tidak ada tirai yang mampu menghalangi pandangan-Nya. Seorang muslim yang meyakini sifat ini akan selalu merasa diawasi Allah — kesadaran yang dalam ilmu akhlak disebut <b>muraqabah</b>. Buah dari muraqabah adalah kejujuran yang sejati: berbuat baik bukan karena ingin dipuji manusia, dan menjauhi keburukan bukan karena takut ketahuan manusia, melainkan karena Allah selalu melihat.</p>
+    <p>Contohnya sangat dekat dengan kehidupan pelajar. Saat ulangan berlangsung dan guru sedang keluar kelas, siswa yang meneladani Al-Bashir tetap mengerjakan sendiri dengan jujur, sebab ia yakin ada "Pengawas" yang tidak pernah lengah. Saat menemukan dompet di jalan yang sepi, ia mengembalikannya karena Allah melihatnya. Sebaliknya, orang yang merasa aman berbuat jahat hanya karena tidak ada manusia yang melihat sebenarnya belum memahami Al-Bashir. Keyakinan ini juga menenangkan: setiap kebaikan yang kita lakukan, sekecil apa pun dan meski tidak dihargai manusia, pasti terlihat oleh Allah dan akan dibalas-Nya.</p>
+<h3>Pendalaman: Muraqabah, Kunci Akhlak yang Tidak Musiman</h3>
+<p>Mengapa ada orang yang rajin beribadah di masjid tetapi berani korupsi di kantor? Mengapa ada siswa yang sopan di depan guru tetapi kasar di belakangnya? Karena kebaikan mereka masih bergantung pada pengawasan manusia. Empat nama Allah dalam bab ini menyembuhkan penyakit itu melalui <b>muraqabah</b> — kesadaran terus-menerus bahwa Allah mengetahui, meneliti, mendengar, dan melihat kita. Orang yang memiliki muraqabah berakhlak sama baiknya di keramaian maupun dalam kesendirian. Ia seperti pohon yang akarnya kuat: tidak tumbang hanya karena tidak ada yang menopang. Latihlah muraqabah mulai dari hal kecil — berhenti sejenak sebelum berbicara atau bertindak, lalu tanyakan dalam hati: "Apakah Allah rida dengan yang akan kulakukan ini?" Pertanyaan sederhana itu, bila dibiasakan, akan menjaga seluruh hidup kita.</p>
+<h3>Contoh Soal &amp; Pembahasan</h3>
+<p><b>Soal:</b> Rudi menemukan uang di lorong sekolah yang sedang sepi. Ia menyerahkan uang itu ke ruang guru karena yakin Allah melihat perbuatannya. Sikap Rudi meneladani Asmaulhusna …</p>
+<p><b>Pembahasan:</b> Al-Bashir (Allah Maha Melihat). Keyakinan bahwa Allah melihat segala perbuatan, termasuk di tempat sepi, membuat Rudi jujur dan amanah. Bila penekanannya pada menjaga ucapan, jawabannya As-Sami'; bila pada ketelitian, jawabannya Al-Khabir; bila pada semangat belajar, jawabannya Al-'Alim.</p>
+<h3>Fakta Menarik: Asmaulhusna dalam Kehidupan Sehari-hari</h3>
+<p>Banyak nama Allah dalam Asmaulhusna yang akrab di telinga kita karena dipakai dalam doa dan zikir harian. Misalnya, ketika seseorang tertimpa kesulitan, ia berdoa menyebut "Ya Sami', Ya Bashir" — Wahai Yang Maha Mendengar, Wahai Yang Maha Melihat — karena ia yakin Allah mendengar rintihannya dan melihat keadaannya. Para ulama mengajarkan bahwa berdoa dengan menyebut nama Allah yang sesuai dengan isi doa adalah adab yang baik: memohon ilmu dengan menyebut Al-'Alim, memohon didengar doanya dengan menyebut As-Sami'. Dengan cara itu, Asmaulhusna bukan hanya hafalan, melainkan bahasa cinta seorang hamba kepada Tuhannya.</p>
+<h3>Ayo Amati di Sekitar Kita</h3>
+<p>Selama satu minggu, amati dirimu sendiri: kapan kamu paling mudah tergoda berbuat tidak baik — saat ramai atau saat sendirian? Tuliskan satu pengalaman ketika kamu membatalkan perbuatan buruk karena ingat kepada Allah. Lalu diskusikan dengan teman sebangkumu: sifat Allah yang mana dari bab ini yang paling membantumu menjaga perilaku?</p>
+<h3>Latihan Pemahaman</h3>
+<p>Jawablah dengan singkat: (1) Apa perbedaan penekanan antara Al-'Alim dan Al-Khabir? <i>(Al-'Alim menekankan luasnya pengetahuan Allah; Al-Khabir menekankan kerincian pengetahuan-Nya sampai hal tersembunyi.)</i> (2) Sebutkan dua perilaku meneladani As-Sami'! <i>(Menjaga lisan dari perkataan buruk dan menjadi pendengar yang baik.)</i> (3) Apa yang dimaksud muraqabah? <i>(Kesadaran bahwa Allah selalu mengawasi kita, sehingga kita berhati-hati dalam setiap perbuatan.)</i></p>
+<h3>Glosarium Bab 2</h3>
+<ul>
+<li><b>Asmaulhusna:</b> nama-nama Allah yang paling baik, berjumlah 99. <b>Al-'Alim:</b> Maha Mengetahui. <b>Al-Khabir:</b> Maha Meneliti/Maha Waspada. <b>As-Sami':</b> Maha Mendengar. <b>Al-Bashir:</b> Maha Melihat. <b>Muraqabah:</b> kesadaran merasa selalu diawasi Allah. <b>Meneladani:</b> mencontoh sifat mulia sebatas kemampuan manusia.</li>
+</ul>
+    <h3>Ringkasan Cepat Bab 2</h3>
+    <ul>
+      <li>Asmaulhusna = 99 nama Allah yang baik; dipelajari untuk dikenal, dizikirkan, dan diteladani.</li>
+      <li>Al-'Alim (Maha Mengetahui) → rajin belajar; Al-Khabir (Maha Meneliti) → teliti dan cermat.</li>
+      <li>As-Sami' (Maha Mendengar) → menjaga lisan; Al-Bashir (Maha Melihat) → jujur di mana pun.</li>
+      <li>Keempatnya menumbuhkan muraqabah: merasa selalu diawasi Allah.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kata kunci pembeda: <b>'Alim = luasnya ilmu, Khabir = rincinya ilmu, Sami' = pendengaran, Bashir = penglihatan.</b> Bila soal bercerita tentang ucapan, jawabannya Sami'; tentang perbuatan yang terlihat, jawabannya Bashir.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="2"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c3" id="bab3">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 3</span> Menghadirkan Salat dan Zikir dalam Kehidupan</h2>
+    <p>Dalam sehari, seorang muslim dipanggil menghadap Allah lima kali melalui azan. Panggilan itu bukan beban, melainkan undangan istimewa: <b>salat</b> adalah tiang agama dan penghubung langsung antara hamba dan Penciptanya. Setelah salat, hubungan itu dilanjutkan dengan <b>zikir</b> dan <b>doa</b> — mengingat Allah dengan lisan dan hati. Bab ini membahas salat lima waktu, firman Allah tentang keutamaan salat dalam QS. Al-'Ankabut ayat 45, zikir dan doa sesudah salat, serta hikmah besar yang akan hadir dalam kehidupan orang yang menjaga salatnya. Judul bab ini memakai kata "menghadirkan" — artinya salat dan zikir tidak cukup hanya dilakukan, tetapi harus <i>dihadirkan</i> pengaruhnya dalam sikap dan perilaku kita setiap hari.</p>
+    <h3>Salat Lima Waktu: Kewajiban yang Teratur</h3>
+    <p>Salat fardu dikerjakan lima kali sehari semalam dengan jumlah rakaat yang telah ditetapkan melalui sunah Nabi Muhammad saw. Kelimanya tersebar dari fajar hingga malam, seolah membagi hari kita menjadi bagian-bagian yang selalu diselingi ingat kepada Allah.</p>
+    <table>
+      <tr><th>Salat</th><th>Rakaat</th><th>Gambaran Waktu</th></tr>
+      <tr><td>Subuh</td><td>2</td><td>Sejak terbit fajar sampai sebelum matahari terbit</td></tr>
+      <tr><td>Zuhur</td><td>4</td><td>Setelah matahari tergelincir dari tengah langit (tengah hari)</td></tr>
+      <tr><td>Asar</td><td>4</td><td>Sore hari sebelum matahari terbenam</td></tr>
+      <tr><td>Magrib</td><td>3</td><td>Sejak matahari terbenam</td></tr>
+      <tr><td>Isya</td><td>4</td><td>Malam hari setelah cahaya merah di ufuk hilang</td></tr>
+    </table>
+    <p>Jumlah seluruhnya adalah <b>17 rakaat</b> setiap hari. Nabi Muhammad saw. menerima perintah salat lima waktu dalam peristiwa Isra Mikraj, dan beliau bersabda bahwa salat adalah <b>tiang agama</b>: barang siapa menegakkannya, ia menegakkan agama; dan barang siapa meninggalkannya, ia meruntuhkan agama. Sebelum salat, seorang muslim wajib bersuci dengan wudu, sehingga salat juga mengajarkan kebersihan badan, pakaian, dan tempat. Salat dapat dikerjakan sendiri, tetapi salat <b>berjamaah</b> di masjid jauh lebih utama — Nabi menyebutkan pahalanya 27 derajat lebih tinggi daripada salat sendirian — karena berjamaah menumbuhkan persaudaraan dan persatuan.</p>
+    <h3>Salat Mencegah Perbuatan Keji dan Mungkar: QS. Al-'Ankabut Ayat 45</h3>
+    <p>Allah berfirman dalam QS. Al-'Ankabut ayat 45 yang artinya: <i>"...dan dirikanlah salat. Sesungguhnya salat itu mencegah dari (perbuatan) keji dan mungkar. Dan sesungguhnya mengingat Allah (salat) adalah lebih besar (keutamaannya). Dan Allah mengetahui apa yang kamu kerjakan."</i> Ayat ini adalah kunci memahami buah salat. <b>Perbuatan keji</b> adalah perbuatan buruk yang melanggar kesusilaan, seperti berkata kotor dan berbuat tidak senonoh; <b>perbuatan mungkar</b> adalah segala keburukan yang diingkari agama dan akal sehat, seperti mencuri, berbohong, dan menyakiti orang lain. Salat yang dikerjakan dengan benar dan khusyuk akan menjaga pelakunya dari kedua jenis perbuatan itu.</p>
+    <p>Mengapa salat bisa mencegah keburukan? Karena orang yang salat lima kali sehari terus-menerus diingatkan bahwa Allah melihatnya. Sulit membayangkan seseorang yang pagi tadi bersujud kepada Allah, lalu siang harinya dengan ringan berbohong atau mencontek — hati nuraninya akan berontak. Sebaliknya, bila seseorang rajin salat tetapi akhlaknya tetap buruk, itu tanda salatnya belum dihadirkan dengan benar: mungkin ia salat hanya sebagai gerakan tanpa memahami bacaan dan tanpa kekhusyukan. Maka ukuran keberhasilan salat kita bukan hanya "sudah salat atau belum", melainkan "apakah salat itu mengubah perilaku kita menjadi lebih baik".</p>
+    <h3>Zikir dan Doa Sesudah Salat</h3>
+    <p>Setelah salam, jangan terburu-buru berdiri. Nabi Muhammad saw. mencontohkan untuk ber<b>zikir</b> terlebih dahulu. Zikir artinya mengingat Allah, dan bentuknya antara lain membaca <b>istigfar</b> (Astagfirullah — aku memohon ampun kepada Allah), <b>tasbih</b> (Subhanallah — Mahasuci Allah), <b>tahmid</b> (Alhamdulillah — segala puji bagi Allah), <b>takbir</b> (Allahu Akbar — Allah Mahabesar), dan <b>tahlil</b> (La ilaha illallah — tidak ada tuhan selain Allah). Bacaan tasbih, tahmid, dan takbir masing-masing biasa dibaca 33 kali sesudah salat fardu. Zikir juga dapat dilakukan di luar salat — sambil berjalan, duduk, atau berbaring — karena Allah memuji orang-orang yang mengingat-Nya dalam segala keadaan (QS. Ali 'Imran ayat 191).</p>
+    <p>Setelah berzikir, panjatkanlah <b>doa</b>. Doa adalah permohonan seorang hamba kepada Allah — bukti bahwa kita lemah dan selalu membutuhkan pertolongan-Nya. Sesudah salat adalah salah satu waktu yang baik untuk berdoa. Berdoalah dengan khusyuk, mengangkat kedua tangan, diawali pujian kepada Allah dan salawat kepada Nabi, lalu sampaikan keperluan kita: kesehatan orang tua, kelancaran belajar, keselamatan keluarga, dan kebaikan dunia akhirat. Buah zikir dan doa yang paling terasa adalah <b>ketenangan hati</b>, sebagaimana firman Allah dalam QS. Ar-Ra'd ayat 28: "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram." Di tengah kegelisahan menghadapi ulangan atau masalah pertemanan, zikir adalah penawar yang selalu tersedia.</p>
+    <h3>Hikmah Salat dalam Kehidupan Sehari-hari</h3>
+    <ul>
+      <li><b>Melatih kedisiplinan:</b> salat terikat waktu-waktu tertentu, sehingga pelakunya terbiasa mengatur jadwal dan tidak menunda-nunda.</li>
+      <li><b>Menjaga kebersihan dan kesehatan:</b> wudu lima kali sehari membersihkan anggota badan, dan gerakan salat yang teratur melenturkan otot serta melancarkan peredaran darah.</li>
+      <li><b>Membentuk akhlak mulia:</b> sesuai QS. Al-'Ankabut ayat 45, salat mencegah perbuatan keji dan mungkar.</li>
+      <li><b>Membersihkan dosa:</b> Nabi mengumpamakan salat lima waktu seperti sungai di depan pintu rumah tempat seseorang mandi lima kali sehari — tidak ada lagi kotoran yang tersisa.</li>
+      <li><b>Mempererat persaudaraan:</b> salat berjamaah menyatukan semua orang dalam saf yang sama tanpa membedakan kaya dan miskin.</li>
+      <li><b>Menenangkan jiwa:</b> salat dan zikir adalah tempat berkeluh kesah kepada Allah sehingga hati menjadi tenteram.</li>
+    </ul>
+<h3>Pendalaman: Mengapa Salat Disebut "Menghadirkan" Allah dalam Hidup?</h3>
+<p>Judul bab ini bukan "Mengerjakan Salat", melainkan "Menghadirkan Salat dan Zikir dalam Kehidupan". Kata itu mengandung pesan: salat yang hanya selesai di atas sajadah belum cukup. Salat harus "hadir" ketika kita belajar (dengan kejujuran), ketika kita berbicara (dengan menjaga lisan), ketika kita bergaul (dengan menghindari perbuatan mungkar), dan ketika kita gelisah (dengan berzikir). Bayangkan salat seperti mengisi daya baterai telepon genggam lima kali sehari: setiap kali salat, hati kita diisi ulang dengan kesadaran akan Allah, dan kesadaran itulah yang kita bawa menjalani jam-jam berikutnya. Bila seseorang merasa salatnya tidak berpengaruh apa-apa pada perilakunya, kemungkinan besar ia salat tanpa menghadirkan hati — tubuhnya rukuk dan sujud, tetapi pikirannya melayang ke mana-mana. Karena itu para ulama menekankan khusyuk: menghadirkan hati, memahami bacaan, dan menyadari bahwa kita sedang berdiri di hadapan Allah.</p>
+<h3>Contoh Soal &amp; Pembahasan</h3>
+<p><b>Soal:</b> Seorang siswa rajin salat lima waktu, tetapi masih sering berkata kasar kepada temannya. Berdasarkan QS. Al-'Ankabut ayat 45, kesimpulan yang tepat adalah …</p>
+<p><b>Pembahasan:</b> Salatnya belum memberikan buah sebagaimana mestinya. Ayat tersebut menyatakan salat mencegah perbuatan keji dan mungkar — berkata kasar termasuk perbuatan yang seharusnya dicegah oleh salat. Ia perlu memperbaiki kekhusyukan dan memahami bacaan salatnya agar salat benar-benar mengubah akhlaknya.</p>
+<h3>Fakta Menarik: Azan, Panggilan yang Tidak Pernah Berhenti</h3>
+<p>Karena bumi berputar dan zona waktu berbeda-beda, azan sesungguhnya tidak pernah berhenti berkumandang di muka bumi. Ketika azan Subuh selesai di Indonesia bagian timur, ia mulai terdengar di Indonesia bagian barat, lalu berlanjut ke Asia Selatan, Timur Tengah, Afrika, Eropa, dan Amerika, sebelum kembali lagi ke Pasifik. Para ahli geografi dan agama sama-sama mencatat fenomena indah ini: pada setiap detik, di suatu tempat di bumi, selalu ada muazin yang menyerukan panggilan salat. Lima panggilan itu mengingatkan bahwa salat adalah denyut nadi kehidupan umat Islam di seluruh dunia.</p>
+<h3>Ayo Amati di Sekitar Kita</h3>
+<p>Amati jadwal harianmu selama tiga hari: apakah waktu salatmu teratur, atau sering tertunda karena permainan dan telepon genggam? Buatlah jadwal sederhana yang menempatkan salat di awal waktu, lalu rasakan perbedaannya pada ketenangan dan keteraturan belajarmu. Ceritakan hasilnya kepada guru atau orang tuamu.</p>
+<h3>Latihan Pemahaman</h3>
+<p>Jawablah dengan singkat: (1) Berapa jumlah seluruh rakaat salat fardu dalam sehari semalam? <i>(17 rakaat: 2+4+4+3+4.)</i> (2) Apa buah salat menurut QS. Al-'Ankabut ayat 45? <i>(Mencegah pelakunya dari perbuatan keji dan mungkar.)</i> (3) Sebutkan tiga bacaan zikir sesudah salat beserta artinya! <i>(Tasbih/Subhanallah: Mahasuci Allah; tahmid/Alhamdulillah: segala puji bagi Allah; takbir/Allahu Akbar: Allah Mahabesar.)</i></p>
+<h3>Glosarium Bab 3</h3>
+<ul>
+<li><b>Khusyuk:</b> menghadirkan hati dan ketenangan dalam ibadah. <b>Keji:</b> perbuatan buruk yang melanggar kesusilaan. <b>Mungkar:</b> keburukan yang diingkari agama dan akal sehat. <b>Zikir:</b> mengingat Allah dengan lisan dan hati. <b>Tasbih:</b> ucapan Subhanallah. <b>Tahmid:</b> ucapan Alhamdulillah. <b>Takbir:</b> ucapan Allahu Akbar. <b>Tahlil:</b> ucapan La ilaha illallah. <b>Istigfar:</b> permohonan ampun (Astagfirullah).</li>
+</ul>
+    <h3>Ringkasan Cepat Bab 3</h3>
+    <ul>
+      <li>Salat fardu: 5 waktu, 17 rakaat; salat adalah tiang agama; berjamaah lebih utama 27 derajat.</li>
+      <li>QS. Al-'Ankabut 45: salat mencegah perbuatan keji dan mungkar — ukuran salat yang benar adalah akhlak yang membaik.</li>
+      <li>Sesudah salat: istigfar, tasbih, tahmid, takbir (masing-masing 33 kali), lalu berdoa dengan khusyuk.</li>
+      <li>Hikmah salat: disiplin, bersih dan sehat, akhlak mulia, dosa terhapus, persaudaraan erat, hati tenteram (QS. Ar-Ra'd 28).</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Ingat pasangan ini: <b>salat = kewajiban yang mencegah keburukan; zikir = pengingat yang menenteramkan hati.</b> Bila soal menyebut "keji dan mungkar", itu pasti QS. Al-'Ankabut ayat 45.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="3"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c4" id="bab4">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 4</span> Mengagungkan Allah Swt. dengan Tunduk pada Perintah-Nya</h2>
+    <p>Sujud adalah gerakan salat yang paling istimewa: kita meletakkan anggota tubuh yang paling mulia — wajah dan dahi — di tempat yang paling rendah, sejajar dengan telapak kaki. Di situlah letak keagungan seorang hamba: ia mengagungkan Allah dengan cara merendahkan dirinya. Nabi Muhammad saw. bersabda bahwa saat terdekat seorang hamba dengan Tuhannya adalah ketika ia bersujud. Selain sujud di dalam salat, Islam mengenal tiga macam sujud lain yang masing-masing memiliki sebab dan tata cara tersendiri: <b>sujud syukur</b> ketika mendapat nikmat, <b>sujud tilawah</b> ketika membaca ayat sajdah, dan <b>sujud sahwi</b> ketika lupa dalam salat. Bab ini membahas ketiganya agar kita tidak tertukar — kapan dilakukan, berapa kali, dan hikmah apa yang terkandung di dalamnya.</p>
+    <h3>Sujud Syukur: Terima Kasih yang Spontan</h3>
+    <p><b>Sujud syukur</b> adalah sujud yang dilakukan ketika seorang muslim memperoleh nikmat, mendapat kabar gembira, atau terhindar dari musibah. Hukumnya <b>sunah</b>, mengikuti teladan Nabi Muhammad saw. yang bersujud ketika menerima kabar gembira — di antaranya ketika Allah menerima taubat sahabat Ka'ab bin Malik. Sujud ini dilakukan <b>satu kali</b>, umumnya di luar salat, segera di tempat nikmat itu diterima. Contoh peristiwa yang tepat untuk sujud syukur: dinyatakan lulus ujian, sembuh dari sakit, mendapat juara lomba, orang tua selamat dari kecelakaan, atau terkabulnya doa yang lama dipanjatkan.</p>
+    <p>Tata caranya sederhana: dalam keadaan suci, menghadap kiblat, bertakbir lalu turun sujud satu kali sambil memuji Allah dan bersyukur atas nikmat-Nya, kemudian bangkit sambil mengucapkan salam. Hikmahnya sangat dalam. Sujud syukur menyadarkan kita bahwa <b>semua nikmat berasal dari Allah</b>, bukan semata-mata karena kehebatan kita. Kesadaran ini menjauhkan diri dari sifat sombong dan ujub (membanggakan diri) — penyakit hati yang sering muncul justru ketika seseorang sedang berhasil. Orang yang bersujud syukur juga akan lebih mudah berbagi, sebab ia tahu nikmat yang diterimanya adalah titipan. Bayangkan seorang juara kelas yang langsung bersujud syukur: ia sedang mengumumkan kepada dirinya sendiri bahwa kepandaiannya adalah karunia, bukan alasan untuk meremehkan teman.</p>
+    <h3>Sujud Tilawah: Tunduk pada Ayat Sajdah</h3>
+    <p>Di dalam Al-Qur'an terdapat ayat-ayat tertentu yang berisi perintah atau kisah tentang sujud, yang disebut <b>ayat sajdah</b>. Apabila seseorang membaca atau mendengar ayat tersebut, ia disunahkan melakukan <b>sujud tilawah</b> sebanyak <b>satu kali</b>. Ayat sajdah dalam mushaf ditandai dengan simbol khusus (۩) di akhir ayat atau di pinggir halaman. Salah satu surah yang terkenal memilikinya adalah surah <b>As-Sajdah</b> — namanya sendiri berarti "sujud" — yang biasa dibaca imam pada salat Subuh hari Jumat; ketika sampai pada ayat sajdah, imam dan makmum sujud bersama lalu bangkit melanjutkan bacaan.</p>
+    <table>
+      <tr><th>Macam Sujud</th><th>Sebab</th><th>Jumlah</th><th>Waktu/Tempat</th></tr>
+      <tr><td>Sujud syukur</td><td>Mendapat nikmat, kabar gembira, atau selamat dari musibah</td><td>1 kali</td><td>Segera, umumnya di luar salat</td></tr>
+      <tr><td>Sujud tilawah</td><td>Membaca atau mendengar ayat sajdah</td><td>1 kali</td><td>Di dalam salat atau di luar salat</td></tr>
+      <tr><td>Sujud sahwi</td><td>Lupa atau ragu dalam salat</td><td>2 kali</td><td>Di dalam salat, sebelum salam</td></tr>
+    </table>
+    <p>Sujud tilawah dapat dilakukan <b>di dalam salat maupun di luar salat</b>. Di luar salat, tata caranya: bertakbir, turun sujud satu kali, membaca doa sujud tilawah — di antaranya "Sajada wajhiya lilladzi khalaqahu wa sawwarahu..." (wajahku bersujud kepada Zat yang menciptakannya dan membentuknya) — lalu bangkit dengan takbir. Hikmah sujud tilawah adalah melatih <b>ketundukan pada perintah Allah</b>: begitu mendengar ayat yang memerintahkan sujud, seorang muslim segera sujud tanpa menunda. Sikap ini adalah kebalikan dari Iblis yang binasa karena sombong dan menolak sujud. Setiap sujud tilawah adalah latihan untuk mengikis kesombongan dari dalam hati.</p>
+    <h3>Sujud Sahwi: Penambal Kelupaan dalam Salat</h3>
+    <p>Manusia adalah tempatnya lupa — bahkan dalam salat. Nabi Muhammad saw. sendiri pernah lupa dalam salat, dan beliau mencontohkan solusinya: <b>sujud sahwi</b>. Sujud sahwi adalah sujud sebanyak <b>dua kali</b> yang dilakukan karena terjadi kelupaan dalam salat, dikerjakan <b>sebelum salam</b>. Sebab-sebabnya antara lain: lupa jumlah rakaat (ragu sudah tiga atau empat), lupa tasyahud awal, lupa membaca doa qunut bagi yang mengerjakannya, atau kelebihan/kekurangan gerakan karena lupa. Apabila ragu tentang jumlah rakaat, kaidahnya adalah menetapkan jumlah yang <b>lebih sedikit</b> (yang diyakini), menyempurnakan kekurangannya, lalu menutup dengan sujud sahwi.</p>
+    <p>Bacaan sujud sahwi sama dengan bacaan sujud biasa dalam salat, yaitu "Subhana rabbiyal a'la wa bihamdih" (Mahasuci Tuhanku Yang Mahatinggi dan dengan memuji-Nya). Apabila imam melakukan sujud sahwi, makmum wajib mengikutinya. Hikmah sujud sahwi sangat indah: ia <b>menyempurnakan kekurangan salat</b> dan sekaligus menjadi pelajaran kerendahan hati — sebesar apa pun konsentrasi kita, kita tetap manusia yang bisa lupa, dan Allah menyediakan cara untuk memperbaikinya tanpa harus mengulang salat dari awal. Sujud sahwi juga menghinakan setan yang berusaha membuat manusia lupa dan ragu dalam ibadahnya.</p>
+<h3>Pendalaman: Satu Gerakan, Tiga Makna</h3>
+<p>Ketiga sujud dalam bab ini sesungguhnya mengajarkan tiga sikap hidup yang berbeda. Sujud syukur mengajarkan <b>sikap terhadap keberhasilan</b>: jangan sombong, kembalikan pujian kepada Allah. Sujud tilawah mengajarkan <b>sikap terhadap perintah</b>: dengar dan tunduk, jangan menunda ketaatan. Sujud sahwi mengajarkan <b>sikap terhadap kesalahan</b>: akui kekurangan, perbaiki, dan jangan putus asa. Tiga sikap ini adalah modal hidup yang lengkap. Orang yang sukses tetapi sombong akan jatuh; orang yang mendengar nasihat tetapi tidak melaksanakannya tidak akan berubah; dan orang yang berbuat salah tetapi tidak mau memperbaikinya akan mengulangi kesalahan yang sama. Dengan melatih ketiga sujud ini, seorang muslim dilatih menjadi pribadi yang bersyukur, taat, dan rendah hati — persis seperti judul bab ini: mengagungkan Allah dengan tunduk pada perintah-Nya.</p>
+<h3>Contoh Soal &amp; Pembahasan</h3>
+<p><b>Soal:</b> Dalam salat Zuhur, Dimas ragu apakah ia sudah mengerjakan tiga atau empat rakaat. Ia kemudian menetapkan tiga rakaat, menambah satu rakaat, dan sebelum salam ia sujud dua kali. Sujud yang dilakukan Dimas adalah …</p>
+<p><b>Pembahasan:</b> Sujud sahwi. Sebabnya adalah keraguan/lupa jumlah rakaat dalam salat, jumlahnya dua kali, dan dilakukan sebelum salam. Berbeda dengan sujud syukur (sebabnya nikmat) dan sujud tilawah (sebabnya ayat sajdah) yang masing-masing hanya satu kali.</p>
+<h3>Fakta Menarik: Mengapa Iblis Dilaknat?</h3>
+<p>Kisah sujud pertama dalam sejarah makhluk sangat terkenal: Allah memerintahkan para malaikat dan Iblis untuk sujud menghormati Nabi Adam a.s. Para malaikat segera sujud, tetapi Iblis menolak dengan sombong karena merasa lebih baik — ia diciptakan dari api, sedangkan Adam dari tanah. Kesombongan itulah yang membuatnya dilaknat selamanya. Kisah ini (antara lain dalam QS. Al-A'raf) menjadi latar mengapa sujud begitu penting dalam Islam: setiap kali kita sujud, kita sedang memilih jalan para malaikat — tunduk dan taat — dan menolak jalan Iblis yang sombong. Tidak heran bila sujud disebut saat terdekat antara hamba dan Tuhannya.</p>
+<h3>Ayo Amati di Sekitar Kita</h3>
+<p>Perhatikan orang-orang di sekitarmu ketika menerima kabar gembira — misalnya pengumuman kelulusan atau kemenangan lomba. Bagaimana cara mereka merayakannya? Bandingkan dengan perayaan yang diajarkan Islam: sujud syukur, memuji Allah, dan berbagi kebahagiaan tanpa menyombongkan diri. Tuliskan satu rencana: nikmat apa yang akan kamu syukuri dengan sujud syukur dalam waktu dekat?</p>
+<h3>Latihan Pemahaman</h3>
+<p>Jawablah dengan singkat: (1) Sebutkan sebab masing-masing sujud syukur, tilawah, dan sahwi! <i>(Syukur: mendapat nikmat; tilawah: membaca/mendengar ayat sajdah; sahwi: lupa dalam salat.)</i> (2) Berapa kali sujud sahwi dan kapan dilakukan? <i>(Dua kali, sebelum salam.)</i> (3) Apa hikmah sujud syukur bagi orang yang berhasil meraih prestasi? <i>(Menyadarkannya bahwa prestasi adalah karunia Allah sehingga ia terhindar dari sombong.)</i></p>
+<h3>Glosarium Bab 4</h3>
+<ul>
+<li><b>Sujud:</b> meletakkan dahi di tempat sujud sebagai tanda ketundukan kepada Allah. <b>Sujud syukur:</b> sujud satu kali karena mendapat nikmat. <b>Ayat sajdah:</b> ayat-ayat Al-Qur'an yang menganjurkan sujud ketika dibaca/didengar. <b>Sujud tilawah:</b> sujud satu kali karena ayat sajdah. <b>Sujud sahwi:</b> sujud dua kali sebelum salam karena lupa dalam salat. <b>Sahwi:</b> lupa. <b>Ujub:</b> membanggakan diri secara berlebihan.</li>
+</ul>
+    <h3>Ringkasan Cepat Bab 4</h3>
+    <ul>
+      <li>Sujud syukur: sebabnya nikmat/kabar gembira; 1 kali; segera, umumnya di luar salat; hukumnya sunah.</li>
+      <li>Sujud tilawah: sebabnya membaca/mendengar ayat sajdah (bertanda ۩); 1 kali; bisa di dalam atau di luar salat.</li>
+      <li>Sujud sahwi: sebabnya lupa/ragu dalam salat; 2 kali; sebelum salam; bacaannya sama seperti bacaan sujud biasa.</li>
+      <li>Hikmah bersama: mengagungkan Allah, mengikis kesombongan, dan melatih ketundukan.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kunci membedakan ketiganya ada pada <b>sebabnya</b>: ada nikmat → <b>syukur</b>; ada ayat sajdah → <b>tilawah</b>; ada lupa dalam salat → <b>sahwi</b>. Jumlahnya: syukur 1, tilawah 1, sahwi 2.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="4"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c5" id="bab5">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 5</span> Damaskus: Pusat Peradaban Islam Dunia</h2>
+    <p>Setelah masa Khulafaur Rasyidin berakhir, kepemimpinan umat Islam dilanjutkan oleh <b>Dinasti Bani Umayyah</b> selama kurang lebih 90 tahun (41–132 H / 661–750 M). Berbeda dengan para khalifah sebelumnya yang berpusat di Madinah, Bani Umayyah memindahkan ibu kota ke <b>Damaskus</b>, sebuah kota tua di wilayah Syam (sekarang Suriah). Dari kota inilah Islam menyebar hingga ke Spanyol di barat dan Asia Tengah di timur, ilmu pengetahuan mulai berkembang, dan bangunan-bangunan megah berdiri. Bab ini mengajak kita berkenalan dengan para khalifah pentingnya — Muawiyah bin Abu Sufyan, Abdul Malik bin Marwan, Al-Walid bin Abdul Malik, dan Umar bin Abdul Aziz — serta kemajuan peradaban yang mereka hasilkan, agar kita dapat mengambil teladan terbaiknya.</p>
+    <h3>Muawiyah bin Abu Sufyan: Sang Pendiri</h3>
+    <p><b>Muawiyah bin Abu Sufyan</b> adalah pendiri Dinasti Bani Umayyah. Ia termasuk sahabat Nabi Muhammad saw. dan pernah bertugas sebagai <b>penulis wahyu</b> — mencatat ayat-ayat Al-Qur'an yang diturunkan. Sebelum menjadi khalifah, Muawiyah lama menjabat gubernur Syam sejak masa Khalifah Utsman bin Affan, sehingga ia sangat memahami wilayah itu. Pada tahun 41 H, setelah Hasan bin Ali menyerahkan kekuasaan demi perdamaian, umat Islam kembali bersatu di bawah Muawiyah; tahun itu dikenal sebagai <b>'Amul Jama'ah</b> (tahun persatuan). Muawiyah memilih Damaskus sebagai ibu kota karena letaknya strategis dan rakyatnya setia kepadanya.</p>
+    <p>Muawiyah dikenal sebagai pemimpin yang cakap mengelola negara. Ia membentuk berbagai lembaga pemerintahan, di antaranya <b>jawatan pos</b> (diwan al-barid) untuk mempercepat pengiriman surat dan berita antara ibu kota dan daerah-daerah yang sangat jauh, serta jawatan-jawatan lain yang membuat administrasi negara tertib. Ia juga terkenal memiliki sifat <b>hilm</b> — kesabaran dan kelembutan dalam menghadapi orang — sehingga mampu meredam banyak pertikaian tanpa kekerasan. Namun sejarah juga mencatat perubahan besar pada masanya: Muawiyah mengangkat putranya, Yazid, sebagai putra mahkota, sehingga sejak itu jabatan khalifah diwariskan secara <b>turun-temurun</b> dalam keluarga, berbeda dengan Khulafaur Rasyidin yang dipilih melalui musyawarah.</p>
+    <h3>Abdul Malik dan Al-Walid: Pembangun Peradaban</h3>
+    <p>Khalifah kelima, <b>Abdul Malik bin Marwan</b>, adalah pembaharu besar di bidang pemerintahan. Ia menjadikan <b>bahasa Arab sebagai bahasa resmi</b> administrasi negara — kebijakan yang disebut arabisasi — sehingga bahasa Arab menyebar ke seluruh wilayah Islam dan menjadi bahasa ilmu pengetahuan. Ia juga mencetak <b>mata uang Islam sendiri</b>, yaitu dinar emas dan dirham perak, menggantikan mata uang Bizantium dan Persia yang sebelumnya beredar; langkah ini menandai kemandirian ekonomi umat Islam. Di Yerusalem, Abdul Malik membangun <b>Qubbat As-Sakhrah</b> (Kubah Batu), bangunan segi delapan berkubah emas di kompleks Masjidil Aqsa yang keindahannya masih mengagumkan dunia sampai sekarang.</p>
+    <p>Putranya, <b>Al-Walid bin Abdul Malik</b>, melanjutkan pembangunan dengan lebih megah. Di Damaskus ia membangun <b>Masjid Umayyah</b> (Masjid Agung Damaskus) di lokasi bekas gereja Santo Yohanes — masjid raksasa yang dindingnya dihiasi mozaik bergambar taman dan sungai yang sangat indah, dan menjadi contoh bagi arsitektur masjid di seluruh dunia. Al-Walid juga memperluas dan memperindah <b>Masjid Nabawi</b> di Madinah. Di bidang kesejahteraan, ia dikenal mendirikan <b>rumah sakit (bimaristan)</b> pertama dalam sejarah Islam, yang melayani rakyat secara gratis, lengkap dengan dokter dan obat-obatan. Pada masa Al-Walid pula wilayah Islam mencapai puncak keluasan: Spanyol (Andalusia) ditaklukkan oleh panglima Tariq bin Ziyad tahun 711 M — namanya diabadikan menjadi Jabal Tariq atau Gibraltar — sedangkan di timur pasukan Islam mencapai Sind (India) dan Asia Tengah.</p>
+    <h3>Umar bin Abdul Aziz: Cahaya Keadilan Umayyah</h3>
+    <p>Di antara empat belas khalifah Bani Umayyah, ada satu nama yang sangat dicintai umat Islam: <b>Umar bin Abdul Aziz</b>, cicit Khalifah Umar bin Khattab dari jalur ibunya. Ia memerintah hanya sekitar <b>dua tahun</b> (99–101 H / 717–720 M), tetapi keadilannya dikenang sepanjang zaman, sampai-sampai ia sering disebut sebagai <b>khalifah kelima dari Khulafaur Rasyidin</b>. Begitu diangkat, ia mengembalikan harta dan tanah yang diambil keluarganya secara tidak sah kepada pemiliknya dan kepada kas negara. Ia sendiri hidup sangat sederhana, menolak kemewahan istana, dan memperlakukan kas negara (Baitul Mal) sebagai amanah yang haram disentuh untuk kepentingan pribadi.</p>
+    <table>
+      <tr><th>Khalifah</th><th>Sumbangan Terkenal</th></tr>
+      <tr><td>Muawiyah bin Abu Sufyan</td><td>Pendiri dinasti; ibu kota Damaskus; membentuk jawatan pos dan lembaga pemerintahan</td></tr>
+      <tr><td>Abdul Malik bin Marwan</td><td>Bahasa Arab menjadi bahasa resmi; mencetak dinar; membangun Qubbat As-Sakhrah</td></tr>
+      <tr><td>Al-Walid bin Abdul Malik</td><td>Membangun Masjid Umayyah; memperluas Masjid Nabawi; rumah sakit gratis; wilayah terluas</td></tr>
+      <tr><td>Umar bin Abdul Aziz</td><td>Keadilan dan kesederhanaan; memerintahkan pembukuan hadis; kemakmuran rakyat merata</td></tr>
+    </table>
+    <p>Keadilan Umar bin Abdul Aziz membuat rakyat sejahtera hingga dikisahkan petugas zakat kesulitan menemukan orang miskin yang berhak menerimanya. Ia juga berjasa besar bagi ilmu pengetahuan agama: ia memerintahkan para ulama — antara lain Ibnu Syihab Az-Zuhri — untuk <b>mengumpulkan dan membukukan hadis</b> Nabi secara resmi, karena ia khawatir hadis akan hilang bersama wafatnya para penghafal. Berkat perintah itulah hadis-hadis Nabi mulai terdokumentasi secara sistematis. Pelajaran dari Umar bin Abdul Aziz jelas: lamanya memerintah tidak menentukan besarnya pengaruh; <b>keadilan dan amanah</b> dalam waktu singkat jauh lebih berharga daripada kekuasaan panjang tanpa keadilan.</p>
+    <h3>Kemajuan Ilmu dan Arsitektur di Damaskus</h3>
+    <p>Damaskus pada masa Bani Umayyah bukan hanya pusat pemerintahan, tetapi juga pusat peradaban. Di kota ini dan kota-kota Islam lainnya mulai berkembang kegiatan <b>penerjemahan</b> karya-karya Yunani, Persia, dan India ke dalam bahasa Arab — fondasi bagi ledakan ilmu pengetahuan pada masa Abbasiyah sesudahnya. Ilmu kedokteran dipraktikkan di rumah-rumah sakit, ilmu kimia mulai dikembangkan, dan para penyair serta ahli bahasa berkumpul di istana dan masjid. Bahasa Arab yang dijadikan bahasa resmi membuat ilmu dapat ditulis dan disebarkan dalam satu bahasa yang dipahami dari Spanyol sampai Persia.</p>
+    <p>Di bidang arsitektur, Bani Umayyah meninggalkan warisan yang masih berdiri hingga kini: Qubbat As-Sakhrah di Yerusalem, Masjid Umayyah di Damaskus, serta istana-istana padang pasir. Ciri khasnya adalah kubah besar, menara, dan hiasan mozaik serta kaligrafi yang indah tanpa gambar makhluk bernyawa. Bangunan-bangunan itu membuktikan bahwa peradaban Islam sejak awal memadukan tiga hal: <b>keimanan</b> (masjid sebagai pusat kota), <b>ilmu</b> (penerjemahan dan rumah sakit), dan <b>keindahan</b> (arsitektur yang memuliakan). Dinasti ini akhirnya runtuh pada tahun 132 H/750 M dan digantikan Dinasti Abbasiyah yang berpusat di Bagdad; namun seorang keturunan Umayyah, Abdurrahman Ad-Dakhil, berhasil mendirikan kembali kekuasaan Umayyah di Spanyol, yang kemudian menjadikan Cordoba salah satu kota terilmu di dunia.</p>
+<h3>Pendalaman: Apa yang Membuat Sebuah Peradaban Besar?</h3>
+<p>Sejarah Damaskus memberi kita resep kebesaran peradaban. Pertama, <b>kepemimpinan yang mampu</b>: Muawiyah menyatukan umat dan menata administrasi, Abdul Malik membangun sistem keuangan dan bahasa, Al-Walid membangun infrastruktur dan layanan kesehatan. Kedua, <b>penghargaan kepada ilmu</b>: penerjemahan dimulai, rumah sakit didirikan, dan hadis dibukukan atas perintah Umar bin Abdul Aziz. Ketiga, <b>keadilan</b>: masa Umar bin Abdul Aziz yang singkat justru paling dikenang, karena rakyat hidup sejahtera dan aman. Sebaliknya, perebutan kekuasaan dan kehidupan mewah sebagian khalifah menjadi benih kelemahan dinasti ini hingga akhirnya runtuh. Pelajaran lengkapnya: peradaban dan pribadi sama-sama besar bila dibangun di atas ilmu dan keadilan, dan sama-sama runtuh bila dikuasai keserakahan.</p>
+<h3>Contoh Soal &amp; Pembahasan</h3>
+<p><b>Soal:</b> Khalifah Bani Umayyah yang menjadikan bahasa Arab sebagai bahasa resmi pemerintahan dan mencetak mata uang dinar adalah …</p>
+<p><b>Pembahasan:</b> Abdul Malik bin Marwan. Ia melakukan arabisasi administrasi dan mencetak dinar emas serta dirham perak. Jangan tertukar dengan putranya, Al-Walid, yang terkenal membangun Masjid Umayyah dan rumah sakit.</p>
+<h3>Fakta Menarik: Nama Gibraltar Berasal dari Panglima Muslim</h3>
+<p>Ketika panglima Tariq bin Ziyad mendarat di Spanyol pada tahun 711 M, ia berlabuh di dekat sebuah bukit batu besar. Bukit itu kemudian dinamai orang Arab "Jabal Thariq" — Gunung Tariq. Selama berabad-abad, pengucapan nama itu berubah dalam lidah bangsa Eropa menjadi "Gibraltar", nama yang kita kenal hingga hari ini untuk selat sempit antara Spanyol dan Maroko. Sebuah nama tempat di Eropa menjadi bukti abadi luasnya jangkauan peradaban Islam pada masa Bani Umayyah.</p>
+<h3>Ayo Amati di Sekitar Kita</h3>
+<p>Perhatikan masjid di lingkungan tempat tinggalmu: adakah unsur-unsur warisan arsitektur Islam seperti kubah, menara, dan kaligrafi? Unsur-unsur itu berkembang pesat sejak masa Damaskus. Lalu pikirkan: lembaga apa di sekolahmu yang menyerupai "jawatan pos" Muawiyah atau "rumah sakit gratis" Al-Walid — yaitu lembaga yang melayani semua orang dengan tertib dan tanpa biaya? Diskusikan dengan gurumu.</p>
+<h3>Latihan Pemahaman</h3>
+<p>Jawablah dengan singkat: (1) Mengapa Muawiyah memilih Damaskus sebagai ibu kota? <i>(Karena ia lama menjadi gubernur Syam, letaknya strategis, dan penduduknya setia kepadanya.)</i> (2) Sebutkan dua kebijakan Abdul Malik bin Marwan! <i>(Menjadikan bahasa Arab bahasa resmi pemerintahan dan mencetak mata uang dinar/dirham.)</i> (3) Mengapa Umar bin Abdul Aziz disebut khalifah kelima dari Khulafaur Rasyidin? <i>(Karena keadilan, kesederhanaan, dan kezuhudannya menyerupai para khalifah Rasyidin meskipun ia hidup pada masa Bani Umayyah.)</i></p>
+<h3>Glosarium Bab 5</h3>
+<ul>
+<li><b>Dinasti:</b> pemerintahan yang dipegang satu keluarga secara turun-temurun. <b>'Amul Jama'ah:</b> tahun persatuan (41 H). <b>Hilm:</b> kesabaran dan kelembutan sikap. <b>Dinar:</b> mata uang emas Islam. <b>Dirham:</b> mata uang perak Islam. <b>Bimaristan:</b> rumah sakit pada masa peradaban Islam. <b>Baitul Mal:</b> kas/keuangan negara. <b>Mozaik:</b> hiasan dari potongan-potongan kecil batu/kaca berwarna. <b>Andalusia:</b> wilayah Spanyol pada masa kekuasaan Islam.</li>
+</ul>
+    <h3>Ringkasan Cepat Bab 5</h3>
+    <ul>
+      <li>Bani Umayyah: 41–132 H (661–750 M), ibu kota Damaskus, didirikan Muawiyah bin Abu Sufyan.</li>
+      <li>Abdul Malik: bahasa Arab resmi + dinar + Qubbat As-Sakhrah. Al-Walid: Masjid Umayyah + Masjid Nabawi + rumah sakit + wilayah terluas.</li>
+      <li>Umar bin Abdul Aziz: adil dan zuhud ±2 tahun; memerintahkan pembukuan hadis; disebut khalifah kelima Rasyidin.</li>
+      <li>Kemajuan: penerjemahan, kedokteran, kimia, arsitektur kubah-mozaik; runtuh 750 M, dilanjutkan Umayyah di Spanyol.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Pasangkan nama dan jasanya: <b>Muawiyah = pendiri &amp; Damaskus; Abdul Malik = bahasa Arab &amp; dinar; Al-Walid = Masjid Umayyah; Umar bin Abdul Aziz = keadilan.</b> Empat pasangan ini adalah soal yang paling sering keluar.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="5"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+  <div class="flash-grid">
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa isi pokok QS. An-Nisa' ayat 59?</div><div class="flash-b">Taat kepada Allah, Rasul, dan ulil amri; perselisihan dikembalikan kepada Al-Qur'an dan sunah</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa arti Al-Khabir?</div><div class="flash-b">Maha Meneliti — Allah mengetahui segala sesuatu secara rinci, termasuk yang tersembunyi di hati</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Ayat apa yang menyatakan salat mencegah perbuatan keji dan mungkar?</div><div class="flash-b">QS. Al-'Ankabut ayat 45</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Berapa jumlah rakaat salat fardu dalam sehari semalam?</div><div class="flash-b">17 rakaat (Subuh 2, Zuhur 4, Asar 4, Magrib 3, Isya 4)</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa sebab dilakukannya sujud tilawah?</div><div class="flash-b">Membaca atau mendengar ayat sajdah dalam Al-Qur'an</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Siapa pendiri Dinasti Bani Umayyah dan di mana ibu kotanya?</div><div class="flash-b">Muawiyah bin Abu Sufyan; ibu kotanya Damaskus</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Khalifah Umayyah mana yang membangun Masjid Umayyah?</div><div class="flash-b">Al-Walid bin Abdul Malik</div></div></div>
+  </div>
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 5 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman PAI Kelas 7 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_pai7_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 5 bab";
+  document.getElementById("prog-fill").style.width = (done / 5 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+
+<script>
+"use strict";
+var LAT = [["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Wahyu pertama Al-Qur'an diterima Nabi Muhammad saw. ketika beliau sedang beribadah di …", ["Gua Hira", "Gua Tsur", "Masjid Nabawi", "Bukit Safa"], 0, "Nabi Muhammad saw. menerima wahyu pertama di Gua Hira, tempat beliau menyendiri untuk beribadah."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Peristiwa turunnya Al-Qur'an pertama kali diperingati umat Islam sebagai …", ["Isra Mikraj", "Nuzulul Qur'an", "Maulid Nabi", "Tahun Baru Hijriah"], 1, "Nuzulul Qur'an adalah peringatan turunnya Al-Qur'an, yang terjadi pada malam 17 Ramadan."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Al-Qur'an diturunkan kepada Nabi Muhammad saw. secara …", ["Sekaligus dalam satu malam seluruhnya", "Melalui mimpi selama satu tahun", "Berangsur-angsur selama kurang lebih 23 tahun", "Dalam bentuk kitab yang sudah jadi"], 2, "Al-Qur'an diturunkan bertahap selama sekitar 23 tahun, sesuai dengan peristiwa dan kebutuhan umat."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Salah satu nama lain Al-Qur'an adalah Al-Huda, yang artinya …", ["Pembeda", "Penyembuh", "Peringatan", "Petunjuk"], 3, "Al-Huda artinya petunjuk; Al-Qur'an juga disebut Al-Furqan (pembeda) dan Asy-Syifa (penyembuh/obat hati)."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Dalam QS. An-Nisa' ayat 59, yang dimaksud ulil amri adalah …", ["Pemegang kekuasaan atau pemimpin di kalangan kaum muslimin", "Para pedagang yang kaya", "Seluruh malaikat", "Para ahli waris"], 0, "Ulil amri adalah orang-orang yang memegang urusan/kekuasaan, seperti pemimpin dan pemerintah yang wajib ditaati dalam kebaikan."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Ketaatan kepada ulil amri menurut QS. An-Nisa' ayat 59 berlaku selama pemimpin tersebut …", ["Memiliki harta yang banyak", "Tidak memerintahkan kepada kemaksiatan", "Berasal dari keluarga terpandang", "Selalu menyenangkan semua orang"], 1, "Ketaatan kepada pemimpin dibatasi: apabila pemimpin memerintahkan maksiat, perintah itu tidak boleh diikuti."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Di sekolah, contoh menaati 'ulil amri' dalam arti luas adalah …", ["Membolos bersama teman", "Menolak piket kelas", "Menaati peraturan sekolah dan menghormati guru", "Mengabaikan tata tertib"], 2, "Guru dan kepala sekolah adalah pemegang amanah di sekolah; menaati aturan mereka termasuk ketaatan dalam kebaikan."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Kedudukan sunah Nabi Muhammad saw. sebagai sumber hukum Islam adalah …", ["Sumber pertama sebelum Al-Qur'an", "Tidak termasuk sumber hukum", "Sumber khusus untuk para sahabat", "Sumber kedua setelah Al-Qur'an"], 3, "Sumber hukum Islam yang utama adalah Al-Qur'an, kemudian sunah Nabi sebagai sumber kedua yang menjelaskan Al-Qur'an."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Cara Nabi Muhammad saw. makan, minum, dan berpakaian yang dicontoh umat Islam termasuk …", ["Sunah Nabi", "Hadis", "Atsar sahabat", "Ijtihad ulama"], 0, "Perbuatan dan cara hidup Nabi adalah sunah yang menjadi teladan bagi umat Islam."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Sabda Nabi Muhammad saw., 'Sesungguhnya setiap amal itu tergantung pada niatnya', adalah contoh …", ["Atsar", "Hadis, karena berupa perkataan Nabi", "Ayat Al-Qur'an", "Ijtihad"], 1, "Ucapan atau sabda Nabi disebut hadis; isinya menjadi pedoman bahwa amal dinilai dari niatnya."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Seorang sahabat Nabi berkata, 'Aku melihat Rasulullah melakukan ini', lalu ia mencontohkannya. Perkataan sahabat tersebut disebut …", ["Wahyu", "Hadis qudsi", "Atsar", "Ijma'"], 2, "Perkataan atau perbuatan yang berasal dari sahabat Nabi disebut atsar."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Ulama melakukan ijtihad ketika menghadapi masalah …", ["Yang hukumnya sudah sangat jelas dalam Al-Qur'an", "Yang sudah disepakati semua orang", "Ringan dan tidak penting", "Baru yang tidak disebutkan secara jelas dalam Al-Qur'an dan sunah"], 3, "Ijtihad diperlukan untuk masalah-masalah baru, misalnya hukum teknologi modern, yang tidak diatur secara rinci dalam nash."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Orang yang melakukan ijtihad dengan memenuhi syarat-syaratnya disebut …", ["Mujtahid", "Mujahid", "Muhaddis", "Mufasir"], 0, "Pelaku ijtihad disebut mujtahid; ia harus menguasai Al-Qur'an, hadis, bahasa Arab, dan ilmu usul fikih."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Bahasa asli Al-Qur'an yang diturunkan kepada Nabi Muhammad saw. adalah bahasa …", ["Ibrani", "Arab", "Persia", "Latin"], 1, "Al-Qur'an diturunkan dalam bahasa Arab, bahasa yang digunakan Nabi Muhammad saw. dan masyarakat Makkah saat itu."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Perilaku yang menunjukkan Al-Qur'an benar-benar dijadikan pedoman hidup adalah …", ["Hanya membaca tanpa memahami isinya", "Menyimpannya sebagai pajangan", "Mengamalkan perintahnya, misalnya tidak berbohong karena Allah melarang dusta", "Membacanya hanya saat ada lomba"], 2, "Pedoman hidup berarti isi Al-Qur'an diamalkan dalam perilaku sehari-hari, bukan sekadar dibaca."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "QS. An-Nahl ayat 64 menyebutkan Al-Qur'an menjadi petunjuk dan rahmat bagi …", ["Semua pedagang", "Para pemimpin saja", "Orang-orang yang kaya", "Orang-orang yang beriman"], 3, "Petunjuk dan rahmat Al-Qur'an terutama dirasakan oleh orang-orang yang beriman dan mengamalkannya."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Jumlah rakaat salat tidak dirinci dalam Al-Qur'an, tetapi dijelaskan oleh Nabi Muhammad saw. Ini adalah contoh fungsi sunah sebagai …", ["Penjelas Al-Qur'an", "Pengganti Al-Qur'an", "Pesaing Al-Qur'an", "Pelengkap yang tidak berkaitan"], 0, "Sunah menjelaskan hal-hal yang dalam Al-Qur'an disebutkan secara garis besar, seperti tata cara dan jumlah rakaat salat."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Contoh menerapkan QS. An-Nisa' ayat 59 di lingkungan keluarga adalah …", ["Membantah semua perkataan orang tua", "Menaati nasihat orang tua selama dalam kebaikan", "Tidak peduli pada aturan rumah", "Menuruti perintah apa pun termasuk yang buruk"], 1, "Orang tua adalah pemimpin dalam keluarga; menaati mereka dalam kebaikan adalah wujud ketaatan yang diajarkan ayat ini."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Persamaan hadis dan sunah adalah keduanya …", ["Berasal dari para sahabat", "Ditulis oleh para ulama", "Bersumber dari Nabi Muhammad saw.", "Berupa ayat-ayat suci"], 2, "Hadis (perkataan) dan sunah (perbuatan) sama-sama berasal dari Nabi Muhammad saw."], ["Al-Qur'an dan Sunah sebagai Pedoman Hidup", "Sikap terbaik terhadap Al-Qur'an dan sunah sebagai pedoman hidup adalah …", ["Mempelajarinya hanya menjelang ulangan", "Menghafal tanpa perlu beramal", "Menjadikannya bahan perdebatan", "Membaca, memahami, dan mengamalkannya dalam kehidupan sehari-hari"], 3, "Pedoman hidup harus dibaca, dipahami maknanya, lalu diamalkan agar hidup terarah dan selamat dunia akhirat."], ["Meneladani Nama dan Sifat Allah", "Kata Asmaulhusna berasal dari bahasa Arab yang berarti …", ["Nama-nama Allah yang paling baik dan indah", "Nama-nama para nabi", "Sifat-sifat malaikat", "Nama-nama surah dalam Al-Qur'an"], 0, "Asmaulhusna artinya nama-nama yang terbaik, yaitu nama-nama Allah Swt. yang agung dan indah."], ["Meneladani Nama dan Sifat Allah", "Manfaat mempelajari Asmaulhusna bagi seorang muslim adalah …", ["Agar dipuji banyak orang", "Semakin mengenal Allah sehingga tumbuh iman dan keteladanan", "Agar mudah menghafal pelajaran lain", "Tidak ada manfaatnya"], 1, "Mengenal nama dan sifat Allah membuat hati semakin dekat kepada-Nya dan mendorong kita meneladani sifat-sifat mulia itu sebatas kemampuan manusia."], ["Meneladani Nama dan Sifat Allah", "Dina mengerjakan PR di kamar sendirian dan tetap tidak mencontek jawaban dari internet karena yakin Allah mengetahui perbuatannya. Keyakinan ini berkaitan dengan sifat …", ["As-Sami'", "Al-Bashir", "Al-'Alim", "Al-Khabir"], 2, "Al-'Alim berarti Allah Maha Mengetahui, termasuk perbuatan yang dilakukan sendirian tanpa dilihat manusia."], ["Meneladani Nama dan Sifat Allah", "Perilaku meneladani Al-'Alim yang tepat bagi pelajar adalah …", ["Merasa paling pintar di kelas", "Menolak belajar hal baru", "Belajar hanya untuk mengalahkan teman", "Gemar membaca dan bertanya hal yang belum dipahami"], 3, "Mencintai ilmu dan terus belajar adalah wujud meneladani sifat Allah yang Maha Mengetahui."], ["Meneladani Nama dan Sifat Allah", "Allah mengetahui niat baik yang hanya tersimpan di dalam hati seseorang. Hal ini menunjukkan sifat Allah …", ["Al-Khabir", "As-Sami'", "Al-Bashir", "Al-'Alim saja tanpa kerincian"], 0, "Al-Khabir menunjukkan pengetahuan Allah yang sangat rinci, sampai niat dan rahasia yang tersembunyi dalam hati."], ["Meneladani Nama dan Sifat Allah", "Ketika berdoa dengan suara yang sangat pelan, seorang muslim tetap yakin doanya didengar karena Allah bersifat …", ["Al-Bashir", "As-Sami'", "Al-Khabir", "Al-'Alim"], 1, "As-Sami' artinya Allah Maha Mendengar, termasuk bisikan dan doa yang diucapkan lirih."], ["Meneladani Nama dan Sifat Allah", "Tidak ada satu pun makhluk yang luput dari penglihatan Allah, bahkan semut kecil di malam yang gelap. Sifat Allah yang sesuai adalah …", ["As-Sami'", "Al-Khabir", "Al-Bashir", "Al-'Alim"], 2, "Al-Bashir artinya Allah Maha Melihat segala sesuatu tanpa terkecuali."], ["Meneladani Nama dan Sifat Allah", "Meneladani As-Sami' membuat seseorang berhati-hati dalam …", ["Berjalan", "Berpakaian", "Memilih makanan", "Ucapannya, agar tidak berkata kotor dan menyakiti orang"], 3, "Karena Allah Maha Mendengar, kita menjaga lisan dari perkataan buruk, bohong, dan gosip."], ["Meneladani Nama dan Sifat Allah", "Siswa yang meneladani Al-Bashir akan bersikap …", ["Tetap jujur karena yakin Allah selalu melihatnya", "Mencontek saat guru keluar kelas", "Berbuat baik hanya jika ada yang memuji", "Sembunyi-sembunyi melanggar aturan"], 0, "Kesadaran bahwa Allah Maha Melihat melahirkan kejujuran dalam segala keadaan."], ["Meneladani Nama dan Sifat Allah", "Sebelum menyerahkan hasil karya, Bima meneliti sekali lagi setiap bagian agar tidak ada kesalahan. Sikap teliti ini meneladani …", ["As-Sami'", "Al-Khabir", "Al-Bashir", "Al-'Alim"], 1, "Ketelitian dan kecermatan meneladani Al-Khabir, sifat Allah yang Maha Meneliti."], ["Meneladani Nama dan Sifat Allah", "Rahasia buruk yang disembunyikan seseorang tetap diketahui Allah secara rinci. Ini adalah bukti sifat …", ["As-Sami'", "Al-Bashir", "Al-Khabir", "Al-'Alim dalam hal pendengaran"], 2, "Al-Khabir menekankan bahwa tidak ada hal tersembunyi yang luput dari pengetahuan Allah."], ["Meneladani Nama dan Sifat Allah", "Orang yang meneladani Al-'Alim akan bersikap rendah hati, sebab ia sadar bahwa …", ["Ilmunya sudah sempurna", "Tidak perlu lagi belajar", "Semua orang lebih bodoh darinya", "Ilmu Allah tidak terbatas sedangkan ilmu manusia sangat sedikit"], 3, "Semakin berilmu seseorang, semakin ia menyadari betapa luas ilmu Allah dan betapa kecil ilmu dirinya."], ["Meneladani Nama dan Sifat Allah", "Menjaga pandangan dari hal-hal yang dilarang Allah adalah keteladanan terhadap sifat …", ["Al-Bashir", "As-Sami'", "Al-Khabir", "Al-'Alim"], 0, "Karena Allah Maha Melihat (Al-Bashir), kita menjaga mata dan seluruh perbuatan dari larangan-Nya."], ["Meneladani Nama dan Sifat Allah", "Dalam Al-Qur'an, dua nama Allah yang sering disebut berpasangan sebagai 'Sami'un Bashir' adalah …", ["Maha Mengetahui dan Maha Meneliti", "Maha Mendengar dan Maha Melihat", "Maha Pengasih dan Maha Penyayang", "Maha Kuasa dan Maha Bijaksana"], 1, "Allah sering memperkenalkan diri-Nya sebagai As-Sami' (Maha Mendengar) dan Al-Bashir (Maha Melihat)."], ["Meneladani Nama dan Sifat Allah", "Cara mengamalkan Asmaulhusna dalam kehidupan yang paling tepat adalah …", ["Sekadar menghafalnya untuk lomba", "Menulisnya sebagai hiasan dinding saja", "Membacanya sebagai zikir dan meneladani maknanya dalam perilaku", "Menyebutnya tanpa memahami artinya"], 2, "Asmaulhusna diamalkan dengan berzikir menyebutnya serta meneladani sifat-sifatnya, misalnya menjadi pendengar yang baik dan teliti."], ["Meneladani Nama dan Sifat Allah", "Seseorang merasa aman berbuat dosa karena tidak ada manusia yang melihat dan mendengar. Sikap ini menunjukkan ia belum memahami …", ["Adab bertamu", "Tata cara berwudu", "Sejarah Islam", "Al-'Alim, As-Sami', dan Al-Bashir"], 3, "Allah Maha Mengetahui, Maha Mendengar, dan Maha Melihat — tidak ada tempat bersembunyi dari-Nya."], ["Meneladani Nama dan Sifat Allah", "Ketika menerima kabar yang belum jelas kebenarannya, siswa yang meneladani Al-Khabir akan …", ["Memeriksa dan meneliti kebenaran kabar itu terlebih dahulu", "Langsung menyebarkannya", "Menambah-nambahi isi kabar", "Tidak peduli sama sekali"], 0, "Ketelitian Al-Khabir diteladani dengan bersikap cermat dan meneliti informasi sebelum mempercayai atau menyebarkannya."], ["Meneladani Nama dan Sifat Allah", "Berusaha mendengarkan penjelasan guru dengan sungguh-sungguh adalah salah satu cara meneladani sifat …", ["Al-Bashir", "As-Sami'", "Al-Khabir", "Al-'Alim"], 1, "Menjadi pendengar yang baik meneladani As-Sami'; kita mendengarkan kebaikan dan nasihat dengan penuh perhatian."], ["Meneladani Nama dan Sifat Allah", "Allah mengetahui jumlah daun yang gugur dan biji di kegelapan bumi. Pengetahuan yang sedemikian luas dan rinci menunjukkan gabungan sifat …", ["As-Sami' dan Al-Bashir", "Al-Khabir saja tanpa pengetahuan", "Al-'Alim dan Al-Khabir", "Tidak ada sifat yang sesuai"], 2, "Luasnya pengetahuan Allah ditunjukkan Al-'Alim, dan kerinciannya ditunjukkan Al-Khabir."], ["Meneladani Nama dan Sifat Allah", "Inti keteladanan terhadap keempat nama Allah (Al-'Alim, Al-Khabir, As-Sami', Al-Bashir) adalah …", ["Berusaha menyamai Allah dalam segala hal", "Menghafal tanpa diamalkan", "Menilai kesalahan orang lain", "Merasa diawasi Allah sehingga selalu berbuat baik dan berhati-hati"], 3, "Keempat nama itu menumbuhkan muraqabah: kesadaran selalu diawasi Allah, sehingga lisan, mata, dan perbuatan terjaga."], ["Salat dan Zikir dalam Kehidupan", "Salat fardu yang wajib dikerjakan umat Islam dalam sehari semalam berjumlah …", ["Lima waktu", "Tiga waktu", "Empat waktu", "Tujuh waktu"], 0, "Salat fardu ada lima: Subuh, Zuhur, Asar, Magrib, dan Isya."], ["Salat dan Zikir dalam Kehidupan", "Salat fardu yang jumlah rakaatnya paling sedikit adalah …", ["Zuhur", "Subuh", "Magrib", "Isya"], 1, "Salat Subuh hanya 2 rakaat, paling sedikit di antara salat fardu lainnya."], ["Salat dan Zikir dalam Kehidupan", "Salat yang dikerjakan ketika matahari telah terbenam adalah …", ["Asar", "Isya", "Magrib", "Zuhur"], 2, "Waktu Magrib dimulai sejak matahari terbenam sampai hilangnya cahaya merah di ufuk barat."], ["Salat dan Zikir dalam Kehidupan", "Urutan salat fardu yang benar dalam sehari adalah …", ["Zuhur, Subuh, Magrib, Asar, Isya", "Magrib, Isya, Subuh, Asar, Zuhur", "Isya, Magrib, Asar, Subuh, Zuhur", "Subuh, Zuhur, Asar, Magrib, Isya"], 3, "Urutan waktunya: Subuh (fajar), Zuhur (tengah hari), Asar (sore), Magrib (terbenam), Isya (malam)."], ["Salat dan Zikir dalam Kehidupan", "Yang termasuk perbuatan keji yang dicegah oleh salat menurut QS. Al-'Ankabut ayat 45 adalah …", ["Berkata kotor dan berbuat tidak senonoh", "Bekerja keras", "Menolong tetangga", "Belajar kelompok"], 0, "Perbuatan keji adalah perbuatan buruk yang melanggar norma agama dan kesusilaan; salat yang benar menjauhkan pelakunya dari perbuatan itu."], ["Salat dan Zikir dalam Kehidupan", "Nabi Muhammad saw. menjelaskan bahwa pahala salat berjamaah dibandingkan salat sendirian adalah …", ["Sama saja", "Lebih utama 27 derajat", "Lebih utama dua derajat", "Lebih sedikit"], 1, "Hadis Nabi menyebutkan salat berjamaah lebih utama 27 derajat daripada salat sendirian."], ["Salat dan Zikir dalam Kehidupan", "Bacaan zikir sesudah salat yang berarti 'Mahasuci Allah' adalah …", ["Alhamdulillah", "Allahu Akbar", "Subhanallah", "Astagfirullah"], 2, "Subhanallah (tasbih) berarti Mahasuci Allah; biasanya dibaca 33 kali sesudah salat bersama tahmid dan takbir."], ["Salat dan Zikir dalam Kehidupan", "Bacaan tahmid yang diucapkan sebagai zikir adalah …", ["Subhanallah", "Allahu Akbar", "La ilaha illallah", "Alhamdulillah"], 3, "Tahmid adalah bacaan Alhamdulillah, artinya segala puji bagi Allah."], ["Salat dan Zikir dalam Kehidupan", "Bacaan takbir adalah …", ["Allahu Akbar", "Alhamdulillah", "Subhanallah", "Bismillahirrahmanirrahim"], 0, "Takbir berarti mengagungkan Allah dengan ucapan Allahu Akbar (Allah Mahabesar)."], ["Salat dan Zikir dalam Kehidupan", "Bacaan tahlil yang merupakan kalimat tauhid adalah …", ["Subhanallah", "La ilaha illallah", "Allahu Akbar", "Alhamdulillah"], 1, "Tahlil adalah ucapan La ilaha illallah: tidak ada tuhan selain Allah."], ["Salat dan Zikir dalam Kehidupan", "Sebelum salat, seorang muslim wajib berwudu. Hal ini menunjukkan salah satu hikmah salat, yaitu …", ["Membuang-buang air", "Membuat terlambat", "Melatih hidup bersih dan sehat", "Sekadar syarat tanpa makna"], 2, "Wudu yang dilakukan lima kali sehari menjaga kebersihan anggota badan dan menumbuhkan pola hidup sehat."], ["Salat dan Zikir dalam Kehidupan", "Salat berjamaah di masjid memberikan hikmah sosial berupa …", ["Menimbulkan persaingan antarjamaah", "Membuat orang saling menjauhi", "Tidak ada hikmah sosialnya", "Mempererat persaudaraan dan persatuan umat"], 3, "Berjamaah menyatukan kaya-miskin dan tua-muda dalam satu saf, menumbuhkan persaudaraan."], ["Salat dan Zikir dalam Kehidupan", "QS. Ar-Ra'd ayat 28 mengajarkan bahwa hati menjadi tenteram dengan cara …", ["Mengingat Allah (berzikir)", "Banyak bermain", "Mengumpulkan harta", "Tidur yang lama"], 0, "Ayat itu berbunyi: 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.'"], ["Salat dan Zikir dalam Kehidupan", "Salat yang paling utama dikerjakan pada …", ["Akhir waktu", "Awal waktu", "Kapan saja sesukanya", "Setelah waktu habis"], 1, "Amal yang paling dicintai Allah antara lain salat pada awal waktunya, sebagaimana dijelaskan Nabi Muhammad saw."], ["Salat dan Zikir dalam Kehidupan", "Nabi Muhammad saw. mengumpamakan salat lima waktu seperti sungai di depan pintu rumah tempat seseorang mandi lima kali sehari, sehingga …", ["Badannya semakin kotor", "Ia tidak perlu mandi lagi", "Tidak ada kotoran (dosa kecil) yang tersisa", "Air sungai menjadi habis"], 2, "Perumpamaan itu menunjukkan salat lima waktu membersihkan dosa-dosa kecil pelakunya."], ["Salat dan Zikir dalam Kehidupan", "Sikap yang benar ketika berdoa sesudah salat adalah …", ["Berdoa sambil bercanda", "Berdoa dengan tergesa-gesa tanpa keyakinan", "Berdoa hanya untuk dipamerkan", "Berdoa dengan khusyuk dan yakin akan dikabulkan Allah"], 3, "Doa hendaknya dipanjatkan dengan penuh kekhusyukan, kerendahan hati, dan keyakinan bahwa Allah mendengar."], ["Salat dan Zikir dalam Kehidupan", "Gerakan-gerakan salat seperti rukuk dan sujud yang dilakukan teratur memberi manfaat bagi …", ["Kesehatan dan kelenturan tubuh", "Kekayaan seseorang", "Kepopuleran di sekolah", "Kemampuan bernyanyi"], 0, "Selain ibadah, gerakan salat yang teratur bermanfaat melancarkan peredaran darah dan melenturkan otot."], ["Salat dan Zikir dalam Kehidupan", "Zikir kepada Allah dapat dilakukan dalam berbagai keadaan, misalnya …", ["Hanya ketika berdiri", "Ketika berdiri, duduk, maupun berbaring", "Hanya di dalam masjid", "Hanya pada malam hari"], 1, "QS. Ali 'Imran ayat 191 menyebut orang-orang yang mengingat Allah sambil berdiri, duduk, dan berbaring."], ["Salat dan Zikir dalam Kehidupan", "Meninggalkan salat fardu dengan sengaja tanpa alasan yang dibenarkan termasuk perbuatan …", ["Biasa saja", "Terpuji", "Dosa besar", "Tidak berpengaruh apa-apa"], 2, "Salat adalah kewajiban utama; meninggalkannya dengan sengaja adalah dosa besar yang harus disesali dan ditaubati."], ["Salat dan Zikir dalam Kehidupan", "Menghadirkan salat dan zikir dalam kehidupan berarti …", ["Salat dan zikir hanya dilakukan di masjid", "Berzikir dengan suara keras sepanjang hari", "Menghitung-hitung pahala di depan orang", "Menjadikan salat dan zikir sebagai kebiasaan yang mewarnai akhlak sehari-hari"], 3, "Salat dan zikir yang hidup dalam keseharian akan membentuk pribadi yang disiplin, tenang, dan berakhlak mulia."], ["Sujud Syukur, Tilawah, dan Sahwi", "Hukum melaksanakan sujud syukur bagi orang yang mendapat nikmat adalah …", ["Sunah", "Wajib", "Makruh", "Haram"], 0, "Sujud syukur hukumnya sunah, mengikuti teladan Nabi Muhammad saw. yang bersujud ketika menerima kabar gembira."], ["Sujud Syukur, Tilawah, dan Sahwi", "Waktu yang tepat untuk melakukan sujud syukur adalah …", ["Seminggu setelah mendapat nikmat", "Segera setelah memperoleh nikmat atau kabar gembira", "Hanya pada hari raya", "Menunggu sampai malam hari"], 1, "Sujud syukur disegerakan begitu nikmat diterima, sebagai ungkapan terima kasih yang spontan kepada Allah."], ["Sujud Syukur, Tilawah, dan Sahwi", "Berikut ini peristiwa yang tepat untuk sujud syukur adalah …", ["Gagal dalam ujian", "Kehilangan barang berharga", "Sembuh dari sakit dan dinyatakan sehat oleh dokter", "Bertengkar dengan teman"], 2, "Kesembuhan dari sakit adalah nikmat besar yang patut disyukuri dengan sujud syukur."], ["Sujud Syukur, Tilawah, dan Sahwi", "Sujud syukur dilakukan sebanyak …", ["Dua kali sujud", "Tiga kali sujud", "Empat kali sujud", "Satu kali sujud"], 3, "Sujud syukur hanya satu kali sujud, berbeda dengan sujud sahwi yang dua kali."], ["Sujud Syukur, Tilawah, dan Sahwi", "Jumlah sujud dalam sujud tilawah adalah …", ["Satu kali", "Dua kali", "Tiga kali", "Sesuai jumlah ayat"], 0, "Sujud tilawah dilakukan satu kali setiap membaca atau mendengar satu ayat sajdah."], ["Sujud Syukur, Tilawah, dan Sahwi", "Salah satu surah yang di dalamnya terdapat ayat sajdah adalah …", ["Al-Ikhlas", "As-Sajdah", "Al-Kausar", "An-Nas"], 1, "Surah As-Sajdah dinamai demikian karena di dalamnya terdapat ayat sajdah (ayat 15)."], ["Sujud Syukur, Tilawah, dan Sahwi", "Pada salat Subuh hari Jumat, imam membaca surah As-Sajdah dan sujud pada ayat sajdahnya. Makmum hendaknya …", ["Tetap berdiri menunggu", "Langsung salam", "Ikut sujud tilawah bersama imam", "Duduk saja"], 2, "Makmum mengikuti imam melakukan sujud tilawah ketika imam sujud pada ayat sajdah."], ["Sujud Syukur, Tilawah, dan Sahwi", "Lupa tidak melakukan tasyahud awal dalam salat termasuk sebab dilakukannya …", ["Sujud syukur", "Sujud tilawah", "Sujud rukun", "Sujud sahwi"], 3, "Kelupaan seperti meninggalkan tasyahud awal disempurnakan dengan sujud sahwi sebelum salam."], ["Sujud Syukur, Tilawah, dan Sahwi", "Sujud sahwi dikerjakan pada saat …", ["Sebelum salam", "Sesudah salam dan berdiri", "Sebelum takbiratul ihram", "Di luar salat pada malam hari"], 0, "Menurut cara yang dipelajari, sujud sahwi dilakukan dua kali sebelum salam untuk menutup kekurangan karena lupa."], ["Sujud Syukur, Tilawah, dan Sahwi", "Apabila seseorang ragu apakah ia sudah mengerjakan tiga atau empat rakaat, yang hendaknya dilakukan adalah …", ["Mengulang salat dari awal", "Menetapkan jumlah yang lebih sedikit (tiga) dan menyempurnakannya dengan sujud sahwi", "Langsung salam saja", "Menambah dua rakaat sekaligus"], 1, "Kaidahnya: keraguan diyakini pada jumlah yang lebih sedikit, kekurangan ditambah, lalu ditutup dengan sujud sahwi."], ["Sujud Syukur, Tilawah, dan Sahwi", "Hikmah sujud sahwi bagi orang yang salat adalah …", ["Membuat salatnya batal", "Menambah pahala tanpa sebab", "Menyempurnakan kekurangan salat dan menyadari bahwa manusia tempatnya lupa", "Menggantikan rakaat yang kurang"], 2, "Sujud sahwi menambal kekurangan karena lupa dan mengajarkan kerendahan hati: manusia tidak luput dari kesalahan."], ["Sujud Syukur, Tilawah, dan Sahwi", "Sujud tilawah mengajarkan sikap tunduk kepada Allah. Kebalikan sikap ini yang dijauhi adalah …", ["Rendah hati", "Bersyukur", "Sabar", "Sombong dan enggan tunduk"], 3, "Iblis binasa karena sombong dan enggan sujud; sujud tilawah melatih kita tunduk dan jauh dari kesombongan."], ["Sujud Syukur, Tilawah, dan Sahwi", "Nabi Muhammad saw. bersabda bahwa saat terdekat seorang hamba dengan Tuhannya adalah ketika ia …", ["Sujud", "Berdiri", "Rukuk", "Duduk tasyahud"], 0, "Dalam sujud, hamba berada pada posisi paling rendah dan paling dekat dengan Allah, sehingga dianjurkan banyak berdoa."], ["Sujud Syukur, Tilawah, dan Sahwi", "Perbedaan sujud syukur dan sujud tilawah terletak pada …", ["Jumlah sujudnya", "Sebab dilakukannya: syukur karena nikmat, tilawah karena ayat sajdah", "Tempat melakukannya", "Bacaan salamnya"], 1, "Keduanya satu kali sujud; yang membedakan adalah sebabnya — nikmat untuk syukur, ayat sajdah untuk tilawah."], ["Sujud Syukur, Tilawah, dan Sahwi", "Ketika mendengar kabar bahwa ayahnya selamat dari kecelakaan, Nadia langsung bersujud di tempat ia berdiri. Hal itu menunjukkan sujud syukur umumnya dilakukan …", ["Harus di masjid", "Menunggu salat berikutnya", "Di luar salat, di tempat nikmat itu diterima", "Bersama-sama satu keluarga"], 2, "Sujud syukur dilakukan di luar salat, segera di tempat seseorang menerima nikmat atau kabar gembira."], ["Sujud Syukur, Tilawah, dan Sahwi", "Setelah melakukan sujud syukur, seorang muslim dianjurkan untuk …", ["Berpesta pora", "Melupakan nikmat tersebut", "Menyombongkan diri", "Memuji Allah dan bersyukur atas nikmat-Nya"], 3, "Sujud syukur disertai pujian dan rasa syukur kepada Allah atas karunia yang diterima."], ["Sujud Syukur, Tilawah, dan Sahwi", "Ketika hendak turun sujud tilawah di luar salat, disunahkan untuk …", ["Bertakbir", "Membaca tasyahud", "Mengangkat kedua tangan seperti salat jenazah", "Membaca surah Al-Fatihah"], 0, "Dalam sujud tilawah di luar salat, seseorang bertakbir ketika turun untuk sujud dan ketika bangkit."], ["Sujud Syukur, Tilawah, dan Sahwi", "Apabila imam melakukan sujud sahwi karena lupa, sikap makmum yang benar adalah …", ["Tidak ikut sujud", "Mengikuti imam sujud sahwi", "Mengingatkan dengan suara keras", "Membatalkan salatnya"], 1, "Makmum wajib mengikuti imam, termasuk ketika imam melakukan sujud sahwi."], ["Sujud Syukur, Tilawah, dan Sahwi", "Rasulullah saw. mencontohkan sujud syukur ketika beliau …", ["Kehilangan harta bendanya", "Sedang bepergian jauh", "Menerima kabar gembira, misalnya diterimanya taubat seorang sahabat", "Merasa sangat lelah"], 2, "Diriwayatkan Nabi bersujud syukur ketika datang kabar gembira, seperti ketika Allah menerima taubat Ka'ab bin Malik."], ["Sujud Syukur, Tilawah, dan Sahwi", "Sikap batin yang paling utama ketika melakukan ketiga macam sujud (syukur, tilawah, sahwi) adalah …", ["Ingin dilihat orang", "Tergesa-gesa menyelesaikannya", "Merasa paling saleh", "Merendahkan diri dan tunduk sepenuhnya kepada Allah"], 3, "Semua sujud itu intinya sama: merendahkan diri di hadapan Allah dengan penuh ketundukan."], ["Damaskus: Pusat Peradaban Islam", "Kota Damaskus yang menjadi ibu kota Bani Umayyah terletak di wilayah …", ["Syam (sekarang Suriah)", "Hijaz", "Irak", "Mesir"], 0, "Damaskus berada di Syam, kini menjadi ibu kota negara Suriah."], ["Damaskus: Pusat Peradaban Islam", "Sebelum mendirikan Dinasti Umayyah, Muawiyah bin Abu Sufyan adalah …", ["Raja Persia", "Gubernur wilayah Syam", "Pedagang di Yaman", "Hakim di Mesir"], 1, "Muawiyah lama menjadi gubernur Syam sejak masa Khalifah Utsman bin Affan, dan Damaskus adalah pusat pemerintahannya."], ["Damaskus: Pusat Peradaban Islam", "Muawiyah bin Abu Sufyan termasuk sahabat Nabi yang pernah bertugas sebagai …", ["Penggembala kambing Nabi", "Muazin pertama", "Penulis wahyu (katib)", "Panglima perang Badar"], 2, "Muawiyah adalah salah satu penulis wahyu yang mencatat ayat-ayat Al-Qur'an untuk Rasulullah saw."], ["Damaskus: Pusat Peradaban Islam", "Tahun 41 Hijriah, tahun berdirinya Dinasti Umayyah, dikenal dalam sejarah sebagai …", ["Tahun Gajah", "Tahun Duka Cita", "Tahun Kemenangan", "'Amul Jama'ah (tahun persatuan)"], 3, "Tahun itu disebut 'Amul Jama'ah karena umat Islam kembali bersatu di bawah satu kepemimpinan setelah perpecahan."], ["Damaskus: Pusat Peradaban Islam", "Perbedaan mencolok sistem pemerintahan Bani Umayyah dibanding Khulafaur Rasyidin adalah …", ["Jabatan khalifah diwariskan secara turun-temurun dalam keluarga", "Khalifah dipilih melalui musyawarah umum", "Tidak ada pemimpin sama sekali", "Pemimpin berganti setiap bulan"], 0, "Muawiyah mengangkat putranya sebagai putra mahkota, sehingga kekhalifahan berubah menjadi kerajaan turun-temurun."], ["Damaskus: Pusat Peradaban Islam", "Bangunan terkenal yang didirikan Khalifah Abdul Malik bin Marwan di Yerusalem adalah …", ["Masjid Umayyah", "Qubbat As-Sakhrah (Kubah Batu)", "Istana Alhambra", "Masjid Nabawi"], 1, "Qubbat As-Sakhrah (Dome of the Rock) dibangun Abdul Malik di kompleks Masjidil Aqsa, Yerusalem."], ["Damaskus: Pusat Peradaban Islam", "Mata uang emas yang pertama kali dicetak secara resmi oleh pemerintahan Islam pada masa Abdul Malik bin Marwan disebut …", ["Dirham", "Rupiah", "Dinar", "Fulus"], 2, "Dinar adalah mata uang emas Islam; pencetakannya menandai kemandirian ekonomi dari mata uang Bizantium dan Persia."], ["Damaskus: Pusat Peradaban Islam", "Selain membangun Masjid Umayyah, Khalifah Al-Walid bin Abdul Malik juga berjasa …", ["Mendirikan kota Bagdad", "Menulis kitab hadis pertama", "Menaklukkan Konstantinopel", "Memperluas dan memperindah Masjid Nabawi di Madinah"], 3, "Al-Walid memperluas Masjid Nabawi dan membangun kembali masjid itu dengan megah, termasuk makam Nabi di dalamnya."], ["Damaskus: Pusat Peradaban Islam", "Penaklukan Spanyol (Andalusia) pada masa Al-Walid bin Abdul Malik dipimpin oleh panglima …", ["Tariq bin Ziyad", "Khalid bin Walid", "Amr bin Ash", "Sa'ad bin Abi Waqqas"], 0, "Tariq bin Ziyad mendarat di Spanyol tahun 711 M; namanya diabadikan pada Jabal Tariq (Gibraltar)."], ["Damaskus: Pusat Peradaban Islam", "Khalifah Umar bin Abdul Aziz berjasa besar dalam ilmu hadis karena ia memerintahkan …", ["Pembakaran kitab-kitab hadis", "Pembukuan dan pengumpulan hadis secara resmi", "Pelarangan periwayatan hadis", "Penerjemahan hadis ke bahasa Latin"], 1, "Umar bin Abdul Aziz memerintahkan para ulama, antara lain Ibnu Syihab Az-Zuhri, untuk mengumpulkan dan membukukan hadis agar tidak hilang."], ["Damaskus: Pusat Peradaban Islam", "Untuk memperlancar pemerintahan yang wilayahnya sangat luas, Muawiyah membentuk lembaga yang mengurus pengiriman surat dan berita negara, yaitu …", ["Perpustakaan umum", "Rumah sakit", "Jawatan pos (diwan al-barid)", "Pasar malam"], 2, "Diwan al-barid (jawatan pos) mempercepat sampainya perintah khalifah dan laporan daerah ke Damaskus."], ["Damaskus: Pusat Peradaban Islam", "Masjid Umayyah di Damaskus dibangun di atas lokasi yang sebelumnya merupakan …", ["Istana raja Persia", "Pasar kuno", "Benteng Romawi di tepi laut", "Gereja Santo Yohanes Pembaptis"], 3, "Al-Walid membangun Masjid Umayyah di lokasi bekas gereja Yohanes, dan sisa menaranya masih berdiri hingga kini."], ["Damaskus: Pusat Peradaban Islam", "Khalifah terakhir Dinasti Bani Umayyah sebelum runtuh dan digantikan Abbasiyah adalah …", ["Marwan bin Muhammad", "Umar bin Abdul Aziz", "Hisyam bin Abdul Malik", "Muawiyah bin Abu Sufyan"], 0, "Marwan II adalah khalifah terakhir; Dinasti Umayyah runtuh tahun 750 M oleh gerakan Abbasiyah."], ["Damaskus: Pusat Peradaban Islam", "Setelah keruntuhan Dinasti Umayyah di Damaskus, salah seorang keturunannya, Abdurrahman Ad-Dakhil, mendirikan kekuasaan Umayyah di …", ["Mesir", "Spanyol (Andalusia)", "Persia", "India"], 1, "Abdurrahman Ad-Dakhil mendirikan keamiran Umayyah di Cordoba, Spanyol, yang kemudian menjadi pusat ilmu pengetahuan Eropa."], ["Damaskus: Pusat Peradaban Islam", "Muawiyah bin Abu Sufyan dikenal sebagai pemimpin yang cakap dan memiliki sifat hilm, yaitu …", ["Keras dan mudah marah", "Suka hidup bermewah-mewahan", "Sabar, santun, dan tidak tergesa-gesa dalam mengambil keputusan", "Menutup diri dari rakyat"], 2, "Sifat hilm (kesabaran dan kelembutan) membuat Muawiyah mampu menyatukan umat dan mengelola negara yang luas."], ["Damaskus: Pusat Peradaban Islam", "Qubbat As-Sakhrah memiliki bentuk yang khas, yaitu …", ["Menara yang sangat tinggi tanpa kubah", "Piramida bertingkat", "Gedung bundar tanpa atap", "Bangunan segi delapan dengan kubah berlapis emas"], 3, "Qubbat As-Sakhrah berbentuk segi delapan dengan kubah besar berlapis emas yang berkilau di Yerusalem."], ["Damaskus: Pusat Peradaban Islam", "Masa pemerintahan Umar bin Abdul Aziz tergolong singkat, yaitu sekitar …", ["Dua tahun lebih", "Sepuluh tahun", "Dua puluh tahun", "Empat puluh tahun"], 0, "Ia memerintah hanya sekitar dua tahun (99–101 H), tetapi keadilannya dikenang sepanjang sejarah."], ["Damaskus: Pusat Peradaban Islam", "Pada masa Umar bin Abdul Aziz, pengelolaan Baitul Mal (kas negara) sangat amanah sehingga dikisahkan …", ["Kas negara kosong melompong", "Petugas sulit menemukan orang miskin yang berhak menerima zakat karena rakyat telah sejahtera", "Pajak dinaikkan setinggi-tingginya", "Harta negara dibagikan kepada keluarga khalifah"], 1, "Keadilan dan kejujurannya membuat kemakmuran merata, hingga zakat sulit disalurkan karena sedikitnya orang miskin."], ["Damaskus: Pusat Peradaban Islam", "Perkembangan ilmu pengetahuan pada masa Bani Umayyah ditandai antara lain dengan …", ["Dilarangnya kegiatan belajar", "Ditutupnya semua perpustakaan", "Mulai diterjemahkannya karya-karya Yunani dan Persia serta berkembangnya ilmu kimia dan kedokteran", "Ilmu hanya untuk keluarga khalifah"], 2, "Di Damaskus dimulai gerakan penerjemahan dan pengembangan ilmu, fondasi bagi kejayaan ilmu pada masa Abbasiyah."], ["Damaskus: Pusat Peradaban Islam", "Pelajaran terpenting dari sejarah Bani Umayyah bagi pelajar masa kini adalah …", ["Kemegahan bangunan adalah segalanya", "Wilayah yang luas menjamin keabadian", "Kekuasaan harus diwariskan", "Kemajuan peradaban dibangun dengan ilmu, keadilan, dan kepemimpinan yang amanah"], 3, "Damaskus maju karena ilmu pengetahuan, pembangunan, dan pemimpin yang adil seperti Umar bin Abdul Aziz — itulah warisan yang patut diteladani."]];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>

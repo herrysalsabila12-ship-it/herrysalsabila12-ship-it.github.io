@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulangan PAI Kelas 8 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --cream2: #F6E7BC; --gold: #F0C93E; --gold2: #F7DE8B;
+    --goldd: #B98A12; --brown: #3B2A1A; --ink: #2E2620; --mut: #8A7648; --line: #EAD9A8;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background: linear-gradient(155deg, #EBD9A8 0%, #DEC491 55%, #D3B57E 100%);
+    padding: 22px 14px 48px; position: relative; overflow-x: hidden;
+  }
+  .daun { position: fixed; z-index: 0; opacity: .16; pointer-events: none; filter: grayscale(20%); }
+  .daun.d1 { font-size: 11rem; top: -30px; left: -40px; transform: rotate(-24deg); }
+  .daun.d2 { font-size: 9rem; bottom: -20px; right: -30px; transform: rotate(140deg); }
+  .daun.d3 { font-size: 6rem; top: 44%; right: -24px; transform: rotate(70deg); opacity: .10; }
+  .wrap { max-width: 560px; margin: 0 auto; position: relative; z-index: 1; }
+  .hidden { display: none !important; }
+  /* ---------- Brand ---------- */
+  .brand { text-align: center; color: var(--brown); margin: 8px 0 20px; }
+  .brand .logo {
+    width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%;
+    background: var(--ink); color: var(--cream); font-size: 2.6rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(59,42,26,.35); border: 3px solid var(--gold2);
+  }
+  .brand .sekolah { font-size: .8rem; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 { font-size: 1.9rem; font-weight: 900; letter-spacing: 1px; margin: 6px 0 4px; color: var(--ink); }
+  .brand h1 .emas { color: #8a6410; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .95rem; letter-spacing: .4px; }
+  /* ---------- Card ---------- */
+  .card {
+    background: var(--paper); border-radius: 26px; padding: 26px 22px;
+    box-shadow: 0 18px 40px rgba(59,42,26,.22); border: 1px solid #F1E3B8;
+  }
+  .card h2 { font-size: 1.3rem; font-weight: 900; color: var(--brown); margin-bottom: 8px; }
+  .sub { color: #6d5b34; line-height: 1.6; font-size: .96rem; margin-bottom: 16px; }
+  .lbl { display: block; font-weight: 800; font-size: .9rem; margin: 14px 0 6px; color: var(--brown); letter-spacing: .3px; }
+  input[type="text"], input[type="password"], select {
+    width: 100%; padding: 13px 15px; font-size: 1.02rem; border: 2px solid var(--line); border-radius: 14px;
+    outline: none; background: var(--cream); font-family: inherit; color: var(--ink);
+  }
+  input:focus, select:focus { border-color: var(--gold); background: #FFFBEF; }
+  .err { color: #9c2b1b; font-weight: 700; min-height: 1.2em; margin-top: 8px; font-size: .92rem; }
+  .btn {
+    display: inline-block; border: none; cursor: pointer; font-family: inherit; font-weight: 900;
+    border-radius: 999px; padding: 13px 22px; font-size: 1rem; letter-spacing: .3px;
+    transition: transform .08s, box-shadow .08s, background .15s; text-align: center;
+  }
+  .btn:active { transform: translateY(3px); }
+  .btn-gold { background: var(--gold); color: var(--brown); box-shadow: 0 5px 0 var(--goldd); width: 100%; margin-top: 16px; font-size: 1.06rem; }
+  .btn-gold:active { box-shadow: 0 2px 0 var(--goldd); }
+  .btn-dark { background: var(--ink); color: var(--cream); box-shadow: 0 5px 0 #171310; }
+  .btn-dark:active { box-shadow: 0 2px 0 #171310; }
+  .btn-cream { background: var(--cream); color: var(--brown); box-shadow: 0 4px 0 var(--line); border: 1px solid var(--line); }
+  .btn-cream:active { box-shadow: 0 1px 0 var(--line); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .note-box { background: var(--cream); border: 2px dashed var(--gold); border-radius: 14px; padding: 12px 15px; margin-top: 18px;
+    font-size: .9rem; line-height: 1.6; color: #6d5322; }
+  .guru-link { display: block; text-align: center; margin-top: 18px; color: #6d5322; font-weight: 800; font-size: .9rem;
+    background: none; border: none; cursor: pointer; font-family: inherit; width: 100%; text-decoration: underline; }
+  /* ---------- Topbar ---------- */
+  .topbar { background: var(--ink); border-radius: 20px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 12px 26px rgba(46,38,32,.3); }
+  .topbar .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill { background: #453a30; color: var(--cream); font-weight: 800; font-size: .82rem; padding: 6px 12px; border-radius: 999px; letter-spacing: .3px; }
+  .pill.timer { background: var(--gold); color: var(--brown); margin-left: auto; font-size: .92rem; }
+  .progress { height: 9px; background: #453a30; border-radius: 999px; margin-top: 11px; overflow: hidden; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold2)); border-radius: 999px; transition: width .3s; }
+  /* ---------- Soal ---------- */
+  .q-badge { display: inline-block; background: var(--ink); color: var(--gold2); font-size: .72rem; font-weight: 900;
+    letter-spacing: 1.6px; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .q-text { font-size: 1.18rem; font-weight: 700; line-height: 1.55; color: var(--ink); margin-bottom: 18px; white-space: pre-wrap; }
+  .opts { display: grid; gap: 11px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; cursor: pointer;
+    background: var(--cream); border: 2px solid var(--line); border-radius: 18px; padding: 13px 15px;
+    font-family: inherit; font-size: 1.02rem; font-weight: 600; color: var(--ink); line-height: 1.45;
+    transition: border-color .12s, background .12s, transform .08s;
+  }
+  .opt:active { transform: scale(.99); }
+  .opt .huruf { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--cream);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: .9rem; margin-top: 1px; }
+  .opt.sel { background: var(--gold2); border-color: var(--goldd); }
+  .opt.sel .huruf { background: var(--brown); color: var(--gold); }
+  .navrow { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+  .navrow .btn { flex: 1 1 auto; padding: 12px 10px; font-size: .94rem; }
+  /* ---------- Hasil ---------- */
+  .score-ring { width: 168px; height: 168px; margin: 8px auto 4px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, var(--gold2), var(--gold) 70%);
+    border: 5px solid var(--goldd); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 14px 30px rgba(185,138,18,.35); color: var(--brown); }
+  .score-ring .angka { font-size: 3.4rem; font-weight: 900; line-height: 1; }
+  .score-ring .dari { font-size: .78rem; font-weight: 900; letter-spacing: 1.6px; margin-top: 4px; }
+  .msg { text-align: center; font-size: 1.12rem; font-weight: 900; color: var(--brown); margin: 12px 0 2px; line-height: 1.5; }
+  .kirim { text-align: center; font-weight: 800; font-size: .92rem; margin-top: 6px; }
+  .kirim.ok { color: #4c7a12; } .kirim.gagal { color: #9c2b1b; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 6px; }
+  .stat { background: var(--cream); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 6px; text-align: center; }
+  .stat .v { font-size: 1.3rem; font-weight: 900; color: var(--brown); }
+  .stat .k { font-size: .72rem; font-weight: 800; letter-spacing: .6px; color: var(--mut); text-transform: uppercase; margin-top: 2px; }
+  /* ---------- Overlay / modal ---------- */
+  .overlay { position: fixed; inset: 0; background: rgba(46,38,32,.55); z-index: 50; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+  .sheet { background: var(--paper); border-radius: 24px; padding: 22px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35); animation: naik .22s ease; }
+  @keyframes naik { from { transform: translateY(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .sheet h3 { font-size: 1.15rem; font-weight: 900; color: var(--brown); margin-bottom: 8px; }
+  .sheet .sub2 { color: #6d5b34; line-height: 1.55; font-size: .94rem; margin-bottom: 14px; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btns .btn { flex: 1; }
+  .grid-soal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .chip { border: 2px solid var(--line); background: var(--cream); color: var(--brown); font-weight: 800; border-radius: 12px;
+    padding: 9px 0; cursor: pointer; font-family: inherit; font-size: .95rem; }
+  .chip.done { background: var(--gold); border-color: var(--goldd); }
+  .chip.now { outline: 3px solid var(--ink); outline-offset: 1px; }
+  /* ---------- Tabel rekap guru ---------- */
+  .rekap-tools { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+  .rekap-tools .btn { flex: 1 1 auto; padding: 11px 10px; font-size: .92rem; }
+  table.rekap { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  table.rekap th { background: var(--ink); color: var(--cream); text-align: left; padding: 9px 10px; font-size: .8rem; letter-spacing: .4px; }
+  table.rekap td { padding: 8px 10px; border-bottom: 1.5px solid var(--cream2); }
+  table.rekap tr:nth-child(even) td { background: var(--cream); }
+  .kosong { text-align: center; color: var(--mut); font-weight: 700; padding: 18px 0; }
+  @media (max-width: 420px) { .brand h1 { font-size: 1.55rem; } .grid-soal { grid-template-columns: repeat(5, 1fr); } }
+</style>
+</head>
+<body>
+<span class="daun d1">🌿</span><span class="daun d2">🌿</span><span class="daun d3">🍃</span>
+<div class="wrap">
+
+  <!-- ================= LOGIN ================= -->
+  <section id="screen-login">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div class="sekolah">SMP Tarung Riwut</div>
+      <h1>ULANGAN <span class="emas">PAI</span></h1>
+      <p>Kelas 8 • Semester 1 • 50 Soal Pilihan Ganda</p>
+    </div>
+    <div class="card">
+      <h2>Selamat datang 👋</h2>
+      <p class="sub">Isi nama lengkap dan pilih kelasmu untuk mulai. Kerjakan dengan jujur dan teliti — nilaimu akan <strong>terkirim otomatis ke database guru</strong> setelah selesai. Waktu pengerjaan <strong>90 menit</strong>.</p>
+      <form id="form-login" autocomplete="off">
+        <label class="lbl" for="inp-nama">Nama Lengkap</label>
+        <input type="text" id="inp-nama" placeholder="mis. Salsabila Putri" maxlength="60">
+        <label class="lbl" for="inp-kelas">Kelas</label>
+        <select id="inp-kelas">
+          <option value="">— Pilih Kelas —</option>
+          <option value="8A">8A</option>
+          <option value="8B">8B</option>
+          <option value="8C">8C</option>
+          <option value="8D">8D</option>
+        </select>
+        <div class="err" id="login-error"></div>
+        <button type="submit" class="btn btn-gold">Mulai Ulangan ▶</button>
+      </form>
+      <div class="note-box">📌 <strong>Perhatian:</strong> jangan keluar dari halaman ulangan atau berpindah aplikasi selama mengerjakan. Setiap kali keluar tercatat sebagai peringatan — pada peringatan ke-5, ulangan <strong>terkunci dan terkirim otomatis</strong> dengan nilai apa adanya, dan nama + kelasmu tidak bisa mengulang di perangkat ini.</div>
+      <button type="button" class="guru-link" id="btn-guru-login">🔐 Mode Guru — lihat &amp; unduh nilai siswa</button>
+    </div>
+  </section>
+
+  <!-- ================= UJIAN ================= -->
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div class="row">
+        <span class="pill" id="q-progress-text">Soal 1 / 50</span>
+        <span class="pill" id="q-answered">Terjawab 0</span>
+        <span class="pill" id="q-warn">⚠ Peringatan 0 / 4</span>
+        <span class="pill timer" id="q-timer">⏱ 90:00</span>
+      </div>
+      <div class="progress"><div id="q-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="card">
+      <span class="q-badge" id="q-num-badge">SOAL 1</span>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="navrow">
+        <button type="button" class="btn btn-cream" id="btn-prev">◀ Sebelumnya</button>
+        <button type="button" class="btn btn-cream" id="btn-list">☰ Daftar Soal</button>
+        <button type="button" class="btn btn-cream" id="btn-next">Berikutnya ▶</button>
+        <button type="button" class="btn btn-dark" id="btn-finish">Selesai &amp; Kirim Nilai</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HASIL ================= -->
+  <section id="screen-result" class="hidden">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div class="sekolah">SMP Tarung Riwut</div>
+      <h1>ULANGAN <span class="emas">SELESAI</span></h1>
+      <p id="res-nama">—</p>
+    </div>
+    <div class="card">
+      <div class="score-ring">
+        <div class="angka" id="res-skor">0</div>
+        <div class="dari">NILAI AKHIR</div>
+      </div>
+      <div class="msg" id="res-msg">—</div>
+      <div class="kirim" id="res-kirim"></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="v" id="res-benar">0</div><div class="k">Benar</div></div>
+        <div class="stat"><div class="v" id="res-terjawab">0</div><div class="k">Terjawab</div></div>
+        <div class="stat"><div class="v" id="res-waktu">0:00</div><div class="k">Waktu</div></div>
+      </div>
+      <div class="note-box">Nilai di atas sudah tercatat. Bila muncul keterangan nilai <strong>belum terkirim</strong>, segera lapor kepada guru pengawas dan tunjukkan layar ini — jangan menutup halaman sebelum melapor.</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Overlay daftar soal -->
+<div class="overlay hidden" id="overlay-list">
+  <div class="sheet">
+    <h3>☰ Daftar Soal</h3>
+    <p class="sub2">Nomor berwarna emas = sudah dijawab. Ketuk nomor untuk pindah ke soal itu.</p>
+    <div class="grid-soal" id="grid-soal"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-cream" id="btn-close-list">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal konfirmasi selesai -->
+<div class="overlay hidden" id="modal-finish">
+  <div class="sheet">
+    <h3>Kirim nilai sekarang?</h3>
+    <p class="sub2" id="mf-text"></p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-cream" id="mf-cancel">Belum, periksa lagi</button>
+      <button type="button" class="btn btn-dark" id="mf-ok">Ya, kirim nilai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal peringatan keluar halaman -->
+<div class="overlay hidden" id="modal-warn">
+  <div class="sheet">
+    <h3>⚠ Peringatan <span id="mw-num">1</span> dari 4</h3>
+    <p class="sub2">Kamu terdeteksi <strong>keluar dari halaman ulangan</strong> (berpindah aplikasi/tab atau meminimalkan). Tetaplah di halaman ini selama mengerjakan. Pada peringatan ke-5, ulangan akan <strong>terkunci dan terkirim otomatis</strong> dengan nilai apa adanya.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-gold" id="mw-ok" style="margin-top:0;">Siap, saya lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal PIN guru -->
+<div class="overlay hidden" id="modal-guru">
+  <div class="sheet">
+    <h3>🔐 Mode Guru</h3>
+    <p class="sub2">Masukkan PIN guru untuk melihat rekap nilai siswa dari database.</p>
+    <label class="lbl" for="inp-pin">PIN Guru</label>
+    <input type="password" id="inp-pin" placeholder="••••••" maxlength="20" inputmode="numeric">
+    <div class="err" id="pin-error"></div>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-cream" id="mg-cancel">Batal</button>
+      <button type="button" class="btn btn-dark" id="mg-ok">Buka Rekap Nilai</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay rekap guru -->
+<div class="overlay hidden" id="overlay-rekap">
+  <div class="sheet">
+    <h3>📊 Rekap Nilai — PAI Kelas 8 Semester 1</h3>
+    <p class="sub2" id="rekap-info">Memuat data dari database…</p>
+    <div class="rekap-tools">
+      <button type="button" class="btn btn-gold" id="btn-download" style="margin-top:0;">⬇ Unduh Nilai (CSV/Excel)</button>
+      <button type="button" class="btn btn-cream" id="btn-refresh">↻ Muat Ulang</button>
+      <button type="button" class="btn btn-cream" id="btn-close-rekap">Tutup</button>
+    </div>
+    <div id="rekap-wrap"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// Format: [pertanyaan, [A,B,C,D], indeks kunci, pembahasan singkat]
+const QUESTIONS = [["Iman kepada kitab-kitab Allah Swt. merupakan rukun iman yang ke-…", ["Ketiga", "Pertama", "Kedua", "Keempat"], 0, "Rukun iman ada enam: iman kepada Allah, malaikat, kitab-kitab, rasul, hari akhir, serta qada dan qadar. Iman kepada kitab adalah rukun yang ketiga."], ["Kitab Taurat diturunkan oleh Allah Swt. kepada Nabi …", ["Daud a.s.", "Musa a.s.", "Isa a.s.", "Muhammad saw."], 1, "Taurat diturunkan kepada Nabi Musa a.s. sebagai pedoman bagi Bani Israil."], ["Kitab Zabur yang berisi puji-pujian dan zikir diturunkan kepada Nabi …", ["Sulaiman a.s.", "Ibrahim a.s.", "Daud a.s.", "Yusuf a.s."], 2, "Zabur diturunkan kepada Nabi Daud a.s.; di dalamnya banyak berisi doa, zikir, dan pujian kepada Allah."], ["Kitab Injil diturunkan kepada Nabi Isa a.s. untuk menjadi pedoman bagi …", ["Bangsa Arab", "Bangsa Romawi", "Seluruh manusia", "Bani Israil"], 3, "Injil diturunkan kepada Nabi Isa a.s. sebagai petunjuk dan cahaya bagi Bani Israil pada zamannya."], ["Al-Qur'an diturunkan kepada Nabi Muhammad saw. melalui perantaraan Malaikat …", ["Jibril", "Mikail", "Israfil", "Izrail"], 0, "Malaikat Jibril bertugas menyampaikan wahyu, termasuk Al-Qur'an, kepada Nabi Muhammad saw."], ["Dalam QS. Al-Baqarah ayat 285, orang-orang beriman menyatakan bahwa mereka tidak membeda-bedakan …", ["Antara orang kaya dan orang miskin", "Antara seorang rasul dengan rasul lainnya", "Antara bangsa Arab dan non-Arab", "Antara laki-laki dan perempuan"], 1, "QS. Al-Baqarah/2: 285 menegaskan orang beriman beriman kepada Allah, malaikat, kitab-kitab, dan rasul-rasul-Nya tanpa membeda-bedakan seorang pun di antara para rasul."], ["Wahyu pertama Al-Qur'an, yaitu QS. Al-'Alaq ayat 1–5, diterima Nabi Muhammad saw. ketika beliau berada di …", ["Gua Tsur", "Bukit Safa", "Gua Hira", "Masjid Nabawi"], 2, "Wahyu pertama turun di Gua Hira, tempat Nabi Muhammad saw. menyendiri dan bertafakur sebelum diangkat menjadi rasul."], ["Al-Qur'an diturunkan secara berangsur-angsur selama kurang lebih …", ["10 tahun", "13 tahun", "40 tahun", "23 tahun"], 3, "Al-Qur'an turun secara bertahap selama sekitar 23 tahun: kurang lebih 13 tahun di Makkah dan 10 tahun di Madinah."], ["Perilaku berikut yang paling mencerminkan generasi pecinta Al-Qur'an adalah …", ["Membaca Al-Qur'an setiap hari dan berusaha mengamalkan isinya", "Menghafal Al-Qur'an tetapi tidak pernah membacanya", "Menyimpan Al-Qur'an di lemari tanpa pernah dibuka", "Membaca Al-Qur'an hanya ketika ada perlombaan"], 0, "Mencintai Al-Qur'an dibuktikan dengan membacanya, memahami maknanya, dan mengamalkan ajarannya dalam kehidupan sehari-hari."], ["Kitab suci yang dijamin Allah keasliannya dan terpelihara hingga akhir zaman adalah …", ["Taurat", "Al-Qur'an", "Zabur", "Injil"], 1, "Allah berfirman dalam QS. Al-Hijr ayat 9 bahwa Dia-lah yang menurunkan Al-Qur'an dan Dia pula yang akan memeliharanya."], ["Dalam QS. Al-Ma'idah ayat 90, khamr (minuman keras) dan maisir (judi) disebut sebagai …", ["Kebiasaan masyarakat yang wajar", "Perkara yang dibolehkan sesekali", "Perbuatan keji termasuk perbuatan setan", "Warisan budaya yang harus dijaga"], 2, "QS. Al-Ma'idah/5: 90 menyebut khamr, judi, berhala, dan undian nasib sebagai rijsun (perbuatan keji) dari perbuatan setan yang wajib dijauhi."], ["Yang dimaksud dengan khamr adalah …", ["Segala jenis minuman yang berwarna merah", "Minuman yang berasa pahit dan asam", "Minuman yang diminum pada malam hari", "Minuman yang memabukkan dan menutup akal sehat"], 3, "Khamr adalah segala yang memabukkan dan menghilangkan akal sehat, baik berupa minuman maupun zat lainnya."], ["Maisir dalam ajaran Islam berarti …", ["Perjudian", "Perdagangan", "Pertanian", "Pertukangan"], 0, "Maisir adalah perjudian, yaitu memperoleh keuntungan dengan cara untung-untungan dan merugikan pihak lain."], ["Menurut QS. Al-Ma'idah ayat 91, setan bermaksud menimbulkan permusuhan dan kebencian melalui khamr dan judi, serta menghalangi manusia dari …", ["Bekerja dan belajar", "Mengingat Allah dan melaksanakan salat", "Makan dan minum", "Tidur dan beristirahat"], 1, "QS. Al-Ma'idah/5: 91 menjelaskan setan ingin menanamkan permusuhan dan kebencian lewat khamr dan judi serta menghalangi manusia dari mengingat Allah dan dari salat."], ["Salah satu bahaya minuman keras bagi kesehatan tubuh adalah …", ["Menguatkan daya ingat", "Menyehatkan organ hati", "Merusak hati, otak, dan lambung", "Melancarkan peredaran darah"], 2, "Alkohol merusak organ-organ penting seperti hati, otak, dan lambung, serta melemahkan daya pikir penggunanya."], ["Ketika diajak teman untuk mencoba minuman keras, sikap yang tepat bagi seorang pelajar muslim adalah …", ["Ikut mencoba sedikit saja agar tidak dikucilkan", "Menerima ajakan karena takut dianggap tidak setia kawan", "Diam saja dan ikut duduk menemani", "Menolak dengan tegas dan santun, lalu menjauhi ajakan itu"], 3, "Menolak dengan tegas namun santun adalah sikap menjaga diri dari perbuatan haram sekaligus tetap menjaga pertemanan yang sehat."], ["Judi online yang marak melalui aplikasi gawai hukumnya adalah …", ["Haram karena termasuk maisir", "Boleh jika jumlahnya kecil", "Boleh jika sudah izin orang tua", "Makruh saja dan tidak berdosa"], 0, "Judi online tetap termasuk maisir yang diharamkan, apa pun media dan jumlah taruhannya."], ["Pertengkaran antarteman di sekolah sering dipicu oleh pengaruh buruk, sebagaimana diperingatkan QS. Al-Ma'idah ayat 91, yaitu …", ["Rasa lapar dan haus", "Khamr dan judi yang menanamkan kebencian", "Perbedaan pendapat dalam diskusi", "Persaingan dalam prestasi belajar"], 1, "Ayat tersebut menegaskan khamr dan judi menjadi alat setan untuk menimbulkan permusuhan dan kebencian di antara manusia."], ["Berdasarkan hadis Nabi Muhammad saw., minuman yang memabukkan apabila dikonsumsi dalam jumlah banyak, maka mengonsumsinya dalam jumlah sedikit hukumnya …", ["Boleh", "Makruh", "Haram", "Sunah"], 2, "Nabi bersabda bahwa setiap yang memabukkan adalah haram, dan apa yang banyaknya memabukkan, sedikitnya pun haram."], ["Salah satu hikmah menjauhi perjudian adalah …", ["Cepat kaya tanpa bekerja", "Terkenal di kalangan teman", "Mendapat banyak pengalaman buruk", "Harta terjaga dan terhindar dari permusuhan"], 3, "Menjauhi judi menjaga harta dari kesia-siaan, menjauhkan permusuhan, dan mendorong seseorang mencari rezeki dengan cara yang halal."], ["Kejujuran dalam perkataan dan perbuatan dalam bahasa Arab disebut …", ["As-sidqu", "Amanah", "Istikamah", "Tawaduk"], 0, "As-sidqu berarti benar/jujur, yaitu kesesuaian antara perkataan, perbuatan, dan kenyataan. Sifat lawannya adalah dusta (al-kazib)."], ["QS. An-Nisa' ayat 135 memerintahkan orang beriman untuk menjadi penegak keadilan dan saksi karena Allah, walaupun kesaksian itu memberatkan …", ["Orang yang tidak dikenal", "Diri sendiri, ibu bapak, dan kaum kerabat", "Tetangga dan sahabat", "Orang yang berbeda pendapat"], 1, "QS. An-Nisa'/4: 135 memerintahkan menegakkan keadilan dan menjadi saksi karena Allah walaupun terhadap diri sendiri, ibu bapak, dan kaum kerabat."], ["Sifat yang merupakan lawan dari kejujuran adalah …", ["Sabar", "Pemalu", "Dusta", "Boros"], 2, "Lawan jujur adalah dusta atau bohong (al-kazib), yaitu mengatakan sesuatu yang tidak sesuai kenyataan."], ["Contoh kejujuran dalam perbuatan di lingkungan sekolah adalah …", ["Mencontek saat ulangan agar nilai bagus", "Menyalahkan teman atas kesalahan sendiri", "Mengambil barang teman tanpa izin", "Mengakui kepada guru bahwa dirinya belum mengerjakan PR"], 3, "Berani mengakui keadaan yang sebenarnya, termasuk kekurangan diri, adalah wujud kejujuran dalam perbuatan."], ["Berlaku adil berarti …", ["Memberikan hak kepada setiap orang sesuai porsinya dan menempatkan sesuatu pada tempatnya", "Membagi semua hal sama rata tanpa melihat kebutuhan", "Selalu memihak teman yang paling dekat", "Mengikuti keinginan orang yang paling kuat"], 0, "Adil adalah menempatkan sesuatu pada tempatnya dan memberikan hak kepada yang berhak sesuai dengan porsinya, bukan selalu sama rata."], ["Nabi Muhammad saw. mendapat gelar Al-Amin dari masyarakat Makkah karena beliau dikenal sebagai orang yang …", ["Paling kaya", "Jujur dan dapat dipercaya", "Paling kuat berperang", "Paling pandai berpidato"], 1, "Sejak muda Nabi Muhammad saw. dikenal sangat jujur dan tepercaya dalam berdagang maupun bermasyarakat, sehingga digelari Al-Amin."], ["Salah satu manfaat bersikap jujur dalam kehidupan sehari-hari adalah …", ["Mudah menipu banyak orang", "Selalu menang dalam setiap urusan", "Dipercaya dan dihormati orang lain", "Tidak perlu lagi bekerja keras"], 2, "Orang yang jujur akan dipercaya, dihormati, dan hatinya tenang karena tidak terbebani kebohongan."], ["Dalam pembagian tugas kelompok, sikap adil yang tepat adalah …", ["Semua tugas dibebankan kepada satu orang yang paling pintar", "Ketua kelompok tidak perlu ikut bekerja", "Tugas diberikan kepada teman yang tidak disukai", "Tugas dibagi menurut kemampuan dan kesepakatan bersama"], 3, "Pembagian tugas yang adil mempertimbangkan kemampuan masing-masing anggota dan disepakati bersama, sehingga tidak ada yang terbebani secara tidak wajar."], ["Menurut ajaran Islam, rasa benci terhadap seseorang atau suatu kaum tidak boleh mendorong kita untuk …", ["Berlaku tidak adil kepadanya", "Menjauhi pergaulan dengannya", "Berkompetisi secara sehat", "Memberikan nasihat kepadanya"], 0, "QS. Al-Ma'idah ayat 8 mengingatkan agar kebencian terhadap suatu kaum tidak mendorong seseorang berlaku tidak adil; berlaku adil itu lebih dekat kepada takwa."], ["Keteladanan kejujuran Rasulullah saw. ketika berdagang ditunjukkan dengan cara …", ["Menyembunyikan cacat barang dagangan", "Menjelaskan keadaan barang apa adanya, termasuk kekurangannya", "Menaikkan harga setinggi-tingginya", "Mengurangi timbangan secara diam-diam"], 1, "Dalam berdagang, Rasulullah saw. selalu jujur menjelaskan kondisi barang, tidak mengurangi takaran, dan tidak menipu pembeli."], ["Tujuan utama diwajibkannya puasa Ramadan menurut QS. Al-Baqarah ayat 183 adalah agar orang beriman menjadi …", ["Kaya raya", "Terkenal", "Bertakwa", "Berbadan kurus"], 2, "QS. Al-Baqarah/2: 183 menutup perintah puasa dengan kalimat la'allakum tattaqun, yang berarti agar kamu bertakwa."], ["Hukum melaksanakan puasa Ramadan bagi muslim yang telah memenuhi syarat adalah …", ["Sunah", "Makruh", "Mubah", "Wajib"], 3, "Puasa Ramadan adalah rukun Islam yang wajib dilaksanakan oleh setiap muslim yang memenuhi syarat wajib puasa."], ["Berikut ini yang termasuk syarat wajib puasa adalah …", ["Sudah balig dan berakal sehat", "Memiliki banyak harta", "Sudah menikah", "Berusia lanjut"], 0, "Syarat wajib puasa antara lain beragama Islam, balig, berakal sehat, mampu melaksanakannya, dan tidak sedang dalam perjalanan jauh."], ["Rukun puasa terdiri atas niat dan …", ["Sahur sebelum tidur", "Menahan diri dari segala yang membatalkan puasa sejak terbit fajar sampai terbenam matahari", "Berbuka dengan makanan yang manis", "Melaksanakan salat tarawih"], 1, "Rukun puasa ada dua: niat pada malam hari dan menahan diri dari hal-hal yang membatalkan sejak terbit fajar hingga terbenam matahari."], ["Perbuatan berikut yang membatalkan puasa adalah …", ["Tidur sepanjang siang hari", "Menangis karena terharu", "Makan dan minum dengan sengaja", "Berkumur ketika berwudu dengan hati-hati"], 2, "Makan dan minum dengan sengaja membatalkan puasa; adapun yang tidak disengaja, seperti lupa, tidak membatalkannya."], ["Orang yang sakit dan musafir (dalam perjalanan jauh) mendapatkan keringanan untuk …", ["Tidak berpuasa selamanya tanpa mengganti", "Berpuasa dua kali lipat setelah sembuh", "Membayar denda tanpa berpuasa", "Tidak berpuasa dan menggantinya pada hari lain"], 3, "QS. Al-Baqarah ayat 184–185 memberi keringanan bagi orang sakit dan musafir untuk tidak berpuasa dan menggantinya sejumlah hari yang ditinggalkan pada hari lain."], ["Puasa sunah yang dilaksanakan setiap hari Senin dan Kamis dikenal dengan nama puasa …", ["Senin Kamis", "Ayyamul Bidh", "Arafah", "Asyura"], 0, "Puasa Senin Kamis adalah puasa sunah yang rutin dilakukan Rasulullah saw.; pada kedua hari itu amal perbuatan manusia dilaporkan kepada Allah."], ["Puasa Ayyamul Bidh dilaksanakan pada tanggal … setiap bulan Hijriah", ["1, 2, dan 3", "13, 14, dan 15", "10, 11, dan 12", "27, 28, dan 29"], 1, "Ayyamul Bidh berarti hari-hari putih (terang bulan); puasanya dilakukan pada tanggal 13, 14, dan 15 bulan Hijriah."], ["Puasa Arafah dilaksanakan pada tanggal 9 Zulhijah, bertepatan dengan waktu jamaah haji sedang …", ["Melempar jumrah", "Tawaf di Ka'bah", "Wukuf di Padang Arafah", "Sai antara Safa dan Marwah"], 2, "Puasa Arafah dilakukan pada 9 Zulhijah ketika jamaah haji melaksanakan wukuf di Arafah; bagi yang tidak berhaji, puasa ini disunahkan dan menghapus dosa setahun yang lalu dan setahun yang akan datang."], ["Salah satu hikmah puasa bagi pembentukan kepribadian adalah …", ["Membuat tubuh selalu lapar", "Menambah waktu untuk bermalas-malasan", "Mengurangi kepedulian kepada orang lain", "Melatih pengendalian diri dan kesabaran"], 3, "Puasa melatih seseorang menahan hawa nafsu, bersabar, disiplin, dan berempati kepada orang yang kekurangan."], ["Kekhalifahan Bani Abbasiyah berdiri setelah runtuhnya kekuasaan …", ["Bani Umayyah", "Khulafaur Rasyidin", "Bani Fatimiyah", "Kesultanan Turki Utsmani"], 0, "Daulah Abbasiyah berdiri tahun 750 M setelah mengalahkan Daulah Umayyah, dan berkuasa selama kurang lebih lima abad."], ["Ibu kota pemerintahan Bani Abbasiyah yang menjadi pusat ilmu pengetahuan dunia adalah kota …", ["Damaskus", "Baghdad", "Kairo", "Kordoba"], 1, "Khalifah Al-Mansur membangun Baghdad sebagai ibu kota Abbasiyah; kota ini berkembang menjadi pusat ilmu, perdagangan, dan peradaban dunia."], ["Khalifah Abbasiyah yang membawa kekhalifahan mencapai puncak kejayaan pada masa awal adalah …", ["Al-Mansur", "Al-Mutawakkil", "Harun Ar-Rasyid", "Al-Mustasim"], 2, "Pada masa Harun Ar-Rasyid (786–809 M), Baghdad mencapai kemakmuran dan kemajuan ilmu yang gemilang, dilanjutkan oleh putranya Al-Ma'mun."], ["Lembaga di Baghdad yang menjadi pusat penerjemahan, penelitian, dan perpustakaan pada masa Abbasiyah bernama …", ["Baitul Mal", "Darul Islam", "Majelis Syura", "Baitul Hikmah"], 3, "Baitul Hikmah (Rumah Kebijaksanaan) adalah lembaga ilmu pengetahuan yang memuat perpustakaan besar dan menjadi pusat kegiatan penerjemahan serta penelitian para ilmuwan."], ["Khalifah Abbasiyah yang sangat besar perhatiannya terhadap ilmu pengetahuan dan gerakan penerjemahan adalah …", ["Al-Ma'mun", "Al-Amin", "Al-Hadi", "Al-Muhtadi"], 0, "Al-Ma'mun (813–833 M) mengembangkan Baitul Hikmah, mengundang para ilmuwan dari berbagai agama, dan membiayai penerjemahan karya-karya asing secara besar-besaran."], ["Ilmuwan muslim Al-Khawarizmi dikenal dunia sebagai penemu dan peletak dasar ilmu …", ["Kedokteran", "Aljabar (matematika)", "Astronomi benda langit", "Kimia"], 1, "Al-Khawarizmi menyusun kitab Al-Jabr yang menjadi asal kata aljabar; dari namanya pula lahir istilah algoritma."], ["Ibnu Sina adalah ilmuwan muslim yang sangat terkenal dalam bidang …", ["Geografi", "Sejarah", "Kedokteran", "Bahasa"], 2, "Ibnu Sina menulis Al-Qanun fi Ath-Thibb (Kanon Kedokteran) yang menjadi rujukan utama ilmu kedokteran di dunia Islam dan Eropa selama berabad-abad."], ["Al-Kindi dikenal dalam sejarah peradaban Islam sebagai …", ["Ahli tafsir pertama", "Penyair istana Abbasiyah", "Panglima perang Abbasiyah", "Filsuf muslim pertama"], 3, "Al-Kindi adalah filsuf muslim pertama yang berusaha memadukan filsafat Yunani dengan ajaran Islam dan menulis banyak karya ilmiah."], ["Gerakan penerjemahan pada masa Abbasiyah mengalihbahasakan karya-karya ilmiah terutama dari peradaban …", ["Yunani, Persia, dan India", "Romawi dan Mesir kuno saja", "Tiongkok dan Jepang", "Eropa Barat dan Amerika"], 0, "Para penerjemah mengalihbahasakan karya Yunani, Persia, dan India ke dalam bahasa Arab, lalu para ilmuwan muslim mengembangkannya lebih jauh."], ["Salah satu faktor penting yang mendorong kemajuan ilmu pengetahuan pada masa Bani Abbasiyah adalah …", ["Larangan mempelajari ilmu dari bangsa lain", "Dukungan besar khalifah terhadap ilmuwan dan penerjemahan buku", "Penutupan semua perpustakaan", "Perang yang terus-menerus terjadi"], 1, "Kemajuan ilmu Abbasiyah ditopang dukungan khalifah, berdirinya Baitul Hikmah, gerakan penerjemahan, tersedianya kertas, dan kebebasan berpikir para ilmuwan."]];
+
+const TOTAL = QUESTIONS.length;
+const TIME_LIMIT = 90 * 60;
+const DB_URL = "https://script.google.com/macros/s/AKfycbwnv2uyv1nk8U-mZShdHpbxHHDYRAr4WBnsU6tuoqcN7t104Nsid8oLB5HfAP7VUN4/exec";
+const LSKEY = "ulangan_pai8_lock_v1";
+const LETTERS = ["A", "B", "C", "D"];
+
+let nama = "", kelas = "";
+let current = 0;
+let answers = new Array(TOTAL).fill(null);
+let startedAt = 0, timerId = null, timeLeft = TIME_LIMIT, finished = false;
+let warnings = 0, lastWarnAt = 0, modalOpen = false;
+let rekapRows = [], guruPin = "";
+
+const $ = id => document.getElementById(id);
+const screens = { login: $("screen-login"), quiz: $("screen-quiz"), result: $("screen-result") };
+function show(name) {
+  Object.keys(screens).forEach(k => screens[k].classList.toggle("hidden", k !== name));
+  window.scrollTo(0, 0);
+}
+function fmtTime(s) {
+  s = Math.max(0, s);
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function lockData() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function lockKey() { return (nama + "|" + kelas).toLowerCase(); }
+
+// ---------- Login ----------
+$("form-login").addEventListener("submit", function (e) {
+  e.preventDefault();
+  nama = $("inp-nama").value.trim();
+  kelas = $("inp-kelas").value;
+  if (!nama) { $("login-error").textContent = "Nama tidak boleh kosong."; return; }
+  if (!kelas) { $("login-error").textContent = "Pilih kelasmu dulu."; return; }
+  if (lockData()[lockKey()]) {
+    $("login-error").textContent = "Nama + kelas ini sudah mengerjakan ulangan di perangkat ini dan terkunci. Hubungi guru pengawas bila ada kendala.";
+    return;
+  }
+  $("login-error").textContent = "";
+  current = 0; answers = new Array(TOTAL).fill(null); finished = false; warnings = 0;
+  timeLeft = TIME_LIMIT; startedAt = Date.now();
+  show("quiz"); renderQuestion();
+  $("q-warn").textContent = "⚠ Peringatan 0 / 4";
+  $("q-timer").textContent = "⏱ " + fmtTime(timeLeft);
+  clearInterval(timerId);
+  timerId = setInterval(function () {
+    timeLeft--;
+    $("q-timer").textContent = "⏱ " + fmtTime(timeLeft);
+    if (timeLeft <= 0) { clearInterval(timerId); finishQuiz(true); }
+  }, 1000);
+});
+
+// ---------- Soal ----------
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  $("q-progress-text").textContent = "Soal " + (current + 1) + " / " + TOTAL;
+  const terjawab = answers.filter(a => a !== null).length;
+  $("q-answered").textContent = "Terjawab " + terjawab;
+  $("q-progress-fill").style.width = (terjawab / TOTAL * 100) + "%";
+  $("q-num-badge").textContent = "PAI • SOAL " + (current + 1);
+  $("q-text").textContent = q[0];
+  const box = $("q-opts"); box.innerHTML = "";
+  q[1].forEach(function (opt, i) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (answers[current] === i ? " sel" : "");
+    b.innerHTML = '<span class="huruf">' + LETTERS[i] + '</span><span>' + opt.replace(/</g, "&lt;") + "</span>";
+    b.addEventListener("click", function () {
+      if (finished) return;
+      answers[current] = i;
+      box.querySelectorAll(".opt").forEach(t => t.classList.remove("sel"));
+      b.classList.add("sel");
+      const tj = answers.filter(a => a !== null).length;
+      $("q-answered").textContent = "Terjawab " + tj;
+      $("q-progress-fill").style.width = (tj / TOTAL * 100) + "%";
+    });
+    box.appendChild(b);
+  });
+  $("btn-prev").disabled = current === 0;
+  $("btn-next").disabled = current === TOTAL - 1;
+}
+$("btn-prev").addEventListener("click", function () { if (current > 0) { current--; renderQuestion(); } });
+$("btn-next").addEventListener("click", function () { if (current < TOTAL - 1) { current++; renderQuestion(); } });
+
+// ---------- Daftar soal ----------
+function renderGrid() {
+  const g = $("grid-soal"); g.innerHTML = "";
+  for (let i = 0; i < TOTAL; i++) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip" + (answers[i] !== null ? " done" : "") + (i === current ? " now" : "");
+    c.textContent = (i + 1);
+    c.addEventListener("click", function () { current = i; $("overlay-list").classList.add("hidden"); modalOpen = false; renderQuestion(); });
+    g.appendChild(c);
+  }
+}
+$("btn-list").addEventListener("click", function () { modalOpen = true; renderGrid(); $("overlay-list").classList.remove("hidden"); });
+$("btn-close-list").addEventListener("click", function () { $("overlay-list").classList.add("hidden"); modalOpen = false; lastWarnAt = Date.now(); });
+
+// ---------- Peringatan keluar halaman ----------
+function onLeave() {
+  if (finished || screens.quiz.classList.contains("hidden")) return;
+  if (modalOpen) return;
+  const now = Date.now();
+  if (now - lastWarnAt < 2000) return;
+  lastWarnAt = now;
+  warnings++;
+  if (warnings >= 5) { finishQuiz(true); return; }
+  $("q-warn").textContent = "⚠ Peringatan " + warnings + " / 4";
+  $("mw-num").textContent = warnings;
+  modalOpen = true;
+  $("modal-warn").classList.remove("hidden");
+}
+document.addEventListener("visibilitychange", function () { if (document.hidden) onLeave(); });
+window.addEventListener("blur", onLeave);
+$("mw-ok").addEventListener("click", function () {
+  $("modal-warn").classList.add("hidden"); modalOpen = false; lastWarnAt = Date.now();
+});
+
+// ---------- Selesai & kirim ----------
+$("btn-finish").addEventListener("click", function () {
+  const kosong = answers.filter(a => a === null).length;
+  $("mf-text").textContent = kosong === 0
+    ? "Semua " + TOTAL + " soal sudah dijawab. Kirim nilai ke database guru sekarang? Setelah terkirim, ulangan tidak bisa diulang di perangkat ini."
+    : "Masih ada " + kosong + " soal yang belum dijawab (nilainya 0). Tetap kirim nilai sekarang?";
+  modalOpen = true;
+  $("modal-finish").classList.remove("hidden");
+});
+$("mf-cancel").addEventListener("click", function () { $("modal-finish").classList.add("hidden"); modalOpen = false; lastWarnAt = Date.now(); });
+$("mf-ok").addEventListener("click", function () { $("modal-finish").classList.add("hidden"); modalOpen = false; finishQuiz(false); });
+
+function finishQuiz(auto) {
+  if (finished) return;
+  finished = true;
+  clearInterval(timerId);
+  let benar = 0;
+  QUESTIONS.forEach(function (q, i) { if (answers[i] === q[2]) benar++; });
+  const nilai = Math.round(benar / TOTAL * 100);
+  const used = Math.min(TIME_LIMIT, Math.round((Date.now() - startedAt) / 1000));
+  try {
+    const d = lockData(); d[lockKey()] = { nilai: nilai, benar: benar, waktu: new Date().toISOString(), auto: !!auto };
+    localStorage.setItem(LSKEY, JSON.stringify(d));
+  } catch (e) {}
+  $("res-nama").textContent = nama + " • Kelas " + kelas + " • PAI Semester 1";
+  $("res-skor").textContent = nilai;
+  $("res-msg").textContent = nilai >= 90 ? "🌟 Luar biasa! Pemahaman agamamu sangat baik!" :
+    nilai >= 75 ? "🎉 Bagus! Kamu memahami materi dengan baik." :
+    nilai >= 60 ? "👍 Cukup baik — terus berlatih ya!" :
+    "💪 Tetap semangat! Pelajari lagi materinya dan jangan menyerah.";
+  if (auto) $("res-msg").textContent = "⏱ Ulangan berakhir (waktu habis / terkunci). " + $("res-msg").textContent;
+  $("res-benar").textContent = benar + " / " + TOTAL;
+  $("res-terjawab").textContent = answers.filter(a => a !== null).length + " / " + TOTAL;
+  $("res-waktu").textContent = fmtTime(used);
+  const kirimEl = $("res-kirim");
+  kirimEl.className = "kirim"; kirimEl.textContent = "⏳ Mengirim nilai ke database guru…";
+  show("result");
+  try {
+    fetch(DB_URL, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ nama: nama, kelas: kelas, benar: benar, total: TOTAL, nilai: nilai })
+    }).then(function () {
+      kirimEl.className = "kirim ok"; kirimEl.textContent = "✅ Nilai terkirim ke database guru.";
+    }).catch(function () {
+      kirimEl.className = "kirim gagal"; kirimEl.textContent = "⚠ Nilai belum terkirim (jaringan bermasalah). Lapor ke guru pengawas dan tunjukkan layar ini.";
+    });
+  } catch (e) {
+    kirimEl.className = "kirim gagal"; kirimEl.textContent = "⚠ Nilai belum terkirim. Lapor ke guru pengawas dan tunjukkan layar ini.";
+  }
+}
+
+// ---------- Mode Guru ----------
+$("btn-guru-login").addEventListener("click", function () {
+  $("pin-error").textContent = ""; $("inp-pin").value = "";
+  modalOpen = true; $("modal-guru").classList.remove("hidden");
+});
+$("mg-cancel").addEventListener("click", function () { $("modal-guru").classList.add("hidden"); modalOpen = false; });
+$("mg-ok").addEventListener("click", function () {
+  const pin = $("inp-pin").value.trim();
+  if (!pin) { $("pin-error").textContent = "PIN tidak boleh kosong."; return; }
+  guruPin = pin;
+  $("pin-error").textContent = "Memeriksa PIN…";
+  loadRekap(true);
+});
+$("btn-refresh").addEventListener("click", function () { loadRekap(false); });
+$("btn-close-rekap").addEventListener("click", function () { $("overlay-rekap").classList.add("hidden"); modalOpen = false; });
+
+function loadRekap(fromPin) {
+  fetch(DB_URL + "?action=rekap&pin=" + encodeURIComponent(guruPin))
+    .then(r => r.json())
+    .then(function (res) {
+      if (!res || !res.ok) {
+        if (fromPin) { $("pin-error").textContent = "PIN salah atau database belum merespons. Coba lagi."; }
+        else { $("rekap-info").textContent = "Gagal memuat ulang data. Periksa jaringan lalu coba lagi."; }
+        return;
+      }
+      $("modal-guru").classList.add("hidden");
+      $("overlay-rekap").classList.remove("hidden");
+      rekapRows = res.rows || [];
+      renderRekap();
+    })
+    .catch(function () {
+      if (fromPin) { $("pin-error").textContent = "Tidak dapat terhubung ke database. Periksa jaringan lalu coba lagi."; }
+      else { $("rekap-info").textContent = "Gagal memuat ulang data. Periksa jaringan lalu coba lagi."; }
+    });
+}
+function renderRekap() {
+  $("rekap-info").textContent = "Total " + rekapRows.length + " siswa sudah mengumpulkan nilai. Terakhir dimuat: " +
+    new Date().toLocaleTimeString("id-ID") + ". Unduh CSV untuk dibuka di Excel.";
+  const wrap = $("rekap-wrap");
+  if (!rekapRows.length) { wrap.innerHTML = '<div class="kosong">Belum ada nilai yang masuk.</div>'; return; }
+  let h = '<table class="rekap"><tr><th>No</th><th>Waktu</th><th>Nama</th><th>Kelas</th><th>Benar</th><th>Nilai</th></tr>';
+  rekapRows.forEach(function (r, i) {
+    h += "<tr><td>" + (i + 1) + "</td><td>" + String(r.waktu).replace(/</g, "&lt;") + "</td><td>" +
+      String(r.nama).replace(/</g, "&lt;") + "</td><td>" + String(r.kelas).replace(/</g, "&lt;") + "</td><td>" +
+      r.benar + " / " + r.total + "</td><td><b>" + r.nilai + "</b></td></tr>";
+  });
+  wrap.innerHTML = h + "</table>";
+}
+function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+$("btn-download").addEventListener("click", function () {
+  if (!rekapRows.length) { $("rekap-info").textContent = "Belum ada data untuk diunduh."; return; }
+  const lines = ["Waktu;Nama;Kelas;Benar;Total;Nilai"];
+  rekapRows.forEach(function (r) {
+    lines.push([csvCell(r.waktu), csvCell(r.nama), csvCell(r.kelas), r.benar, r.total, r.nilai].join(";"));
+  });
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Nilai-PAI-Kelas8-Semester1.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+});
+
+show("login");
+</script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman PAI Kelas 9 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="brand">
+    <div class="brand-emoji">🕌</div>
+    <h1>Rangkuman PAI<br>Kelas 9 — Semester 1</h1>
+    <p class="school">SMP Tarung Riwut • Bahan belajar siswa</p>
+    <p class="tagline">Lima bab Pendidikan Agama Islam yang dijelaskan panjang, lengkap, dan jelas bergaya catatan: meyakini hari akhir, akhlak terpuji dan tabayun, zakat, haji dan umrah, serta perkembangan Islam di Indonesia — tiap bab setara dua lembar bacaan, lengkap dengan contoh sehari-hari, penanda paham, dan kartu cek kilat. Selamat belajar! 🌿</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Kemajuan belajarku</span><span id="prog-text">0 dari 5 bab</span></div>
+    <div class="pbar"><div id="prog-fill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#bab1">🕌 Hari Akhir</a>
+    <a href="#bab2">🤝 Akhlak Terpuji & Tabayun</a>
+    <a href="#bab3">💰 Zakat</a>
+    <a href="#bab4">🕋 Haji & Umrah</a>
+    <a href="#bab5">🌏 Islam di Indonesia</a>
+  </nav>
+
+  <article class="note c1" id="bab1">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 1</span> Meyakini Hari Akhir dengan Mawas Diri dan Introspeksi</h2>
+    <p>Beriman kepada hari akhir adalah rukun iman yang kelima. Artinya, kita meyakini dengan sepenuh hati bahwa kehidupan di dunia ini tidak kekal dan suatu saat akan berakhir. Setelah itu, manusia akan dibangkitkan kembali untuk mempertanggungjawabkan semua perbuatannya selama hidup di dunia. Keyakinan ini bukan untuk menakut-nakuti, melainkan untuk menuntun kita agar hidup lebih hati-hati, jujur, dan bertanggung jawab. Siswa yang yakin akan adanya hari akhir akan berpikir dua kali sebelum menyontek, berbohong kepada orang tua, atau menyakiti teman, karena ia sadar setiap perbuatan akan dicatat dan dimintai pertanggungjawaban.</p>
+    <p>Hari akhir juga disebut <b class="k">yaumul qiyamah</b>, hari kiamat. Kapan terjadinya kiamat adalah rahasia Allah Swt. Tidak ada satu pun makhluk, termasuk malaikat dan nabi, yang mengetahui waktunya secara pasti. Yang bisa kita lakukan adalah memahami tanda-tandanya, mempersiapkan bekal amal saleh, dan selalu <b class="k">mawas diri</b> serta melakukan <b class="k">introspeksi</b> atau muhasabah atas perbuatan kita setiap hari.</p>
+    <h3>Macam-Macam Kiamat: Sugra dan Kubra</h3>
+    <p>Kiamat dibagi menjadi dua macam. Pertama, <b class="k">kiamat sugra</b> atau kiamat kecil, yaitu berakhirnya kehidupan sebagian makhluk. Contoh paling dekat adalah kematian seseorang. Ketika seseorang meninggal dunia, berakhirlah kesempatan baginya untuk beramal di dunia. Kiamat sugra juga bisa berupa bencana yang menimpa sebagian wilayah, seperti banjir, gempa bumi, tanah longsor, kebakaran hutan, dan wabah penyakit. Di Kalimantan, misalnya, banjir yang melanda permukiman di sekitar sungai di Kasongan mengingatkan kita bahwa harta dan rumah bisa hilang dalam sekejap, sehingga kita tidak boleh sombong dan harus selalu bersiap dengan amal kebaikan.</p>
+    <p>Kedua, <b class="k">kiamat kubra</b> atau kiamat besar, yaitu hancurnya seluruh alam semesta beserta isinya. Pada hari itu, matahari digulung, bintang-bintang berjatuhan, gunung-gunung dihancurkan menjadi seperti bulu yang beterbangan, dan lautan meluap. Seluruh manusia dari zaman Nabi Adam sampai manusia terakhir akan mati, lalu dibangkitkan kembali. Peristiwa dahsyat ini menandai berakhirnya kehidupan dunia dan dimulainya kehidupan akhirat yang kekal.</p>
+    <h3>Tanda-Tanda Kiamat Kecil dan Besar</h3>
+    <p>Rasulullah saw. telah menyampaikan tanda-tanda kiamat agar umatnya waspada. Tanda-tanda itu dibagi menjadi tanda kecil dan tanda besar. Tanda kecil jumlahnya banyak dan sebagian sudah tampak sejak lama, sedangkan tanda besar akan muncul menjelang kiamat kubra dan menjadi penanda bahwa waktunya sudah sangat dekat.</p>
+    <table>
+      <tr><th>Jenis Tanda</th><th>Contoh Tanda</th></tr>
+      <tr><td>Tanda kecil</td><td>Ilmu agama berkurang dan kebodohan merajalela, banyak terjadi fitnah dan pembunuhan, minuman keras dan perzinaan merajalela, waktu terasa semakin singkat, orang berlomba membangun gedung tinggi, amanah disia-siakan, dan banyaknya gempa bumi.</td></tr>
+      <tr><td>Tanda besar</td><td>Munculnya Dajjal, turunnya Nabi Isa a.s., keluarnya Yakjuj dan Makjuj, terbitnya matahari dari arah barat, munculnya binatang melata yang bisa berbicara (dabbatul ardh), terjadinya tiga gerhana besar, keluarnya api dari Yaman yang menggiring manusia, dan ditiupnya sangkakala oleh Malaikat Israfil.</td></tr>
+    </table>
+    <p>Mempelajari tanda-tanda ini bukan untuk menebak tanggal kiamat, melainkan sebagai pengingat agar rajin beribadah, menjauhi maksiat, dan tidak menunda taubat. Pintu taubat terbuka selama nyawa belum sampai di tenggorokan dan matahari belum terbit dari barat.</p>
+    <h3>Tahapan Kehidupan Setelah Kematian</h3>
+    <p>Setelah manusia meninggal, ia memasuki tahapan kehidupan akhirat secara berurutan. Tahapan pertama adalah <b class="k">alam barzakh</b> atau alam kubur, yaitu alam penantian antara kematian dan hari kebangkitan. Di alam ini, manusia sudah merasakan balasan awal: kubur bisa menjadi taman dari taman-taman surga bagi orang beriman, atau lubang dari lubang-lubang neraka bagi orang yang ingkar. Karena itu, doa untuk orang tua dan keluarga yang sudah meninggal sangat dianjurkan, karena doa anak saleh termasuk amal yang terus mengalir pahalanya.</p>
+    <p>Tahapan berikutnya dimulai ketika sangkakala ditiup kedua kalinya. Semua manusia dibangkitkan dari kuburnya, peristiwa ini disebut <b class="k">yaumul ba'ats</b>. Lalu manusia digiring ke padang yang luas bernama <b class="k">yaumul mahsyar</b>. Di mahsyar, matahari didekatkan, manusia berkeringat sesuai kadar amalnya, dan semua menunggu keputusan Allah dengan cemas. Pada saat itu, yang bisa menolong hanyalah amal saleh dan syafaat dengan izin Allah.</p>
+    <ul>
+      <li><b>Yaumul hisab:</b> perhitungan amal perbuatan manusia selama di dunia, tidak ada satu pun yang luput, sekecil biji zarah pun dicatat.</li>
+      <li><b>Yaumul mizan:</b> penimbangan amal baik dan amal buruk. Siapa yang berat timbangan kebaikannya akan mendapat kehidupan yang menyenangkan, dan siapa yang ringan akan celaka.</li>
+      <li><b>Shirath:</b> jembatan yang terbentang di atas neraka Jahanam menuju surga. Orang beriman akan melintasinya dengan cepat sesuai amalnya, sedangkan orang kafir dan munafik akan tergelincir jatuh.</li>
+      <li><b>Surga dan neraka:</b> tempat balasan terakhir yang kekal. Surga adalah tempat kenikmatan bagi orang beriman dan bertakwa, sedangkan neraka adalah tempat siksa bagi orang yang ingkar dan banyak berbuat dosa tanpa taubat.</li>
+    </ul>
+    <p>Selain itu, ada pula <b class="k">yaumul jaza</b>, hari pembalasan, ketika setiap orang menerima balasan yang adil dan tidak ada yang dizalimi.</p>
+    <h3>Hikmah Beriman kepada Hari Akhir</h3>
+    <p>Iman kepada hari akhir membawa banyak hikmah dalam kehidupan sehari-hari. Pertama, menumbuhkan sikap <mark>mawas diri</mark>, yaitu selalu berhati-hati dalam berkata dan bertindak karena yakin Allah Maha Melihat dan malaikat mencatat. Kedua, mendorong <b class="k">muhasabah</b> atau introspeksi, yaitu menilai diri sendiri sebelum dinilai di akhirat. Contohnya, sebelum tidur kita mengingat kembali: apakah hari ini sudah salat lima waktu dengan baik, apakah ada ucapan yang menyakiti teman, apakah tugas sekolah dikerjakan dengan jujur.</p>
+    <p>Ketiga, iman kepada hari akhir membuat kita tidak mudah putus asa saat kena musibah dan tidak sombong saat mendapat nikmat, karena semua itu sementara dan akan ditanya. Keempat, keyakinan ini menumbuhkan semangat beramal saleh, seperti bersedekah dari uang saku dan membantu orang tua, karena semua itu menjadi bekal yang kekal.</p>
+    <h3>Pendalaman: Muhasabah Diri Setiap Hari</h3>
+    <p>Muhasabah berasal dari kata hisab yang berarti perhitungan. Para ulama mengajarkan agar seorang muslim menghisab dirinya di dunia sebelum dihisab di akhirat, karena hisab di akhirat akan terasa lebih ringan bagi orang yang terbiasa mengoreksi diri. Caranya sederhana dan bisa dilakukan siswa. Luangkan waktu lima sampai sepuluh menit di malam hari, ingat kembali kegiatan sejak bangun tidur, lalu catat kebaikan yang patut disyukuri dan kesalahan yang harus diperbaiki esok hari. Jika berbuat salah kepada manusia, segera minta maaf dan perbaiki; jika berbuat dosa kepada Allah, segera beristigfar dan bertekad tidak mengulangi.</p>
+    <p>Muhasabah juga membantu mengatur prioritas waktu, misalnya mengurangi jam bermain gawai yang sia-sia dan menambah waktu untuk membaca Al-Qur'an serta membantu keluarga.</p>
+    <h3>Contoh Soal &amp; Pembahasan</h3>
+    <p><b>Soal:</b> Seorang siswa selalu mengembalikan barang temuan ke guru piket dan tidak berani mengambil barang milik teman, karena yakin perbuatannya akan ditimbang di akhirat. Peristiwa penimbangan amal tersebut dinamakan...</p>
+    <p><b>Pembahasan:</b> Jawabannya adalah yaumul mizan. Mizan berarti timbangan. Pada hari itu, amal baik dan amal buruk manusia ditimbang dengan seadil-adilnya. Adapun hisab adalah perhitungan amal, mahsyar adalah tempat berkumpulnya manusia, dan shirath adalah jembatan di atas neraka. Sikap siswa dalam soal menunjukkan hikmah iman kepada hari akhir, yaitu mawas diri dan jujur dalam kehidupan sehari-hari.</p>
+    <h3>Glosarium Bab 1</h3>
+    <ul>
+      <li><b>Barzakh:</b> alam penantian di kubur antara kematian dan hari kebangkitan. Setiap manusia akan memasukinya setelah meninggal dunia.</li>
+      <li><b>Hisab:</b> perhitungan amal perbuatan manusia di akhirat secara teliti dan adil.</li>
+      <li><b>Mizan:</b> timbangan amal baik dan buruk yang menentukan balasan seseorang.</li>
+      <li><b>Muhasabah:</b> introspeksi atau menilai perbuatan diri sendiri untuk diperbaiki.</li>
+      <li><b>Shirath:</b> jembatan di atas neraka yang dilalui manusia menuju surga.</li>
+    </ul>
+    <h3>Fakta Menarik &amp; Ayo Amati: Catatan Amal yang Tidak Pernah Hilang</h3>
+    <p>Dalam Islam diyakini setiap manusia didampingi malaikat pencatat amal, Raqib dan Atid, dan catatan amal itu tidak pernah hilang. Ayo amati: ketika tidak ada guru di kelas, apakah suasana tetap tertib? Orang beriman akan tetap tertib karena merasa selalu diawasi Allah.</p>
+    <h3>Latihan Pemahaman</h3>
+    <p><b>1.</b> Apa perbedaan kiamat sugra dan kiamat kubra? Berikan masing-masing dua contoh. <i>Jawaban:</i> Kiamat sugra adalah berakhirnya kehidupan sebagian makhluk, contohnya kematian seseorang dan bencana banjir di suatu daerah. Kiamat kubra adalah hancurnya seluruh alam semesta, contoh tandanya sangkakala ditiup dan semua makhluk mati lalu dibangkitkan.</p>
+    <p><b>2.</b> Sebutkan urutan tahapan setelah kematian sampai surga dan neraka! <i>Jawaban:</i> Alam barzakh, kebangkitan (yaumul ba'ats), berkumpul di mahsyar, hisab, mizan, melewati shirath, lalu masuk surga atau neraka.</p>
+    <p><b>3.</b> Bagaimana cara melakukan muhasabah bagi seorang pelajar? <i>Jawaban:</i> Dengan meluangkan waktu, misalnya sebelum tidur, untuk mengingat perbuatan hari itu, mensyukuri kebaikan, beristigfar atas dosa, meminta maaf atas kesalahan kepada orang lain, dan bertekad memperbaiki diri esok hari.</p>
+    <h3>Ringkasan Cepat Bab 1</h3>
+    <ul>
+      <li>Iman kepada hari akhir adalah rukun iman kelima; waktu kiamat hanya diketahui Allah.</li>
+      <li>Kiamat sugra adalah kematian dan bencana sebagian; kiamat kubra adalah kehancuran total alam semesta.</li>
+      <li>Tahapan akhirat: barzakh, ba'ats, mahsyar, hisab, mizan, shirath, surga atau neraka.</li>
+      <li>Hikmahnya: mawas diri, rajin muhasabah, jujur, dan semangat beramal saleh.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Hisablah dirimu sebelum kamu dihisab di akhirat. Biasakan muhasabah setiap hari, perbaiki kesalahan hari ini, dan jangan menunda taubat, karena kiamat sugra berupa kematian bisa datang kapan saja tanpa pemberitahuan.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="1"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+<article class="note c2" id="bab2">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 2</span> Berakhlak Terpuji: Menghindari Gibah dan Menumbuhkan Tabayun</h2>
+    <p>Lidah dan jari adalah dua nikmat yang sangat menentukan keselamatan seseorang. Dengan lidah, seseorang bisa mengucapkan kata yang menyejukkan, tetapi juga bisa menyakiti hati orang lain bertahun-tahun. Di zaman media sosial, jari yang mengetik komentar atau meneruskan pesan di grup chat memiliki kedudukan yang sama seperti lidah. Karena itu, Islam mengatur akhlak berbicara dan bermedia dengan sangat rinci, terutama dalam QS Al-Hujurat ayat 6, 11, dan 12. Ayat-ayat ini mengajarkan kita untuk <b class="k">tabayun</b> atau memeriksa kebenaran berita, tidak merendahkan orang lain, dan menghindari <b class="k">gibah</b>, prasangka buruk, serta mencari-cari kesalahan orang lain.</p>
+    <h3>Isi Pokok QS Al-Hujurat Ayat 6, 11, dan 12</h3>
+    <p>Ayat 6 memerintahkan orang beriman agar memeriksa dengan teliti berita yang dibawa oleh orang fasik, supaya tidak menimpakan musibah kepada suatu kaum karena kebodohan lalu menyesal. Inti ayat ini adalah perintah tabayun: jangan langsung percaya, jangan langsung membagikan, periksa dulu sumber dan kebenarannya. Di sekolah, contohnya adalah berita di grup kelas tentang jadwal ujian yang berubah atau kabar bahwa seorang guru tidak masuk. Sebelum meneruskannya, tanyakan dulu kepada guru piket atau lihat pengumuman resmi sekolah.</p>
+    <p>Ayat 11 melarang mengolok-olok, merendahkan, mencela, dan memanggil dengan gelar yang buruk. Bisa jadi orang yang diolok-olok itu lebih baik daripada yang mengolok. Ayat ini juga memerintahkan agar setelah beriman, seseorang tidak kembali berbuat zalim dan segera bertaubat jika melakukannya. Contoh pelanggaran di lingkungan remaja adalah mengejek teman karena logat daerahnya, bentuk fisiknya, atau karena orang tuanya bekerja sebagai petani atau pedagang kecil. Semua itu dilarang, termasuk memberi julukan buruk di kontak telepon atau di kolom komentar.</p>
+    <p>Ayat 12 memerintahkan untuk menjauhi banyak prasangka karena sebagian prasangka itu dosa, melarang <b class="k">tajassus</b> yaitu mencari-cari kesalahan dan memata-matai orang lain, serta melarang gibah. Allah membuat perumpamaan yang sangat keras untuk gibah, yaitu seperti memakan daging saudara sendiri yang sudah mati. Tentu kita merasa jijik membayangkannya. Perumpamaan itu menunjukkan betapa buruknya membicarakan aib orang lain di belakangnya.</p>
+    <h3>Gibah, Buhtan, Namimah, dan Tajassus</h3>
+    <p>Agar tidak tertukar, perhatikan perbedaan istilah-istilah berikut. Keempatnya sama-sama penyakit lisan dan tulisan yang merusak persaudaraan, tetapi bentuknya berbeda.</p>
+    <ul>
+      <li><b>Gibah:</b> membicarakan keburukan atau aib seseorang yang memang benar adanya, tetapi orang tersebut tidak suka jika dibicarakan. Misalnya membicarakan nilai jelek teman yang sebenarnya memang jelek, dengan maksud merendahkannya di depan teman lain.</li>
+      <li><b>Buhtan:</b> menuduh atau membicarakan keburukan yang tidak benar, alias fitnah. Dosa buhtan lebih besar daripada gibah karena mengandung kebohongan. Contohnya menuduh teman mencuri uang kas padahal tidak ada bukti sama sekali.</li>
+      <li><b>Namimah:</b> mengadu domba, yaitu menyampaikan ucapan seseorang kepada orang lain dengan tujuan merusak hubungan keduanya. Misalnya menyampaikan, "Kata si A, kamu itu pelit," padahal disampaikan dengan bumbu tambahan agar keduanya bertengkar.</li>
+      <li><b>Tajassus:</b> mencari-cari kesalahan dan memata-matai kehidupan pribadi orang lain, misalnya mengintip isi tas, membuka ponsel teman tanpa izin, atau mengorek aib orang lewat akun media sosialnya untuk disebarkan.</li>
+      <li><b>Suuzan:</b> berprasangka buruk tanpa bukti yang jelas, misalnya langsung menuduh teman yang diam sebagai orang sombong, padahal ia sedang sakit atau punya masalah keluarga.</li>
+    </ul>
+    <p>Bahaya gibah sangat besar. Gibah menghapus pahala, karena dalam sebuah hadis masyhur dijelaskan bahwa orang yang bangkrut di akhirat adalah orang yang datang membawa pahala salat, puasa, dan zakat, tetapi ia pernah mencaci, menuduh, dan menyakiti orang lain, sehingga pahalanya diambil untuk membayar kesalahannya. Gibah juga merusak persahabatan, menimbulkan permusuhan di kelas, dan membuat suasana sekolah tidak nyaman. Orang yang dibicarakan bisa merasa malu, sedih, bahkan takut masuk sekolah.</p>
+    <h3>Tabayun: Cara Memeriksa Berita dengan Benar</h3>
+    <p><b class="k">Tabayun</b> berarti mencari kejelasan dan memeriksa kebenaran suatu berita sebelum mempercayai dan menyebarkannya. Langkah-langkah tabayun yang bisa dipraktikkan siswa antara lain: pertama, perhatikan siapa sumber beritanya, apakah resmi dan terpercaya atau hanya tangkapan layar tanpa keterangan. Kedua, bandingkan dengan sumber lain yang resmi, misalnya pengumuman sekolah, situs pemerintah, atau klarifikasi orang yang bersangkutan. Ketiga, periksa waktu kejadiannya, karena banyak berita lama yang diviralkan kembali seolah-olah baru terjadi. Keempat, jangan terburu-buru meneruskan; tahan jari, pikirkan manfaat dan mudaratnya. Kelima, jika berita itu menyangkut aib pribadi seseorang, lebih baik tidak disebarkan sama sekali walaupun benar, kecuali untuk mencegah kejahatan melalui pihak berwenang.</p>
+    <p>Tabayun juga berlaku sehari-hari: jika mendengar kabar teman membicarakanmu, jangan langsung marah. Tanyakan baik-baik dan selesaikan dengan kepala dingin, agar masalah kecil tidak membesar menjadi perkelahian.</p>
+    <h3>Akhlak Bermedia Sosial</h3>
+    <p>Media sosial adalah ruang publik. Setiap unggahan, komentar, dan kiriman ulang akan dilihat banyak orang dan jejaknya sulit dihapus. Akhlak bermedia sosial yang sesuai ajaran Islam antara lain: berkata baik atau diam, tidak menyebar berita bohong atau <mark>hoaks</mark>, tidak mengunggah foto atau video orang lain tanpa izin, tidak ikut dalam kolom komentar yang penuh ejekan, serta menggunakan media untuk hal bermanfaat seperti berbagi materi belajar, pengingat kebaikan, dan informasi sekolah yang sudah terverifikasi.</p>
+    <p>Contoh dekatnya: ketika ada foto teman yang lucu karena terjatuh di lapangan, akhlak yang baik adalah menolongnya, bukan memotret dan menyebarkannya ke grup untuk ditertawakan. Ketika menerima pesan berantai yang menakut-nakuti, jangan diteruskan sebelum memeriksa kebenarannya. Ketika berbeda pendapat di kolom komentar, sampaikan dengan sopan tanpa kata kasar. Ingat, malaikat mencatat bukan hanya ucapan lisan, tetapi juga tulisan dan klik yang kita lakukan.</p>
+    <h3>Pendalaman: Cara Berhenti dari Kebiasaan Gibah</h3>
+    <p>Menghentikan gibah memang tidak mudah karena sering terjadi tanpa sadar saat berkumpul dengan teman. Caranya, pertama, sadari bahwa membicarakan aib orang lain tidak menambah nilai diri kita. Kedua, alihkan pembicaraan ke topik bermanfaat, misalnya rencana belajar kelompok atau kegiatan ekstrakurikuler. Ketiga, ingatkan teman dengan cara halus, misalnya berkata, "Kita doakan saja yang terbaik untuk dia." Keempat, jika sudah terlanjur menggibah, segera beristigfar, bertaubat, mendoakan orang yang digibah, dan meminta maaf jika memungkinkan tanpa menimbulkan masalah baru. Kelima, perbanyak teman dan lingkungan yang baik, karena lingkungan sangat memengaruhi kebiasaan berbicara.</p>
+    <p>Jika kita menjadi korban gibah atau fitnah, bersabarlah, jangan membalas dengan gibah, lakukan tabayun, dan sampaikan kepada guru atau orang tua bila fitnah itu merugikan agar diselesaikan secara adil.</p>
+    <h3>Contoh Soal &amp; Pembahasan</h3>
+    <p><b>Soal:</b> Rina menerima pesan di grup chat bahwa besok sekolah diliburkan karena banjir. Ia tidak langsung meneruskannya, melainkan memeriksa pengumuman resmi sekolah dan bertanya kepada wali kelas. Sikap Rina mencerminkan perintah dalam QS Al-Hujurat ayat 6, yaitu...</p>
+    <p><b>Pembahasan:</b> Jawabannya adalah tabayun, yaitu memeriksa kebenaran berita sebelum mempercayai dan menyebarkannya. Sikap Rina tepat karena berita libur sekolah menyangkut kepentingan banyak orang. Jika ternyata berita itu bohong dan Rina ikut menyebarkannya, teman-temannya bisa dirugikan. Ayat 6 memang turun untuk mengajarkan kehati-hatian menerima berita, terutama dari sumber yang tidak jelas.</p>
+    <h3>Glosarium Bab 2</h3>
+    <ul>
+      <li><b>Gibah:</b> membicarakan aib orang lain yang benar adanya tetapi tidak disukai oleh orang tersebut.</li>
+      <li><b>Buhtan:</b> tuduhan dusta atau fitnah tentang keburukan yang tidak dilakukan seseorang.</li>
+      <li><b>Tabayun:</b> memeriksa dan mencari kejelasan kebenaran suatu berita sebelum bertindak.</li>
+      <li><b>Tajassus:</b> mencari-cari kesalahan dan memata-matai urusan pribadi orang lain.</li>
+      <li><b>Namimah:</b> mengadu domba dengan menyampaikan ucapan untuk merusak hubungan orang lain.</li>
+    </ul>
+    <h3>Fakta Menarik &amp; Ayo Amati: Jejak Digital Sulit Dihapus</h3>
+    <p>Fakta menariknya, pesan yang sudah dihapus di aplikasi chat tetap bisa tersimpan sebagai tangkapan layar di ponsel orang lain. Karena itu, satu kalimat buruk bisa menyebar jauh melebihi perkiraan penulisnya. Ayo amati grup chat kelasmu selama seminggu: berapa banyak pesan yang berupa informasi bermanfaat, berapa banyak yang berupa ejekan, kabar belum jelas, atau membicarakan orang lain? Tanpa menyebut nama, catat pelajaran yang kamu dapatkan dan diskusikan cara membuat grup kelas lebih bermanfaat bersama wali kelas.</p>
+    <h3>Latihan Pemahaman</h3>
+    <p><b>1.</b> Apa perbedaan gibah dan buhtan? <i>Jawaban:</i> Gibah adalah membicarakan aib yang memang benar tetapi tidak disukai orangnya, sedangkan buhtan adalah menuduh keburukan yang tidak benar atau fitnah, sehingga dosanya lebih besar karena mengandung dusta.</p>
+    <p><b>2.</b> Sebutkan empat langkah tabayun saat menerima berita di media sosial! <i>Jawaban:</i> Memeriksa sumber berita, membandingkan dengan sumber resmi lain, memeriksa waktu kejadian agar tidak tertipu berita lama, dan menahan diri untuk tidak meneruskan sebelum yakin benar serta bermanfaat.</p>
+    <p><b>3.</b> Mengapa gibah diumpamakan seperti memakan daging bangkai saudara sendiri? <i>Jawaban:</i> Karena perbuatan itu sangat menjijikkan dan merusak kehormatan saudara yang tidak bisa membela diri, sebagaimana memakan bangkai adalah perbuatan yang secara naluri ditolak manusia normal.</p>
+    <h3>Ringkasan Cepat Bab 2</h3>
+    <ul>
+      <li>QS Al-Hujurat ayat 6 memerintahkan tabayun terhadap berita yang belum jelas.</li>
+      <li>Ayat 11 melarang olok-olok, celaan, dan panggilan buruk; ayat 12 melarang prasangka, tajassus, dan gibah.</li>
+      <li>Gibah itu benar tetapi menyakitkan, buhtan itu dusta, namimah itu adu domba.</li>
+      <li>Akhlak bermedia sosial: berkata baik atau diam, periksa sebelum membagikan, jaga privasi orang lain.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Saring sebelum sharing. Tahan lisan dan jarimu dari gibah, fitnah, dan ejekan. Jika ragu tentang suatu berita, lakukan tabayun atau diam — diam yang menyelamatkan jauh lebih baik daripada satu kiriman yang menimbulkan penyesalan.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="2"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+<article class="note c3" id="bab3">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 3</span> Meraih Berkah dengan Zakat</h2>
+    <p>Zakat adalah rukun Islam yang ketiga, setelah syahadat dan salat. Secara bahasa, zakat berarti tumbuh, berkembang, suci, dan berkah. Secara istilah, zakat adalah mengeluarkan sebagian harta tertentu untuk diberikan kepada golongan yang berhak menerimanya dengan syarat-syarat tertentu. Zakat bukan sekadar sedekah sukarela, melainkan kewajiban bagi muslim yang hartanya sudah memenuhi syarat. Dengan berzakat, harta menjadi bersih dan berkah, hati menjadi tidak kikir, dan kesenjangan antara orang kaya dan orang miskin berkurang.</p>
+    <p>Dasar hukum zakat sangat kuat, karena perintah zakat dalam Al-Qur'an sering digandengkan dengan perintah salat, misalnya perintah "dirikanlah salat dan tunaikanlah zakat". Hal ini menunjukkan bahwa kesalehan kepada Allah harus dibarengi kesalehan sosial kepada sesama manusia. Orang yang rajin salat tetapi menolak membayar zakat padahal mampu, ibadah sosialnya belum sempurna. Sebaliknya, zakat yang ditunaikan dengan ikhlas akan menjadi bukti keimanan dan kepedulian.</p>
+    <h3>Zakat Fitrah: Membersihkan Jiwa di Akhir Ramadan</h3>
+    <p><b class="k">Zakat fitrah</b> adalah zakat yang wajib dikeluarkan setiap jiwa muslim menjelang Idulfitri. Besarannya adalah <mark>satu sha'</mark> makanan pokok, yang di Indonesia umumnya setara dengan sekitar 2,5 kilogram beras, atau bisa juga dibayar dengan uang senilai harga beras tersebut menurut ketentuan yang berlaku di daerah setempat. Di Kasongan dan daerah lain di Kalimantan Tengah, makanan pokoknya adalah beras, sehingga zakat fitrah umumnya berupa beras yang biasa dikonsumsi sehari-hari, bukan beras kualitas paling rendah.</p>
+    <p>Waktu mengeluarkan zakat fitrah adalah selama bulan Ramadan sampai sebelum pelaksanaan salat Idulfitri. Waktu yang paling utama adalah pada malam takbiran atau pagi hari raya sebelum salat Id. Jika dikeluarkan setelah salat Id tanpa alasan yang dibenarkan, nilainya menjadi sedekah biasa, bukan zakat fitrah. Karena itu, panitia zakat di masjid biasanya mengumumkan jadwal penerimaan jauh-jauh hari agar warga tidak terlambat.</p>
+    <p>Zakat fitrah wajib atas setiap muslim yang masih hidup pada akhir Ramadan dan memiliki kelebihan makanan pada malam dan hari raya. Kepala keluarga menanggung zakat tanggungannya, seperti istri dan anak. Hikmahnya ada dua: membersihkan orang berpuasa dari perbuatan sia-sia selama Ramadan, serta memberi makanan kepada orang miskin agar ikut bergembira pada hari raya.</p>
+    <h3>Zakat Mal: Zakat atas Harta</h3>
+    <p><b class="k">Zakat mal</b> adalah zakat atas harta kekayaan, seperti emas, perak, uang tabungan, hasil perdagangan, hasil pertanian, dan hasil peternakan. Zakat mal hanya wajib jika memenuhi syarat, antara lain harta itu milik penuh, berkembang atau berpotensi berkembang, melebihi kebutuhan pokok, bebas dari utang yang mengurangi nisab, mencapai <b class="k">nisab</b>, dan mencapai <b class="k">haul</b>.</p>
+    <p>Nisab adalah batas minimal harta yang wajib dizakati. Nisab emas adalah 85 gram emas murni. Jika seseorang memiliki tabungan uang yang nilainya setara 85 gram emas atau lebih, dan sudah tersimpan selama satu tahun hijriah (haul), maka wajib zakat sebesar 2,5 persen dari jumlah tabungan itu. Contoh sederhana: jika harga emas satu gram adalah satu juta rupiah, nisabnya adalah delapan puluh lima juta rupiah. Orang yang tabungannya di bawah jumlah itu belum wajib zakat mal, tetapi tetap dianjurkan bersedekah sesuai kemampuan, misalnya menyisihkan sedikit uang saku untuk kotak amal.</p>
+    <ul>
+      <li><b>Zakat emas, perak, dan uang:</b> nisab 85 gram emas, kadar 2,5%, syarat haul satu tahun.</li>
+      <li><b>Zakat perdagangan:</b> barang dagangan ditambah uang kas dan piutang yang diharapkan kembali, dikurangi utang jatuh tempo; jika mencapai nisab 85 gram emas dan sudah berjalan satu tahun, zakatnya 2,5%.</li>
+      <li><b>Zakat pertanian:</b> nisab 653 kilogram gabah kering (atau sekitar 520 kilogram beras). Jika pengairan dari hujan atau sungai tanpa biaya besar, zakatnya 10%; jika memakai irigasi berbiaya, seperti pompa dan bahan bakar, zakatnya 5%. Zakat pertanian dikeluarkan setiap panen, tidak menunggu haul.</li>
+      <li><b>Zakat profesi:</b> sebagian ulama kontemporer menganalogikan penghasilan rutin seperti gaji dengan zakat mal atau pertanian, dengan ketentuan mengikuti pendapat dan lembaga zakat terpercaya setempat.</li>
+    </ul>
+    <p>Perlu diingat, tidak semua harta wajib dizakati. Rumah yang ditempati, kendaraan pribadi, dan perabot rumah tangga tidak dikenakan zakat mal karena termasuk kebutuhan pokok dan tidak berkembang.</p>
+    <h3>Mustahik: Delapan Golongan Penerima Zakat</h3>
+    <p>Zakat tidak boleh diberikan sembarangan. QS At-Taubah ayat 60 telah menetapkan delapan golongan penerima zakat, yang disebut <b class="k">mustahik</b>. Adapun orang yang wajib membayar zakat disebut muzakki. Berikut delapan golongan tersebut beserta penjelasannya.</p>
+    <table>
+      <tr><th>No</th><th>Golongan</th><th>Penjelasan</th></tr>
+      <tr><td>1</td><td>Fakir</td><td>Orang yang hampir tidak memiliki harta dan penghasilan untuk memenuhi kebutuhan pokoknya.</td></tr>
+      <tr><td>2</td><td>Miskin</td><td>Orang yang memiliki penghasilan tetapi belum mencukupi kebutuhan pokok dirinya dan keluarganya.</td></tr>
+      <tr><td>3</td><td>Amil</td><td>Panitia atau petugas yang mengelola pengumpulan dan pembagian zakat secara amanah.</td></tr>
+      <tr><td>4</td><td>Mualaf</td><td>Orang yang baru masuk Islam atau yang diharapkan hatinya condong kepada Islam.</td></tr>
+      <tr><td>5</td><td>Riqab</td><td>Budak yang ingin memerdekakan diri; pada masa kini maknanya dikaitkan dengan pembebasan manusia dari perbudakan dan penindasan.</td></tr>
+      <tr><td>6</td><td>Garim</td><td>Orang yang berutang untuk kebutuhan halal dan tidak mampu membayarnya.</td></tr>
+      <tr><td>7</td><td>Fisabilillah</td><td>Orang yang berjuang di jalan Allah, termasuk kegiatan dakwah dan pendidikan Islam yang bermanfaat luas.</td></tr>
+      <tr><td>8</td><td>Ibnu sabil</td><td>Musafir yang kehabisan bekal dalam perjalanan yang halal, meskipun di kampung halamannya ia tergolong mampu.</td></tr>
+    </table>
+    <p>Di Indonesia, zakat dikelola oleh BAZNAS dan Lembaga Amil Zakat (LAZ) resmi, serta unit pengumpul zakat di masjid dan sekolah. Menyalurkan zakat melalui amil yang amanah membuat pembagiannya merata, tercatat, dan tepat sasaran.</p>
+    <h3>Hikmah dan Manfaat Zakat</h3>
+    <p>Hikmah zakat sangat banyak. Bagi muzakki, zakat membersihkan harta dan jiwa dari sifat kikir serta mendatangkan keberkahan. Bagi mustahik, zakat meringankan beban hidup dan memenuhi kebutuhan pokok. Bagi masyarakat, zakat mempererat persaudaraan, mengurangi kecemburuan sosial, dan menggerakkan ekonomi karena harta tidak menumpuk pada segelintir orang.</p>
+    <p>Zakat juga melatih kejujuran, misalnya pedagang harus jujur mencatat modal dan keuntungannya. Bagi pelajar, zakat melatih kepedulian sejak dini, seperti menyisihkan uang saku untuk infak dan membantu teman yang kesulitan.</p>
+    <h3>Pendalaman: Bedakan Zakat, Infak, dan Sedekah</h3>
+    <p>Ketiga istilah ini sering tertukar. Zakat hukumnya wajib, jumlah dan penerimanya sudah ditentukan syariat. Infak adalah mengeluarkan harta di jalan Allah, hukumnya umumnya sunah dan tidak ditentukan jumlahnya, bisa untuk pembangunan masjid, membantu korban banjir, atau kegiatan sosial. Sedekah maknanya lebih luas lagi, tidak hanya harta: senyuman, menyingkirkan duri dari jalan, dan membantu teman memahami pelajaran pun termasuk sedekah. Jadi, setiap zakat adalah sedekah dalam makna kebaikan, tetapi tidak setiap sedekah adalah zakat. Memahami perbedaan ini membuat kita tidak merasa sudah berzakat hanya karena memasukkan uang receh ke kotak amal, padahal zakat mal yang wajib belum ditunaikan.</p>
+    <h3>Contoh Soal &amp; Pembahasan</h3>
+    <p><b>Soal:</b> Pak Ahmad memiliki tabungan yang nilainya setara 100 gram emas dan sudah tersimpan selama satu tahun penuh. Berapa kadar zakat mal yang wajib dikeluarkan Pak Ahmad dan apakah ia wajib berzakat?</p>
+    <p><b>Pembahasan:</b> Pak Ahmad wajib berzakat karena tabungannya sudah melebihi nisab 85 gram emas dan sudah mencapai haul satu tahun. Kadar zakatnya adalah 2,5% dari total tabungan tersebut. Jika nilai tabungannya misalnya seratus juta rupiah, maka zakatnya adalah dua juta lima ratus ribu rupiah, diberikan kepada mustahik melalui amil zakat terpercaya atau langsung kepada penerima yang berhak.</p>
+    <h3>Glosarium Bab 3</h3>
+    <ul>
+      <li><b>Muzakki:</b> orang yang wajib mengeluarkan zakat karena hartanya memenuhi syarat.</li>
+      <li><b>Mustahik:</b> golongan yang berhak menerima zakat, ada delapan golongan dalam QS At-Taubah ayat 60.</li>
+      <li><b>Nisab:</b> batas minimal jumlah harta yang menyebabkan wajib zakat.</li>
+      <li><b>Haul:</b> masa kepemilikan harta selama satu tahun hijriah untuk zakat mal tertentu.</li>
+      <li><b>Amil:</b> petugas resmi yang mengumpulkan, mengelola, dan membagikan zakat.</li>
+    </ul>
+    <h3>Fakta Menarik &amp; Ayo Amati: Zakat Fitrah dengan Beras Lokal</h3>
+    <p>Zakat fitrah memakai makanan pokok setempat: gandum di Timur Tengah, beras di Indonesia. Ayo amati kegiatan zakat fitrah di masjid dekat rumahmu: perhatikan cara amil menimbang dan membagikan beras dengan adil.</p>
+    <h3>Latihan Pemahaman</h3>
+    <p><b>1.</b> Kapan batas akhir mengeluarkan zakat fitrah dan berapa besarannya? <i>Jawaban:</i> Sebelum pelaksanaan salat Idulfitri, besarannya satu sha' makanan pokok, di Indonesia umumnya sekitar 2,5 kilogram beras atau uang senilai harga beras tersebut.</p>
+    <p><b>2.</b> Sebutkan lima dari delapan golongan mustahik zakat! <i>Jawaban:</i> Fakir, miskin, amil, mualaf, dan garim; ditambah riqab, fisabilillah, dan ibnu sabil sehingga lengkap delapan golongan sesuai QS At-Taubah ayat 60.</p>
+    <p><b>3.</b> Seorang petani panen dengan pengairan pompa berbahan bakar. Berapa kadar zakat pertaniannya jika mencapai nisab? <i>Jawaban:</i> Lima persen dari hasil panen, karena pengairannya memerlukan biaya; jika tanpa biaya besar dari hujan atau sungai, kadarnya sepuluh persen.</p>
+    <h3>Ringkasan Cepat Bab 3</h3>
+    <ul>
+      <li>Zakat adalah rukun Islam ketiga, membersihkan harta dan menolong sesama.</li>
+      <li>Zakat fitrah 2,5 kg beras per jiwa, dikeluarkan sebelum salat Idulfitri.</li>
+      <li>Zakat mal emas dan uang: nisab 85 gram emas, haul satu tahun, kadar 2,5%.</li>
+      <li>Penerima zakat ada delapan golongan menurut QS At-Taubah ayat 60.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Ingat tiga angka kunci zakat: fitrah 2,5 kg beras sebelum salat Id, nisab emas 85 gram dengan kadar 2,5%, dan pertanian 653 kg dengan kadar 10% tanpa biaya irigasi atau 5% dengan biaya irigasi. Jangan sampai tertukar saat ujian!</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="3"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+<article class="note c4" id="bab4">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 4</span> Menunaikan Ibadah Haji dan Umrah</h2>
+    <p>Ibadah haji adalah rukun Islam yang kelima. Haji adalah berkunjung ke Baitullah di Makkah untuk melaksanakan ibadah tertentu pada waktu tertentu dengan syarat dan cara tertentu. Ibadah ini hanya wajib sekali seumur hidup bagi muslim yang mampu, yang disebut <b class="k">istitha'ah</b>, yaitu mampu dari segi biaya, kesehatan badan, keamanan perjalanan, dan ada bekal untuk keluarga yang ditinggalkan. Karena jutaan muslim dari seluruh dunia berkumpul dalam waktu yang sama, haji juga diatur dengan kuota tiap negara agar pelaksanaannya tertib dan aman.</p>
+    <p>Sementara itu, <b class="k">umrah</b> sering disebut haji kecil. Umrah adalah berkunjung ke Baitullah untuk melaksanakan tawaf, sa'i, dan tahalul. Hukum umrah menurut pendapat yang kuat adalah wajib sekali seumur hidup bagi yang mampu, dan setelah itu hukumnya sunah untuk diulang. Berbeda dengan haji, umrah bisa dilaksanakan kapan saja sepanjang tahun, kecuali perlu memperhatikan aturan dan jadwal keberangkatan resmi. Baik haji maupun umrah mengajarkan kesabaran, kesederhanaan, dan persatuan, karena semua jemaah memakai pakaian ihram yang sama tanpa membedakan kaya dan miskin, pejabat dan rakyat biasa.</p>
+    <h3>Syarat, Rukun, dan Wajib Haji</h3>
+    <p>Syarat wajib haji antara lain: beragama Islam, balig, berakal sehat, merdeka, dan mampu (istitha'ah). Anak kecil yang ikut berhaji, hajinya sah sebagai sunah, tetapi belum menggugurkan kewajibannya setelah balig.</p>
+    <p>Berikutnya adalah <b class="k">rukun haji</b>, yaitu rangkaian ibadah yang harus dilaksanakan dan tidak bisa diganti dengan membayar dam (denda). Jika salah satu rukun ditinggalkan, hajinya tidak sah. Rukun haji ada enam:</p>
+    <ul>
+      <li><b>Ihram:</b> berniat memulai ibadah haji dari miqat dengan memakai pakaian ihram dan menjauhi larangannya.</li>
+      <li><b>Wukuf di Arafah:</b> berdiam diri di Padang Arafah pada tanggal 9 Zulhijah, inilah puncak ibadah haji.</li>
+      <li><b>Tawaf ifadah:</b> mengelilingi Ka'bah sebanyak tujuh kali putaran setelah wukuf.</li>
+      <li><b>Sa'i:</b> berjalan antara Bukit Shafa dan Marwah sebanyak tujuh kali, mengenang perjuangan Siti Hajar mencari air untuk Nabi Ismail.</li>
+      <li><b>Tahalul:</b> mencukur atau memotong rambut sebagai tanda berakhirnya sebagian atau seluruh larangan ihram.</li>
+      <li><b>Tertib:</b> melaksanakan rukun-rukun tersebut secara berurutan sesuai ketentuannya.</li>
+    </ul>
+    <p>Selain rukun, ada <b class="k">wajib haji</b>, yaitu amalan yang harus dikerjakan, tetapi jika ditinggalkan karena uzur, haji tetap sah dengan membayar dam. Wajib haji antara lain: berihram dari miqat yang ditentukan, bermalam (mabit) di Muzdalifah, mabit di Mina pada hari tasyrik, melontar jumrah (ula, wustha, dan aqabah), menjauhi larangan ihram, dan tawaf wada' atau tawaf perpisahan sebelum meninggalkan Makkah. Memahami perbedaan rukun dan wajib ini penting agar tidak tertukar saat ujian: rukun tidak bisa diganti dam, wajib haji bisa diganti dam.</p>
+    <h3>Larangan Ihram dan Miqat</h3>
+    <p><b class="k">Miqat</b> adalah batas tempat dan waktu untuk memulai ihram. Miqat zamani (waktu) haji adalah bulan Syawal, Zulkaidah, dan Zulhijah. Miqat makani (tempat) berbeda-beda tergantung arah kedatangan jemaah, misalnya Yalamlam untuk jemaah dari arah Yaman dan Indonesia yang datang melalui jalur tertentu, serta Bir Ali (Zulhulaifah) untuk jemaah dari Madinah. Jemaah Indonesia biasanya berihram dari Yalamlam saat di pesawat atau sesuai arahan pembimbing, dan mereka yang berangkat dari Madinah berihram di Bir Ali.</p>
+    <p>Selama ihram, ada larangan yang harus dijauhi. Bagi laki-laki: memakai pakaian berjahit, memakai penutup kepala, dan memakai alas kaki yang menutup mata kaki. Bagi perempuan: memakai penutup wajah (cadar) dan sarung tangan. Larangan untuk laki-laki dan perempuan: memakai wewangian, memotong kuku dan rambut, memburu atau membunuh binatang buruan, melangsungkan akad nikah, serta berkata dan berbuat yang merusak kekhusyukan ibadah. Jika larangan dilanggar karena lupa atau tidak tahu, segera dihentikan dan bertaubat; jika disengaja, ada ketentuan dam sesuai jenis pelanggarannya.</p>
+    <h3>Urutan Pelaksanaan Haji Secara Singkat</h3>
+    <p>Pelaksanaan haji yang umum dilakukan jemaah Indonesia adalah haji tamattu', yaitu umrah dulu baru haji. Urutannya secara ringkas: jemaah berihram untuk umrah dari miqat, tiba di Makkah melaksanakan tawaf, sa'i, dan tahalul, lalu menunggu sampai tanggal 8 Zulhijah (hari tarwiyah). Pada 8 Zulhijah, jemaah berihram untuk haji dari Makkah dan menuju Mina atau langsung ke Arafah sesuai jadwal. Tanggal 9 Zulhijah, jemaah wukuf di Arafah sejak tergelincir matahari sampai magrib, memperbanyak doa dan zikir. Malam harinya mabit di Muzdalifah sambil mengumpulkan kerikil.</p>
+    <p>Tanggal 10 Zulhijah, jemaah melontar jumrah aqabah, menyembelih hewan dam, tahalul awal, lalu tawaf ifadah dan sa'i. Pada hari tasyrik (11–13 Zulhijah), jemaah mabit di Mina dan melontar tiga jumrah setiap hari. Sebelum pulang, jemaah melaksanakan <mark>tawaf wada'</mark>. Rangkaian padat ini melatih disiplin dan kesabaran.</p>
+    <h3>Perbedaan Haji dan Umrah</h3>
+    <p>Agar mudah diingat, perhatikan tabel perbandingan berikut. Keduanya sama-sama perjalanan ibadah ke Makkah, tetapi waktu, rukun, dan hukum pelaksanaannya memiliki perbedaan penting.</p>
+    <table>
+      <tr><th>Aspek</th><th>Haji</th><th>Umrah</th></tr>
+      <tr><td>Waktu</td><td>Hanya pada bulan haji, puncaknya 9 Zulhijah</td><td>Bisa sepanjang tahun</td></tr>
+      <tr><td>Wukuf di Arafah</td><td>Wajib, termasuk rukun haji</td><td>Tidak ada wukuf</td></tr>
+      <tr><td>Mabit dan melontar jumrah</td><td>Ada, di Muzdalifah dan Mina</td><td>Tidak ada</td></tr>
+      <tr><td>Rukun utama</td><td>Ihram, wukuf, tawaf ifadah, sa'i, tahalul, tertib</td><td>Ihram, tawaf, sa'i, tahalul, tertib</td></tr>
+      <tr><td>Durasi</td><td>Lebih lama, rangkaian beberapa hari di Arafah, Muzdalifah, dan Mina</td><td>Lebih singkat, bisa selesai dalam beberapa jam untuk rangkaian intinya</td></tr>
+    </table>
+    <p><b class="k">Haji mabrur</b> adalah haji yang diterima Allah, dilaksanakan sesuai tuntunan, dengan biaya halal, dan membawa perubahan akhlak menjadi lebih baik sepulang dari Tanah Suci. Tanda-tandanya antara lain tutur kata menjadi lebih santun, gemar bersedekah dan memberi makan, serta rajin beribadah. Dalam hadis masyhur disebutkan bahwa haji mabrur tidak ada balasan baginya selain surga. Karena itu, tujuan berhaji bukan sekadar mendapat gelar atau foto di depan Ka'bah, melainkan pulang membawa hati yang bersih dan perilaku yang lebih baik di keluarga, sekolah, dan masyarakat.</p>
+    <h3>Pendalaman: Nilai-Nilai Ibadah Haji untuk Pelajar</h3>
+    <p>Meskipun sebagian besar pelajar belum berkewajiban haji, nilai-nilainya bisa dilatih sejak sekarang. Nilai kesetaraan terlihat dari pakaian ihram yang sama untuk semua orang, mengajarkan kita untuk tidak membeda-bedakan teman berdasarkan kekayaan. Nilai kesabaran terlihat dari antrean panjang dan cuaca panas, mengajarkan kita mengendalikan emosi saat antre di kantin atau saat bus sekolah terlambat. Nilai pengorbanan terlihat dari biaya dan tenaga yang dikeluarkan jemaah, mengajarkan kita menabung dari uang saku untuk tujuan baik dan berkurban sesuai kemampuan saat Iduladha. Nilai kedisiplinan terlihat dari jadwal wukuf dan melontar yang tidak bisa ditunda seenaknya, mengajarkan kita menghargai waktu belajar dan ibadah.</p>
+    <p>Banyak jemaah Indonesia menabung puluhan tahun untuk berhaji. Membantu dan mendoakan tetangga yang akan berangkat adalah akhlak mulia yang bisa kita lakukan sejak sekarang.</p>
+    <h3>Contoh Soal &amp; Pembahasan</h3>
+    <p><b>Soal:</b> Seorang jemaah meninggalkan wukuf di Arafah tanpa uzur dan beranggapan bisa diganti dengan membayar dam. Bagaimana hukum hajinya menurut ketentuan rukun haji?</p>
+    <p><b>Pembahasan:</b> Hajinya tidak sah, karena wukuf di Arafah adalah rukun haji, bahkan disebut sebagai puncak haji. Rukun tidak bisa diganti dengan dam. Dam hanya berlaku untuk kewajiban haji yang ditinggalkan, misalnya tidak mabit di Muzdalifah tanpa alasan yang dibenarkan menurut ketentuan fikih. Oleh karena itu, jemaah wajib menjaga kesehatan dan mengikuti jadwal agar tidak melewatkan wukuf pada 9 Zulhijah.</p>
+    <h3>Glosarium Bab 4</h3>
+    <ul>
+      <li><b>Istitha'ah:</b> kemampuan menunaikan haji dari segi biaya, kesehatan, dan keamanan.</li>
+      <li><b>Miqat:</b> batas tempat dan waktu untuk memulai ihram.</li>
+      <li><b>Wukuf:</b> berdiam diri di Padang Arafah pada 9 Zulhijah untuk berdoa dan berzikir.</li>
+      <li><b>Tahalul:</b> mencukur atau memotong rambut sebagai tanda berakhirnya larangan ihram.</li>
+      <li><b>Dam:</b> denda dalam ibadah haji, misalnya menyembelih hewan, karena meninggalkan kewajiban atau melanggar larangan tertentu.</li>
+    </ul>
+    <h3>Fakta Menarik &amp; Ayo Amati: Kiswah Ka'bah dan Jemaah Indonesia</h3>
+    <p>Kain penutup Ka'bah yang disebut kiswah berwarna hitam berhias kaligrafi emas dan diganti secara berkala. Indonesia termasuk negara dengan jemaah haji terbesar, sehingga masa tunggunya bisa belasan hingga puluhan tahun. Ayo amati: adakah tetangga yang menunggu berangkat atau baru pulang haji? Tanyakan pengalamannya dengan sopan.</p>
+    <h3>Latihan Pemahaman</h3>
+    <p><b>1.</b> Sebutkan enam rukun haji secara berurutan! <i>Jawaban:</i> Ihram, wukuf di Arafah, tawaf ifadah, sa'i, tahalul, dan tertib.</p>
+    <p><b>2.</b> Apa perbedaan rukun haji dan wajib haji jika ditinggalkan? <i>Jawaban:</i> Jika rukun ditinggalkan, haji tidak sah dan tidak bisa diganti dam. Jika wajib haji ditinggalkan, haji tetap sah tetapi wajib membayar dam sesuai ketentuan.</p>
+    <p><b>3.</b> Sebutkan tiga perbedaan haji dan umrah! <i>Jawaban:</i> Haji hanya pada musim haji sedangkan umrah sepanjang tahun, haji ada wukuf sedangkan umrah tidak ada, dan haji ada mabit serta melontar jumrah sedangkan umrah tidak ada.</p>
+    <h3>Ringkasan Cepat Bab 4</h3>
+    <ul>
+      <li>Haji wajib sekali seumur hidup bagi muslim yang mampu (istitha'ah).</li>
+      <li>Rukun haji enam: ihram, wukuf, tawaf ifadah, sa'i, tahalul, tertib.</li>
+      <li>Wajib haji antara lain ihram dari miqat, mabit, melontar jumrah, dan tawaf wada'.</li>
+      <li>Umrah tanpa wukuf, mabit, dan lontar jumrah; haji mabrur balasannya surga.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kunci membedakan haji dan umrah: hanya haji yang memiliki wukuf di Arafah pada 9 Zulhijah. Ingat juga, rukun tidak bisa diganti dam, sedangkan wajib haji bisa diganti dam. Dua kalimat ini paling sering keluar dalam soal!</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="4"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+<article class="note c5" id="bab5">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 5</span> Perkembangan Islam di Indonesia</h2>
+    <p>Indonesia adalah negara dengan penduduk muslim terbesar di dunia, tetapi Islam masuk ke kepulauan Nusantara bukan melalui peperangan besar, melainkan melalui jalur damai: perdagangan, perkawinan, pendidikan, dan kesenian. Para pedagang muslim dari Arab, Gujarat, dan Persia datang membawa barang dagangan sekaligus membawa akhlak jujur dan ajaran Islam. Masyarakat pesisir yang berinteraksi dengan mereka tertarik karena para pedagang itu amanah, bersih, dan saling menghormati. Dari pelabuhan-pelabuhan pesisir, Islam menyebar ke pedalaman dan menjadi agama mayoritas yang hidup berdampingan dengan budaya lokal.</p>
+    <h3>Jalur Masuk dan Teori Kedatangan Islam</h3>
+    <p>Jalur utama masuknya Islam adalah <b class="k">perdagangan</b> melalui Selat Malaka dan pesisir utara Jawa, Sumatera, Kalimantan, dan Sulawesi. Selain perdagangan, ada jalur perkawinan antara pedagang muslim dengan perempuan setempat, jalur pendidikan melalui pesantren dan surau, jalur dakwah oleh para ulama dan wali, serta jalur kesenian dan tasawuf yang mudah diterima masyarakat. Bukti awal keberadaan Islam antara lain batu nisan Fatimah binti Maimun di Leran, Gresik, yang berangka tahun 1082 Masehi, dan batu nisan Sultan Malikussaleh di Aceh.</p>
+    <p>Para sejarawan mengajukan beberapa teori tentang asal kedatangan Islam. Perhatikan ringkasannya berikut ini agar tidak tertukar antara asal daerah dan tokoh pendukung konsepnya secara umum.</p>
+    <ul>
+      <li><b>Teori Gujarat:</b> Islam datang dari Gujarat, India, sekitar abad ke-13, dibawa pedagang India muslim. Bukti yang sering dikemukakan adalah kemiripan bentuk batu nisan di Pasai dengan nisan di Gujarat serta hubungan dagang yang ramai antara India dan Nusantara.</li>
+      <li><b>Teori Arab (Makkah):</b> Islam datang langsung dari Arab sejak abad ke-7 atau ke-8, dibawa pedagang Arab. Bukti pendukungnya antara lain adanya permukiman muslim di pesisir Sumatera pada masa awal dan mazhab Syafi'i yang sama antara masyarakat Nusantara dan banyak masyarakat Arab.</li>
+      <li><b>Teori Persia:</b> Islam datang dari Persia (Iran sekarang) sekitar abad ke-13. Jejak budaya Persia tampak pada peringatan Asyura atau Tabut di sebagian daerah, kaligrafi, dan beberapa istilah serta tradisi sastra yang berkembang di Nusantara.</li>
+      <li><b>Teori Cina:</b> sebagian pendapat menambahkan peran muslim Cina dalam penyebaran Islam di pesisir Jawa, terlihat dari arsitektur masjid kuno dan catatan perjalanan yang menyebut komunitas muslim Cina.</li>
+    </ul>
+    <p>Teori-teori ini tidak harus dipertentangkan: sangat mungkin Islam datang dari berbagai arah melalui jaringan dagang Samudera Hindia. Yang terpenting adalah memahami prosesnya yang damai dan bertahap.</p>
+    <h3>Kerajaan-Kerajaan Islam di Nusantara</h3>
+    <p>Kerajaan Islam pertama yang terkenal di Nusantara adalah <b class="k">Samudera Pasai</b> di Aceh, berdiri sekitar akhir abad ke-13 dengan sultan pertamanya Sultan Malikussaleh. Pasai menjadi pusat perdagangan dan dakwah, mengeluarkan mata uang dirham, dan menjalin hubungan dengan dunia Islam. Dari Pasai, Islam menyebar ke berbagai daerah pesisir Sumatera dan Semenanjung Melayu.</p>
+    <p>Di Jawa, <b class="k">Kesultanan Demak</b> menjadi kerajaan Islam pertama di Jawa pada akhir abad ke-15, didirikan Raden Patah dengan dukungan Wali Songo. Setelah Demak melemah, muncul <b class="k">Mataram Islam</b> di pedalaman Jawa abad ke-17 yang mengembangkan Islam bersama budaya Jawa, misalnya Sekaten. Di barat, <b class="k">Kesultanan Banten</b> tumbuh sebagai pelabuhan dagang dan pusat dakwah. Di timur, <b class="k">Ternate dan Tidore</b> di Maluku menjadi kesultanan Islam penghasil rempah sejak abad ke-15. Di Kalimantan, Banjarmasin dan Kutai juga menerima Islam melalui dagang dan dakwah ulama.</p>
+    <h3>Wali Songo: Sembilan Wali Penyebar Islam di Jawa</h3>
+    <p><b class="k">Wali Songo</b> adalah sembilan ulama yang berdakwah di Jawa pada abad ke-15 dan ke-16. Mereka berdakwah dengan pendekatan budaya: tidak langsung menghapus tradisi lama, melainkan mengisinya dengan nilai Islam secara bertahap. Berikut kesembilan nama yang wajib dihafal beserta contoh dakwahnya.</p>
+    <table>
+      <tr><th>Wali</th><th>Contoh Dakwah dan Karyanya</th></tr>
+      <tr><td>Sunan Gresik (Maulana Malik Ibrahim)</td><td>Wali pertama di Jawa, berdakwah melalui perdagangan, pengobatan, dan pertanian di Gresik.</td></tr>
+      <tr><td>Sunan Ampel (Raden Rahmat)</td><td>Mendirikan pesantren Ampeldenta di Surabaya, mendidik banyak ulama dan wali.</td></tr>
+      <tr><td>Sunan Bonang (Makhdum Ibrahim)</td><td>Berdakwah melalui kesenian gamelan dan tembang, menciptakan lagu Tombo Ati.</td></tr>
+      <tr><td>Sunan Drajat (Raden Qasim)</td><td>Menekankan kepedulian sosial, menyantuni fakir miskin dan anak yatim di Lamongan.</td></tr>
+      <tr><td>Sunan Giri (Raden Paku)</td><td>Mendirikan pesantren di Giri, dakwahnya menjangkau luar Jawa hingga Indonesia timur.</td></tr>
+      <tr><td>Sunan Kalijaga (Raden Said)</td><td>Paling terkenal dengan dakwah budaya: wayang, gamelan, dan tembang Lir-Ilir untuk menyampaikan Islam.</td></tr>
+      <tr><td>Sunan Kudus (Ja'far Shadiq)</td><td>Mendirikan Masjid Menara Kudus yang memadukan budaya lokal, melarang menyembelih sapi untuk menghormati warga Hindu saat itu.</td></tr>
+      <tr><td>Sunan Muria (Raden Umar Said)</td><td>Berdakwah di daerah pegunungan Muria kepada rakyat kecil dan petani dengan pendekatan lembut.</td></tr>
+      <tr><td>Sunan Gunung Jati (Syarif Hidayatullah)</td><td>Berdakwah di Cirebon dan Banten, pendiri kesultanan dan jaringan ulama pesisir barat Jawa.</td></tr>
+    </table>
+    <p>Contoh dakwah budaya yang paling mudah diingat adalah Sunan Kalijaga menggunakan pertunjukan wayang yang digemari masyarakat untuk menyelipkan ajaran tauhid dan akhlak, serta Sunan Bonang menggunakan bunyi gamelan dan syair berbahasa Jawa agar pesan Islam mudah dihafal. Sunan Kudus menunjukkan toleransi yang cerdas: menghormati perasaan warga yang menghargai sapi, tanpa mengurangi ketegasan akidahnya. Cara-cara seperti ini membuat Islam diterima dengan lapang dada, bukan dengan paksaan.</p>
+    <h3>Cara Dakwah Damai dan Hikmahnya</h3>
+    <p>Dakwah Islam di Indonesia berhasil karena beberapa cara yang bijaksana. Pertama, melalui perdagangan yang jujur, sehingga orang tertarik pada akhlak pedagang muslim sebelum tertarik pada ajarannya. Kedua, melalui perkawinan yang membentuk keluarga muslim dan jaringan kekerabatan. Ketiga, melalui pendidikan pesantren yang gratis dan terbuka untuk rakyat biasa, bukan hanya anak bangsawan. Keempat, melalui kesenian dan budaya lokal yang diarahkan isinya kepada tauhid. Kelima, melalui tasawuf dan keteladanan hidup sederhana para ulama yang dekat dengan rakyat.</p>
+    <p>Hikmah yang bisa dipetik pelajar masa kini sangat relevan. Berdakwah dan mengajak kebaikan harus dengan hikmah, nasihat yang baik, dan dialog yang santun, bukan dengan memaki atau memaksa. Di media sosial, hikmah Wali Songo berarti membuat konten kebaikan dengan bahasa dan bentuk yang disukai anak muda tanpa mengubah isi ajaran yang benar. Di sekolah, hikmahnya berarti mengajak teman salat berjemaah dengan ajakan lembut, memberi contoh disiplin dan kebersihan, serta menghormati teman yang berbeda agama dan budaya, sebagaimana para wali menghormati masyarakat setempat sambil tetap memegang prinsip Islam.</p>
+    <h3>Pendalaman: Islam dan Budaya Lokal di Kalimantan</h3>
+    <p>Di Kalimantan, Islam menyebar melalui jalur sungai dan perdagangan antar-pulau; masjid-masjid tua berdiri di tepi sungai besar karena sungai adalah jalan raya pada masa itu. Bagi siswa di Kasongan, pelajarannya adalah menjaga kerukunan, merawat masjid dan lingkungan sungai, serta meneladani ulama lokal yang berdakwah sabar dari kampung ke kampung.</p>
+    <h3>Contoh Soal &amp; Pembahasan</h3>
+    <p><b>Soal:</b> Sunan Kalijaga dikenal sebagai wali yang berdakwah melalui wayang dan tembang Lir-Ilir. Strategi dakwah yang digunakan Sunan Kalijaga tersebut adalah pendekatan melalui...</p>
+    <p><b>Pembahasan:</b> Jawabannya adalah pendekatan budaya atau kesenian. Sunan Kalijaga memanfaatkan kesenian yang sudah digemari masyarakat Jawa, lalu mengisi ceritanya dengan nilai tauhid dan akhlak Islam. Strategi ini efektif karena masyarakat tidak merasa dipaksa meninggalkan budayanya secara tiba-tiba, melainkan diajak memahami Islam melalui media yang akrab dengan kehidupan mereka.</p>
+    <h3>Glosarium Bab 5</h3>
+    <ul>
+      <li><b>Wali Songo:</b> sembilan wali penyebar Islam di Jawa pada abad ke-15 dan ke-16 Masehi.</li>
+      <li><b>Miqat budaya (dakwah kultural):</b> cara berdakwah dengan memanfaatkan budaya lokal sebagai media penyampaian ajaran Islam.</li>
+      <li><b>Samudera Pasai:</b> kerajaan Islam pertama yang terkenal di Nusantara, terletak di Aceh.</li>
+      <li><b>Pesantren:</b> lembaga pendidikan Islam tradisional tempat santri belajar agama kepada kiai atau ulama.</li>
+      <li><b>Dirham Pasai:</b> mata uang emas Kerajaan Samudera Pasai sebagai bukti kemajuan perdagangan dan pemerintahan Islam.</li>
+    </ul>
+    <h3>Fakta Menarik &amp; Ayo Amati: Menara Kudus yang Unik</h3>
+    <p>Fakta menariknya, Menara Masjid Kudus bentuknya menyerupai candi peninggalan Hindu-Buddha, lengkap dengan gerbang yang bergaya lokal. Bentuk ini bukan kebetulan, melainkan bukti kearifan Sunan Kudus dalam berdakwah tanpa menyinggung masyarakat setempat. Ayo amati masjid tertua atau bangunan bersejarah di daerahmu: adakah perpaduan budaya lokal di arsitekturnya, misalnya bentuk atap, ukiran, atau bahan kayu khas Kalimantan? Foto atau sketsa dengan izin pengelola, lalu tulis penjelasan singkat tentang perpaduan budaya tersebut.</p>
+    <h3>Latihan Pemahaman</h3>
+    <p><b>1.</b> Sebutkan tiga teori kedatangan Islam ke Indonesia beserta asal daerahnya! <i>Jawaban:</i> Teori Gujarat dari India, Teori Arab dari Makkah atau Timur Tengah, dan Teori Persia dari Persia (Iran); sebagian pendapat menambahkan Teori Cina.</p>
+    <p><b>2.</b> Sebutkan kesembilan Wali Songo! <i>Jawaban:</i> Sunan Gresik, Sunan Ampel, Sunan Bonang, Sunan Drajat, Sunan Giri, Sunan Kalijaga, Sunan Kudus, Sunan Muria, dan Sunan Gunung Jati.</p>
+    <p><b>3.</b> Mengapa dakwah Islam di Indonesia mudah diterima masyarakat? <i>Jawaban:</i> Karena dilakukan secara damai melalui perdagangan yang jujur, perkawinan, pendidikan pesantren, kesenian budaya lokal, dan keteladanan ulama, tanpa paksaan dan dengan menghormati adat setempat.</p>
+    <h3>Ringkasan Cepat Bab 5</h3>
+    <ul>
+      <li>Islam masuk terutama melalui jalur perdagangan yang damai di pesisir Nusantara.</li>
+      <li>Teori kedatangan: Gujarat, Arab, Persia, dan tambahan peran Cina.</li>
+      <li>Kerajaan Islam awal: Samudera Pasai, lalu Demak, Banten, Mataram Islam, Ternate-Tidore.</li>
+      <li>Wali Songo berdakwah dengan budaya: wayang, gamelan, tembang, dan pesantren.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Hafalkan Wali Songo dengan urutan yang rapi: Gresik, Ampel, Bonang, Drajat, Giri, Kalijaga, Kudus, Muria, Gunung Jati. Ingat juga kuncinya: Islam diterima luas di Indonesia karena dakwahnya damai dan membumi dengan budaya, bukan karena paksaan.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="5"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+  <div class="flash-grid">
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa perbedaan kiamat sugra dan kiamat kubra?</div><div class="flash-b">Kiamat sugra adalah berakhirnya kehidupan sebagian makhluk, contohnya kematian seseorang dan bencana alam. Kiamat kubra adalah hancurnya seluruh alam semesta dan semua makhluk mati lalu dibangkitkan.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Sebutkan urutan tahapan kehidupan setelah kematian!</div><div class="flash-b">Alam barzakh, yaumul ba'ats (kebangkitan), yaumul mahsyar (berkumpul), hisab (perhitungan), mizan (penimbangan), melewati shirath, lalu masuk surga atau neraka.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Apa yang dimaksud gibah dan apa perumpamaannya dalam QS Al-Hujurat ayat 12?</div><div class="flash-b">Gibah adalah membicarakan aib orang lain yang benar adanya tetapi tidak disukai orang tersebut. Dalam QS Al-Hujurat ayat 12, gibah diumpamakan seperti memakan daging saudara sendiri yang sudah mati.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Apa itu tabayun dan ayat apa yang memerintahkannya?</div><div class="flash-b">Tabayun adalah memeriksa kebenaran berita sebelum mempercayai dan menyebarkannya. Perintah tabayun terdapat dalam QS Al-Hujurat ayat 6.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Berapa besaran zakat fitrah dan kapan batas akhir mengeluarkannya?</div><div class="flash-b">Satu sha' makanan pokok, di Indonesia umumnya sekitar 2,5 kilogram beras per jiwa. Batas akhirnya adalah sebelum pelaksanaan salat Idulfitri.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Sebutkan delapan golongan mustahik zakat menurut QS At-Taubah ayat 60!</div><div class="flash-b">Fakir, miskin, amil, mualaf, riqab, garim, fisabilillah, dan ibnu sabil.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Sebutkan enam rukun haji!</div><div class="flash-b">Ihram, wukuf di Arafah, tawaf ifadah, sa'i, tahalul, dan tertib. Rukun tidak boleh ditinggalkan dan tidak bisa diganti dengan dam.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Apa perbedaan utama ibadah haji dan umrah?</div><div class="flash-b">Haji hanya dilaksanakan pada musim haji dan memiliki wukuf di Arafah, mabit, serta melontar jumrah. Umrah bisa dilaksanakan sepanjang tahun dan tidak memiliki wukuf, mabit, maupun melontar jumrah.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Sebutkan kesembilan Wali Songo!</div><div class="flash-b">Sunan Gresik, Sunan Ampel, Sunan Bonang, Sunan Drajat, Sunan Giri, Sunan Kalijaga, Sunan Kudus, Sunan Muria, dan Sunan Gunung Jati.</div></div></div>
+<div class="flash"><div class="flash-in"><div class="flash-f">Melalui jalur apa Islam masuk ke Indonesia dan apa saja teorinya?</div><div class="flash-b">Terutama melalui jalur perdagangan yang damai, ditambah perkawinan, pendidikan, dan kesenian. Teorinya antara lain Teori Gujarat, Teori Arab, Teori Persia, dan peran muslim Cina.</div></div></div>
+  </div>
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 5 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman PAI Kelas 9 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_pai9_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 5 bab";
+  document.getElementById("prog-fill").style.width = (done / 5 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+
+<script>
+"use strict";
+var LAT = [
+["Hari Akhir", "Iman kepada hari akhir merupakan rukun iman yang ke-...", ["Lima", "Tiga", "Empat", "Enam"], 0, "Rukun iman ada enam: iman kepada Allah, malaikat, kitab, rasul, hari akhir, dan qada-qadar. Hari akhir menempati urutan kelima."],
+["Hari Akhir", "Peristiwa kematian yang dialami setiap manusia termasuk contoh kiamat...", ["Kubra", "Akhir zaman", "Besar", "Sugra"], 3, "Kiamat sugra adalah kiamat kecil, contohnya kematian seseorang dan bencana alam yang terbatas."],
+["Hari Akhir", "Alam penantian antara kematian seseorang sampai hari kebangkitan disebut alam...", ["Mahsyar", "Hisab", "Barzakh", "Ba'ats"], 2, "Alam barzakh adalah alam kubur, tempat manusia menunggu sampai dibangkitkan pada hari kiamat."],
+["Hari Akhir", "Hari berkumpulnya seluruh manusia di padang yang luas setelah dibangkitkan disebut yaumul...", ["Hisab", "Mizan", "Jaza", "Mahsyar"], 3, "Yaumul mahsyar adalah hari berkumpulnya manusia di Padang Mahsyar untuk menunggu perhitungan amal."],
+["Hari Akhir", "Yang dimaksud dengan yaumul hisab adalah hari...", ["Perhitungan amal manusia", "Penimbangan amal manusia", "Pembalasan amal manusia", "Kebangkitan manusia"], 0, "Hisab berarti perhitungan. Pada yaumul hisab, amal perbuatan manusia dihitung dan diperlihatkan."],
+["Hari Akhir", "Timbangan yang menimbang amal baik dan amal buruk manusia pada hari akhir disebut...", ["Shirath", "Mizan", "Barzakh", "Mahsyar"], 1, "Mizan adalah timbangan amal. Amal baik dan buruk manusia akan ditimbang untuk menentukan balasannya."],
+["Hari Akhir", "Jembatan yang terbentang di atas neraka dan harus dilewati manusia pada hari akhir disebut...", ["Barzakh", "Mahsyar", "Shirath", "Mizan"], 2, "Shirath adalah jembatan di atas neraka Jahannam yang dilewati manusia menuju surga."],
+["Hari Akhir", "Pertolongan dari Nabi Muhammad saw. kepada umatnya pada hari kiamat disebut...", ["Hisab", "Mizan", "Barzakh", "Syafaat"], 3, "Syafaat adalah pertolongan dengan izin Allah pada hari kiamat, dan syafaat terbesar diberikan oleh Rasulullah saw."],
+["Hari Akhir", "Berikut ini yang termasuk tanda kecil kiamat adalah...", ["Banyaknya ilmu agama yang diangkat dan merebaknya kebodohan", "Terbitnya matahari dari barat", "Keluarnya Dajjal", "Turunnya Nabi Isa a.s."], 0, "Tanda kecil kiamat antara lain diangkatnya ilmu, merebaknya kebodohan, dan banyaknya kemaksiatan. Tiga pilihan lain adalah tanda besar."],
+["Hari Akhir", "Peristiwa hancurnya seluruh alam semesta beserta isinya disebut kiamat...", ["Sugra", "Kubra", "Kecil", "Sebagian"], 1, "Kiamat kubra adalah kehancuran total alam semesta yang mengakhiri kehidupan dunia."],
+["Hari Akhir", "Setelah manusia dibangkitkan dari kubur, tahap pertama yang dialami adalah...", ["Ditimbang amalnya", "Melewati shirath", "Berkumpul di Padang Mahsyar", "Masuk surga atau neraka"], 2, "Urutannya: dibangkitkan (ba'ats), berkumpul di mahsyar, dihisab, ditimbang, lalu melewati shirath."],
+["Hari Akhir", "Sikap seorang siswa yang mencerminkan iman kepada hari akhir adalah...", ["Berani berbohong asal tidak ketahuan guru", "Mencontek karena nilai lebih penting", "Bermalas-malasan dalam belajar", "Jujur saat ujian walaupun tidak diawasi"], 3, "Orang yang beriman kepada hari akhir merasa selalu diawasi Allah dan yakin setiap perbuatan akan dimintai pertanggungjawaban."],
+["Hari Akhir", "Kegiatan merenungi dan menilai perbuatan diri sendiri untuk diperbaiki disebut...", ["Muhasabah", "Tawakal", "Istigfar massal", "Tadarus"], 0, "Muhasabah adalah introspeksi diri. Kebiasaan ini lahir dari keyakinan bahwa amal akan dihisab pada hari akhir."],
+["Hari Akhir", "Bencana banjir dan tanah longsor yang menimpa suatu daerah termasuk contoh kiamat...", ["Kubra", "Sugra", "Besar", "Total"], 1, "Bencana alam yang merenggut nyawa di suatu tempat termasuk kiamat sugra karena bersifat terbatas, bukan kehancuran seluruh alam."],
+["Hari Akhir", "Tempat kembali bagi orang-orang yang beriman dan beramal saleh selama-lamanya adalah...", ["Barzakh", "Mahsyar", "Surga", "Shirath"], 2, "Surga adalah tempat penuh kenikmatan yang Allah sediakan bagi orang beriman dan beramal saleh."],
+["Hari Akhir", "Salah satu hikmah beriman kepada hari akhir adalah...", ["Berani berbuat maksiat selagi muda", "Mengabaikan salat karena sibuk", "Meremehkan perbuatan dosa kecil", "Menjauhi perbuatan maksiat"], 3, "Keyakinan akan adanya pembalasan membuat seseorang takut berbuat maksiat dan bersemangat beramal baik."],
+["Hari Akhir", "Yang termasuk tanda besar kiamat adalah...", ["Terbitnya matahari dari sebelah barat", "Banyaknya bangunan tinggi", "Merebaknya perzinaan", "Waktu terasa semakin cepat"], 0, "Terbitnya matahari dari barat adalah tanda besar kiamat. Pilihan lain termasuk tanda-tanda kecil."],
+["Hari Akhir", "Dodi diajak temannya membolos, tetapi ia menolak karena ingat setiap perbuatan akan dipertanggungjawabkan. Sikap Dodi menunjukkan...", ["Rasa takut kepada teman", "Pengaruh iman kepada hari akhir", "Keinginan dipuji guru", "Kebiasaan sejak kecil saja"], 1, "Menolak ajakan buruk karena ingat pertanggungjawaban di akhirat adalah buah iman kepada hari akhir."],
+["Hari Akhir", "Neraka adalah tempat bagi orang-orang yang semasa hidupnya...", ["Rajin bersedekah", "Suka menolong sesama", "Kafir dan banyak berbuat dosa tanpa bertobat", "Jujur dalam perkataan"], 2, "Neraka adalah tempat siksaan bagi orang kafir dan pendosa yang tidak bertobat selama hidup di dunia."],
+["Hari Akhir", "Hari dibangkitkannya manusia dari alam kubur disebut yaumul...", ["Mahsyar", "Hisab", "Mizan", "Ba'ats"], 3, "Yaumul ba'ats adalah hari kebangkitan, ketika manusia dihidupkan kembali dari kuburnya oleh Allah Swt."],
+["Akhlak Terpuji", "Perintah untuk meneliti kebenaran berita yang dibawa oleh orang fasik terdapat dalam QS Al-Hujurat ayat...", ["6", "11", "12", "10"], 0, "QS Al-Hujurat ayat 6 memerintahkan tabayun, yaitu meneliti berita dari orang fasik agar tidak menimpakan musibah kepada suatu kaum karena kebodohan."],
+["Akhlak Terpuji", "Sikap meneliti dan memeriksa kebenaran suatu berita sebelum mempercayai dan menyebarkannya disebut...", ["Gibah", "Buhtan", "Namimah", "Tabayun"], 3, "Tabayun adalah sikap berhati-hati dengan memeriksa kebenaran berita terlebih dahulu."],
+["Akhlak Terpuji", "Menurut QS Al-Hujurat ayat 11, kaum laki-laki tidak boleh mengolok-olok kaum yang lain karena boleh jadi...", ["Yang diolok lebih kaya", "Yang diolok lebih pintar", "Yang diolok lebih baik daripada yang mengolok", "Yang diolok lebih terkenal"], 2, "Allah melarang mengolok-olok karena boleh jadi orang yang diolok lebih baik di sisi Allah daripada yang mengolok."],
+["Akhlak Terpuji", "Memanggil teman dengan gelar atau julukan yang buruk dilarang dalam QS Al-Hujurat ayat...", ["6", "12", "13", "11"], 3, "QS Al-Hujurat ayat 11 melarang saling mengolok, mencela diri sendiri, dan memanggil dengan gelar yang buruk."],
+["Akhlak Terpuji", "Membicarakan aib atau keburukan orang lain yang memang benar terjadi disebut...", ["Gibah", "Buhtan", "Namimah", "Fitnah"], 0, "Gibah adalah membicarakan keburukan orang lain yang benar adanya. Jika yang dibicarakan tidak benar, itu disebut buhtan."],
+["Akhlak Terpuji", "Membicarakan keburukan orang lain yang sebenarnya tidak ada pada orang tersebut disebut...", ["Gibah", "Buhtan", "Tabayun", "Husnuzan"], 1, "Buhtan adalah tuduhan dusta tentang orang lain, dosanya lebih besar daripada gibah."],
+["Akhlak Terpuji", "Dalam QS Al-Hujurat ayat 12, orang yang melakukan gibah diumpamakan seperti...", ["Memakan harta anak yatim", "Meminum air yang mendidih", "Memakan daging bangkai saudaranya sendiri", "Membawa kayu bakar di punggungnya"], 2, "Allah mengumpamakan pelaku gibah seperti memakan daging bangkai saudaranya, sebuah perumpamaan yang menjijikkan agar manusia menjauhinya."],
+["Akhlak Terpuji", "Mengadu domba atau menyampaikan perkataan seseorang kepada orang lain untuk menimbulkan permusuhan disebut...", ["Gibah", "Buhtan", "Tabayun", "Namimah"], 3, "Namimah adalah adu domba. Pelakunya diancam tidak masuk surga dalam sebuah hadis masyhur."],
+["Akhlak Terpuji", "Rina menerima pesan berantai di grup kelas yang menjelekkan seorang guru. Sikap tabayun yang tepat adalah...", ["Tidak langsung menyebarkan dan memeriksa kebenarannya terlebih dahulu", "Langsung meneruskan ke grup lain", "Menambah komentar yang menjelekkan", "Membuat status tentang berita itu"], 0, "Tabayun berarti memeriksa sumber dan kebenaran berita sebelum menyebarkannya, sesuai QS Al-Hujurat ayat 6."],
+["Akhlak Terpuji", "Berbaik sangka kepada Allah dan kepada sesama manusia disebut...", ["Suuzan", "Husnuzan", "Tajassus", "Takabur"], 1, "Husnuzan adalah berprasangka baik. Lawannya, suuzan atau prasangka buruk, diperintahkan untuk dijauhi."],
+["Akhlak Terpuji", "Tanpa izin, Sinta diam-diam membuka ponsel temannya dan membaca percakapan pribadi di dalamnya. Perbuatan Sinta termasuk perbuatan yang dilarang dalam QS Al-Hujurat ayat 12, yaitu ...", ["Gibah", "Tajassus", "Namimah", "Buhtan"], 1, "Membaca urusan pribadi orang lain secara diam-diam adalah tajassus, yaitu mencari-cari kesalahan dan memata-matai orang lain."],
+["Akhlak Terpuji", "Berikut ini yang BUKAN larangan dalam QS Al-Hujurat ayat 12 adalah...", ["Menjauhi banyak prasangka", "Tidak mencari-cari kesalahan orang lain", "Tidak menggunjing orang lain", "Menyebarkan berita tanpa memeriksa kebenarannya"], 3, "Ayat 12 justru memerintahkan menjauhi prasangka, melarang tajassus dan gibah. Menyebar berita tanpa memeriksa bertentangan dengan perintah tabayun."],
+["Akhlak Terpuji", "Sebelum membagikan informasi di media sosial, sikap yang sesuai ajaran Islam adalah...", ["Saring sebelum sharing, pastikan berita itu benar dan bermanfaat", "Sharing secepatnya agar tidak ketinggalan", "Membagikan asal judulnya menarik", "Menambah kalimat provokatif"], 0, "Prinsip saring sebelum sharing sejalan dengan tabayun: pastikan kebenaran dan manfaat berita sebelum menyebarkannya."],
+["Akhlak Terpuji", "Ketika mendengar kabar bahwa temannya mencuri, padahal belum jelas buktinya, sikap yang benar adalah...", ["Langsung menjauhinya dan menceritakan ke semua orang", "Berprasangka baik dan mencari kejelasan dengan cara yang baik", "Memanggilnya dengan julukan pencuri", "Mengajak teman lain mengolok-oloknya"], 1, "Islam memerintahkan husnuzan dan tabayun. Menuduh tanpa bukti, mengolok, dan memberi julukan buruk semuanya dilarang."],
+["Akhlak Terpuji", "Salah satu cara melakukan tabayun terhadap berita yang diterima adalah...", ["Percaya pada pengirim yang paling terkenal", "Melihat jumlah orang yang menyukai berita itu", "Memeriksa sumber berita dan menanyakan langsung kepada pihak terkait", "Menunggu berita itu viral"], 2, "Tabayun dilakukan dengan mengecek sumber, membandingkan dengan sumber terpercaya, dan mengonfirmasi kepada pihak yang diberitakan."],
+["Akhlak Terpuji", "Di grup chat, Bimo mengejek foto profil temannya dan memberi julukan yang menyakitkan. Perbuatan Bimo melanggar QS Al-Hujurat ayat...", ["6", "12", "49", "11"], 3, "Mengolok-olok dan memanggil dengan gelar yang buruk dilarang dalam QS Al-Hujurat ayat 11, termasuk bila dilakukan di media sosial."],
+["Akhlak Terpuji", "Akibat buruk dari kebiasaan gibah di lingkungan sekolah adalah...", ["Rusaknya persaudaraan dan timbulnya permusuhan", "Bertambahnya rasa percaya antar teman", "Suasana kelas makin rukun", "Guru semakin bangga"], 0, "Gibah merusak ukhuwah, menimbulkan sakit hati, permusuhan, dan hilangnya kepercayaan antar teman."],
+["Akhlak Terpuji", "Jika ada teman yang mulai menggunjing orang lain di depan kita, sikap yang baik adalah...", ["Ikut mendengarkan dengan antusias", "Mengalihkan pembicaraan atau menasihati dengan sopan", "Menambah cerita yang lebih seru", "Merekam dan menyebarkannya"], 1, "Kita dianjurkan mencegah kemungkaran sebisa mungkin, misalnya menasihati dengan baik atau mengalihkan pembicaraan dari gibah."],
+["Akhlak Terpuji", "Orang fasik yang dimaksud dalam QS Al-Hujurat ayat 6 adalah orang yang...", ["Selalu berkata jujur", "Rajin beribadah dan taat", "Sering berbuat dosa dan tidak dapat dipercaya beritanya", "Suka menolong sesama"], 2, "Fasik adalah orang yang keluar dari ketaatan kepada Allah dan sering berdusta, sehingga beritanya wajib diteliti dulu."],
+["Akhlak Terpuji", "Nasihat yang tepat untuk teman yang suka menyebar tangkapan layar percakapan pribadi orang lain adalah...", ["Lanjutkan karena menghibur", "Sebarkan ke lebih banyak grup", "Simpan untuk bahan ejekan", "Hentikan karena itu membuka aib dan dapat tergolong gibah"], 3, "Menyebar percakapan pribadi membuka aib orang lain dan dapat menjadi gibah serta merusak persaudaraan."],
+["Zakat", "Zakat menempati urutan rukun Islam yang ke-...", ["Tiga", "Dua", "Empat", "Lima"], 0, "Menurut hadis masyhur, urutan rukun Islam adalah syahadat, salat, zakat, puasa, dan haji. Zakat adalah rukun ketiga."],
+["Zakat", "Orang yang mengeluarkan atau membayar zakat disebut...", ["Mustahik", "Muallaf", "Amil", "Muzaki"], 3, "Muzaki adalah pemberi zakat, sedangkan mustahik adalah orang yang berhak menerima zakat."],
+["Zakat", "Ukuran zakat fitrah untuk setiap jiwa adalah...", ["1 sha' makanan pokok, sekitar 2,5 kg atau 3,5 liter", "Setengah sha' makanan pokok", "2 sha' makanan pokok", "Seperempat sha' makanan pokok"], 0, "Zakat fitrah wajib sebanyak 1 sha' bahan makanan pokok per jiwa, di Indonesia umumnya setara 2,5 kg atau 3,5 liter beras."],
+["Zakat", "Zakat fitrah harus dibayarkan pada waktu...", ["Kapan saja selama bulan Ramadan", "Sebelum pelaksanaan salat Idulfitri", "Setelah salat Idulfitri selesai", "Pada malam takbiran saja"], 1, "Zakat fitrah ditunaikan selama Ramadan dan paling lambat sebelum salat Idulfitri agar fakir miskin dapat bergembira pada hari raya."],
+["Zakat", "Berikut ini golongan yang TIDAK termasuk mustahik (penerima) zakat menurut QS At-Taubah ayat 60 adalah ...", ["Fakir", "Gharim (orang yang berutang)", "Orang kaya yang mampu dan tidak berutang", "Ibnu sabil (musafir yang kehabisan bekal)"], 2, "Delapan mustahik adalah fakir, miskin, amil, mualaf, riqab, gharim, fisabilillah, dan ibnu sabil. Orang kaya yang mampu tidak berhak menerima zakat."],
+["Zakat", "Nisab zakat emas adalah...", ["50 gram", "75 gram", "100 gram", "85 gram"], 3, "Nisab emas adalah 85 gram. Jika emas yang dimiliki mencapai nisab dan haul, zakatnya 2,5 persen."],
+["Zakat", "Kadar zakat yang dikeluarkan dari harta yang telah mencapai nisab dan haul pada umumnya adalah...", ["2,5 persen", "5 persen", "10 persen", "20 persen"], 0, "Kadar zakat mal seperti emas, perak, uang, dan perdagangan adalah 2,5 persen dari harta yang mencapai nisab setelah haul."],
+["Zakat", "Seseorang memiliki emas 100 gram yang sudah disimpan selama setahun. Zakat yang wajib dikeluarkan adalah...", ["1 gram", "2,5 gram", "5 gram", "10 gram"], 1, "Zakat emas adalah 2,5 persen dari 100 gram, yaitu 2,5 gram."],
+["Zakat", "Masa kepemilikan harta selama satu tahun hijriah yang menjadi syarat zakat mal disebut...", ["Nisab", "Haul", "Kadar", "Ijab"], 1, "Haul adalah masa satu tahun hijriah kepemilikan harta. Syarat zakat mal antara lain mencapai nisab dan telah haul."],
+["Zakat", "Nisab zakat perak adalah...", ["200 gram", "400 gram", "595 gram", "85 gram"], 2, "Nisab perak adalah 595 gram dengan kadar zakat 2,5 persen. Nisab 85 gram adalah untuk emas."],
+["Zakat", "Hasil pertanian yang diairi dengan hujan (tadah hujan) dikenai zakat sebesar...", ["2,5 persen", "5 persen", "20 persen", "10 persen"], 3, "Pertanian tadah hujan zakatnya 10 persen karena tanpa biaya pengairan, sedangkan irigasi berbayar 5 persen."],
+["Zakat", "Hasil pertanian yang pengairannya menggunakan biaya, zakat yang dikeluarkan sebesar...", ["5 persen", "10 persen", "2,5 persen", "15 persen"], 0, "Zakat pertanian dengan irigasi berbayar adalah 5 persen, lebih kecil karena petani mengeluarkan biaya pengairan."],
+["Zakat", "Nisab hasil pertanian adalah 653 kg gabah kering. Seorang petani memanen 1.000 kg gabah dari sawah tadah hujan. Zakatnya adalah...", ["25 kg", "100 kg", "50 kg", "10 kg"], 1, "Panen 1.000 kg telah melebihi nisab 653 kg. Zakat tadah hujan 10 persen dari 1.000 kg adalah 100 kg."],
+["Zakat", "Berikut ini yang BUKAN syarat harta yang wajib dizakati adalah...", ["Milik penuh", "Mencapai nisab", "Harta dipakai untuk pamer", "Telah mencapai haul"], 2, "Syarat zakat mal: milik penuh, mencapai nisab, mencapai haul, dan harta yang berkembang. Pamer bukan syarat zakat."],
+["Zakat", "Nisab zakat perdagangan adalah setara dengan nisab...", ["Perak 595 gram", "Unta 5 ekor", "Emas 85 gram", "Gabah 653 kg"], 2, "Harta perdagangan dihitung nisabnya setara 85 gram emas, dan zakatnya 2,5 persen setelah haul."],
+["Zakat", "Pak Ahmad memiliki tabungan yang nilainya setara 100 gram emas dan sudah tersimpan satu tahun. Zakat yang ia keluarkan adalah...", ["Tidak wajib karena bukan emas asli", "2,5 persen dari tabungannya", "10 persen dari tabungannya", "Separuh tabungannya"], 1, "Uang atau tabungan yang mencapai nisab setara 85 gram emas dan telah haul wajib dizakati 2,5 persen."],
+["Zakat", "Orang yang terlilit utang dan tidak mampu membayarnya termasuk mustahik golongan...", ["Fakir", "Amil", "Garim", "Riqab"], 2, "Garim adalah orang yang berutang untuk kebutuhan pokok dan tidak mampu melunasinya, sehingga berhak menerima zakat."],
+["Zakat", "Petugas yang ditunjuk untuk mengumpulkan dan membagikan zakat disebut...", ["Muzaki", "Muallaf", "Ibnu sabil", "Amil"], 3, "Amil adalah panitia atau petugas pengelola zakat dan termasuk salah satu dari delapan golongan mustahik."],
+["Zakat", "Salah satu hikmah zakat bagi muzaki adalah...", ["Membersihkan harta dan menumbuhkan sifat dermawan", "Membuat harta cepat habis", "Menambah kesenjangan sosial", "Membebaskan dari semua kewajiban ibadah"], 0, "Secara bahasa zakat berarti suci dan tumbuh. Zakat membersihkan harta serta melatih kepedulian dan kedermawanan."],
+["Zakat", "Hikmah zakat bagi masyarakat adalah...", ["Orang kaya semakin dipuja", "Mengurangi kesenjangan antara kaya dan miskin serta menolong dhuafa", "Fakir miskin makin bergantung selamanya", "Tidak ada pengaruhnya bagi masyarakat"], 1, "Zakat membantu fakir miskin dan dhuafa, mempererat persaudaraan, dan mengurangi kesenjangan sosial."],
+["Haji & Umrah", "Ibadah haji merupakan rukun Islam yang ke-...", ["Tiga", "Empat", "Lima", "Dua"], 2, "Haji adalah rukun Islam kelima, wajib bagi yang mampu (istitha'ah) sekali seumur hidup."],
+["Haji & Umrah", "Kemampuan untuk melaksanakan ibadah haji, baik fisik maupun biaya, disebut...", ["Balig", "Istitha'ah", "Merdeka", "Tahalul"], 1, "Istitha'ah adalah kesanggupan berhaji, meliputi kesehatan, biaya perjalanan, dan keamanan. Ini salah satu syarat wajib haji."],
+["Haji & Umrah", "Rukun haji yang apabila ditinggalkan membuat haji tidak sah dan tidak dapat diganti dam adalah...", ["Mabit di Muzdalifah", "Tawaf wada'", "Wukuf di Arafah", "Melontar jumrah"], 2, "Wukuf di Arafah adalah rukun haji yang paling utama. Haji tanpa wukuf tidak sah, sesuai sabda Nabi bahwa haji adalah Arafah."],
+["Haji & Umrah", "Wukuf di Padang Arafah dilaksanakan pada tanggal...", ["1 Zulhijah", "8 Zulhijah", "10 Zulhijah", "9 Zulhijah"], 3, "Wukuf dilaksanakan pada 9 Zulhijah, sejak tergelincir matahari sampai terbit fajar 10 Zulhijah."],
+["Haji & Umrah", "Berikut ini yang termasuk rukun haji adalah...", ["Ihram, wukuf, tawaf ifadah, sa'i, tahalul, dan tertib", "Mabit di Mina saja", "Melontar jumrah saja", "Tawaf wada' saja"], 0, "Rukun haji ada enam: ihram, wukuf di Arafah, tawaf ifadah, sa'i, tahalul, dan tertib. Pilihan pertama merangkumnya (ihram)."],
+["Haji & Umrah", "Mengelilingi Ka'bah sebanyak tujuh kali putaran disebut...", ["Sa'i", "Tawaf", "Wukuf", "Tahalul"], 1, "Tawaf adalah mengelilingi Ka'bah tujuh kali, dimulai dari Hajar Aswad dengan Ka'bah di sebelah kiri."],
+["Haji & Umrah", "Berlari-lari kecil atau berjalan antara bukit Shafa dan Marwah sebanyak tujuh kali disebut...", ["Tawaf", "Wukuf", "Sa'i", "Mabit"], 2, "Sa'i adalah berjalan antara Shafa dan Marwah tujuh kali, mengenang perjuangan Siti Hajar mencari air untuk Ismail."],
+["Haji & Umrah", "Mencukur atau memotong sebagian rambut sebagai tanda selesainya rangkaian ibadah haji disebut...", ["Ihram", "Miqat", "Mabit", "Tahalul"], 3, "Tahalul adalah mencukur atau memotong rambut, setelah itu jemaah terbebas dari larangan ihram."],
+["Haji & Umrah", "Batas tempat dan waktu untuk memulai ihram disebut...", ["Miqat", "Arafah", "Muzdalifah", "Marwah"], 0, "Miqat adalah batas tempat (makani) dan waktu (zamani) untuk berniat ihram. Ihram tidak boleh melewati miqat tanpa berniat."],
+["Haji & Umrah", "Miqat makani bagi jemaah yang datang dari Madinah adalah...", ["Yalamlam", "Bir Ali (Dzulhulaifah)", "Juhfah", "Qarnul Manazil"], 1, "Bir Ali atau Dzulhulaifah adalah miqat bagi penduduk Madinah dan yang melewatinya."],
+["Haji & Umrah", "Jemaah haji Indonesia yang berangkat langsung dari tanah air umumnya bermiqat di...", ["Bir Ali", "Juhfah", "Yalamlam", "Dzatu Irq"], 2, "Yalamlam adalah miqat bagi jemaah dari arah Yaman dan Asia Tenggara, termasuk gelombang jemaah Indonesia yang langsung ke Makkah."],
+["Haji & Umrah", "Berikut ini yang termasuk wajib haji adalah...", ["Wukuf di Arafah", "Tawaf ifadah", "Sa'i", "Mabit di Muzdalifah dan melontar jumrah"], 3, "Mabit di Muzdalifah, mabit di Mina, melontar jumrah, dan tawaf wada' termasuk wajib haji. Meninggalkannya wajib membayar dam, sedangkan rukun tidak bisa diganti dam."],
+["Haji & Umrah", "Perbuatan yang dilarang selama berihram adalah...", ["Memakai wewangian dan memotong kuku", "Berdoa dan berzikir", "Membaca Al-Qur'an", "Makan dan minum"], 0, "Larangan ihram antara lain memakai wewangian, memotong rambut dan kuku, berburu, serta menikah atau menikahkan."],
+["Haji & Umrah", "Tawaf yang dilakukan ketika akan meninggalkan Makkah untuk pulang disebut tawaf...", ["Qudum", "Wada'", "Ifadah", "Umrah"], 1, "Tawaf wada' adalah tawaf perpisahan, termasuk wajib haji yang dilakukan sebelum meninggalkan Makkah."],
+["Haji & Umrah", "Melaksanakan umrah terlebih dahulu kemudian haji dalam satu perjalanan disebut haji...", ["Ifrad", "Qiran", "Tamattu'", "Mabrur"], 2, "Haji tamattu' adalah umrah dulu lalu bertahalul, kemudian berihram haji. Ifrad mendahulukan haji, qiran menggabungkan keduanya dalam satu ihram."],
+["Haji & Umrah", "Perbedaan utama ibadah umrah dengan haji adalah...", ["Umrah tidak memakai ihram", "Umrah tidak ada tawaf", "Umrah tidak ada sa'i", "Umrah tidak ada wukuf di Arafah dan dapat dilakukan sepanjang tahun"], 3, "Umrah tidak memiliki wukuf, mabit, dan melontar jumrah, serta waktunya bebas sepanjang tahun, tidak terikat Zulhijah."],
+["Haji & Umrah", "Haji yang diterima Allah, tidak ada balasannya selain surga, disebut haji...", ["Mabrur", "Tamattu'", "Ifrad", "Qiran"], 0, "Haji mabrur adalah haji yang diterima Allah, ditandai dengan perilaku yang semakin baik setelah pulang berhaji."],
+["Haji & Umrah", "Bermalam atau singgah di Muzdalifah setelah wukuf untuk mengambil kerikil jumrah disebut...", ["Wukuf", "Mabit", "Tawaf", "Ihram"], 1, "Mabit di Muzdalifah dilakukan pada malam 10 Zulhijah setelah wukuf, termasuk wajib haji."],
+["Haji & Umrah", "Syarat wajib haji antara lain adalah...", ["Kaya raya dan terkenal", "Memiliki jabatan tinggi", "Islam, balig, berakal, merdeka, dan istitha'ah", "Sudah menikah"], 2, "Syarat wajib haji: beragama Islam, balig, berakal sehat, merdeka, dan mampu (istitha'ah)."],
+["Haji & Umrah", "Seorang anak kecil yang diajak orang tuanya berhaji dan belum balig, maka hajinya...", ["Dianggap sudah menggugurkan kewajiban haji seumur hidup", "Tidak boleh dilakukan sama sekali", "Tidak sah dalam keadaan apa pun", "Sah sebagai haji sunnah, kewajiban haji tetap berlaku setelah balig dan mampu"], 3, "Haji anak yang belum balig sah sebagai ibadah sunnah, tetapi belum menggugurkan kewajiban haji yang berlaku setelah balig."],
+["Islam di Indonesia", "Islam masuk ke Nusantara terutama melalui jalur...", ["Perdagangan", "Penjajahan", "Perang", "Penaklukan militer"], 0, "Para pedagang muslim dari Arab, Gujarat, dan Persia membawa Islam sambil berdagang di pelabuhan-pelabuhan Nusantara secara damai."],
+["Islam di Indonesia", "Teori yang menyatakan Islam di Indonesia berasal dari daerah di India tempat banyak pedagang muslim bermukim adalah teori...", ["Arab", "Gujarat", "Persia", "Tiongkok"], 1, "Teori Gujarat berpendapat Islam dibawa pedagang dari Gujarat, India, dengan bukti antara lain corak batu nisan Malikussaleh yang mirip nisan di Gujarat."],
+["Islam di Indonesia", "Kerajaan Islam pertama di Nusantara yang menjadi pusat perdagangan dan dakwah adalah...", ["Demak", "Aceh Darussalam", "Samudera Pasai", "Banten"], 2, "Samudera Pasai di Aceh adalah kerajaan Islam pertama di Nusantara, berdiri pada abad ke-13 M."],
+["Islam di Indonesia", "Sultan pertama Samudera Pasai yang batu nisannya menjadi bukti awal Islam di Nusantara adalah...", ["Sultan Agung", "Raden Patah", "Fatahillah", "Sultan Malikussaleh"], 3, "Sultan Malikussaleh adalah raja pertama Samudera Pasai. Batu nisannya bertahun 696 H atau 1297 M menjadi bukti sejarah masuknya Islam."],
+["Islam di Indonesia", "Catatan perjalanan Marco Polo dan Ibnu Batutah yang singgah di Pasai menjadi bukti bahwa...", ["Islam telah berkembang di Pasai pada masa itu", "Pasai belum mengenal perdagangan", "Nusantara belum berpenghuni", "Islam datang dengan paksaan"], 0, "Marco Polo (1292) dan Ibnu Batutah singgah di Pasai dan mencatat adanya masyarakat muslim di sana."],
+["Islam di Indonesia", "Kerajaan Islam yang dijuluki Serambi Makkah adalah...", ["Demak", "Aceh Darussalam", "Mataram Islam", "Banten"], 1, "Aceh Darussalam dijuluki Serambi Makkah karena kuatnya syariat Islam dan menjadi tempat persinggahan jemaah haji Nusantara."],
+["Islam di Indonesia", "Pendiri dan raja pertama Kesultanan Demak adalah...", ["Sultan Trenggana", "Sunan Kalijaga", "Raden Patah", "Pati Unus"], 2, "Raden Patah, putra Prabu Brawijaya, mendirikan Kesultanan Demak sebagai kerajaan Islam pertama di Jawa."],
+["Islam di Indonesia", "Menara Masjid Kudus yang bentuknya mirip candi Hindu menunjukkan strategi dakwah Wali Songo berupa...", ["Penolakan total terhadap budaya lokal", "Paksaan kepada masyarakat", "Meniru ibadah agama lain", "Akulturasi atau penyesuaian dengan budaya setempat"], 3, "Sunan Kudus membangun menara mirip candi agar masyarakat yang masih dekat dengan budaya Hindu merasa akrab, contoh akulturasi dalam dakwah."],
+["Islam di Indonesia", "Jumlah Wali Songo yang terkenal menyebarkan Islam di tanah Jawa adalah...", ["Sembilan wali", "Tujuh wali", "Lima wali", "Sepuluh wali"], 0, "Wali Songo berarti sembilan wali. Mereka berdakwah di Jawa pada abad ke-15 sampai 16 M dengan cara yang damai dan bijaksana."],
+["Islam di Indonesia", "Sunan Kalijaga dikenal berdakwah melalui media kesenian, antara lain...", ["Lukisan dan patung", "Wayang dan tembang", "Tari perang", "Drama asing"], 1, "Sunan Kalijaga menggunakan wayang kulit dan tembang seperti Lir-ilir untuk menyampaikan ajaran Islam dengan bahasa yang dekat dengan rakyat."],
+["Islam di Indonesia", "Saka Guru adalah sebutan untuk empat tiang utama penyangga...", ["Masjid Agung Demak", "Masjid Kudus", "Keraton Banten", "Masjid Agung Banten"], 0, "Saka Guru adalah empat tiang utama Masjid Agung Demak, salah satunya dibuat Sunan Kalijaga dari serpihan kayu (saka tatal)."],
+["Islam di Indonesia", "Raja Mataram Islam yang menyusun kalender Jawa Islam dengan menggabungkan kalender Saka dan Hijriah adalah...", ["Panembahan Senopati", "Sultan Agung", "Amangkurat I", "Pakubuwana I"], 1, "Sultan Agung dari Mataram Islam membuat kalender Jawa Islam pada 1633 M, memadukan tahun Saka dengan nama bulan Hijriah."],
+["Islam di Indonesia", "Kerajaan Islam di Jawa Barat yang didirikan dengan peran Sunan Gunung Jati dan Fatahillah adalah...", ["Pajang", "Demak", "Banten", "Cirebon dan Banten berkembang dari dakwahnya"], 2, "Sunan Gunung Jati dan Fatahillah berperan besar dalam Islamisasi Banten dan Cirebon. Fatahillah juga merebut Sunda Kelapa dan menamainya Jayakarta."],
+["Islam di Indonesia", "Sultan Banten yang terkenal gigih melawan VOC Belanda adalah...", ["Sultan Hasanuddin", "Sultan Agung", "Sultan Babullah", "Sultan Ageng Tirtayasa"], 3, "Sultan Ageng Tirtayasa adalah raja Banten yang paling gigih menentang monopoli dan campur tangan VOC."],
+["Islam di Indonesia", "Kerajaan Islam di Sulawesi Selatan yang kembar dan menjadi pusat penyebaran Islam di Indonesia timur adalah...", ["Gowa-Tallo", "Ternate-Tidore", "Bone-Wajo", "Luwu-Soppeng"], 0, "Kerajaan kembar Gowa dan Tallo di Makassar menerima Islam pada awal abad ke-17 dan menyebarkannya ke sekitar Sulawesi."],
+["Islam di Indonesia", "Dua kerajaan di Maluku Utara yang menjadi pusat rempah dan penyebaran Islam adalah...", ["Demak dan Pajang", "Ternate dan Tidore", "Banten dan Cirebon", "Aceh dan Pasai"], 1, "Ternate dan Tidore di Maluku Utara adalah kerajaan Islam penghasil rempah yang penting dalam jalur perdagangan dan dakwah."],
+["Islam di Indonesia", "Lembaga pendidikan yang menjadi sarana utama dakwah Wali Songo dan ulama Nusantara adalah...", ["Universitas", "Sekolah umum", "Pesantren", "Akademi militer"], 2, "Pesantren menjadi pusat pendidikan dan kaderisasi dakwah Islam di Nusantara sejak masa Wali Songo."],
+["Islam di Indonesia", "Ciri utama cara penyebaran Islam di Indonesia adalah...", ["Melalui peperangan besar", "Memaksa penduduk setempat", "Menghapus seluruh budaya lokal", "Damai, melalui perdagangan, perkawinan, pendidikan, dan kesenian"], 3, "Islam menyebar di Nusantara secara damai melalui perdagangan, perkawinan, pesantren, dan pendekatan budaya, bukan paksaan."],
+["Islam di Indonesia", "Teori Persia tentang masuknya Islam ke Indonesia didukung oleh adanya kesamaan...", ["Tradisi dan budaya, seperti peringatan 10 Muharam", "Bahasa resmi kerajaan", "Bentuk mata uang", "Sistem pemerintahan"], 0, "Teori Persia didukung kesamaan tradisi seperti peringatan Asyura 10 Muharam dan beberapa istilah serta makam bercorak Persia."],
+["Islam di Indonesia", "Sikap yang dapat diteladani dari cara dakwah Wali Songo adalah...", ["Memaksakan pendapat kepada orang lain", "Menghargai budaya setempat selama tidak bertentangan dengan akidah", "Menjauhi masyarakat yang berbeda keyakinan", "Menggunakan kekerasan demi kebenaran"], 1, "Wali Songo berdakwah dengan hikmah dan menghargai budaya lokal selama tidak menyalahi akidah, sikap yang patut diteladani hingga kini."]
+];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>

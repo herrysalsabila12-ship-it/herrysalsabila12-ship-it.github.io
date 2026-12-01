@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman PAI Kelas 8 — Semester 1 | SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --paper: #FFFDF4; --cream: #FBF3D5; --ink: #2E2620; --brown: #3B2A1A; --mut: #8A7648;
+    --gold: #F0C93E; --goldd: #B98A12;
+    --c1: #FFD9B3; --c1d: #B96A1B;
+    --c2: #F7DE8B; --c2d: #8A6410;
+    --c3: #CDE3B0; --c3d: #4C7A12;
+    --c4: #BCD9F7; --c4d: #1D5FA8;
+    --c5: #DDCFF5; --c5d: #5B3E99;
+    --c6: #F7C6D3; --c6d: #A8234F;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: var(--ink); min-height: 100vh;
+    background-color: #F3E5BC;
+    background-image: radial-gradient(#DEC98F 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    padding: 26px 14px 56px;
+  }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  /* ---------- Header ---------- */
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand .sekolah { font-size: .78rem; font-weight: 800; letter-spacing: 3.5px; text-transform: uppercase; color: #6d5322; }
+  .brand h1 {
+    font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 2.6rem; line-height: 1.15; color: var(--brown); margin: 8px 0 2px; transform: rotate(-1.2deg);
+  }
+  .brand h1 .hl { background: linear-gradient(transparent 55%, var(--gold) 55%, var(--gold) 92%, transparent 92%); padding: 0 8px; }
+  .brand p { color: #6d5322; font-weight: 700; font-size: .98rem; }
+  .brand .sub2 { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.15rem; color: var(--c6d); transform: rotate(-1deg); margin-top: 6px; }
+  /* ---------- Progress ---------- */
+  .progress-card { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 18px; padding: 14px 16px; margin: 18px 0 6px;
+    box-shadow: 0 8px 20px rgba(59,42,26,.12); }
+  .progress-card .lbl { font-weight: 900; font-size: .9rem; color: var(--brown); display: flex; justify-content: space-between; }
+  .pbar { height: 12px; background: var(--cream); border: 1.5px solid #EAD9A8; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .pbar > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--gold) 0 12px, #F7DE8B 12px 24px); transition: width .4s; }
+  /* ---------- TOC sticky notes ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+  .toc a {
+    display: block; text-decoration: none; color: var(--brown); padding: 14px 14px 12px; border-radius: 6px 6px 14px 14px;
+    box-shadow: 0 8px 16px rgba(59,42,26,.16); position: relative; font-weight: 800; line-height: 1.35; font-size: .95rem;
+    transition: transform .12s;
+  }
+  .toc a:active { transform: scale(.97); }
+  .toc a .no { display: block; font-size: .7rem; letter-spacing: 2px; font-weight: 900; opacity: .65; margin-bottom: 3px; }
+  .toc a .em { font-size: 1.3rem; display: block; margin-bottom: 4px; }
+  .toc a::before { content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+    width: 74px; height: 20px; background: rgba(255,253,244,.55); border-left: 2px dashed rgba(59,42,26,.18); border-right: 2px dashed rgba(59,42,26,.18); }
+  .toc a:nth-child(odd) { transform: rotate(-1.1deg); } .toc a:nth-child(even) { transform: rotate(1deg); }
+  .t1 { background: var(--c1); } .t2 { background: var(--c2); } .t3 { background: var(--c3); }
+  .t4 { background: var(--c4); } .t5 { background: var(--c5); } .t6 { background: var(--c6); }
+  /* ---------- Chapter note ---------- */
+  .note { background: var(--paper); border-radius: 20px; margin: 34px 0; padding: 0 0 20px; overflow: hidden;
+    box-shadow: 0 14px 30px rgba(59,42,26,.15); border: 1px solid #F1E3B8; }
+  .note .head { padding: 18px 20px 14px; position: relative; }
+  .note .head::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%) rotate(-1.6deg);
+    width: 110px; height: 24px; background: rgba(255,253,244,.5); border-left: 2px dashed rgba(59,42,26,.15); border-right: 2px dashed rgba(59,42,26,.15); }
+  .note .head .bab { font-size: .72rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; opacity: .7; }
+  .note .head h2 { font-family: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive; font-size: 1.75rem; color: var(--brown); margin-top: 12px; line-height: 1.2; }
+  .note .body { padding: 16px 20px 2px; }
+  .note h3 { font-size: 1.02rem; font-weight: 900; color: var(--brown); margin: 16px 0 7px; }
+  .note h3:first-child { margin-top: 0; }
+  .note p, .note li { line-height: 1.62; font-size: .97rem; }
+  .note ul { list-style: none; }
+  .note ul li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .note ul li::before { content: "✦"; position: absolute; left: 2px; top: 0; font-size: .85rem; }
+  .note b.k { background: linear-gradient(transparent 58%, var(--c2) 58%, var(--c2) 94%, transparent 94%); padding: 0 2px; }
+  .kotak { border: 2.2px dashed var(--goldd); background: #FFF8DC; border-radius: 14px; padding: 13px 16px; margin: 14px 0; line-height: 1.6; font-size: .95rem; }
+  .kotak .t { font-weight: 900; display: block; margin-bottom: 4px; }
+  .ingat { display: flex; gap: 10px; background: var(--cream); border-radius: 14px; padding: 12px 14px; margin: 14px 0; line-height: 1.55; font-size: .94rem; }
+  .ingat .em { font-size: 1.4rem; }
+  table.mini { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+  table.mini th { text-align: left; padding: 8px 10px; background: var(--ink); color: var(--cream); font-size: .82rem; letter-spacing: .4px; }
+  table.mini td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+  /* flowchart shapes */
+  .fc { display: flex; align-items: center; gap: 12px; margin: 7px 0; }
+  .fc .shape { flex: 0 0 86px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 900; color: var(--brown); text-align: center; }
+  .fc .oval { background: var(--c1); border: 2px solid var(--c1d); border-radius: 999px; }
+  .fc .rect { background: var(--c3); border: 2px solid var(--c3d); border-radius: 8px; }
+  .fc .dia { background: var(--c4); border: 2px solid var(--c4d); transform: rotate(45deg); height: 52px; flex-basis: 52px; margin: 6px 17px; }
+  .fc .dia span { transform: rotate(-45deg); font-size: .62rem; }
+  .fc .par { background: var(--c5); border: 2px solid var(--c5d); transform: skewX(-14deg); border-radius: 6px; }
+  .fc .desc { font-size: .93rem; line-height: 1.5; }
+  /* tangga satuan */
+  .tangga { display: grid; gap: 0; margin: 12px 0 4px; }
+  .tangga .step { display: flex; align-items: center; gap: 10px; }
+  .tangga .box { background: var(--ink); color: var(--gold); font-weight: 900; border-radius: 10px; padding: 8px 0; text-align: center; width: 118px; font-size: .92rem; }
+  .tangga .arr { color: var(--goldd); font-weight: 900; font-size: .9rem; padding: 3px 0 3px 12px; }
+  /* IPO diagram */
+  .ipo { display: flex; align-items: stretch; gap: 6px; margin: 12px 0; }
+  .ipo .b { flex: 1; border-radius: 14px; padding: 11px 6px; text-align: center; font-weight: 900; font-size: .86rem; line-height: 1.4; border: 2px solid rgba(59,42,26,.25); }
+  .ipo .a { align-self: center; font-size: 1.15rem; color: var(--goldd); font-weight: 900; }
+  /* checklist paham */
+  .paham { display: flex; align-items: center; gap: 11px; margin: 18px 20px 2px; background: var(--cream); border: 2px solid #EAD9A8;
+    border-radius: 14px; padding: 12px 15px; cursor: pointer; font-weight: 800; color: var(--brown); font-size: .95rem; user-select: none; }
+  .paham input { width: 21px; height: 21px; accent-color: var(--goldd); cursor: pointer; }
+  /* ---------- Flashcards ---------- */
+  .flash { background: var(--paper); border-radius: 16px; border: 2px solid #EAD9A8; padding: 16px 18px; margin: 12px 0; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(59,42,26,.10); }
+  .flash .q { font-weight: 800; line-height: 1.55; }
+  .flash .q .tag { display: inline-block; font-size: .68rem; font-weight: 900; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .flash .a { margin-top: 10px; line-height: 1.6; filter: blur(7px); opacity: .55; transition: filter .25s, opacity .25s; background: var(--cream); border-radius: 10px; padding: 10px 12px; }
+  .flash.open .a { filter: none; opacity: 1; }
+  .flash .tap { font-size: .8rem; font-weight: 800; color: var(--mut); margin-top: 9px; }
+  .flash.open .tap { visibility: hidden; }
+  /* ---------- CTA ---------- */
+  .cta { background: var(--ink); border-radius: 22px; padding: 26px 22px; text-align: center; margin: 36px 0 10px; box-shadow: 0 16px 34px rgba(46,38,32,.35); }
+  .cta h2 { font-family: "Bradley Hand", "Segoe Script", cursive; color: var(--gold); font-size: 1.8rem; margin-bottom: 8px; }
+  .cta p { color: var(--cream); line-height: 1.6; font-size: .95rem; margin-bottom: 18px; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--brown); font-weight: 900; text-decoration: none;
+    padding: 14px 30px; border-radius: 999px; box-shadow: 0 5px 0 var(--goldd); font-size: 1.05rem; }
+  .cta a:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--goldd); }
+  .foot { text-align: center; color: #6d5322; font-size: .85rem; font-weight: 700; margin-top: 22px; line-height: 1.7; }
+  .sec-title { font-family: "Bradley Hand", "Segoe Script", cursive; font-size: 1.9rem; color: var(--brown); text-align: center; margin: 38px 0 4px; transform: rotate(-1deg); }
+  .sec-sub { text-align: center; color: #6d5322; font-weight: 700; margin-bottom: 10px; font-size: .94rem; }
+  @media (max-width: 430px) { .brand h1 { font-size: 2.1rem; } .toc { grid-template-columns: 1fr 1fr; } }
+
+  .lat-box { background: var(--paper); border: 2px solid #EAD9A8; border-radius: 20px; padding: 20px; margin: 14px 0 6px; box-shadow: 0 12px 26px rgba(59,42,26,.13); }
+  .lat-btn { display: inline-block; background: var(--gold); color: var(--brown); border: none; font-weight: 900; font-size: 1rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 4px 0 var(--goldd); cursor: pointer; margin-top: 14px; font-family: inherit; }
+  .lat-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--goldd); }
+  .lat-top { display: flex; justify-content: space-between; font-weight: 900; color: var(--brown); font-size: .92rem; }
+  .lat-box .pbar { margin: 10px 0 14px; }
+  .lat-bab { display: inline-block; background: var(--cream); border: 1.5px solid #EAD9A8; color: #6d5322; font-weight: 900; font-size: .78rem; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+  .lat-q { font-weight: 800; line-height: 1.6; font-size: 1.02rem; margin-bottom: 12px; }
+  .lat-opt { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid #EAD9A8; border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; font-size: .97rem; font-weight: 700; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1.5; }
+  .lat-opt:active { transform: scale(.99); }
+  .lat-opt.ok { background: #E4F2D4; border-color: #4C7A12; }
+  .lat-opt.mine { background: #F1EDE4; border-color: #B9AC93; border-style: dashed; }
+  .lat-opt:disabled { cursor: default; opacity: 1; }
+  .lat-expl { background: #FFF8DC; border: 2px dashed var(--goldd); border-radius: 13px; padding: 12px 14px; line-height: 1.6; font-size: .94rem; margin-top: 4px; }
+  .lat-final { text-align: center; font-weight: 800; line-height: 1.6; color: var(--brown); }
+  .lat-score { font-size: 3rem; font-weight: 900; color: var(--goldd); }
+  .lat-rev { border-top: 1.5px solid #F1E3B8; padding: 11px 2px; line-height: 1.6; font-size: .93rem; text-align: left; }
+  .lat-rev-e { color: #6d5322; }
+  #lat-done .lat-btn { display: block; margin: 16px auto 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="brand">
+    <div class="brand-emoji">🕌</div>
+    <h1>Rangkuman PAI<br>Kelas 8 — Semester 1</h1>
+    <p class="school">SMP Tarung Riwut • Bahan belajar siswa</p>
+    <p class="tagline">Lima bab yang dijelaskan panjang, lengkap, dan jelas bergaya catatan: iman kepada kitab-kitab Allah dan menjadi generasi pecinta Al-Qur'an, menjauhi minuman keras, judi, dan pertengkaran, kejujuran dan keadilan, puasa yang membentuk pribadi bertakwa, serta zaman keemasan ilmu pengetahuan masa Bani Abbasiyah — tiap bab setara dua lembar bacaan, lengkap dengan contoh sehari-hari, penanda paham, dan kartu cek kilat. Selamat belajar! 🌿</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Kemajuan belajarku</span><span id="prog-text">0 dari 5 bab</span></div>
+    <div class="pbar"><div id="prog-fill"></div></div>
+  </div>
+
+  <nav class="toc">
+    <a href="#bab1">📖 Kitab Allah</a>
+    <a href="#bab2">🚫 Khamr &amp; Judi</a>
+    <a href="#bab3">⚖️ Jujur &amp; Adil</a>
+    <a href="#bab4">🌙 Puasa</a>
+    <a href="#bab5">🏛️ Abbasiyah</a>
+  </nav>
+
+    <article class="note c1" id="bab1">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 1</span> Meyakini Kitab-Kitab Allah, Menjadi Generasi Pecinta Al-Qur'an</h2>
+    <p>Setiap muslim wajib meyakini bahwa Allah Swt. menurunkan kitab-kitab suci kepada para rasul-Nya sebagai pedoman hidup manusia. Keyakinan ini disebut <b>iman kepada kitab-kitab Allah</b>, dan ia menempati urutan ketiga dalam rukun iman setelah iman kepada Allah dan iman kepada malaikat. Tanpa pedoman dari Allah, manusia akan berjalan tanpa arah; dengan kitab suci, manusia mengetahui dari mana ia berasal, untuk apa ia hidup, dan ke mana ia akan kembali.</p>
+    <p>Allah menegaskan kewajiban beriman kepada kitab-kitab-Nya dalam <mark>QS. Al-Baqarah ayat 285</mark>: orang-orang beriman berkata, "Kami beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya, dan rasul-rasul-Nya. Kami tidak membeda-bedakan seorang pun di antara rasul-rasul-Nya." Ayat ini mengajarkan bahwa iman kita harus utuh: meyakini semua kitab yang diturunkan Allah, bukan memilih sebagian dan menolak sebagian yang lain.</p>
+    <h3>Empat Kitab yang Wajib Diimani</h3>
+    <p>Dalam Al-Qur'an disebutkan empat kitab besar yang diturunkan kepada empat rasul. Masing-masing kitab menjadi pedoman bagi umat pada zamannya, dan Al-Qur'an datang sebagai penyempurna bagi semuanya.</p>
+    <table>
+      <tr><th>Kitab</th><th>Rasul Penerima</th><th>Gambaran Isi</th></tr>
+      <tr><td>Taurat</td><td>Nabi Musa a.s.</td><td>Hukum-hukum syariat dan Sepuluh Perintah Allah sebagai pedoman Bani Israil</td></tr>
+      <tr><td>Zabur</td><td>Nabi Daud a.s.</td><td>Kumpulan doa, zikir, dan puji-pujian kepada Allah Swt.</td></tr>
+      <tr><td>Injil</td><td>Nabi Isa a.s.</td><td>Petunjuk dan cahaya bagi Bani Israil, serta kabar gembira akan datangnya Nabi Muhammad saw.</td></tr>
+      <tr><td>Al-Qur'an</td><td>Nabi Muhammad saw.</td><td>Petunjuk sempurna bagi seluruh manusia hingga akhir zaman</td></tr>
+    </table>
+    <p>Selain keempat kitab itu, Allah juga menurunkan <b>suhuf</b>, yaitu lembaran-lembaran wahyu, antara lain kepada Nabi Ibrahim a.s. dan Nabi Musa a.s. Semua itu menunjukkan bahwa sejak dahulu Allah tidak pernah membiarkan manusia tanpa petunjuk.</p>
+    <h3>Al-Qur'an: Kitab Terakhir dan Terpelihara</h3>
+    <p>Al-Qur'an adalah kitab suci terakhir yang diturunkan kepada Nabi Muhammad saw. melalui Malaikat Jibril. Wahyu pertamanya adalah QS. Al-'Alaq ayat 1–5 yang turun di Gua Hira, dan sesudah itu wahyu turun berangsur-angsur selama kurang lebih 23 tahun. Al-Qur'an terdiri atas 114 surah dan 30 juz, diawali Surah Al-Fatihah dan diakhiri Surah An-Nas.</p>
+    <ul>
+      <li><b>Terpelihara keasliannya.</b> Allah sendiri yang menjamin penjagaan Al-Qur'an dalam QS. Al-Hijr ayat 9, sehingga isinya tidak berubah sejak diturunkan hingga hari ini dan sampai akhir zaman.</li>
+      <li><b>Berlaku untuk semua manusia.</b> Kitab-kitab sebelumnya diperuntukkan bagi kaum tertentu pada zaman tertentu, sedangkan Al-Qur'an adalah petunjuk bagi seluruh umat manusia tanpa batas bangsa dan masa.</li>
+      <li><b>Menyempurnakan kitab sebelumnya.</b> Al-Qur'an membenarkan ajaran pokok kitab-kitab terdahulu dan menyempurnakannya (QS. Al-Ma'idah ayat 48).</li>
+      <li><b>Memiliki banyak nama mulia,</b> antara lain Al-Huda (petunjuk), Asy-Syifa (obat/penyembuh), dan Al-Furqan (pembeda antara yang hak dan yang batil).</li>
+    </ul>
+    <h3>Perilaku Generasi Pecinta Al-Qur'an</h3>
+    <p>Iman kepada kitab-kitab Allah tidak cukup hanya diucapkan. Bagi Al-Qur'an, keimanan itu tampak dalam perilaku mencintainya: <b>membacanya setiap hari</b> walaupun beberapa ayat, <b>memahami artinya</b> melalui terjemahan dan penjelasan guru, <b>menghafalkannya</b> sedikit demi sedikit, dan yang paling penting <b>mengamalkan isinya</b> — jujur karena Al-Qur'an memerintahkan jujur, rajin belajar karena ayat pertamanya memerintahkan membaca, dan hormat kepada orang tua karena Al-Qur'an mewasiatkannya. Sebaliknya, menyimpan mushaf hanya sebagai pajangan atau membacanya hanya saat ada lomba bukanlah tanda cinta yang sesungguhnya.</p>
+<h3>Pendalaman: Mengapa Iman kepada Kitab Terdahulu Tetap Wajib?</h3>
+<p>Mungkin muncul pertanyaan: jika Al-Qur'an sudah sempurna, mengapa kita tetap wajib beriman kepada Taurat, Zabur, dan Injil? Jawabannya, karena keempatnya sama-sama berasal dari Allah. Menolak salah satu kitab berarti meragukan firman Allah sendiri. Yang kita imani adalah kitab-kitab itu <b>sebagaimana diturunkan dahulu kepada para rasul</b>, sebagai wahyu yang benar pada zamannya. Adapun pedoman hidup yang kita amalkan hari ini adalah Al-Qur'an, karena ia adalah wahyu terakhir yang menyempurnakan syariat sebelumnya. Dengan cara pandang ini, seorang muslim menghormati semua wahyu Allah tanpa mencampuradukkan ajarannya.</p>
+<p>Iman kepada kitab-kitab Allah juga menumbuhkan sikap yang indah dalam pergaulan: kita diajak meyakini kebenaran pokok yang dibawa semua nabi — tauhid, keadilan, dan akhlak mulia — sehingga hati menjadi lapang dan tidak mudah meremehkan pemeluk agama lain. Di Indonesia yang majemuk, sikap ini menjadi modal penting untuk hidup rukun: kita teguh pada Al-Qur'an, sekaligus menghormati keberadaan kitab suci umat lain tanpa mengolok-oloknya.</p>
+<h3>Contoh Soal & Pembahasan</h3>
+<p><b>Soal:</b> Seorang siswa rajin membaca Al-Qur'an setiap selesai salat Magrib, mempelajari artinya dari terjemahan, dan berusaha tidak berbohong karena ingat perintah Al-Qur'an untuk berkata benar. Sikap siswa tersebut menunjukkan …</p>
+<p><b>Pembahasan:</b> Sikap itu menunjukkan perilaku generasi pecinta Al-Qur'an yang mengamalkan iman kepada kitab-kitab Allah. Ia tidak berhenti pada membaca, tetapi melanjutkan dengan memahami dan mengamalkan isinya — inilah tingkatan tertinggi mencintai Al-Qur'an, karena Al-Qur'an memang diturunkan untuk menjadi pedoman hidup, bukan sekadar bacaan.</p>
+<h3>Glosarium Bab 1</h3>
+<ul>
+<li><b>Wahyu:</b> firman Allah yang disampaikan kepada para nabi dan rasul. <b>Suhuf:</b> lembaran-lembaran wahyu sebelum berbentuk kitab. <b>Tartil:</b> membaca Al-Qur'an dengan perlahan, benar, dan teratur. <b>Nuzulul Qur'an:</b> peristiwa turunnya Al-Qur'an. <b>Al-Furqan:</b> salah satu nama Al-Qur'an, artinya pembeda antara kebenaran dan kebatilan.</li>
+</ul>
+<h3>Fakta Menarik: Al-Qur'an Dijaga Juga oleh Para Penghafal</h3>
+<p>Salah satu keajaiban Al-Qur'an adalah cara Allah memeliharanya melalui dada manusia. Sejak zaman Nabi, para sahabat menghafalnya, dan tradisi itu berlanjut hingga kini: jutaan muslim di seluruh dunia — termasuk ribuan anak Indonesia — menghafal 30 juz Al-Qur'an secara lengkap. Di kampung-kampung dan pesantren di negeri kita, anak-anak seusiamu bangun sebelum subuh untuk menyetorkan hafalan kepada gurunya. Jika seluruh mushaf cetak di dunia hilang sekalipun, Al-Qur'an tetap dapat ditulis kembali dari hafalan mereka. Inilah salah satu bukti janji Allah dalam QS. Al-Hijr ayat 9.</p>
+<h3>Ayo Amati: Jejak Al-Qur'an dalam Sehari</h3>
+<p>Coba perhatikan satu hari dalam hidupmu dan temukan berapa banyak kegiatanmu yang bersumber dari Al-Qur'an: azan yang kamu dengar adalah panggilan salat yang diperintahkan Al-Qur'an; doa sebelum makan, ucapan salam, kebiasaan bersedekah, bahkan laranganmu berkata kasar — semuanya berakar pada kitab ini. Buatlah daftar kecil di buku catatanmu, lalu tanyakan pada dirimu: sudahkah aku membaca dan memahami sumber dari semua kebiasaan baik itu hari ini? Kesadaran seperti ini membuat Al-Qur'an terasa dekat, bukan kitab yang jauh di rak paling atas.</p>
+<h3>Latihan Pemahaman</h3>
+<p><b>1.</b> Sebutkan empat kitab suci beserta rasul penerimanya! <i>Jawaban:</i> Taurat — Nabi Musa a.s.; Zabur — Nabi Daud a.s.; Injil — Nabi Isa a.s.; Al-Qur'an — Nabi Muhammad saw.</p>
+<p><b>2.</b> Mengapa Al-Qur'an disebut kitab yang terpelihara keasliannya? <i>Jawaban:</i> Karena Allah sendiri berjanji memeliharanya (QS. Al-Hijr ayat 9), dan penjagaan itu terbukti: isinya sama sejak zaman Nabi hingga kini, diperkuat tradisi hafalan para penghafal Al-Qur'an di seluruh dunia.</p>
+    <h3>Ringkasan Cepat Bab 1</h3>
+    <ul>
+      <li>Iman kepada kitab-kitab Allah adalah rukun iman ketiga; dasarnya QS. Al-Baqarah ayat 285.</li>
+      <li>Empat kitab: Taurat (Musa), Zabur (Daud), Injil (Isa), Al-Qur'an (Muhammad).</li>
+      <li>Al-Qur'an adalah kitab terakhir, berlaku bagi semua manusia, dan terpelihara keasliannya (QS. Al-Hijr ayat 9).</li>
+      <li>Pecinta Al-Qur'an: membaca, memahami, menghafal, dan mengamalkan isinya setiap hari.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kalimat kunci: <b>iman kepada kitab dibuktikan dengan mengamalkan Al-Qur'an</b>. Membaca itu pintu masuknya; memahami dan mengamalkan adalah tujuannya.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="1"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c2" id="bab2">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 2</span> Menghindari Minuman Keras, Judi, dan Pertengkaran</h2>
+    <p>Islam adalah agama yang menjaga keselamatan manusia: akalnya, hartanya, dan hubungan baiknya dengan sesama. Karena itu Allah mengharamkan tiga perbuatan yang saling berkaitan dan sama-sama merusak: <b>minuman keras (khamr)</b>, <b>judi (maisir)</b>, dan akibat buruk yang lahir dari keduanya, yaitu <b>permusuhan dan pertengkaran</b>. Larangan ini ditegaskan dalam <mark>QS. Al-Ma'idah ayat 90–91</mark>.</p>
+    <p>Dalam ayat 90 Allah berfirman bahwa khamr, judi, berhala, dan undian nasib adalah <b>rijsun</b> — perbuatan keji termasuk perbuatan setan — maka jauhilah agar kamu beruntung. Ayat 91 menjelaskan maksud setan di baliknya: menimbulkan <b>permusuhan dan kebencian</b> di antara manusia, serta <b>menghalangi manusia dari mengingat Allah dan dari salat</b>. Jadi larangan ini bukan sekadar aturan, melainkan perlindungan Allah dari kerusakan yang berantai.</p>
+    <h3>Minuman Keras (Khamr) dan Bahayanya</h3>
+    <p>Khamr adalah segala sesuatu yang memabukkan dan menutup akal sehat, baik berupa minuman beralkohol, tuak, maupun zat lain yang memabukkan. Rasulullah saw. menyebut khamr sebagai <b>ummul khabaits</b>, induk segala keburukan, karena orang yang mabuk dapat melakukan banyak kejahatan tanpa sadar. Bahaya khamr antara lain:</p>
+    <ul>
+      <li><b>Bagi kesehatan:</b> merusak hati, otak, lambung, dan saraf; menurunkan daya ingat dan konsentrasi belajar.</li>
+      <li><b>Bagi akal dan perilaku:</b> menghilangkan kendali diri sehingga mudah berkata kasar, bertengkar, dan berbuat kekerasan.</li>
+      <li><b>Bagi ibadah:</b> orang yang mabuk lalai dari salat dan zikir kepada Allah.</li>
+      <li><b>Bagi masyarakat:</b> menjadi sebab kecelakaan lalu lintas, keributan, dan tindak kriminal.</li>
+    </ul>
+    <p>Perlu diingat, berdasarkan hadis Nabi, apa yang memabukkan dalam jumlah banyak, maka <b>sedikitnya pun haram</b>. Tidak ada alasan "hanya mencicipi" atau "hanya sedikit" untuk sesuatu yang jelas diharamkan.</p>
+    <h3>Judi (Maisir) dan Bahayanya</h3>
+    <p>Maisir adalah perjudian: memperoleh keuntungan dengan cara untung-untungan dengan mempertaruhkan harta, dan keuntungan satu pihak adalah kerugian pihak lain. Bentuknya kini sangat beragam — dari taruhan pertandingan, undian berhadiah dengan taruhan, sampai <b>judi online</b> yang menyusup ke gawai melalui aplikasi dan situs. Bahaya judi antara lain menghabiskan harta dan menimbulkan utang, menumbuhkan sifat malas karena berharap kaya tanpa bekerja, menimbulkan penyesalan dan permusuhan antara pemain, serta membuat pelakunya kecanduan hingga menelantarkan keluarga dan pelajaran. Karena itu, judi sekecil apa pun taruhannya dan semodern apa pun medianya tetap haram.</p>
+    <h3>Pertengkaran: Buah Pahit Khamr dan Judi</h3>
+    <p>QS. Al-Ma'idah ayat 91 mengingatkan bahwa setan memang menghendaki manusia bermusuhan. Orang yang kalah judi menaruh dendam; orang yang mabuk mudah tersinggung; dari situlah pertengkaran lahir. Islam mengajarkan jalan sebaliknya: menahan amarah, menyelesaikan masalah dengan musyawarah, berdamai (islah), dan saling memaafkan. Rasulullah saw. bersabda bahwa orang kuat bukanlah yang pandai bergulat, melainkan yang mampu <b>mengendalikan dirinya ketika marah</b>.</p>
+<h3>Pendalaman: Mengapa Larangan Khamr Turun Bertahap?</h3>
+<p>Dalam sejarahnya, pengharaman khamr diturunkan Allah secara bertahap dalam beberapa ayat sebelum akhirnya ditegaskan haram secara mutlak dalam QS. Al-Ma'idah ayat 90. Tahapan ini mengandung pelajaran berharga tentang cara mendidik manusia: masyarakat Arab saat itu sangat akrab dengan minuman keras, sehingga Allah membimbing mereka selangkah demi selangkah — dari penjelasan bahwa dosa khamr lebih besar daripada manfaatnya, larangan salat dalam keadaan mabuk, hingga pengharaman total. Dari sini kita belajar bahwa perubahan kebiasaan buruk memang membutuhkan proses dan kesungguhan, tetapi arahnya harus jelas: meninggalkan yang haram secara tuntas, bukan setengah-setengah.</p>
+<p>Bagi pelajar, pelajaran terpenting dari bab ini adalah keberanian menjaga diri sejak awal. Godaan khamr dan judi hari ini jarang datang dalam bentuk yang menakutkan; ia datang sebagai ajakan "seru-seruan" dari teman, iklan permainan di gawai, atau janji hadiah besar. Siapa yang berani berkata tidak sejak pertama kali, ia telah menutup pintu kerusakan yang besar.</p>
+<h3>Contoh Soal & Pembahasan</h3>
+<p><b>Soal:</b> Mengapa QS. Al-Ma'idah ayat 91 menyebutkan bahwa setan hendak menghalangi manusia dari mengingat Allah dan salat melalui khamr dan judi?</p>
+<p><b>Pembahasan:</b> Karena khamr menghilangkan kesadaran sehingga seseorang tidak mampu beribadah dengan benar, sedangkan judi menyibukkan hati dan waktu pelakunya hingga lalai dari kewajiban. Keduanya membuat manusia jauh dari Allah dan dekat kepada permusuhan — dan itulah tujuan setan. Jawaban ini menunjukkan bahwa bahaya khamr dan judi bukan hanya pada tubuh dan harta, tetapi juga pada hubungan manusia dengan Allah.</p>
+<h3>Glosarium Bab 2</h3>
+<ul>
+<li><b>Khamr:</b> segala yang memabukkan dan menutup akal. <b>Maisir:</b> perjudian. <b>Rijsun:</b> perbuatan keji dan kotor. <b>Ummul khabaits:</b> induk segala keburukan (sebutan untuk khamr). <b>Islah:</b> perdamaian antara pihak yang berselisih.</li>
+</ul>
+<h3>Fakta Menarik: Judi Online Menyasar Anak Sekolah</h3>
+<p>Dalam beberapa tahun terakhir, aparat di Indonesia berulang kali membongkar jaringan judi online yang ternyata banyak menjerat remaja dan pelajar. Modusnya halus: permainan yang tampak seperti gim biasa, bonus saldo gratis di awal, dan janji kemenangan mudah. Banyak korban awalnya hanya "coba-coba" dengan uang jajan, lalu kecanduan, berutang, dan akhirnya berani mengambil uang orang tua. Fakta ini membuktikan peringatan Al-Qur'an sangat relevan: judi selalu berawal dari rasa penasaran kecil dan berakhir pada penyesalan besar. Menjauhi sejak awal jauh lebih mudah daripada berhenti setelah terjerat.</p>
+<h3>Ayo Amati: Peta Godaan di Sekitar Kita</h3>
+<p>Selama seminggu, cobalah mengamati lingkungan dan gawaimu: iklan apa saja yang muncul dan mengajak pada permainan berbau taruhan? Ajakan apa yang beredar di antara teman-temanmu? Catat bentuk-bentuknya dan diskusikan bersama guru atau orang tuamu cara menyikapinya. Latihan ini melatih kepekaan: godaan yang dikenali sejak dini lebih mudah dihindari. Lengkapi dengan keputusan pribadi yang kamu tulis sendiri, misalnya: "Saya tidak akan membuka situs permainan bertaruh dan tidak akan ikut taruhan dalam bentuk apa pun." Keputusan tertulis seperti ini adalah benteng pertamamu.</p>
+<h3>Latihan Pemahaman</h3>
+<p><b>1.</b> Sebutkan tiga bahaya minuman keras bagi kehidupan seseorang! <i>Jawaban:</i> Merusak kesehatan (hati, otak, lambung), menghilangkan kendali diri sehingga memicu pertengkaran dan kejahatan, serta melalaikan dari salat dan mengingat Allah (tiga di antara bahaya yang disebutkan dalam bab ini).</p>
+<p><b>2.</b> Mengapa judi online tetap termasuk maisir padahal dilakukan lewat gawai dan tanpa bertemu langsung? <i>Jawaban:</i> Karena unsur maisir terletak pada adanya taruhan harta dan hasil yang untung-untungan, bukan pada alat atau tempatnya; medianya berubah, hakikat perbuatannya sama.</p>
+    <h3>Ringkasan Cepat Bab 2</h3>
+    <ul>
+      <li>Dasar larangan: QS. Al-Ma'idah ayat 90–91; khamr dan judi adalah rijsun, perbuatan setan.</li>
+      <li>Khamr merusak akal, kesehatan, dan ibadah; sedikitnya pun haram bila banyaknya memabukkan.</li>
+      <li>Judi merusak harta, menumbuhkan malas dan permusuhan; judi online pun termasuk maisir.</li>
+      <li>Pertengkaran adalah buah khamr dan judi; Islam mengajarkan menahan marah dan berdamai.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kalimat kunci: <b>jauhi sejak awal</b>. Khamr dan judi tidak pernah berhenti pada "sekali saja" — keberanian menolak pertama kali adalah perlindungan terbaik.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="2"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c3" id="bab3">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 3</span> Mengutamakan Kejujuran dan Menegakkan Keadilan</h2>
+    <p>Dua akhlak mulia yang menjadi fondasi kehidupan pribadi dan masyarakat adalah <b>jujur</b> dan <b>adil</b>. Kejujuran membuat seseorang dipercaya; keadilan membuat kehidupan berjalan tertib dan tenteram. Tanpa kejujuran, hubungan antarmanusia dipenuhi kecurigaan. Tanpa keadilan, yang kuat menindas yang lemah dan masyarakat dipenuhi dendam. Karena itulah Al-Qur'an dan hadis berulang kali memerintahkan keduanya.</p>
+    <p>Perintah menegakkan keadilan ditegaskan dalam <mark>QS. An-Nisa' ayat 135</mark>: "Wahai orang-orang yang beriman, jadilah kamu penegak keadilan dan saksi karena Allah, walaupun terhadap dirimu sendiri atau ibu bapak dan kaum kerabatmu." Ayat ini luar biasa: kesaksian yang benar tetap wajib disampaikan meskipun memberatkan diri sendiri dan keluarga terdekat. Keadilan dalam Islam tidak mengenal pilih kasih.</p>
+    <h3>Kejujuran (As-Sidqu) dan Bentuk-Bentuknya</h3>
+    <p>Jujur dalam bahasa Arab disebut <b>as-sidqu</b>, artinya benar: kesesuaian antara perkataan dan kenyataan. Kejujuran mencakup tiga wilayah:</p>
+    <ul>
+      <li><b>Jujur dalam perkataan:</b> berbicara apa adanya, tidak berbohong, tidak melebih-lebihkan, dan tidak menyebarkan berita yang belum jelas kebenarannya.</li>
+      <li><b>Jujur dalam perbuatan:</b> bertindak sesuai kenyataan — tidak mencontek, tidak mengambil yang bukan haknya, dan berani mengakui kesalahan.</li>
+      <li><b>Jujur dalam niat:</b> beramal dengan ikhlas karena Allah, bukan untuk dipuji atau dilihat orang.</li>
+    </ul>
+    <p>Lawan kejujuran adalah <b>dusta (al-kazib)</b>. Rasulullah saw. bersabda bahwa kejujuran membawa kepada kebaikan dan kebaikan membawa ke surga, sedangkan dusta membawa kepada kejahatan dan kejahatan membawa ke neraka. Manfaat jujur dalam kehidupan sehari-hari sangat nyata: dipercaya guru dan teman, hati tenang karena tidak membebani diri dengan kebohongan, serta menjadi dasar semua akhlak baik lainnya.</p>
+    <h3>Keadilan dan Cara Menegakkannya</h3>
+    <p>Adil berarti <b>menempatkan sesuatu pada tempatnya</b> dan memberikan hak kepada setiap orang sesuai porsinya. Adil tidak selalu berarti sama rata: memberi uang saku yang sama kepada anak SD dan mahasiswa, misalnya, justru tidak adil karena kebutuhan mereka berbeda. Keadilan ditegakkan dalam banyak ruang lingkup:</p>
+    <ul>
+      <li><b>Adil kepada Allah:</b> beribadah hanya kepada-Nya dan tidak menyekutukan-Nya.</li>
+      <li><b>Adil kepada diri sendiri:</b> menyeimbangkan hak belajar, beribadah, beristirahat, dan bermain.</li>
+      <li><b>Adil kepada orang lain:</b> tidak memihak karena pertemanan atau kebencian; memberi sesuai hak dan kewajiban.</li>
+      <li><b>Adil dalam kesaksian dan keputusan:</b> menyampaikan kebenaran apa adanya, seperti perintah QS. An-Nisa' ayat 135, dan tidak membiarkan rasa benci menghalangi keadilan (QS. Al-Ma'idah ayat 8).</li>
+    </ul>
+    <h3>Keteladanan Rasulullah dan Para Sahabat</h3>
+    <p>Jauh sebelum diangkat menjadi nabi, Muhammad muda telah digelari masyarakat Makkah <b>Al-Amin</b>, yang dapat dipercaya, karena kejujurannya dalam berdagang dan bermasyarakat — beliau tidak pernah mengurangi timbangan, selalu menjelaskan keadaan barang apa adanya, dan menjaga amanah orang lain. Setelah beliau wafat, <b>Abu Bakar</b> digelari As-Siddiq karena selalu membenarkan dan jujur, sedangkan <b>Umar bin Khattab</b> digelari Al-Faruq karena ketegasan dan keadilannya; Umar bahkan dikenal tidak segan menghukum keluarganya sendiri apabila terbukti bersalah. Para teladan ini menunjukkan jujur dan adil bukan teori, melainkan kepribadian yang dibangun seumur hidup.</p>
+<h3>Pendalaman: Jujur Itu Mahal, tetapi Selalu Lebih Murah daripada Dusta</h3>
+<p>Banyak orang tergoda berbohong karena dusta tampak menguntungkan: terhindar dari hukuman, mendapat nilai bagus tanpa belajar, atau tampak hebat di depan teman. Padahal satu kebohongan selalu menuntut kebohongan berikutnya untuk menutupinya, dan ketika terbongkar, yang hilang bukan hanya satu nilai, melainkan kepercayaan — sesuatu yang dibangun bertahun-tahun tetapi runtuh dalam sekejap. Kejujuran kadang terasa mahal di awal: mengakui belum mengerjakan tugas bisa berbuah teguran. Namun teguran itu ringan dibandingkan rusaknya nama baik seorang pembohong. Inilah sebabnya para ulama menyebut kejujuran sebagai mahkota akhlak: ia menjaga semua kebaikan yang lain.</p>
+<p>Begitu pula keadilan. Di kelas, keadilan tampak pada hal-hal kecil: ketua kelas yang membagi piket secara bergiliran, guru yang menilai sesuai pekerjaan siswa, atau saksi yang menceritakan kejadian sebenarnya meskipun yang bersalah adalah sahabatnya sendiri. Masyarakat yang adil selalu dimulai dari ruang-ruang kecil seperti ini. Jika sejak remaja kita berlatih adil dalam hal kecil, kelak kita akan mampu adil dalam amanah yang besar.</p>
+<h3>Contoh Soal & Pembahasan</h3>
+<p><b>Soal:</b> Dalam sebuah perselisihan antarteman, Raka diminta guru menceritakan kejadian yang sebenarnya. Teman yang bersalah adalah sahabat dekat Raka. Berdasarkan QS. An-Nisa' ayat 135, apa yang seharusnya dilakukan Raka?</p>
+<p><b>Pembahasan:</b> Raka wajib menjadi saksi yang benar karena Allah: menceritakan kejadian apa adanya, meskipun kesaksiannya memberatkan sahabatnya sendiri. Ayat tersebut memerintahkan penegakan keadilan dan kesaksian yang benar walaupun terhadap diri sendiri, ibu bapak, dan kaum kerabat — apalagi hanya terhadap sahabat. Membela teman dengan berbohong bukanlah kesetiaan, melainkan kezaliman terhadap pihak yang benar.</p>
+<h3>Glosarium Bab 3</h3>
+<ul>
+<li><b>As-sidqu:</b> kejujuran/kebenaran. <b>Al-kazib:</b> dusta atau kebohongan. <b>Al-Amin:</b> yang dapat dipercaya (gelar Nabi Muhammad saw.). <b>As-Siddiq:</b> yang selalu membenarkan dan jujur (gelar Abu Bakar). <b>Al-Faruq:</b> pembeda antara yang hak dan batil (gelar Umar bin Khattab). <b>Qisth:</b> keadilan.</li>
+</ul>
+<h3>Fakta Menarik: Pasar yang Jujur Diberkahi</h3>
+<p>Rasulullah saw. bersabda, "Pedagang yang jujur dan tepercaya akan (dikumpulkan) bersama para nabi, orang-orang yang jujur, dan para syuhada." Kedudukan yang sangat tinggi ini menunjukkan betapa Islam menghargai kejujuran dalam muamalah. Di kehidupan nyata, kita pun melihatnya: warung dan toko yang jujur soal timbangan dan kualitas selalu ramai pelanggan setia, sedangkan yang curang cepat ditinggalkan begitu ketahuan. Kejujuran ternyata bukan hanya jalan ke surga, tetapi juga jalan keberkahan rezeki di dunia — dan QS. Al-Mutaffifin mengancam keras orang-orang yang curang dalam takaran dan timbangan.</p>
+<h3>Ayo Amati: Uji Kejujuran Sehari-Hari</h3>
+<p>Selama satu hari, catatlah momen-momen kecil ketika kamu diuji untuk jujur: ketika ditanya sudah belajar atau belum, ketika menemukan barang bukan milikmu, ketika tergoda menyalin jawaban teman. Tuliskan apa yang kamu pilih dan apa akibatnya. Di akhir hari, nilai sendiri: apakah hatimu terasa lebih tenang saat jujur? Hampir semua orang merasakan hal yang sama — kejujuran memberi ketenangan yang tidak bisa dibeli. Jadikan catatan ini pengingat bahwa jujur adalah kebiasaan yang dilatih dari keputusan-keputusan kecil setiap hari.</p>
+<h3>Latihan Pemahaman</h3>
+<p><b>1.</b> Sebutkan tiga bentuk kejujuran beserta contohnya! <i>Jawaban:</i> Jujur dalam perkataan — mengatakan nilai ulangan apa adanya; jujur dalam perbuatan — tidak mencontek dan mengakui kesalahan; jujur dalam niat — beramal karena Allah, bukan untuk dipuji.</p>
+<p><b>2.</b> Mengapa berlaku adil tidak selalu berarti membagi sama rata? <i>Jawaban:</i> Karena keadilan adalah memberikan hak sesuai porsi dan kebutuhan masing-masing. Kebutuhan setiap orang berbeda, sehingga pembagian yang sama rata justru dapat menjadi tidak adil bagi yang kebutuhannya lebih besar.</p>
+    <h3>Ringkasan Cepat Bab 3</h3>
+    <ul>
+      <li>Jujur (as-sidqu) mencakup perkataan, perbuatan, dan niat; lawannya adalah dusta.</li>
+      <li>Perintah adil dan saksi yang benar: QS. An-Nisa' ayat 135 — berlaku walau memberatkan diri dan kerabat.</li>
+      <li>Adil = menempatkan sesuatu pada tempatnya dan memberi hak sesuai porsi, bukan selalu sama rata.</li>
+      <li>Teladan: Nabi Muhammad (Al-Amin), Abu Bakar (As-Siddiq), Umar bin Khattab (Al-Faruq).</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kalimat kunci: <b>kebenaran disampaikan walaupun memberatkan orang terdekat</b>. Itulah inti QS. An-Nisa' ayat 135 dan ukuran tertinggi kejujuran sekaligus keadilan.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="3"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c4" id="bab4">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 4</span> Ibadah Puasa Membentuk Pribadi yang Bertakwa</h2>
+    <p>Puasa adalah salah satu ibadah pokok dalam Islam dan rukun Islam yang keempat. Dalam bahasa Arab, puasa disebut <b>as-saum</b> yang berarti menahan diri. Secara istilah, puasa adalah menahan diri dari segala hal yang membatalkan — makan, minum, dan perbuatan yang membatalkan lainnya — sejak terbit fajar hingga terbenam matahari, dengan niat karena Allah Swt. Perintah puasa Ramadan ditegaskan dalam <mark>QS. Al-Baqarah ayat 183</mark> yang diakhiri dengan tujuan besarnya: <i>la'allakum tattaqun</i>, "agar kamu bertakwa".</p>
+    <p>Puasa bukan ibadah baru bagi umat Islam saja. Ayat yang sama menyebutkan bahwa puasa juga diwajibkan atas orang-orang sebelum kita. Umat Islam melaksanakan puasa wajib selama sebulan penuh pada bulan Ramadan, dan kewajiban ini ditetapkan pada tahun 2 Hijriah. Di luar Ramadan, terdapat pula berbagai puasa sunah yang dicontohkan Rasulullah saw.</p>
+    <h3>Syarat dan Rukun Puasa</h3>
+    <p>Agar puasa seseorang sah dan bernilai ibadah, perlu dipahami syarat dan rukunnya:</p>
+    <table>
+      <tr><th>Aspek</th><th>Keterangan</th></tr>
+      <tr><td>Syarat wajib</td><td>Beragama Islam, balig, berakal sehat, mampu melaksanakannya, dan mukim (tidak sedang bepergian jauh)</td></tr>
+      <tr><td>Syarat sah</td><td>Beragama Islam, berakal (tamyiz), suci dari haid dan nifas bagi perempuan, serta dilakukan pada hari yang dibolehkan berpuasa</td></tr>
+      <tr><td>Rukun puasa</td><td>(1) Niat pada malam hari sebelum fajar; (2) menahan diri dari segala yang membatalkan sejak terbit fajar sampai terbenam matahari</td></tr>
+    </table>
+    <h3>Hal yang Membatalkan Puasa dan Keringanan</h3>
+    <ul>
+      <li><b>Yang membatalkan:</b> makan dan minum dengan sengaja, muntah dengan sengaja, haid dan nifas, hilang akal, serta perbuatan lain yang ditetapkan syariat sebagai pembatal. Adapun makan atau minum karena benar-benar lupa tidak membatalkan puasa.</li>
+      <li><b>Keringanan (rukhsah):</b> orang sakit dan musafir boleh tidak berpuasa dan wajib mengganti (mengqada) pada hari lain (QS. Al-Baqarah ayat 184–185). Orang yang sangat tua dan tidak mampu lagi berpuasa menggantinya dengan fidiah, yaitu memberi makan orang miskin.</li>
+      <li><b>Yang merusak pahala:</b> berbohong, menggunjing, mengadu domba, dan bertengkar. Puasa yang demikian hanya mendapatkan lapar dan haus.</li>
+    </ul>
+    <h3>Puasa-Puasa Sunah</h3>
+    <ul>
+      <li><b>Puasa Senin Kamis:</b> dilakukan setiap hari Senin dan Kamis; pada kedua hari itu amal manusia dilaporkan kepada Allah, dan hari Senin adalah hari kelahiran Rasulullah saw.</li>
+      <li><b>Puasa Ayyamul Bidh:</b> tanggal 13, 14, dan 15 setiap bulan Hijriah, dinamakan hari-hari putih karena bulan sedang terang-benderangnya.</li>
+      <li><b>Puasa Arafah:</b> tanggal 9 Zulhijah bagi yang tidak berhaji; menghapus dosa setahun yang lalu dan setahun yang akan datang.</li>
+      <li><b>Puasa Asyura:</b> tanggal 10 Muharam, dianjurkan disertai puasa Tasua pada tanggal 9 Muharam.</li>
+      <li><b>Puasa Syawal:</b> enam hari pada bulan Syawal setelah Idulfitri, bernilai seperti puasa sepanjang tahun bila menyempurnakan Ramadan.</li>
+    </ul>
+    <h3>Hikmah Puasa bagi Pribadi yang Bertakwa</h3>
+    <p>Puasa adalah sekolah kepribadian. Ia <b>melatih pengendalian diri</b>, karena seseorang menahan keinginan yang halal sekalipun — makan dan minum miliknya sendiri — demi ketaatan kepada Allah. Ia <b>melatih kesabaran dan kejujuran</b>, sebab tidak ada yang mengawasi orang berpuasa selain Allah; ia bisa saja makan diam-diam, tetapi ia tidak melakukannya. Ia <b>menumbuhkan empati</b>, karena rasa lapar membuat kita merasakan penderitaan fakir miskin, sehingga tangan ringan bersedekah. Ia juga <b>bermanfaat bagi kesehatan</b> dengan memberi kesempatan alat pencernaan beristirahat, asalkan pola sahur dan berbuka tetap bergizi seimbang.</p>
+<h3>Pendalaman: Takwa, Buah Tertinggi Puasa</h3>
+<p>Mengapa Allah menutup ayat perintah puasa dengan kata "agar kamu bertakwa"? Karena takwa adalah buah yang mencakup semuanya: kesadaran penuh bahwa Allah selalu melihat, sehingga seseorang berhati-hati dalam setiap perbuatan — bukan hanya saat Ramadan, dan bukan hanya di hadapan manusia. Orang yang lulus dari sekolah Ramadan akan tetap jujur ketika tidak ada pengawas ulangan, tetap salat tepat waktu ketika tidak ada yang mengingatkan, dan tetap menahan amarah ketika dipancing emosi. Itulah sebabnya para ulama menilai keberhasilan Ramadan bukan dari banyaknya kegiatan seremonial, melainkan dari perubahan perilaku pada sebelas bulan berikutnya.</p>
+<p>Puasa juga mengajarkan manajemen waktu dan syukur. Bangun sahur melatih disiplin; menanti berbuka melatih menghargai nikmat yang selama ini dianggap biasa — seteguk air dan sebutir kurma terasa luar biasa nikmatnya setelah seharian menahan diri. Pelajar yang berpuasa dengan sungguh-sungguh sedang melatih modal terpenting kesuksesan: kemampuan menunda kesenangan sesaat demi tujuan yang lebih besar.</p>
+<h3>Contoh Soal & Pembahasan</h3>
+<p><b>Soal:</b> Fajar tidak sengaja minum segelas air pada siang hari Ramadan karena lupa bahwa ia sedang berpuasa. Setelah ingat, ia segera berhenti. Bagaimana hukum puasa Fajar dan apa yang harus ia lakukan?</p>
+<p><b>Pembahasan:</b> Puasa Fajar tetap sah dan ia wajib melanjutkannya hingga magrib. Berdasarkan hadis Nabi, siapa yang lupa lalu makan atau minum, hendaklah menyempurnakan puasanya, karena sesungguhnya Allah-lah yang memberinya makan dan minum. Yang membatalkan adalah makan dan minum yang dilakukan dengan sengaja, bukan karena lupa.</p>
+<h3>Glosarium Bab 4</h3>
+<ul>
+<li><b>As-saum:</b> puasa, berarti menahan diri. <b>Qada:</b> mengganti puasa pada hari lain di luar Ramadan. <b>Fidiah:</b> tebusan berupa memberi makan orang miskin bagi yang tidak mampu berpuasa. <b>Rukhsah:</b> keringanan hukum dari Allah. <b>Ayyamul Bidh:</b> hari-hari putih, tanggal 13–15 bulan Hijriah. <b>Hilal:</b> bulan sabit penanda awal bulan Hijriah.</li>
+</ul>
+<h3>Fakta Menarik: Berbuka di Berbagai Negeri</h3>
+<p>Umat Islam di seluruh dunia berpuasa pada bulan yang sama, tetapi lama puasanya berbeda-beda mengikuti letak geografis. Di Indonesia yang berada di khatulistiwa, puasa berlangsung sekitar 13 jam sepanjang tahun. Di negara yang jauh dari khatulistiwa, Ramadan yang jatuh pada musim panas bisa berarti puasa hingga 18 jam lebih, sedangkan pada musim dingin hanya sekitar 10 jam. Perbedaan ini menunjukkan keindahan syariat: kewajiban yang sama dilaksanakan dengan menyesuaikan terbitnya fajar dan terbenamnya matahari di tempat masing-masing — satu ibadah, satu tujuan, dalam keberagaman keadaan bumi.</p>
+<h3>Ayo Amati: Latihan Menahan Diri di Luar Ramadan</h3>
+<p>Puasa sunah Senin Kamis adalah cara menjaga "otot" pengendalian diri setelah Ramadan pergi. Cobalah berpuasa satu hari Senin atau Kamis pada pekan ini, lalu tuliskan pengalamanmu: kapan rasa lapar paling berat muncul, godaan apa yang paling sulit ditahan (jajanan, gawai, atau emosi?), dan bagaimana perasaanmu saat berbuka. Bandingkan dengan hari biasamu. Latihan kecil ini membuktikan bahwa pengendalian diri adalah keterampilan yang tumbuh karena dilatih — persis seperti yang Allah maksudkan ketika menjadikan puasa jalan menuju takwa.</p>
+<h3>Latihan Pemahaman</h3>
+<p><b>1.</b> Sebutkan dua rukun puasa! <i>Jawaban:</i> (1) Niat pada malam hari sebelum terbit fajar; (2) menahan diri dari segala yang membatalkan puasa sejak terbit fajar hingga terbenam matahari.</p>
+<p><b>2.</b> Siapa saja yang mendapat keringanan untuk tidak berpuasa Ramadan, dan bagaimana cara menggantinya? <i>Jawaban:</i> Orang sakit dan musafir boleh berbuka dan wajib mengqada pada hari lain; orang yang sangat tua atau sakit menahun yang tidak mampu berpuasa menggantinya dengan fidiah, memberi makan orang miskin.</p>
+    <h3>Ringkasan Cepat Bab 4</h3>
+    <ul>
+      <li>Dasar perintah: QS. Al-Baqarah ayat 183; tujuan puasa adalah takwa.</li>
+      <li>Rukun puasa: niat malam hari dan menahan diri dari pembatal sejak fajar hingga magrib.</li>
+      <li>Makan/minum sengaja membatalkan; karena lupa tidak membatalkan.</li>
+      <li>Puasa sunah: Senin Kamis, Ayyamul Bidh (13–15), Arafah (9 Zulhijah), Asyura, dan Syawal.</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kalimat kunci: <b>puasa adalah latihan menahan diri agar menjadi bertakwa</b>. Ukuran keberhasilannya bukan lapar yang ditahan, melainkan perilaku yang berubah.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="4"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+  <article class="note c5" id="bab5">
+    <span class="tape"></span>
+    <h2><span class="no">Bab 5</span> Pertumbuhan Ilmu Pengetahuan pada Masa Bani Abbasiyah</h2>
+    <p>Setelah Daulah Umayyah berakhir pada tahun 750 M, tampuk kekuasaan dunia Islam beralih kepada <b>Bani Abbasiyah</b>, keturunan Al-Abbas, paman Nabi Muhammad saw. Kekhalifahan ini berkuasa sekitar lima abad dan membawa peradaban Islam mencapai puncak kejayaannya. Periode ini sering disebut <b>zaman keemasan Islam</b> (<i>the golden age</i>), terutama karena kemajuan ilmu pengetahuannya yang luar biasa dan menjadi fondasi bagi perkembangan ilmu di dunia hingga hari ini.</p>
+    <p>Ibu kota Abbasiyah adalah <b>Baghdad</b>, kota yang dibangun Khalifah Al-Mansur pada tahun 762 M. Letaknya yang strategis di antara Sungai Tigris dan Eufrat membuat Baghdad tumbuh menjadi kota terbesar dan termakmur di dunia pada masanya: pusat pemerintahan, perdagangan internasional, sekaligus pusat ilmu pengetahuan yang didatangi para pencari ilmu dari berbagai negeri.</p>
+    <h3>Para Khalifah Pendukung Ilmu</h3>
+    <ul>
+      <li><b>Harun Ar-Rasyid</b> (berkuasa 786–809 M): membawa Abbasiyah ke puncak kemakmuran; pada masanya Baghdad menjadi pusat peradaban dunia dan ilmu pengetahuan mulai berkembang pesat dengan dukungan penuh istana.</li>
+      <li><b>Al-Ma'mun</b> (berkuasa 813–833 M), putra Harun Ar-Rasyid: khalifah yang sangat mencintai ilmu; ia mengembangkan lembaga Baitul Hikmah, mengundang ilmuwan dari berbagai bangsa dan agama, serta membiayai gerakan penerjemahan secara besar-besaran.</li>
+    </ul>
+    <h3>Baitul Hikmah dan Gerakan Penerjemahan</h3>
+    <p><b>Baitul Hikmah</b> (Rumah Kebijaksanaan) adalah lembaga ilmu pengetahuan yang menjadi jantung kemajuan Abbasiyah. Di dalamnya terdapat perpustakaan raksasa, ruang penelitian, dan tempat para penerjemah bekerja. Dari lembaga inilah berlangsung <b>gerakan penerjemahan</b>: karya-karya besar peradaban Yunani, Persia, dan India dialihbahasakan ke dalam bahasa Arab oleh para penerjemah ulung seperti Hunayn bin Ishaq. Para khalifah menghargai para penerjemah dengan sangat tinggi — diriwayatkan bahwa hasil terjemahan dibayar dengan emas seberat buku yang diterjemahkan.</p>
+    <p>Para ilmuwan muslim tidak berhenti pada menerjemahkan. Mereka <b>mengoreksi, mengembangkan, dan melahirkan ilmu-ilmu baru</b> dari warisan tersebut. Tersedianya <b>kertas</b> yang murah — teknologi yang dipelajari dari Tiongkok — membuat buku mudah diproduksi dan ilmu cepat menyebar. Sikap terbuka terhadap ilmu dari peradaban mana pun, selama bermanfaat dan tidak bertentangan dengan akidah, menjadi kunci kemajuan ini.</p>
+    <h3>Para Ilmuwan Besar dan Karyanya</h3>
+    <table>
+      <tr><th>Ilmuwan</th><th>Bidang</th><th>Sumbangan Penting</th></tr>
+      <tr><td>Al-Khawarizmi</td><td>Matematika</td><td>Meletakkan dasar ilmu aljabar melalui kitab Al-Jabr; namanya menjadi asal istilah algoritma; memperkenalkan angka dan konsep nol</td></tr>
+      <tr><td>Ibnu Sina</td><td>Kedokteran</td><td>Menulis Al-Qanun fi Ath-Thibb yang menjadi rujukan kedokteran dunia Islam dan Eropa selama berabad-abad</td></tr>
+      <tr><td>Al-Kindi</td><td>Filsafat</td><td>Filsuf muslim pertama; memadukan filsafat Yunani dengan ajaran Islam dan menulis banyak karya ilmiah</td></tr>
+      <tr><td>Jabir bin Hayyan</td><td>Kimia</td><td>Peletak dasar ilmu kimia eksperimental</td></tr>
+      <tr><td>Ar-Razi</td><td>Kedokteran</td><td>Penulis kitab Al-Hawi; membedakan penyakit cacar dan campak</td></tr>
+      <tr><td>Al-Farabi</td><td>Filsafat & Logika</td><td>Digelari guru kedua setelah Aristoteles; menulis tentang masyarakat utama yang ideal</td></tr>
+      <tr><td>Ibnu Al-Haitsam</td><td>Optik</td><td>Menulis Kitab Al-Manazir tentang cahaya dan penglihatan</td></tr>
+    </table>
+    <p>Di samping ilmu-ilmu umum, ilmu agama pun berkembang gemilang: pada era inilah hidup para imam mazhab fikih (Abu Hanifah, Malik, Syafi'i, dan Ahmad bin Hanbal) serta para penyusun kitab hadis terkenal. Madrasah dan perpustakaan bermunculan di berbagai kota dunia Islam.</p>
+<h3>Pendalaman: Resep Zaman Keemasan</h3>
+<p>Kemajuan Abbasiyah tidak lahir secara kebetulan. Ada resep yang bekerja bersama-sama: <b>pertama</b>, ajaran Islam sendiri mendorong umatnya menuntut ilmu — wahyu pertama memerintahkan membaca, dan banyak hadis menyebut keutamaan orang berilmu. <b>Kedua</b>, para khalifah memberi dukungan nyata berupa dana, lembaga, dan penghargaan kepada ilmuwan. <b>Ketiga</b>, masyarakat bersikap terbuka: ilmuwan muslim, Kristen, dan Yahudi bekerja berdampingan di Baghdad, dan ilmu dari Yunani, Persia, serta India diterima lalu dikembangkan. <b>Keempat</b>, sarana pendukung tersedia: kertas murah, perpustakaan besar, dan keamanan negeri yang relatif terjaga.</p>
+<p>Sayangnya, kejayaan itu tidak abadi. Perpecahan wilayah, konflik internal, dan akhirnya serangan bangsa Mongol pada tahun 1258 M menghancurkan Baghdad — perpustakaan-perpustakaannya musnah dan Baitul Hikmah runtuh. Meski demikian, warisan ilmunya tidak ikut hilang: karya para ilmuwan muslim diterjemahkan ke bahasa Latin dan dipelajari di universitas-universitas Eropa, menjadi salah satu jembatan lahirnya kebangkitan ilmu di Eropa. Pelajarannya jelas: peradaban naik karena ilmu dijunjung tinggi, dan meredup ketika ilmu ditinggalkan.</p>
+<h3>Contoh Soal & Pembahasan</h3>
+<p><b>Soal:</b> Mengapa gerakan penerjemahan pada masa Al-Ma'mun disebut tonggak penting bagi kemajuan ilmu pengetahuan dunia Islam?</p>
+<p><b>Pembahasan:</b> Karena melalui penerjemahan, khazanah ilmu Yunani, Persia, dan India menjadi dapat dipelajari oleh para ilmuwan muslim dalam bahasa Arab. Ilmu warisan itu kemudian dikoreksi dan dikembangkan hingga melahirkan temuan-temuan baru di bidang matematika, kedokteran, kimia, astronomi, dan filsafat. Tanpa penerjemahan, ilmuwan muslim akan memulai dari nol; dengan penerjemahan, mereka berdiri di atas pencapaian peradaban sebelumnya lalu melampauinya.</p>
+<h3>Glosarium Bab 5</h3>
+<ul>
+<li><b>Daulah:</b> dinasti atau kekuasaan pemerintahan. <b>Baitul Hikmah:</b> lembaga pusat ilmu pengetahuan dan perpustakaan di Baghdad. <b>Aljabar:</b> cabang matematika yang diletakkan dasarnya oleh Al-Khawarizmi. <b>Algoritma:</b> langkah-langkah penyelesaian masalah, berasal dari nama Al-Khawarizmi. <b>Zaman keemasan:</b> masa puncak kejayaan peradaban Islam pada era Abbasiyah.</li>
+</ul>
+<h3>Fakta Menarik: Angka yang Kamu Pakai Berasal dari Era Ini</h3>
+<p>Setiap kali kamu menulis angka 0 sampai 9 dan berhitung dalam pelajaran matematika, kamu sedang memakai warisan era Abbasiyah. Sistem angka yang berasal dari India itu diperkenalkan dan disebarluaskan ke dunia oleh para ilmuwan muslim; Al-Khawarizmi menulis kitab khusus tentang bilangan India yang kemudian diterjemahkan ke bahasa Latin. Kata "aljabar" berasal dari judul kitabnya, Al-Jabr, dan kata "algoritma" — yang hari ini dipakai di dunia komputer dan gawai — berasal dari pelafalan Latin namanya. Sungguh mengagumkan: nama seorang ilmuwan Baghdad abad ke-9 masih disebut setiap hari di kelas pemrograman di seluruh dunia.</p>
+<h3>Ayo Amati: Semangat Abbasiyah di Sekolah Kita</h3>
+<p>Perhatikan perpustakaan sekolahmu dan cara belajarmu sendiri. Para ilmuwan Abbasiyah menghafal, menerjemahkan, berdiskusi, dan menulis — mereka tidak hanya membaca, tetapi menghasilkan karya. Cobalah meniru satu kebiasaan mereka pekan ini: setelah membaca satu materi pelajaran, tulislah ringkasannya dengan bahasamu sendiri dan ajarkan kepada seorang teman. Mengajar adalah cara belajar terdalam, persis seperti para ulama dan ilmuwan masa itu yang menyebarkan ilmu melalui tulisan dan majelis. Jika setiap pelajar Indonesia meniru semangat ini, bukan mustahil negeri kita melahirkan zaman keemasan berikutnya.</p>
+<h3>Latihan Pemahaman</h3>
+<p><b>1.</b> Sebutkan empat faktor yang mendorong kemajuan ilmu pengetahuan pada masa Bani Abbasiyah! <i>Jawaban:</i> Dorongan ajaran Islam untuk menuntut ilmu; dukungan besar para khalifah (dana dan lembaga seperti Baitul Hikmah); gerakan penerjemahan karya Yunani, Persia, dan India; sikap terbuka dan kerja sama ilmuwan lintas bangsa dan agama, ditopang tersedianya kertas yang murah.</p>
+<p><b>2.</b> Apa perbedaan peran Baitul Hikmah dengan perpustakaan biasa? <i>Jawaban:</i> Baitul Hikmah bukan sekadar tempat menyimpan buku; ia sekaligus pusat penerjemahan, tempat penelitian dan diskusi para ilmuwan, serta lembaga yang dibiayai negara untuk mengembangkan ilmu pengetahuan.</p>
+    <h3>Ringkasan Cepat Bab 5</h3>
+    <ul>
+      <li>Bani Abbasiyah berkuasa setelah Umayyah; ibu kotanya Baghdad, dibangun Al-Mansur.</li>
+      <li>Puncak kejayaan pada masa Harun Ar-Rasyid dan Al-Ma'mun — disebut zaman keemasan Islam.</li>
+      <li>Baitul Hikmah menjadi pusat perpustakaan, penerjemahan, dan penelitian.</li>
+      <li>Ilmuwan besar: Al-Khawarizmi (aljabar), Ibnu Sina (kedokteran), Al-Kindi (filsafat), Jabir bin Hayyan (kimia).</li>
+    </ul>
+    <div class="penting"><b>Kotak Penting ⭐</b><br>Kalimat kunci: <b>peradaban maju ketika ilmu dijunjung tinggi</b>. Dukungan penguasa, keterbukaan pada ilmu, dan kerja keras ilmuwan adalah resep zaman keemasan Abbasiyah.</div>
+    <label class="done"><input type="checkbox" class="done-chk" data-bab="5"> Sudah kupahami bab ini ✓</label>
+  </article>
+
+
+  <div class="sec-title">⚡ Cek Pemahaman Kilat</div>
+  <p class="sec-sub">Ketuk kartunya untuk membalik dan melihat jawabannya!</p>
+  <div class="flash-grid">
+    <div class="flash"><div class="flash-in"><div class="flash-f">Kitab apa saja yang wajib diimani dan kepada siapa diturunkan?</div><div class="flash-b">Taurat (Musa), Zabur (Daud), Injil (Isa), Al-Qur'an (Muhammad)</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa dasar larangan khamr dan judi?</div><div class="flash-b">QS. Al-Ma'idah ayat 90–91: keduanya perbuatan keji dari setan</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa inti perintah QS. An-Nisa' ayat 135?</div><div class="flash-b">Menegakkan keadilan dan menjadi saksi yang benar walaupun memberatkan diri dan kerabat</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa tujuan puasa menurut QS. Al-Baqarah ayat 183?</div><div class="flash-b">Agar orang beriman menjadi bertakwa (la'allakum tattaqun)</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Kapan puasa Ayyamul Bidh dilakukan?</div><div class="flash-b">Tanggal 13, 14, dan 15 setiap bulan Hijriah</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Apa itu Baitul Hikmah?</div><div class="flash-b">Pusat ilmu pengetahuan, perpustakaan, dan penerjemahan di Baghdad masa Abbasiyah</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Siapa bapak aljabar dan apa karyanya?</div><div class="flash-b">Al-Khawarizmi, melalui kitab Al-Jabr; namanya juga asal kata algoritma</div></div></div>
+    <div class="flash"><div class="flash-in"><div class="flash-f">Gelar apa yang disandang Nabi Muhammad, Abu Bakar, dan Umar?</div><div class="flash-b">Al-Amin (dapat dipercaya), As-Siddiq (selalu jujur), Al-Faruq (pembeda hak dan batil)</div></div></div>
+  </div>
+
+  <!-- ================= LATIHAN ================= -->
+  <div class="sec-title">📝 Latihan 100 Soal</div>
+  <p class="sec-sub">Soal-soal latihan yang mirip dengan soal ulangan — untuk menguji pemahamanmu. Murni latihan, tidak ada nilai yang dikirim!</p>
+  <div class="lat-box">
+    <div id="lat-start">
+      <p style="line-height:1.65;">🎯 <b>100 soal pilihan ganda</b> dari 5 bab. Setiap selesai menjawab, jawaban yang benar dan pembahasannya langsung muncul. Di akhir kamu mendapat nilai latihan dan bisa membaca pembahasan semua soal.</p>
+      <button type="button" class="lat-btn" id="lat-mulai">Mulai Latihan ▶</button>
+    </div>
+    <div id="lat-main" class="hidden">
+      <div class="lat-top"><span id="lat-no">Soal 1 dari 100</span><span id="lat-skor">Benar: 0</span></div>
+      <div class="pbar"><div id="lat-fill"></div></div>
+      <div class="lat-bab" id="lat-bab"></div>
+      <p class="lat-q" id="lat-q"></p>
+      <div id="lat-opts"></div>
+      <div class="lat-expl hidden" id="lat-expl"></div>
+      <button type="button" class="lat-btn hidden" id="lat-next">Soal Berikutnya ➜</button>
+    </div>
+    <div id="lat-done" class="hidden">
+      <div class="lat-final" id="lat-final"></div>
+      <button type="button" class="lat-btn" id="lat-ulang">🔄 Ulangi Latihan</button>
+      <div id="lat-review"></div>
+    </div>
+  </div>
+
+  <p class="foot">Rangkuman PAI Kelas 8 — Semester 1<br>SMP Tarung Riwut • Selamat belajar! 🌿</p>
+
+</div>
+<script>
+"use strict";
+var LSKEY = "rangkuman_pai8_progress_v1";
+var chks = Array.prototype.slice.call(document.querySelectorAll(".done-chk"));
+function loadState() { try { return JSON.parse(localStorage.getItem(LSKEY) || "{}"); } catch (e) { return {}; } }
+function renderProgress() {
+  var done = chks.filter(function (c) { return c.checked; }).length;
+  document.getElementById("prog-text").textContent = done + " dari 5 bab";
+  document.getElementById("prog-fill").style.width = (done / 5 * 100) + "%";
+}
+var state = loadState();
+chks.forEach(function (c) {
+  if (state[c.getAttribute("data-bab")]) c.checked = true;
+  c.addEventListener("change", function () {
+    var s = loadState();
+    s[c.getAttribute("data-bab")] = c.checked;
+    try { localStorage.setItem(LSKEY, JSON.stringify(s)); } catch (e) {}
+    renderProgress();
+  });
+});
+renderProgress();
+document.querySelectorAll(".flash").forEach(function (f) {
+  f.addEventListener("click", function () { f.classList.toggle("open"); });
+});
+</script>
+
+
+<script>
+"use strict";
+var LAT = [["Kitab-Kitab Allah", "Beriman kepada kitab-kitab Allah termasuk bagian dari …", ["Rukun Iman", "Rukun Islam", "Syarat sah salat", "Rukun puasa"], 0, "Iman kepada kitab-kitab Allah adalah salah satu dari enam rukun iman."], ["Kitab-Kitab Allah", "Kitab suci yang diturunkan paling awal di antara empat kitab yang wajib diimani adalah …", ["Al-Qur'an", "Taurat", "Injil", "Zabur"], 1, "Urutan turunnya: Taurat (Musa), Zabur (Daud), Injil (Isa), lalu Al-Qur'an (Muhammad) sebagai penyempurna."], ["Kitab-Kitab Allah", "Pokok isi Kitab Taurat dikenal dengan sebutan …", ["Lima Pilar Kebijaksanaan", "Tujuh Pesan Suci", "Sepuluh Perintah Allah", "Empat Hukum Utama"], 2, "Taurat memuat hukum-hukum syariat bagi Bani Israil, yang pokoknya dikenal sebagai Sepuluh Perintah Allah."], ["Kitab-Kitab Allah", "Bahasa asli Kitab Taurat adalah bahasa …", ["Arab", "Suryani", "Yunani", "Ibrani"], 3, "Taurat diturunkan dalam bahasa Ibrani, bahasa Bani Israil pada masa Nabi Musa a.s."], ["Kitab-Kitab Allah", "Nabi Daud a.s. menerima Kitab Zabur dan juga dikenal memiliki kelebihan berupa …", ["Suara yang merdu saat membaca kitab", "Kemampuan menundukkan gunung", "Kekayaan yang melimpah", "Umur yang sangat panjang"], 0, "Nabi Daud a.s. dikaruniai suara yang sangat merdu; gunung-gunung dan burung-burung pun ikut bertasbih bersamanya."], ["Kitab-Kitab Allah", "Isi pokok Kitab Zabur sebagian besar berupa …", ["Hukum pidana dan perdata", "Doa, zikir, dan pujian kepada Allah", "Kisah peperangan Bani Israil", "Aturan perdagangan dan utang"], 1, "Zabur berisi kumpulan nyanyian pujian, doa, dan zikir Nabi Daud a.s. kepada Allah Swt."], ["Kitab-Kitab Allah", "Nabi Isa a.s. menerima Kitab Injil ketika beliau berdakwah di wilayah …", ["Makkah", "Madinah", "Palestina", "Mesir"], 2, "Nabi Isa a.s. diutus kepada Bani Israil di wilayah Palestina dan menerima wahyu Kitab Injil."], ["Kitab-Kitab Allah", "Salah satu kabar gembira yang disampaikan dalam Kitab Injil menurut Al-Qur'an adalah …", ["Akan dibangunnya kerajaan besar di Romawi", "Turunnya kitab baru berbahasa Latin", "Berakhirnya masa kenabian Bani Israil", "Kedatangan nabi terakhir bernama Ahmad (Muhammad)"], 3, "QS. As-Saff ayat 6 menyebutkan Nabi Isa a.s. memberi kabar gembira tentang kedatangan rasul sesudahnya yang bernama Ahmad."], ["Kitab-Kitab Allah", "Al-Qur'an diturunkan dalam bahasa …", ["Arab", "Ibrani", "Persia", "Aram"], 0, "Al-Qur'an diturunkan dalam bahasa Arab yang jelas, sebagaimana ditegaskan antara lain dalam QS. Yusuf ayat 2."], ["Kitab-Kitab Allah", "Surah pertama yang diturunkan kepada Nabi Muhammad saw. adalah …", ["Al-Fatihah", "Al-'Alaq", "Al-Baqarah", "Al-Ikhlas"], 1, "Ayat 1–5 Surah Al-'Alaq adalah wahyu pertama yang diterima Nabi di Gua Hira."], ["Kitab-Kitab Allah", "Peristiwa turunnya Al-Qur'an pertama kali diperingati sebagai …", ["Isra Mikraj", "Maulid Nabi", "Nuzulul Qur'an", "Tahun Baru Hijriah"], 2, "Nuzulul Qur'an adalah peringatan turunnya Al-Qur'an, yang terjadi pada bulan Ramadan."], ["Kitab-Kitab Allah", "Salah satu fungsi Al-Qur'an terhadap kitab-kitab sebelumnya adalah …", ["Menghapus semua kisah para nabi", "Mengganti bahasa semua kitab menjadi bahasa Arab", "Membatalkan kewajiban beriman kepada kitab lain", "Membenarkan dan menjadi saksi (penyempurna) atas kitab sebelumnya"], 3, "Al-Qur'an turun membenarkan kitab-kitab sebelumnya dan menjadi penjaga serta penyempurna ajarannya (QS. Al-Ma'idah ayat 48)."], ["Kitab-Kitab Allah", "Jumlah surah dalam Al-Qur'an adalah …", ["114 surah", "99 surah", "110 surah", "120 surah"], 0, "Al-Qur'an terdiri atas 114 surah dan 30 juz, diawali Al-Fatihah dan diakhiri An-Nas."], ["Kitab-Kitab Allah", "Surah terpanjang dalam Al-Qur'an adalah …", ["Ali 'Imran", "Al-Baqarah", "An-Nisa'", "Al-Ma'idah"], 1, "Al-Baqarah adalah surah terpanjang dengan 286 ayat, dan di dalamnya terdapat ayat-ayat tentang iman kepada kitab-kitab Allah."], ["Kitab-Kitab Allah", "Orang yang membaca Al-Qur'an dengan terbata-bata dan bersusah payah mempelajarinya akan memperoleh …", ["Satu pahala", "Tidak berpahala", "Dua pahala", "Pahala hanya jika lancar"], 2, "Hadis riwayat Bukhari dan Muslim menyebutkan orang yang mahir membaca Al-Qur'an bersama para malaikat, sedangkan yang terbata-bata mendapat dua pahala."], ["Kitab-Kitab Allah", "Adab yang benar ketika hendak membaca Al-Qur'an adalah …", ["Membacanya sambil bercanda", "Membacanya secepat-cepatnya", "Membacanya hanya di depan banyak orang", "Berwudu dan membacanya dengan tartil"], 3, "Membaca Al-Qur'an hendaknya dalam keadaan suci, dengan tartil (perlahan dan benar), serta menghayati maknanya."], ["Kitab-Kitab Allah", "Perilaku seorang siswa yang menunjukkan iman kepada kitab-kitab Allah adalah …", ["Meyakini semua kitab yang diturunkan Allah dan menjadikan Al-Qur'an pedoman hidupnya", "Hanya meyakini Al-Qur'an dan mengejek kitab lain", "Meyakini kitab-kitab itu hanya dongeng masa lalu", "Membaca kitab suci agama lain untuk bahan olok-olok"], 0, "Iman kepada kitab-kitab Allah berarti meyakini Taurat, Zabur, Injil, dan Al-Qur'an sebagai wahyu Allah, serta mengamalkan Al-Qur'an sebagai pedoman terakhir."], ["Kitab-Kitab Allah", "Al-Qur'an berfungsi sebagai Al-Furqan, yang artinya …", ["Kumpulan kisah umat terdahulu", "Pembeda antara yang hak dan yang batil", "Obat bagi segala penyakit fisik", "Petunjuk arah mata angin"], 1, "Al-Furqan berarti pembeda; Al-Qur'an membedakan kebenaran dari kebatilan dan petunjuk dari kesesatan."], ["Kitab-Kitab Allah", "Salah satu cara sederhana menumbuhkan cinta kepada Al-Qur'an bagi pelajar adalah …", ["Membeli mushaf yang paling mahal", "Menghafal tanpa pernah memahami artinya", "Membaca beberapa ayat setiap hari disertai artinya", "Menyalin mushaf tanpa membacanya"], 2, "Kebiasaan membaca Al-Qur'an sedikit demi sedikit setiap hari beserta artinya menumbuhkan pemahaman dan kecintaan kepadanya."], ["Kitab-Kitab Allah", "Kitab-kitab Allah diturunkan kepada para rasul dengan tujuan utama untuk …", ["Menjadi koleksi perpustakaan raja", "Bahan perlombaan membaca", "Simbol kekuasaan para nabi", "Menjadi pedoman dan petunjuk hidup bagi umat manusia"], 3, "Semua kitab suci diturunkan sebagai hudan (petunjuk) agar manusia berjalan di jalan yang benar menuju kebahagiaan dunia dan akhirat."], ["Jauhi Khamr, Judi & Pertengkaran", "Lafaz maisir dalam QS. Al-Ma'idah ayat 90 merujuk pada perbuatan …", ["Berjudi", "Berutang", "Berdagang", "Bertani"], 0, "Maisir adalah perjudian; bersama khamr, berhala, dan undian nasib, ia disebut perbuatan keji dari setan."], ["Jauhi Khamr, Judi & Pertengkaran", "Minuman keras dalam istilah Al-Qur'an disebut …", ["Maisir", "Khamr", "Riba", "Ghibah"], 1, "Khamr berarti segala minuman (dan zat) yang memabukkan serta menutup akal."], ["Jauhi Khamr, Judi & Pertengkaran", "Allah memerintahkan orang beriman menjauhi khamr dan judi agar mereka memperoleh …", ["Kekayaan", "Ketenaran", "Keberuntungan", "Kekuasaan"], 2, "QS. Al-Ma'idah ayat 90 diakhiri la'allakum tuflihun: agar kamu beruntung atau memperoleh keberuntungan."], ["Jauhi Khamr, Judi & Pertengkaran", "Salah satu akibat buruk minuman keras bagi kehidupan sosial adalah …", ["Mempererat persaudaraan", "Membuat masyarakat lebih rukun", "Meningkatkan kepedulian antarwarga", "Memicu pertengkaran dan tindak kekerasan"], 3, "Orang yang mabuk kehilangan kendali diri sehingga mudah bertengkar, berbuat kasar, bahkan melakukan kejahatan."], ["Jauhi Khamr, Judi & Pertengkaran", "Perjudian merugikan pelakunya terutama karena …", ["Menimbulkan sifat malas dan berharap pada untung-untungan", "Membuatnya rajin bekerja", "Mengajarkannya hidup hemat", "Melatih kemampuan berhitung"], 0, "Judi menumbuhkan angan-angan kaya tanpa kerja, menghabiskan harta, dan menimbulkan penyesalan serta permusuhan."], ["Jauhi Khamr, Judi & Pertengkaran", "Permainan yang mempertaruhkan uang atau barang dengan hasil untung-untungan termasuk …", ["Sedekah", "Maisir (judi)", "Muamalah yang sah", "Lomba yang dianjurkan"], 1, "Setiap permainan yang disertai taruhan dan hasilnya untung-untungan termasuk perjudian yang diharamkan."], ["Jauhi Khamr, Judi & Pertengkaran", "Hadis Nabi menyebutkan bahwa khamr adalah …", ["Minuman para raja", "Obat segala penyakit", "Induk segala keburukan (ummul khabaits)", "Minuman yang menenangkan pikiran"], 2, "Dalam hadis disebutkan khamr adalah ummul khabaits, induk dari segala perbuatan buruk, karena dari mabuk lahir banyak kejahatan lain."], ["Jauhi Khamr, Judi & Pertengkaran", "Sikap yang benar ketika mengetahui ada teman yang mulai terjerumus judi online adalah …", ["Ikut bermain agar bisa mengawasinya", "Meminjamkan uang agar ia bisa menang", "Menertawakannya di depan teman lain", "Menasihatinya dengan baik dan mengajaknya pada kegiatan positif"], 3, "Mengajak kepada kebaikan dan mencegah kemungkaran dengan cara yang baik adalah kewajiban sesama muslim."], ["Jauhi Khamr, Judi & Pertengkaran", "Salah satu cara efektif menghindarkan diri dari judi dan minuman keras adalah …", ["Mengisi waktu luang dengan kegiatan bermanfaat dan memilih teman yang baik", "Sering berkumpul dengan para pemain judi", "Mencoba sekali untuk pengalaman", "Menyimpan aplikasi judi di gawai"], 0, "Lingkungan pergaulan yang baik dan waktu yang terisi kegiatan positif menjauhkan seseorang dari godaan judi dan khamr."], ["Jauhi Khamr, Judi & Pertengkaran", "Akibat pertengkaran yang dibiarkan berlarut-larut dalam pertemanan adalah …", ["Persahabatan semakin erat", "Putusnya silaturahmi dan timbulnya dendam", "Saling memahami satu sama lain", "Bertambahnya rasa percaya"], 1, "Pertengkaran yang tidak diselesaikan merusak ukhuwah, menumbuhkan dendam, dan memutus silaturahmi yang sangat dijaga dalam Islam."], ["Jauhi Khamr, Judi & Pertengkaran", "Ketika terjadi pertengkaran dengan teman, sikap yang diajarkan Islam adalah …", ["Membalas dengan kata-kata yang lebih kasar", "Mendiamkan selamanya tanpa maaf", "Menahan marah, berdamai, dan saling memaafkan", "Mengajak teman lain untuk ikut memusuhi"], 2, "Islam mengajarkan islah (perdamaian); orang yang memulai memberi salam dan berdamai adalah yang paling utama di antara dua pihak yang berselisih."], ["Jauhi Khamr, Judi & Pertengkaran", "Minuman tradisional beralkohol yang memabukkan, menurut ajaran Islam hukumnya …", ["Boleh karena tradisional", "Boleh jika tidak sampai mabuk berat", "Makruh ringan", "Haram karena termasuk khamr"], 3, "Apa pun nama dan asalnya, setiap yang memabukkan termasuk khamr dan haram dikonsumsi."], ["Jauhi Khamr, Judi & Pertengkaran", "Salah satu kerugian judi bagi perekonomian keluarga adalah …", ["Harta habis untuk taruhan dan menimbulkan utang", "Menambah tabungan keluarga", "Membuat keluarga makin sejahtera", "Mengurangi pengeluaran yang tidak perlu"], 0, "Penjudi cenderung menghabiskan penghasilan untuk taruhan, berutang, dan menelantarkan kebutuhan keluarganya."], ["Jauhi Khamr, Judi & Pertengkaran", "Undian berhadiah yang mengharuskan peserta membeli kupon dengan harapan untung-untungan termasuk perbuatan yang …", ["Dianjurkan untuk hiburan", "Mengandung unsur judi (maisir)", "Diperbolehkan tanpa syarat", "Sama seperti sedekah"], 1, "Apabila ada taruhan harta dan hasilnya untung-untungan, undian semacam itu mengandung unsur maisir yang dilarang."], ["Jauhi Khamr, Judi & Pertengkaran", "Peran orang tua dan guru sangat penting dalam mencegah remaja terjerumus minuman keras, yaitu dengan …", ["Membiarkan anak bebas tanpa pengawasan", "Memberi uang saku sebanyak-banyaknya", "Memberikan teladan, pengawasan, dan pendidikan agama yang baik", "Melarang anak bergaul dengan siapa pun"], 2, "Keteladanan dan pengawasan yang bijak serta bekal agama yang kuat menjadi benteng remaja dari pengaruh buruk lingkungan."], ["Jauhi Khamr, Judi & Pertengkaran", "Di antara tanda seseorang mulai kecanduan judi adalah …", ["Rajin menabung dan bekerja", "Menghindari semua permainan", "Lebih senang membaca buku", "Terus bermain meski kalah dan berani berutang untuk bermain"], 3, "Kecanduan judi ditandai ketidakmampuan berhenti, terus mengejar kekalahan, dan mengorbankan harta serta hubungan keluarga."], ["Jauhi Khamr, Judi & Pertengkaran", "Islam melarang khamr dan judi terutama karena keduanya merusak …", ["Akal, harta, dan hubungan antarmanusia", "Pakaian dan penampilan", "Selera makan seseorang", "Kemampuan berolahraga"], 0, "Khamr merusak akal dan kesehatan; judi merusak harta dan menimbulkan permusuhan. Keduanya merusak tatanan hidup manusia."], ["Jauhi Khamr, Judi & Pertengkaran", "Apabila melihat kemungkaran seperti peredaran minuman keras di lingkungan, sikap pelajar yang tepat adalah …", ["Ikut membeli agar tidak dicurigai", "Melaporkan kepada pihak berwenang atau orang dewasa yang dipercaya", "Membiarkannya karena bukan urusan sendiri", "Menyebarkannya kepada teman-teman"], 1, "Pelajar dapat berperan dengan tidak terlibat dan melaporkan hal yang membahayakan kepada guru, orang tua, atau aparat setempat."], ["Jauhi Khamr, Judi & Pertengkaran", "Hikmah menjauhi pertengkaran di sekolah adalah …", ["Tidak ada lagi diskusi dan perbedaan pendapat", "Semua siswa menjadi pendiam", "Lingkungan belajar menjadi aman, rukun, dan penuh persaudaraan", "Guru tidak perlu lagi menasihati siswa"], 2, "Menjauhi pertengkaran menjaga ukhuwah dan menciptakan suasana belajar yang nyaman bagi semua."], ["Jauhi Khamr, Judi & Pertengkaran", "Kalimat yang tepat untuk menolak ajakan berbuat maksiat secara santun adalah …", ["'Baiklah, tapi jangan beri tahu siapa-siapa.'", "'Sekali ini saja aku ikut.'", "'Aku ikut kalau tidak ada guru.'", "'Kamu saja, aku tidak mau ikut karena itu dilarang agama dan merugikan kita.'"], 3, "Penolakan yang tegas, jujur, dan santun menunjukkan keberanian moral seorang pelajar muslim."], ["Jujur dan Adil", "Kesesuaian antara ucapan dan kenyataan serta antara niat dan perbuatan disebut …", ["Jujur (sidq)", "Amanah", "Ikhlas", "Sabar"], 0, "Jujur atau sidq adalah keselarasan antara yang diucapkan, yang diniatkan, dan yang dilakukan dengan kenyataan."], ["Jujur dan Adil", "Seseorang yang selalu berkata benar dan tidak pernah berbohong akan mendapat gelar …", ["Al-Amin", "As-Siddiq", "Al-Faruq", "Zulqarnain"], 1, "As-Siddiq berarti yang membenarkan dan selalu jujur; gelar ini masyhur disandang Abu Bakar karena kejujuran dan pembenarannya terhadap Rasulullah."], ["Jujur dan Adil", "Sahabat yang digelari As-Siddiq karena selalu membenarkan dan jujur adalah …", ["Umar bin Khattab", "Utsman bin Affan", "Abu Bakar", "Ali bin Abi Thalib"], 2, "Abu Bakar digelari As-Siddiq karena ia orang pertama yang membenarkan peristiwa Isra Mikraj tanpa ragu."], ["Jujur dan Adil", "Contoh kejujuran dalam niat dan hati adalah …", ["Berbuat baik agar dipuji banyak orang", "Bersedekah sambil difoto untuk disebarkan", "Membantu teman hanya jika ada imbalan", "Beramal semata-mata karena Allah"], 3, "Jujur dalam niat berarti beramal dengan ikhlas karena Allah, bukan karena ingin dipuji atau dilihat orang."], ["Jujur dan Adil", "Akibat buruk dari kebiasaan berdusta adalah …", ["Hilangnya kepercayaan dan timbulnya kegelisahan", "Semakin dipercaya orang", "Hidup menjadi lebih mudah", "Banyak teman yang mengagumi"], 0, "Pendusta lama-kelamaan tidak dipercaya lagi, dan hadis menyebutkan dusta membawa kepada kejahatan sedangkan kejujuran membawa kepada kebaikan dan surga."], ["Jujur dan Adil", "Ketika menemukan dompet di lingkungan sekolah, sikap jujur yang benar adalah …", ["Mengambil uangnya lalu membuang dompetnya", "Menyerahkannya kepada guru atau petugas sekolah", "Menyimpannya sampai ada yang mencari", "Memberikannya kepada teman dekat"], 1, "Barang temuan (luqathah) wajib dijaga dan diumumkan atau diserahkan kepada pihak yang berwenang, bukan diambil untuk diri sendiri."], ["Jujur dan Adil", "Menyontek saat ulangan termasuk perbuatan tidak jujur karena …", ["Nilainya pasti jelek", "Membuang-buang waktu", "Mengaku hasil pekerjaan orang lain sebagai hasil sendiri", "Membuat guru kecewa saja"], 2, "Menyontek adalah dusta dalam perbuatan: nilai yang diperoleh bukan cerminan kemampuan diri yang sebenarnya."], ["Jujur dan Adil", "Sikap adil seorang pemimpin kelas ketika membagi piket adalah …", ["Memberi tugas berat kepada teman yang tidak disukai", "Tidak membuat jadwal agar bebas", "Mengerjakan semua tugas sendirian", "Membagi tugas secara bergiliran dan merata kepada semua anggota"], 3, "Keadilan dalam kepemimpinan tampak dari pembagian beban yang merata dan bergiliran tanpa pilih kasih."], ["Jujur dan Adil", "QS. An-Nisa' ayat 135 menyebut orang beriman sebagai qawwamina bil-qisth, yang berarti …", ["Penegak keadilan yang sungguh-sungguh", "Orang yang suka berdebat", "Orang yang banyak beribadah", "Pemimpin yang berkuasa"], 0, "Qawwamina bil-qisth berarti orang-orang yang benar-benar menegakkan keadilan, menjadi saksi karena Allah."], ["Jujur dan Adil", "Menjadi saksi yang adil berarti …", ["Memberikan keterangan sesuai kepentingan keluarga", "Memberikan keterangan yang benar sesuai kenyataan, siapa pun yang terlibat", "Diam saja agar tidak menyinggung teman", "Melebih-lebihkan cerita agar menarik"], 1, "Saksi yang adil menyampaikan kebenaran apa adanya karena Allah, meskipun kesaksiannya memberatkan kerabat sendiri."], ["Jujur dan Adil", "Perbuatan berikut yang mencerminkan keadilan terhadap diri sendiri adalah …", ["Belajar terus-menerus tanpa istirahat", "Tidur sepanjang hari setiap hari", "Membagi waktu secara seimbang antara belajar, ibadah, dan istirahat", "Mengabaikan kesehatan demi permainan"], 2, "Adil kepada diri sendiri berarti memenuhi hak tubuh, akal, dan jiwa secara seimbang; tubuh pun memiliki hak untuk beristirahat."], ["Jujur dan Adil", "Khalifah yang terkenal dengan ketegasan dan keadilannya hingga digelari Al-Faruq adalah …", ["Abu Bakar", "Utsman bin Affan", "Ali bin Abi Thalib", "Umar bin Khattab"], 3, "Umar bin Khattab digelari Al-Faruq (pembeda antara hak dan batil) karena ketegasan dan keadilannya dalam memimpin."], ["Jujur dan Adil", "Salah satu kisah keadilan Umar bin Khattab adalah beliau pernah menghukum putranya sendiri ketika terbukti bersalah. Pelajaran dari kisah ini adalah …", ["Keadilan ditegakkan tanpa pandang bulu, termasuk kepada keluarga sendiri", "Hukum hanya berlaku bagi rakyat biasa", "Seorang ayah harus selalu keras kepada anaknya", "Kekuasaan boleh digunakan sesuka hati"], 0, "Kisah tersebut menunjukkan hukum dan keadilan berlaku untuk semua orang tanpa pengecualian, sesuai perintah QS. An-Nisa' ayat 135."], ["Jujur dan Adil", "Pedagang yang jujur dan tepercaya kelak akan dikumpulkan bersama …", ["Para raja dan penguasa", "Para nabi, siddiqin, dan syuhada", "Orang-orang kaya", "Para ahli ibadah saja"], 1, "Hadis riwayat Tirmidzi menyebutkan pedagang yang jujur dan amanah akan bersama para nabi, orang-orang jujur (siddiqin), dan para syuhada."], ["Jujur dan Adil", "Mengembalikan barang pinjaman dalam keadaan baik dan tepat waktu termasuk sikap …", ["Boros", "Pemalas", "Amanah dan jujur", "Sombong"], 2, "Menjaga dan mengembalikan amanah tepat waktu adalah perwujudan kejujuran dan tanggung jawab."], ["Jujur dan Adil", "Apabila berjanji kepada teman, sikap seorang muslim yang jujur adalah …", ["Menepati janji selama tidak merugikan diri", "Menganggap janji hanya kata-kata", "Membatalkan janji tanpa pemberitahuan", "Menepati janji dengan sungguh-sungguh"], 3, "Menepati janji adalah cabang kejujuran; mengingkari janji termasuk tanda-tanda kemunafikan menurut hadis Nabi."], ["Jujur dan Adil", "Salah satu tanda orang munafik menurut hadis Nabi adalah …", ["Apabila berbicara ia berdusta", "Apabila salat ia khusyuk", "Apabila berpuasa ia sabar", "Apabila berdagang ia jujur"], 0, "Hadis menyebutkan tanda munafik ada tiga: apabila berbicara berdusta, apabila berjanji mengingkari, dan apabila dipercaya berkhianat."], ["Jujur dan Adil", "Keadilan Allah Swt. terhadap seluruh makhluk-Nya bersifat …", ["Pilih kasih menurut kekayaan", "Mutlak dan sempurna, tidak menzalimi siapa pun", "Berubah-ubah menurut keadaan", "Hanya untuk orang beriman saja"], 1, "Allah Mahaadil; setiap amal manusia akan dibalas dengan sempurna tanpa ada yang dirugikan sedikit pun."], ["Jujur dan Adil", "Di pasar, seorang penjual mengurangi timbangan secara diam-diam. Perbuatan ini termasuk …", ["Kecerdikan berdagang", "Hal biasa yang tidak berdosa", "Kecurangan yang diancam keras dalam Al-Qur'an", "Cara cepat menjadi kaya yang dibolehkan"], 2, "QS. Al-Mutaffifin mengancam orang-orang yang curang dalam takaran dan timbangan dengan kecelakaan yang besar."], ["Jujur dan Adil", "Manfaat menegakkan keadilan di tengah masyarakat adalah …", ["Timbulnya rasa takut kepada penguasa", "Hilangnya semua perbedaan pendapat", "Semua orang menjadi sama kaya", "Terciptanya ketertiban, kepercayaan, dan ketenteraman"], 3, "Keadilan menumbuhkan rasa aman dan percaya, mencegah kezaliman, dan menjaga keharmonisan hidup bermasyarakat."], ["Puasa Membentuk Takwa", "Puasa dalam bahasa Arab disebut as-saum, yang berarti …", ["Menahan diri", "Berlapar-lapar", "Beristirahat", "Berpesta"], 0, "As-saum berarti menahan diri, yaitu menahan diri dari makan, minum, dan hal-hal yang membatalkan sejak terbit fajar hingga terbenam matahari."], ["Puasa Membentuk Takwa", "Puasa Ramadan pertama kali diwajibkan kepada umat Islam pada tahun …", ["1 Hijriah", "2 Hijriah", "5 Hijriah", "10 Hijriah"], 1, "Kewajiban puasa Ramadan ditetapkan pada bulan Syakban tahun 2 Hijriah, tidak lama setelah hijrah ke Madinah."], ["Puasa Membentuk Takwa", "Awal bulan Ramadan ditentukan dengan cara …", ["Menghitung kalender Masehi", "Menunggu pengumuman negara lain", "Melihat hilal (rukyatul hilal) atau menyempurnakan Syakban 30 hari", "Mengikuti kebiasaan setiap daerah tanpa dasar"], 2, "Nabi mengajarkan berpuasalah karena melihat hilal dan berbukalah karena melihatnya; jika terhalang awan, sempurnakan bilangan Syakban menjadi 30 hari."], ["Puasa Membentuk Takwa", "Berikut ini yang merupakan syarat sah puasa adalah …", ["Memiliki kendaraan pribadi", "Sudah bekerja dan berpenghasilan", "Tinggal di kota besar", "Beragama Islam dan berakal"], 3, "Syarat sah puasa antara lain beragama Islam, berakal sehat, suci dari haid dan nifas bagi perempuan, serta dilaksanakan pada waktu yang dibolehkan."], ["Puasa Membentuk Takwa", "Niat puasa Ramadan dilaksanakan pada waktu …", ["Pada malam hari sebelum fajar", "Setelah terbit fajar", "Ketika berbuka", "Setelah salat tarawih saja"], 0, "Niat puasa wajib dilakukan pada malam hari sebelum terbit fajar, sebagaimana petunjuk hadis Nabi."], ["Puasa Membentuk Takwa", "Seseorang makan dan minum karena benar-benar lupa bahwa ia sedang berpuasa. Hukum puasanya adalah …", ["Batal dan wajib mengqada", "Tetap sah dan boleh dilanjutkan", "Batal tetapi tidak perlu mengqada", "Sah jika jumlahnya sedikit"], 1, "Hadis menyebutkan siapa yang lupa lalu makan dan minum, hendaklah menyempurnakan puasanya karena Allah-lah yang memberinya makan dan minum."], ["Puasa Membentuk Takwa", "Perempuan yang sedang haid tidak diperbolehkan berpuasa dan wajib …", ["Membayar fidiah saja", "Tidak perlu mengganti sama sekali", "Mengqada puasanya pada hari lain", "Berpuasa dua hari sebagai ganti satu hari"], 2, "Perempuan yang haid meninggalkan puasa dan mengqadanya setelah suci, sesuai petunjuk hadis dari Aisyah r.a."], ["Puasa Membentuk Takwa", "Orang tua renta yang sudah tidak mampu berpuasa sepanjang tahun dapat menggantinya dengan …", ["Berpuasa semampunya saja", "Tidak ada kewajiban apa pun", "Mewakilkan puasa kepada anaknya", "Membayar fidiah, yaitu memberi makan orang miskin"], 3, "QS. Al-Baqarah ayat 184 mengatur bahwa orang yang berat menjalankan puasa (seperti lansia yang tidak mampu) membayar fidiah dengan memberi makan seorang miskin untuk setiap hari."], ["Puasa Membentuk Takwa", "Sunah-sunah ketika berpuasa antara lain …", ["Menyegerakan berbuka dan mengakhirkan sahur", "Tidur sepanjang hari", "Berbuka dengan makanan sebanyak-banyaknya", "Menunda berbuka sampai larut malam"], 0, "Rasulullah menganjurkan menyegerakan berbuka apabila matahari terbenam dan mengakhirkan sahur karena pada sahur terdapat keberkahan."], ["Puasa Membentuk Takwa", "Makan sahur dianjurkan karena di dalamnya terdapat …", ["Kewajiban yang membatalkan jika ditinggalkan", "Keberkahan", "Larangan minum air", "Syarat sah puasa yang mutlak"], 1, "Nabi bersabda: bersahurlah, karena sesungguhnya pada sahur itu terdapat keberkahan (hadis riwayat Bukhari dan Muslim)."], ["Puasa Membentuk Takwa", "Hal-hal yang sebaiknya dijauhi saat berpuasa agar pahala puasa tidak hilang adalah …", ["Bekerja dan belajar", "Berolahraga ringan", "Berkata dusta, menggunjing, dan bertengkar", "Membaca Al-Qur'an"], 2, "Hadis menyebutkan barang siapa tidak meninggalkan perkataan dan perbuatan dusta, Allah tidak membutuhkan puasanya dari makan dan minum."], ["Puasa Membentuk Takwa", "Puasa sunah pada tanggal 10 Muharam disebut puasa …", ["Tasua", "Arafah", "Syawal", "Asyura"], 3, "Puasa Asyura dilaksanakan pada 10 Muharam; Nabi juga menganjurkan menambah puasa Tasua pada 9 Muharam."], ["Puasa Membentuk Takwa", "Puasa enam hari pada bulan Syawal setelah Ramadan memiliki keutamaan seperti …", ["Berpuasa sepanjang tahun", "Berpuasa satu bulan penuh", "Berpuasa sepuluh tahun", "Berpuasa seumur hidup tanpa henti"], 0, "Hadis riwayat Muslim menyebutkan puasa Ramadan diikuti enam hari Syawal bernilai seperti puasa sepanjang tahun."], ["Puasa Membentuk Takwa", "Rasulullah saw. paling banyak berpuasa sunah pada bulan … sebelum Ramadan", ["Rajab", "Syakban", "Muharam", "Zulhijah"], 1, "Aisyah r.a. meriwayatkan bahwa Nabi tidak pernah berpuasa sunah dalam satu bulan lebih banyak daripada bulan Syakban."], ["Puasa Membentuk Takwa", "Puasa Nabi Daud a.s. yang disebut puasa paling disukai Allah adalah …", ["Puasa setiap hari tanpa henti", "Puasa hanya pada hari Jumat", "Puasa sehari dan berbuka sehari secara bergantian", "Puasa tiga hari setiap pekan"], 2, "Puasa Daud dilakukan selang-seling: sehari berpuasa dan sehari berbuka; ia disebut puasa yang paling adil dan disukai Allah."], ["Puasa Membentuk Takwa", "Salah satu manfaat puasa dari sisi kesehatan adalah …", ["Membuat lambung bekerja tanpa henti", "Menurunkan daya tahan tubuh secara permanen", "Menghilangkan kebutuhan akan makanan bergizi", "Memberi kesempatan alat pencernaan beristirahat dan membantu mengendalikan gula darah"], 3, "Dengan pola yang benar, puasa membantu pencernaan beristirahat dan melatih pola makan yang teratur; tentu tetap perlu gizi seimbang saat sahur dan berbuka."], ["Puasa Membentuk Takwa", "Berbuka puasa bersama dan berbagi takjil kepada tetangga mencerminkan hikmah puasa berupa …", ["Kepedulian sosial dan mempererat silaturahmi", "Riya agar dipuji", "Pemborosan makanan", "Persaingan antarwarga"], 0, "Ramadan melatih kepedulian; memberi makan orang yang berbuka mendatangkan pahala seperti pahala orang yang berpuasa itu."], ["Puasa Membentuk Takwa", "Sikap yang benar saat berpuasa lalu ada teman yang mengejek adalah …", ["Membalas ejekan dengan lebih keras", "Menahan diri dan mengatakan 'sesungguhnya aku sedang berpuasa'", "Membatalkan puasa karena kesal", "Melaporkan dengan tambahan cerita bohong"], 1, "Hadis mengajarkan apabila seseorang dicaci saat berpuasa, katakanlah 'aku sedang berpuasa' dan jangan membalas dengan keburukan."], ["Puasa Membentuk Takwa", "Malam yang lebih baik daripada seribu bulan dan dicari pada sepuluh malam terakhir Ramadan adalah …", ["Nuzulul Qur'an", "Isra Mikraj", "Lailatul Qadar", "Nisfu Syakban"], 2, "Lailatul Qadar adalah malam kemuliaan yang nilainya lebih baik dari seribu bulan, terdapat pada sepuluh malam terakhir Ramadan terutama malam-malam ganjil."], ["Puasa Membentuk Takwa", "Setelah Ramadan berakhir, umat Islam merayakan hari raya … pada tanggal 1 Syawal", ["Idul Adha", "Maulid Nabi", "Tahun Baru Islam", "Idulfitri"], 3, "Idulfitri dirayakan pada 1 Syawal sebagai hari kemenangan setelah sebulan berpuasa, ditandai salat Id dan zakat fitrah."], ["Ilmu Masa Abbasiyah", "Daulah Abbasiyah mengambil nama dari nama paman Nabi Muhammad saw., yaitu …", ["Al-Abbas bin Abdul Muttalib", "Abu Thalib", "Hamzah bin Abdul Muttalib", "Abu Lahab"], 0, "Abbasiyah berasal dari Al-Abbas, paman Nabi; keturunannya mendirikan kekhalifahan setelah Daulah Umayyah berakhir."], ["Ilmu Masa Abbasiyah", "Pendiri dan khalifah pertama Daulah Abbasiyah adalah …", ["Harun Ar-Rasyid", "Abul Abbas As-Saffah", "Al-Mansur", "Al-Ma'mun"], 1, "Abul Abbas As-Saffah adalah khalifah pertama Abbasiyah (750–754 M); Al-Mansur sesudahnya memindahkan dan membangun ibu kota Baghdad."], ["Ilmu Masa Abbasiyah", "Khalifah yang membangun kota Baghdad sebagai ibu kota baru adalah …", ["Al-Mahdi", "Harun Ar-Rasyid", "Al-Mansur", "Al-Amin"], 2, "Al-Mansur membangun Baghdad tahun 762 M dengan bentuk kota melingkar yang direncanakan dengan rapi."], ["Ilmu Masa Abbasiyah", "Masa pemerintahan Harun Ar-Rasyid dan Al-Ma'mun sering disebut sebagai …", ["Masa kemunduran Islam", "Masa peralihan kekuasaan", "Masa penjajahan bangsa Mongol", "Zaman keemasan Islam (the golden age)"], 3, "Pada masa kedua khalifah itu ilmu pengetahuan, ekonomi, dan peradaban Islam mencapai puncaknya sehingga disebut zaman keemasan."], ["Ilmu Masa Abbasiyah", "Di antara kegiatan utama yang berlangsung di Baitul Hikmah adalah …", ["Penerjemahan buku-buku asing ke bahasa Arab", "Pelatihan pasukan perang", "Percetakan mata uang emas", "Penyimpanan hasil pertanian"], 0, "Baitul Hikmah menjadi pusat penerjemahan karya Yunani, Persia, dan India, sekaligus perpustakaan dan tempat para ilmuwan meneliti."], ["Ilmu Masa Abbasiyah", "Penerjemah terkenal pada masa Abbasiyah yang menguasai bahasa Yunani dan Suryani adalah …", ["Jabir bin Hayyan", "Hunayn bin Ishaq", "Al-Farabi", "Ar-Razi"], 1, "Hunayn bin Ishaq adalah penerjemah terkemuka yang memimpin tim penerjemah Baitul Hikmah dan dikenal sangat teliti."], ["Ilmu Masa Abbasiyah", "Istilah algoritma dalam ilmu komputer modern berasal dari nama ilmuwan Abbasiyah, yaitu …", ["Ibnu Sina", "Al-Battani", "Al-Khawarizmi", "Umar Khayyam"], 2, "Nama Al-Khawarizmi dilatinkan menjadi Algoritmi, asal kata algoritma; kitabnya tentang bilangan India juga memperkenalkan angka dan konsep nol ke dunia Barat."], ["Ilmu Masa Abbasiyah", "Karya Ibnu Sina di bidang kedokteran yang menjadi buku pegangan di Eropa selama berabad-abad berjudul …", ["Al-Jabr", "Kitab Al-Manazir", "Tarikh Ar-Rusul", "Al-Qanun fi Ath-Thibb"], 3, "Al-Qanun fi Ath-Thibb (Kanon Kedokteran) karya Ibnu Sina dipakai sebagai rujukan kedokteran di universitas Eropa hingga abad ke-17."], ["Ilmu Masa Abbasiyah", "Ilmuwan muslim yang dikenal sebagai bapak ilmu kimia adalah …", ["Jabir bin Hayyan", "Al-Kindi", "Ibnu Rusyd", "Al-Ghazali"], 0, "Jabir bin Hayyan (Geber) meletakkan dasar-dasar ilmu kimia eksperimental dan menulis banyak karya tentang zat dan proses kimia."], ["Ilmu Masa Abbasiyah", "Al-Farabi terkenal sebagai guru kedua (Al-Mu'allim Ats-Tsani) dalam bidang …", ["Kedokteran", "Filsafat dan logika", "Sastra Arab", "Ilmu waris"], 1, "Al-Farabi disebut guru kedua setelah Aristoteles karena keahliannya dalam filsafat dan logika serta karya-karyanya tentang masyarakat ideal."], ["Ilmu Masa Abbasiyah", "Ibnu Al-Haitsam memberikan sumbangan besar dalam ilmu …", ["Ilmu falak semata", "Ilmu bedah", "Optik (cahaya dan penglihatan)", "Ilmu bahasa"], 2, "Ibnu Al-Haitsam menulis Kitab Al-Manazir tentang optik dan menjelaskan cara kerja mata serta prinsip kamera obscura."], ["Ilmu Masa Abbasiyah", "Ar-Razi (Rhazes) adalah ilmuwan Abbasiyah yang terkenal dalam bidang …", ["Astronomi", "Matematika", "Geografi", "Kedokteran"], 3, "Ar-Razi adalah dokter besar penulis kitab Al-Hawi; ia termasuk yang pertama membedakan penyakit cacar dan campak."], ["Ilmu Masa Abbasiyah", "Al-Battani memberikan sumbangan penting dalam bidang …", ["Astronomi dan trigonometri", "Kimia dan farmasi", "Sejarah dan sastra", "Fikih dan usul fikih"], 0, "Al-Battani menyusun tabel astronomi yang teliti dan mengembangkan trigonometri yang digunakan para astronom sesudahnya."], ["Ilmu Masa Abbasiyah", "Salah satu penunjang kemajuan ilmu pada masa Abbasiyah adalah tersedianya bahan tulis yang murah, yaitu …", ["Perkamen kulit", "Kertas", "Lempengan tanah liat", "Daun lontar"], 1, "Teknologi pembuatan kertas yang dipelajari dari Tiongkok membuat buku menjadi murah dan ilmu mudah disebarluaskan."], ["Ilmu Masa Abbasiyah", "Para ilmuwan Abbasiyah berasal dari berbagai latar belakang. Hal ini menunjukkan bahwa kemajuan ilmu ditopang oleh sikap …", ["Tertutup terhadap bangsa lain", "Hanya mempercayai ilmu warisan keluarga", "Terbuka dan menghargai ilmu dari peradaban mana pun", "Menolak semua karya terjemahan"], 2, "Keterbukaan terhadap ilmu Yunani, Persia, dan India serta kerja sama ilmuwan lintas agama mempercepat kemajuan peradaban Islam."], ["Ilmu Masa Abbasiyah", "Karya-karya ilmuwan muslim banyak diterjemahkan ke bahasa Latin dan dipelajari di …", ["Benua Amerika", "Kerajaan Tiongkok", "Kekaisaran Jepang", "Universitas-universitas Eropa"], 3, "Melalui Spanyol (Andalusia) dan Sisilia, karya ilmuwan muslim diterjemahkan ke bahasa Latin dan menjadi bahan ajar di Eropa."], ["Ilmu Masa Abbasiyah", "Selain ilmu umum, pada masa Abbasiyah ilmu agama juga berkembang pesat, ditandai dengan …", ["Penyusunan ilmu hadis, tafsir, dan fikih oleh para ulama besar", "Berhentinya penulisan kitab agama", "Dilarangnya mengajarkan Al-Qur'an", "Hilangnya madrasah-madrasah"], 0, "Pada era ini hidup para imam mazhab dan penyusun kitab hadis terkenal; ilmu tafsir, hadis, dan fikih tersusun secara sistematis."], ["Ilmu Masa Abbasiyah", "Empat imam mazhab fikih yang hidup dan berkarya pada era awal Abbasiyah adalah …", ["Imam Bukhari, Muslim, Abu Dawud, dan Tirmidzi", "Imam Abu Hanifah, Malik, Syafi'i, dan Ahmad bin Hanbal", "Imam Ghazali, Nawawi, Suyuthi, dan Qurthubi", "Imam Syafi'i, Hambali, Ja'fari, dan Zahiri"], 1, "Keempat imam mazhab besar fikih hidup pada masa Abbasiyah awal dan menjadi rujukan umat Islam hingga kini."], ["Ilmu Masa Abbasiyah", "Kemunduran dan keruntuhan Baghdad terjadi pada tahun 1258 M akibat serangan bangsa …", ["Romawi", "Persia", "Mongol di bawah Hulagu Khan", "Salib"], 2, "Serangan Mongol tahun 1258 M menghancurkan Baghdad termasuk Baitul Hikmah, mengakhiri kekuasaan Abbasiyah di kota itu."], ["Ilmu Masa Abbasiyah", "Pelajaran terpenting yang dapat diambil pelajar masa kini dari kemajuan ilmu masa Abbasiyah adalah …", ["Ilmu hanya untuk orang kaya dan penguasa", "Kemajuan hanya bisa dicapai dengan peperangan", "Menerjemahkan buku adalah pekerjaan yang tidak penting", "Semangat belajar, keterbukaan, dan dukungan terhadap ilmu akan memajukan peradaban"], 3, "Zaman keemasan Abbasiyah lahir dari kecintaan pada ilmu, kerja keras para ilmuwan, dan dukungan penguasa — teladan yang relevan bagi pelajar masa kini."]];
+var li = 0, lbenar = 0, lsudah = false, lreview = [];
+function latEl(id) { return document.getElementById(id); }
+function latMulai() {
+  li = 0; lbenar = 0; lreview = [];
+  latEl("lat-start").classList.add("hidden");
+  latEl("lat-done").classList.add("hidden");
+  latEl("lat-main").classList.remove("hidden");
+  latSoal();
+}
+function latSoal() {
+  lsudah = false;
+  var q = LAT[li];
+  latEl("lat-no").textContent = "Soal " + (li + 1) + " dari " + LAT.length;
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  latEl("lat-fill").style.width = (li / LAT.length * 100) + "%";
+  latEl("lat-bab").textContent = "\uD83D\uDCDA " + q[0];
+  latEl("lat-q").textContent = q[1];
+  var box = latEl("lat-opts"); box.innerHTML = "";
+  q[2].forEach(function (teks, idx) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lat-opt"; b.textContent = "ABCD"[idx] + ". " + teks;
+    b.addEventListener("click", function () { latJawab(idx); });
+    box.appendChild(b);
+  });
+  latEl("lat-expl").classList.add("hidden");
+  var nx = latEl("lat-next");
+  nx.classList.add("hidden");
+  nx.textContent = (li === LAT.length - 1) ? "Lihat Hasil \uD83C\uDF89" : "Soal Berikutnya \u279C";
+}
+function latJawab(idx) {
+  if (lsudah) return; lsudah = true;
+  var q = LAT[li];
+  var benar = idx === q[3];
+  if (benar) lbenar++;
+  lreview.push({ q: q, pilih: idx, benar: benar });
+  var opts = latEl("lat-opts").children;
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q[3]) { opts[i].classList.add("ok"); opts[i].textContent += " \u2713"; }
+    else if (i === idx) { opts[i].classList.add("mine"); opts[i].textContent += " (jawabanmu)"; }
+  }
+  latEl("lat-skor").textContent = "Benar: " + lbenar;
+  var ex = latEl("lat-expl");
+  ex.innerHTML = (benar ? "<b>\u2705 Tepat!</b> " : "<b>Belum tepat.</b> Jawaban yang benar: <b>" + q[2][q[3]] + "</b>. ") + q[4];
+  ex.classList.remove("hidden");
+  latEl("lat-next").classList.remove("hidden");
+}
+function latNext() {
+  li++;
+  if (li < LAT.length) latSoal(); else latSelesai();
+}
+function latSelesai() {
+  latEl("lat-main").classList.add("hidden");
+  latEl("lat-done").classList.remove("hidden");
+  var pesan = lbenar >= 90 ? "Luar biasa! Kamu siap ulangan! \uD83C\uDFC6" : lbenar >= 75 ? "Bagus sekali! Sedikit lagi sempurna \uD83D\uDCAA" : lbenar >= 60 ? "Cukup baik — pelajari lagi bab yang belum tepat ya \uD83D\uDC4D" : "Jangan menyerah — baca lagi rangkumannya lalu coba lagi \uD83C\uDF31";
+  latEl("lat-final").innerHTML = "Nilai latihanmu<br><span class='lat-score'>" + lbenar + "</span><br>" + pesan + "<br><small>Benar " + lbenar + " dari " + LAT.length + " soal</small>";
+  var rv = latEl("lat-review");
+  rv.innerHTML = "<h3 style='margin:18px 0 6px;font-weight:900;color:var(--brown);'>\uD83D\uDCD6 Pembahasan Semua Soal</h3>";
+  lreview.forEach(function (r, i) {
+    var div = document.createElement("div");
+    div.className = "lat-rev";
+    div.innerHTML = "<b>" + (i + 1) + ". " + r.q[1] + "</b><br>Jawaban benar: <b>" + r.q[2][r.q[3]] + "</b>" + (r.benar ? " — \u2705 jawabanmu tepat" : " — jawabanmu: " + r.q[2][r.pilih] + " (belum tepat)") + "<br><span class='lat-rev-e'>" + r.q[4] + "</span>";
+    rv.appendChild(div);
+  });
+}
+latEl("lat-mulai").addEventListener("click", latMulai);
+latEl("lat-next").addEventListener("click", latNext);
+latEl("lat-ulang").addEventListener("click", latMulai);
+</script>
+
+</body>
+</html>
