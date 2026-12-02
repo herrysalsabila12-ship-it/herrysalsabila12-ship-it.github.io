@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AksaraKu — Petualangan Literasi SD</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ungu:#6c4bd8; --ungu2:#8b6ff0; --teal:#0ea47a; --kuning:#ffb020; --oranye:#ff7a45; --biru:#2ea6e0; --teks:#26304a; --redup:#6b7690; }
+  html.besar { font-size: 19px; }
+  html.ekstra { font-size: 22px; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(180deg,#dff5e6 0%, #eafaf1 30%, #f4fbf7 100%); color: var(--teks); min-height: 100vh; padding-bottom: 46px; }
+  header { background: linear-gradient(135deg, #5b3ed6, #7a5af5 55%, #2ea6e0); color: #fff; padding: 14px 14px 12px; position: sticky; top: 0; z-index: 40; box-shadow: 0 3px 12px rgba(60,40,160,.25); }
+  .hdr-atas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 1060px; margin: 0 auto; }
+  .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: .3px; }
+  .logo small { display: block; font-size: .68rem; font-weight: 600; opacity: .85; letter-spacing: 1.2px; }
+  .hdr-atas select { border: none; border-radius: 999px; padding: 7px 10px; font-weight: 700; color: #43309e; background: #fff; font-size: .85rem; }
+  .spacer { flex: 1; }
+  .chip { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 12px; font-size: .85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .ikon-btn { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 1.05rem; cursor: pointer; }
+  .mode-saklar { display: flex; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; }
+  .mode-saklar button { border: none; background: transparent; color: #fff; padding: 7px 13px; font-weight: 700; font-size: .82rem; cursor: pointer; }
+  .mode-saklar button.aktif { background: #fff; color: #43309e; }
+  .profil-ringkas { max-width: 1060px; margin: 10px auto 0; display: flex; align-items: center; gap: 10px; }
+  .profil-ringkas .ava { font-size: 1.7rem; background: #fff; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+  .xpbar { flex: 1; background: rgba(255,255,255,.25); height: 12px; border-radius: 999px; overflow: hidden; }
+  .xpbar > div { height: 100%; background: linear-gradient(90deg, #ffd34d, #ff9f1c); border-radius: 999px; transition: width .5s; }
+  .profil-ringkas .nm { font-weight: 800; font-size: .95rem; }
+  .profil-ringkas .lv { font-size: .75rem; opacity: .9; }
+  nav { max-width: 1060px; margin: 14px auto 0; padding: 0 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav button { border: 2px solid #d9d2f7; background: #fff; color: #43309e; font-weight: 700; font-size: .88rem; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+  nav button.aktif { background: var(--ungu); border-color: var(--ungu); color: #fff; }
+  main { max-width: 1060px; margin: 0 auto; padding: 14px 12px 0; }
+  .view { display: none; }
+  .view.aktif { display: block; }
+  .kartu { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 2px 10px rgba(60,60,120,.08); margin-bottom: 14px; }
+  .kartu h2 { font-size: 1.08rem; margin-bottom: 6px; }
+  .kartu h3 { font-size: .98rem; margin-bottom: 6px; }
+  .redup { color: var(--redup); font-size: .86rem; line-height: 1.55; }
+  .btn { border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: .9rem; cursor: pointer; }
+  .btn-ungu { background: var(--ungu); color: #fff; }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-kuning { background: var(--kuning); color: #5b3a00; }
+  .btn-abu { background: #eef0f7; color: #43309e; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  /* PETA */
+  .peta-bungkus { position: relative; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #aee3ff 0%, #7fd0f7 34%, #4fb6ec 100%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.5), 0 4px 16px rgba(30,90,160,.25); }
+  .awan { position: absolute; font-size: 2rem; opacity: .85; animation: melayang 7s ease-in-out infinite; }
+  @keyframes melayang { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .pulau { position: absolute; transform: translate(-50%,-50%); background: none; border: none; cursor: pointer; text-align: center; width: 118px; }
+  .pulau .tanah { width: 92px; height: 62px; margin: 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; box-shadow: 0 6px 0 rgba(0,0,0,.13), 0 10px 18px rgba(0,60,110,.3); border: 3px solid rgba(255,255,255,.75); transition: transform .15s; }
+  .pulau:hover .tanah, .pulau.terpilih .tanah { transform: scale(1.12); }
+  .pulau .nm { display: inline-block; margin-top: 5px; background: rgba(255,255,255,.92); color: #26304a; font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; line-height: 1.25; }
+  .avatar-jalan { position: absolute; font-size: 1.6rem; transform: translate(-50%,-130%); transition: left 1s ease, top 1s ease; z-index: 5; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+  .panel-wilayah { display: flex; gap: 14px; flex-wrap: wrap; }
+  .panel-wilayah .info { flex: 1 1 260px; }
+  .pemandu { display: flex; gap: 12px; align-items: center; background: #f6f2ff; border: 2px dashed #cbbffa; border-radius: 14px; padding: 10px 12px; margin: 10px 0; }
+  .pemandu .wajah { font-size: 2.2rem; }
+  .tantangan { display: flex; align-items: center; gap: 10px; border: 1.5px solid #eceaf6; border-radius: 14px; padding: 10px 12px; margin-top: 8px; }
+  .tantangan .t-ikon { font-size: 1.5rem; }
+  .tantangan .t-nama { font-weight: 800; font-size: .92rem; }
+  .tantangan .t-hadiah { font-size: .78rem; color: var(--redup); }
+  .tantangan .btn { margin-left: auto; }
+  /* GAMES */
+  .filter-chip { border: 2px solid #d9d2f7; background: #fff; color: #43309e; font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; margin: 0 6px 8px 0; }
+  .filter-chip.aktif { background: var(--ungu); color: #fff; border-color: var(--ungu); }
+  .grid-game { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+  .game-card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 2px 8px rgba(60,60,120,.08); border-top: 6px solid var(--ungu2); }
+  .game-card .g-ikon { font-size: 1.8rem; }
+  .game-card h3 { font-size: .95rem; margin: 4px 0 2px; }
+  .game-card .g-wil { font-size: .75rem; color: var(--redup); margin-bottom: 8px; }
+  .game-card .g-hadiah { font-size: .78rem; font-weight: 700; color: #a86e00; margin-bottom: 10px; }
+  /* TOKO & BADGE */
+  .grid-toko { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .item-toko { background: #fff; border: 2px solid #eceaf6; border-radius: 16px; padding: 14px 10px; text-align: center; }
+  .item-toko .besar { font-size: 2.6rem; }
+  .item-toko .nm { font-weight: 800; font-size: .85rem; margin: 4px 0; }
+  .item-toko .btn { width: 100%; margin-top: 6px; padding: 8px; font-size: .82rem; }
+  .grid-badge { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .badge { background: #fff; border-radius: 16px; padding: 14px 10px; text-align: center; border: 2px solid #ffe1a1; }
+  .badge.terkunci { opacity: .45; border-color: #e3e6ef; filter: grayscale(.7); }
+  .badge .besar { font-size: 2.2rem; }
+  .badge .nm { font-weight: 800; font-size: .82rem; margin-top: 4px; }
+  .badge .ktr { font-size: .72rem; color: var(--redup); }
+  /* MISI & PERINGKAT */
+  .misi { display: flex; gap: 10px; align-items: center; border: 1.5px solid #eceaf6; border-radius: 14px; padding: 11px 12px; margin-top: 8px; }
+  .misi .m-ikon { font-size: 1.4rem; }
+  .misi .m-nama { font-weight: 700; font-size: .9rem; }
+  .misi .m-prog { font-size: .78rem; color: var(--redup); }
+  .misi .btn { margin-left: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid #eef0f7; text-align: left; }
+  th { color: #43309e; font-size: .78rem; text-transform: uppercase; letter-spacing: .4px; }
+  tr.kamu { background: #fff7e0; font-weight: 700; }
+  /* STATISTIK */
+  .bar-komp { margin: 10px 0; }
+  .bar-komp .lbl { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
+  .bar-komp .rel { background: #eef0f7; height: 14px; border-radius: 999px; overflow: hidden; }
+  .bar-komp .isi-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), var(--biru)); transition: width .6s; }
+  .stat-angka { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 10px 0; }
+  .stat-angka .kotak { background: #f6f2ff; border-radius: 14px; padding: 12px; text-align: center; }
+  .stat-angka .angka { font-size: 1.35rem; font-weight: 800; color: #43309e; }
+  .stat-angka .ket { font-size: .74rem; color: var(--redup); }
+  /* TUTOR */
+  .tab-kecil { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-kecil button { border: 2px solid #d9d2f7; background: #fff; color: #43309e; font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .tab-kecil button.aktif { background: var(--ungu); color: #fff; border-color: var(--ungu); }
+  .chat-log { background: #f8f7ff; border-radius: 14px; padding: 12px; min-height: 130px; margin-bottom: 10px; }
+  .gelembung { max-width: 88%; padding: 9px 12px; border-radius: 14px; margin-bottom: 8px; font-size: .9rem; line-height: 1.55; }
+  .gelembung.kak { background: #fff; border: 1.5px solid #e4defc; border-bottom-left-radius: 4px; }
+  .gelembung.aku { background: var(--ungu); color: #fff; margin-left: auto; border-bottom-right-radius: 4px; }
+  .chat-input { display: flex; gap: 8px; }
+  .chat-input input { flex: 1; }
+  input[type=text], input[type=number], select, textarea { border: 2px solid #d9d2f7; border-radius: 12px; padding: 10px 12px; font-size: .92rem; font-family: inherit; width: 100%; background: #fff; color: var(--teks); }
+  textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+  .chip-saran { border: 1.5px solid #cbbffa; background: #f6f2ff; color: #43309e; font-size: .78rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; margin: 0 6px 6px 0; }
+  .kamus-item { border-bottom: 1px dashed #e4defc; padding: 8px 2px; }
+  .kamus-item b { color: #43309e; }
+  /* MODAL GAME */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(24,18,60,.55); z-index: 100; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 18px 10px; }
+  .modal.tampil { display: flex; }
+  .modal-box { background: #fff; border-radius: 20px; max-width: 640px; width: 100%; padding: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .modal-kepala { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .modal-kepala h2 { font-size: 1.1rem; flex: 1; }
+  .tutup-x { background: #eef0f7; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; cursor: pointer; flex: none; }
+  .skor-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+  .skor-bar .chip { background: #f6f2ff; border-color: #e4defc; color: #43309e; }
+  .teks-cerita { background: #fffaf0; border: 2px solid #ffe1a1; border-radius: 14px; padding: 14px; line-height: 1.75; font-size: 1rem; margin-bottom: 12px; }
+  .teks-cerita h3 { margin-bottom: 8px; color: #a86e00; }
+  .soal-teks { font-weight: 700; font-size: 1.02rem; line-height: 1.6; margin-bottom: 12px; }
+  .opsi { display: block; width: 100%; text-align: left; background: #f8f7ff; border: 2px solid #e4defc; border-radius: 13px; padding: 12px 14px; font-size: .95rem; font-weight: 600; margin-bottom: 9px; cursor: pointer; font-family: inherit; color: var(--teks); }
+  .opsi:hover { border-color: var(--ungu2); }
+  .opsi.benar { background: #e6f9ee; border-color: var(--teal); }
+  .opsi.kurang { background: #fff6e8; border-color: var(--kuning); }
+  .opsi:disabled { cursor: default; }
+  .umpan { border-radius: 13px; padding: 12px 14px; font-size: .92rem; line-height: 1.6; margin: 10px 0; display: none; }
+  .umpan.bagus { background: #e6f9ee; border: 1.5px solid var(--teal); display: block; }
+  .umpan.coba { background: #fff6e8; border: 1.5px solid var(--kuning); display: block; }
+  .chip-susun { display: inline-block; background: #f6f2ff; border: 2px solid #cbbffa; color: #43309e; font-weight: 800; padding: 9px 14px; border-radius: 12px; margin: 0 6px 8px 0; cursor: pointer; font-size: 1rem; }
+  .chip-susun:disabled { opacity: .35; cursor: default; }
+  .area-susun { min-height: 56px; background: #fffaf0; border: 2px dashed #ffcf6e; border-radius: 13px; padding: 10px; margin-bottom: 12px; font-size: 1.05rem; font-weight: 700; line-height: 1.7; }
+  .modal-kaki { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .hasil-besar { text-align: center; padding: 10px 0; }
+  .hasil-besar .bintang { font-size: 2.6rem; }
+  .hasil-besar .skor { font-size: 2rem; font-weight: 800; color: #43309e; }
+  .form-baris { margin-bottom: 12px; }
+  .form-baris label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: 5px; color: #43309e; }
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(90px); background: #26304a; color: #fff; font-size: .9rem; font-weight: 600; padding: 11px 20px; border-radius: 999px; opacity: 0; transition: all .25s; pointer-events: none; z-index: 200; text-align: center; max-width: 92vw; }
+  #toast.tampil { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .area-cetak { display: none; }
+  @media print { body * { display: none; } .area-cetak, .area-cetak * { display: block; } .area-cetak { position: absolute; inset: 0; padding: 30px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-atas">
+    <div class="logo">📚 AksaraKu<small>PETUALANGAN LITERASI SD</small></div>
+    <select id="jenjangSel" title="Pilih jenjang kelas">
+      <option value="1">Kelas 1 SD</option><option value="2">Kelas 2 SD</option>
+      <option value="3">Kelas 3 SD</option><option value="4">Kelas 4 SD</option>
+      <option value="5">Kelas 5 SD</option><option value="6">Kelas 6 SD</option>
+    </select>
+    <div class="spacer"></div>
+    <span class="chip">🪙 <span id="coinVal">0</span></span>
+    <button class="ikon-btn" id="btnSuara" title="Suara aktif/mati">🔊</button>
+    <div class="mode-saklar">
+      <button id="modeSiswa" class="aktif">👦 Siswa</button>
+      <button id="modeGuru">👩‍🏫 Guru</button>
+    </div>
+  </div>
+  <div class="profil-ringkas">
+    <div class="ava" id="pAvatar">🦊</div>
+    <div style="flex:1; min-width:140px;">
+      <div class="nm" id="pName">Halo, Teman Kecil!</div>
+      <div class="lv"><span id="pTitle">Penjelajah Aksara</span> • <span id="pKelas">Kelas 3A</span> • Level <span id="pLevel">1</span></div>
+      <div class="xpbar"><div id="xpBar" style="width:0%"></div></div>
+    </div>
+    <span class="chip" id="xpText">0 XP</span>
+    <button class="btn btn-kuning" id="btnEditProfil">✏️ Profil</button>
+  </div>
+</header>
+
+<nav id="navSiswa">
+  <button data-view="peta" class="aktif">🗺️ Peta Dunia</button>
+  <button data-view="games">🎮 Mini Games</button>
+  <button data-view="avatar">🎭 Avatar & Badge</button>
+  <button data-view="misi">🏆 Misi & Peringkat</button>
+  <button data-view="statistik">📊 Statistik</button>
+  <button data-view="tutor">🤖 Kak Aksara</button>
+</nav>
+
+<main>
+  <section class="view aktif" id="view-peta">
+    <div class="kartu">
+      <h2>🌍 Kepulauan Aksara Interaktif</h2>
+      <p class="redup">Klik sebuah pulau untuk mengirim avatarmu berpetualang ke sana. Selesaikan tantangan untuk mengumpulkan XP dan Koin Literasi!</p>
+    </div>
+    <div class="peta-bungkus" id="petaWrap" style="height:430px; margin-bottom:14px;">
+      <span class="awan" style="left:6%; top:6%;">☁️</span>
+      <span class="awan" style="left:58%; top:3%; animation-delay:1.4s;">☁️</span>
+      <span class="awan" style="left:84%; top:14%; animation-delay:2.6s;">☁️</span>
+      <div class="avatar-jalan" id="avatarJalan">🦊</div>
+    </div>
+    <div class="kartu" id="regionPanel"></div>
+  </section>
+
+  <section class="view" id="view-games">
+    <div class="kartu">
+      <h2>🎮 15 Mini Games Literasi</h2>
+      <p class="redup">Pilih permainan favoritmu. Semua permainan menyesuaikan jenjang kelas yang dipilih di atas.</p>
+      <div id="gameFilters" style="margin-top:10px;"></div>
+    </div>
+    <div class="grid-game" id="gameGrid"></div>
+  </section>
+
+  <section class="view" id="view-avatar">
+    <div class="kartu">
+      <h2>🎭 Toko Avatar, Kostum & Peliharaan</h2>
+      <p class="redup">Tukarkan Koin Literasi hasil petualanganmu di sini. Koin didapat dari menyelesaikan tantangan.</p>
+    </div>
+    <div id="shopWrap"></div>
+    <div class="kartu">
+      <h2>🏅 Badge Pencapaianku</h2>
+      <div class="grid-badge" id="badgeWrap"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-misi">
+    <div class="kartu">
+      <h2>📅 Misi Harian</h2>
+      <p class="redup">Selesaikan misi hari ini lalu klaim hadiahnya. Misi berganti setiap hari.</p>
+      <div id="misiHarian"></div>
+    </div>
+    <div class="kartu" id="kartuMisiGuru" style="display:none;">
+      <h2>👩‍🏫 Misi Khusus dari Guru</h2>
+      <div id="misiGuru"></div>
+    </div>
+    <div class="kartu">
+      <h2>🏆 Papan Peringkat Kelas</h2>
+      <table><thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Level</th><th>XP</th></tr></thead><tbody id="leaderBody"></tbody></table>
+      <p class="redup" style="margin-top:8px;">Nama teman-teman di papan peringkat adalah contoh. Posisimu dihitung dari XP yang kamu kumpulkan di perangkat ini.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-statistik">
+    <div class="kartu">
+      <h2>📊 Statistik & Rapor Saya</h2>
+      <div class="stat-angka" id="statAngka"></div>
+      <h3>Peta Kompetensi Literasi</h3>
+      <div id="statKomp"></div>
+    </div>
+    <div class="kartu">
+      <h3>🕘 Riwayat Petualangan</h3>
+      <div id="statRiwayat"></div>
+      <button class="btn btn-abu" id="btnReset" style="margin-top:12px;">🗑️ Ulang Progres dari Awal</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-tutor">
+    <div class="kartu">
+      <h2>🤖 Kak Aksara — Teman Belajarmu</h2>
+      <div class="tab-kecil" id="tutorTabs">
+        <button data-tab="tanya" class="aktif">💬 Tanya Kak Aksara</button>
+        <button data-tab="kamus">📖 Kamus Kosakata</button>
+        <button data-tab="cerita">✨ Asisten Cerita</button>
+      </div>
+      <div id="tutorTanya">
+        <div class="chat-log" id="chatLog"></div>
+        <div style="margin-bottom:8px;">
+          <button class="chip-saran" data-tanya="Apa itu ide pokok?">Cara cari ide pokok</button>
+          <button class="chip-saran" data-tanya="Buatkan cerita fabel">Buatkan cerita fabel</button>
+          <button class="chip-saran" data-tanya="Apa beda sinonim dan antonim?">Sinonim & antonim</button>
+          <button class="chip-saran" data-tanya="Bagaimana cara membaca yang baik?">Tips membaca</button>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Tulis pertanyaan untuk Kak Aksara...">
+          <button class="btn btn-ungu" id="chatKirim">Kirim</button>
+        </div>
+      </div>
+      <div id="tutorKamus" style="display:none;">
+        <input type="text" id="kamusCari" placeholder="Cari kata..." style="margin-bottom:8px;">
+        <div id="kamusList"></div>
+      </div>
+      <div id="tutorCerita" style="display:none;">
+        <p class="redup">Tekan tombolnya, Kak Aksara akan meracik ide cerita: tokoh, tempat, dan masalah yang harus dipecahkan. Tinggal kamu kembangkan menjadi ceritamu sendiri!</p>
+        <div class="teks-cerita" id="ideCerita" style="margin-top:10px;">Ide ceritamu akan muncul di sini ✨</div>
+        <button class="btn btn-teal" id="btnIdeCerita">🎲 Racik Ide Cerita</button>
+      </div>
+    </div>
+    <div class="kartu">
+      <h2>♿ Aksesibilitas</h2>
+      <div class="form-baris"><label>Ukuran Teks</label>
+        <select id="selTeks"><option value="normal">Normal</option><option value="besar">Besar</option><option value="ekstra">Ekstra Besar</option></select>
+      </div>
+      <p class="redup">Aplikasi ini bekerja offline penuh setelah dibuka. Semua progres tersimpan otomatis di perangkat ini.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-guru">
+    <div class="kartu">
+      <h2>👩‍🏫 Dasbor Guru</h2>
+      <div class="stat-angka" id="guruStats"></div>
+      <p class="redup">Data siswa di bawah ini adalah contoh dan tersimpan di perangkat ini. Guru dapat mengubah nilai, menambah siswa, memberi misi, dan mengunduh rapor.</p>
+    </div>
+    <div class="kartu">
+      <h3>📋 Nilai Siswa</h3>
+      <table><thead><tr><th>Nama</th><th>Kelas</th><th>Membaca</th><th>Pemahaman</th><th>Menulis</th><th>Aksi</th></tr></thead><tbody id="guruBody"></tbody></table>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn btn-teal" id="btnTambahSiswa">➕ Tambah Siswa</button>
+        <button class="btn btn-ungu" id="btnExcel">⬇️ Unduh Excel (CSV)</button>
+      </div>
+    </div>
+    <div class="kartu">
+      <h3>🎯 Berikan Misi Literasi Baru</h3>
+      <div class="form-baris"><label>Judul Misi</label><input type="text" id="misiJudul" placeholder="cth. Misi Pekan Literasi"></div>
+      <div class="form-baris"><label>Mini Game Target</label><select id="misiGame"></select></div>
+      <div class="form-baris"><label>Hadiah Koin</label><input type="number" id="misiKoin" value="60" min="0" max="500"></div>
+      <button class="btn btn-kuning" id="btnKirimMisi">📨 Kirim Misi ke Kelas</button>
+      <div id="misiGuruList" style="margin-top:10px;"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modalGame">
+  <div class="modal-box">
+    <div class="modal-kepala">
+      <h2 id="gTitle">Permainan</h2>
+      <button class="tutup-x" id="gClose">✕</button>
+    </div>
+    <div class="redup" id="gMeta"></div>
+    <div class="skor-bar">
+      <span class="chip">⭐ Skor <b id="gScore">0</b></span>
+      <span class="chip">📄 Soal <b id="gProg">0/0</b></span>
+      <span class="chip">🔥 Kombo <b id="gCombo">0x</b></span>
+      <button class="btn btn-abu" id="gSpeak" style="padding:6px 12px;">🔊 Bacakan</button>
+      <button class="btn btn-abu" id="gHint" style="padding:6px 12px;">💡 Petunjuk</button>
+    </div>
+    <div id="gBody"></div>
+    <div class="umpan" id="gFeed"></div>
+    <div class="modal-kaki" id="gFoot"></div>
+  </div>
+</div>
+
+<div class="modal" id="modalProfil">
+  <div class="modal-box">
+    <div class="modal-kepala"><h2>✏️ Ubah Profil</h2><button class="tutup-x" id="pClose">✕</button></div>
+    <div class="form-baris"><label>Nama</label><input type="text" id="fNama"></div>
+    <div class="form-baris"><label>Kelas (angka)</label>
+      <select id="fKelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+    <div class="form-baris"><label>Rombel (huruf)</label><input type="text" id="fRombel" maxlength="2"></div>
+    <div class="form-baris"><label>Gelar</label>
+      <select id="fTitle"><option>Penjelajah Aksara</option><option>Kesatria Literasi</option><option>Penjaga Cerita</option><option>Detektif Kata</option><option>Penulis Cilik</option></select></div>
+    <div class="form-baris"><label>Avatar (yang sudah dimiliki)</label><div id="fAvatarPilih"></div></div>
+    <button class="btn btn-ungu" id="pSimpan" style="width:100%;">💾 Simpan Profil</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div class="area-cetak" id="areaCetak"></div>
+
+<script>
+'use strict';
+/* ================= UTIL & STATE ================= */
+const $ = id => document.getElementById(id);
+const KUNCI = 'aksaraku_v1';
+let S = null;
+function stateBaru() {
+  return {
+    profil: { nama: 'Teman Kecil', kelas: 3, rombel: 'A', avatar: '🦊', gelar: 'Penjelajah Aksara' },
+    xp: 0, koin: 120, suara: true, ukuranTeks: 'normal',
+    milikAvatar: ['🦊'], milikKostum: [], milikPeliharaan: [],
+    kostum: null, peliharaan: null,
+    komp: { Membaca: 0, Kosakata: 0, 'Tata Bahasa': 0, Berbicara: 0, Menyimak: 0, 'Berpikir Kritis': 0, Menulis: 0 },
+    kompMain: {},
+    riwayat: [], badge: {}, wilayahMain: {},
+    misiTanggal: '', misiSelesai: [], misiKlaim: [],
+    misiGuru: [], misiGuruSelesai: [],
+    siswa: [
+      { nama: 'Dina Prasetyo', kelas: '5A', membaca: 88, pemahaman: 84, menulis: 80 },
+      { nama: 'Rafi Ahmad', kelas: '3A', membaca: 92, pemahaman: 89, menulis: 76 },
+      { nama: 'Sinta Maharani', kelas: '3A', membaca: 85, pemahaman: 90, menulis: 88 },
+      { nama: 'Bimo Aditya', kelas: '2B', membaca: 78, pemahaman: 74, menulis: 70 }
+    ]
+  };
+}
+function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch (e) {} }
+function muat() {
+  try { const r = localStorage.getItem(KUNCI); if (r) { S = Object.assign(stateBaru(), JSON.parse(r)); return; } } catch (e) {}
+  S = stateBaru();
+}
+function tier() { const k = S.profil.kelas; return k <= 2 ? 'A' : (k <= 4 ? 'B' : 'C'); }
+function faseNama() { const t = tier(); return t === 'A' ? 'Fase A' : (t === 'B' ? 'Fase B' : 'Fase C'); }
+function levelDari(xp) { return Math.floor(Math.sqrt(xp / 60)) + 1; }
+function xpUntukLevel(lv) { return (lv - 1) * (lv - 1) * 60; }
+function toast(teks) { const t = $('toast'); t.textContent = teks; t.classList.add('tampil'); setTimeout(() => t.classList.remove('tampil'), 2100); }
+function acak(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function kocok(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function bicara(teks) {
+  try {
+    if (!('speechSynthesis' in window)) { toast('Perangkat ini tidak mendukung suara bacaan.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'id-ID'; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+let audioCtx = null;
+function bunyi(ok) {
+  if (!S.suara) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.frequency.value = ok ? 880 : 330; g.gain.value = 0.08;
+    o.start(); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    o.stop(audioCtx.currentTime + 0.26);
+  } catch (e) {}
+}
+/* ================= DATA WILAYAH & GAME ================= */
+const WILAYAH = [
+  { id: 'hutan', nama: 'Hutan Baca Ajaib', ikon: '🌲', komp: 'Membaca', warna: '#69b83f', x: 15, y: 30,
+    pemandu: '🦉', namaPemandu: 'Kakek Hutan, si Burung Hantu Pustakawan',
+    deskripsi: 'Hutan bercahaya tempat pohon-pohon raksasa menyimpan gulungan cerita dari seluruh penjuru Nusantara.',
+    tantangan: ['baca', 'tebak', 'susunhuruf'] },
+  { id: 'kosakata', nama: 'Kerajaan Kosakata', ikon: '👑', komp: 'Kosakata', warna: '#a678e8', x: 37, y: 15,
+    pemandu: '👸', namaPemandu: 'Ratu Aksara Emas',
+    deskripsi: 'Istana megah tempat para penjelajah cilik menguasai kekuatan kata dan makna yang tersembunyi.',
+    tantangan: ['labirin', 'siapaaku'] },
+  { id: 'kastil', nama: 'Kastil Tata Bahasa', ikon: '🏰', komp: 'Tata Bahasa', warna: '#f2789f', x: 62, y: 20,
+    pemandu: '🛡️', namaPemandu: 'Kesatria Kalimat Baku',
+    deskripsi: 'Benteng kokoh yang menjaga aturan bahasa agar setiap kalimat tertata rapi dan mudah dipahami.',
+    tantangan: ['puzzlekal', 'perbaiki'] },
+  { id: 'desa', nama: 'Desa Pendongeng', ikon: '🏡', komp: 'Berbicara', warna: '#ffb84d', x: 85, y: 36,
+    pemandu: '👵', namaPemandu: 'Nenek Cendrawasih',
+    deskripsi: 'Desa hangat penuh perapian, tempat setiap anak berlatih menjadi pendongeng yang memukau.',
+    tantangan: ['ceritakan', 'lanjutkan'] },
+  { id: 'samudra', nama: 'Samudra Menyimak', ikon: '🌊', komp: 'Menyimak', warna: '#4fc3f7', x: 22, y: 70,
+    pemandu: '🐢', namaPemandu: 'Kapten Penyu Bijak',
+    deskripsi: 'Samudra luas tempat gelombang membawa cerita yang hanya bisa dipahami oleh telinga yang sungguh mendengarkan.',
+    tantangan: ['detektifsuara', 'benarsalah'] },
+  { id: 'gunung', nama: 'Gunung Berpikir Kritis', ikon: '⛰️', komp: 'Berpikir Kritis', warna: '#90a4ae', x: 52, y: 58,
+    pemandu: '🦅', namaPemandu: 'Profesor Elang',
+    deskripsi: 'Puncak tertinggi Kepulauan Aksara, tempat menguji ketajaman berpikir, mencari bukti, dan menemukan ide pokok.',
+    tantangan: ['detektifcerita', 'idepokok', 'kuis'] },
+  { id: 'kota', nama: 'Kota Menulis Kreatif', ikon: '🏙️', komp: 'Menulis', warna: '#ff8a65', x: 80, y: 76,
+    pemandu: '🦚', namaPemandu: 'Arsitek Pena Pelangi',
+    deskripsi: 'Kota warna-warni tempat para penulis cilik menciptakan cerita imajinatif dari kata-kata mereka sendiri.',
+    tantangan: ['tulis', 'lanjutkan'] }
+];
+const GAMES = {
+  baca:          { nama: 'Petualangan Membaca', ikon: '📖', wilayah: 'hutan', komp: 'Membaca', xp: 40, koin: 25, jenis: 'baca', ket: 'Baca cerita lalu jawab pertanyaan pemahaman.' },
+  tebak:         { nama: 'Tebak Kata', ikon: '🔤', wilayah: 'hutan', komp: 'Kosakata', xp: 30, koin: 20, jenis: 'tebak', ket: 'Tebak kata dari petunjuk yang diberikan.' },
+  susunhuruf:    { nama: 'Susun Huruf', ikon: '🧩', wilayah: 'hutan', komp: 'Kosakata', xp: 30, koin: 20, jenis: 'susunhuruf', ket: 'Susun huruf acak menjadi kata yang benar.' },
+  labirin:       { nama: 'Labirin Kosakata', ikon: '🌀', wilayah: 'kosakata', komp: 'Kosakata', xp: 40, koin: 30, jenis: 'labirin', ket: 'Uji arti kata, sinonim, dan antonim.' },
+  siapaaku:      { nama: 'Siapa Aku?', ikon: '❓', wilayah: 'kosakata', komp: 'Kosakata', xp: 35, koin: 20, jenis: 'siapaaku', ket: 'Pecahkan teka-teki: siapakah aku?' },
+  puzzlekal:     { nama: 'Puzzle Kalimat', ikon: '🧱', wilayah: 'kastil', komp: 'Tata Bahasa', xp: 35, koin: 25, jenis: 'puzzlekal', ket: 'Susun kata acak menjadi kalimat yang benar.' },
+  perbaiki:      { nama: 'Perbaiki Kalimat', ikon: '✏️', wilayah: 'kastil', komp: 'Tata Bahasa', xp: 40, koin: 25, jenis: 'perbaiki', ket: 'Pilih kalimat yang penulisannya paling tepat.' },
+  ceritakan:     { nama: 'Ceritakan Kembali', ikon: '🎭', wilayah: 'desa', komp: 'Berbicara', xp: 50, koin: 35, jenis: 'ceritakan', ket: 'Baca cerita, lalu pilih ringkasan ceritanya yang paling tepat.' },
+  lanjutkan:     { nama: 'Lanjutkan Cerita', ikon: '📚', wilayah: 'desa', komp: 'Berbicara', xp: 40, koin: 25, jenis: 'lanjutkan', ket: 'Pilih kelanjutan cerita yang paling nyambung.' },
+  detektifsuara: { nama: 'Detektif Suara', ikon: '🎧', wilayah: 'samudra', komp: 'Menyimak', xp: 45, koin: 30, jenis: 'simak', ket: 'Dengarkan cerita yang dibacakan, lalu jawab pertanyaannya.' },
+  benarsalah:    { nama: 'Benar atau Salah', ikon: '⚖️', wilayah: 'samudra', komp: 'Menyimak', xp: 30, koin: 20, jenis: 'benarsalah', ket: 'Dengarkan bacaan, nilai pernyataan: benar atau salah.' },
+  detektifcerita:{ nama: 'Detektif Cerita', ikon: '🔍', wilayah: 'gunung', komp: 'Berpikir Kritis', xp: 45, koin: 30, jenis: 'detektif', ket: 'Selidiki cerita: cari bukti dan alasan dari teks.' },
+  idepokok:      { nama: 'Puzzle Ide Pokok', ikon: '💡', wilayah: 'gunung', komp: 'Berpikir Kritis', xp: 45, koin: 30, jenis: 'idepokok', ket: 'Temukan ide pokok setiap paragraf.' },
+  kuis:          { nama: 'Kuis Literasi', ikon: '🏆', wilayah: 'gunung', komp: 'Berpikir Kritis', xp: 45, koin: 30, jenis: 'kuis', ket: 'Kuis campuran semua keterampilan literasi.' },
+  tulis:         { nama: 'Misi Menulis', ikon: '📝', wilayah: 'kota', komp: 'Menulis', xp: 55, koin: 40, jenis: 'tulis', ket: 'Tulis ceritamu sendiri dari misi yang diberikan.' }
+};
+const URUT_GAME = ['baca','tebak','susunhuruf','labirin','siapaaku','puzzlekal','perbaiki','ceritakan','lanjutkan','detektifsuara','benarsalah','detektifcerita','idepokok','kuis','tulis'];
+
+/* ================= CERITA (semua ditulis baru) ================= */
+const CERITA = {
+  A: [
+    { judul: 'Kiki dan Bola Benang',
+      teks: 'Kiki adalah seekor kucing kecil berwarna oranye. Setiap pagi, Kiki bermain bola benang di teras rumah.\n\nSuatu hari, bola benang Kiki menggelinding ke bawah kursi. Kiki mengejarnya dengan lincah. Ibu tersenyum melihat Kiki bermain. Kiki senang sekali.',
+      soal: [
+        { q: 'Siapa tokoh dalam cerita ini?', opsi: ['Kiki', 'Beni', 'Ibu Guru', 'Seekor anjing'], k: 0, bahas: 'Tokohnya adalah Kiki, si kucing kecil.' },
+        { q: 'Apa warna Kiki?', opsi: ['Putih', 'Oranye', 'Hitam', 'Abu-abu'], k: 1, bahas: 'Di cerita disebutkan Kiki berwarna oranye.' },
+        { q: 'Di mana Kiki bermain bola benang?', opsi: ['Di dapur', 'Di teras rumah', 'Di sekolah', 'Di taman kota'], k: 1, bahas: 'Kiki bermain di teras rumah.' } ],
+      analisis: [
+        { q: 'Apa yang dilakukan Kiki setiap pagi?', opsi: ['Tidur di bawah kursi', 'Bermain bola benang', 'Minum susu', 'Pergi ke taman'], k: 1, bahas: 'Setiap pagi Kiki bermain bola benang.' },
+        { q: 'Mengapa Ibu tersenyum?', opsi: ['Karena bola benangnya hilang', 'Karena melihat Kiki bermain dengan lincah', 'Karena Kiki tidur', 'Karena hari sudah malam'], k: 1, bahas: 'Ibu tersenyum melihat Kiki bermain dengan lincah.' } ],
+      ringkasan: { benar: 'Kiki si kucing oranye bermain bola benang di teras rumah dengan gembira.', salah: ['Kiki pergi ke sekolah sambil membawa bola benang.', 'Kiki tidur seharian di bawah kursi karena kelelahan.'] } },
+    { judul: 'Beni Menanam Bunga',
+      teks: 'Beni suka berkebun. Pagi ini Beni menanam bunga matahari di halaman rumah.\n\nBeni menggali tanah, lalu menaruh biji bunga. Ia menyiramnya dengan air. Beni berharap bunganya tumbuh besar dan indah.',
+      soal: [
+        { q: 'Siapa tokoh dalam cerita ini?', opsi: ['Rani', 'Beni', 'Ayah', 'Kiki'], k: 1, bahas: 'Tokohnya adalah Beni.' },
+        { q: 'Bunga apa yang ditanam Beni?', opsi: ['Bunga mawar', 'Bunga melati', 'Bunga matahari', 'Bunga anggrek'], k: 2, bahas: 'Beni menanam bunga matahari.' },
+        { q: 'Apa yang dilakukan Beni setelah menaruh biji?', opsi: ['Menyiramnya dengan air', 'Menutupnya dengan batu', 'Membiarkannya saja', 'Memindahkannya ke pot'], k: 0, bahas: 'Beni menyiram biji itu dengan air.' } ],
+      analisis: [
+        { q: 'Mengapa Beni menyiram biji bunga?', opsi: ['Agar bijinya hanyut', 'Agar biji tumbuh menjadi bunga', 'Agar tanah menjadi becek', 'Agar bisa bermain air'], k: 1, bahas: 'Tanaman perlu air agar bisa tumbuh.' },
+        { q: 'Apa harapan Beni?', opsi: ['Bunganya cepat layu', 'Bunganya tumbuh besar dan indah', 'Bunganya dijual ke pasar', 'Bunganya dipetik tetangga'], k: 1, bahas: 'Beni berharap bunganya tumbuh besar dan indah.' } ],
+      ringkasan: { benar: 'Beni menanam bunga matahari dan menyiramnya agar tumbuh besar dan indah.', salah: ['Beni membeli bunga matahari di pasar untuk Ibu.', 'Beni bermain air di halaman seharian.'] } }
+  ],
+  B: [
+    { judul: 'Sungai Kembali Jernih',
+      teks: 'Dahulu, sungai di Desa Sukamaju penuh sampah. Airnya keruh dan berbau. Ikan-ikan pun jarang terlihat.\n\nPada hari Minggu, warga desa bergotong royong membersihkan sungai. Anak-anak membantu memungut sampah di tepi sungai, sedangkan orang dewasa mengangkat sampah dari dalam air.\n\nBeberapa minggu kemudian, air sungai menjadi jernih. Ikan-ikan kecil kembali berenang. Warga berjanji tidak akan membuang sampah ke sungai lagi.',
+      soal: [
+        { q: 'Mengapa sungai dahulu kotor?', opsi: ['Karena airnya kering', 'Karena penuh sampah', 'Karena banyak ikan', 'Karena hujan deras'], k: 1, bahas: 'Sungai kotor karena penuh sampah.' },
+        { q: 'Apa yang dilakukan warga pada hari Minggu?', opsi: ['Berlibur ke kota', 'Memancing ikan', 'Bergotong royong membersihkan sungai', 'Membangun jembatan'], k: 2, bahas: 'Warga bergotong royong membersihkan sungai.' },
+        { q: 'Apa janji warga di akhir cerita?', opsi: ['Tidak membuang sampah ke sungai lagi', 'Tidak mandi di sungai', 'Tidak memancing lagi', 'Tidak melewati sungai'], k: 0, bahas: 'Warga berjanji tidak membuang sampah ke sungai lagi.' } ],
+      analisis: [
+        { q: 'Apa bukti bahwa sungai sudah bersih kembali?', opsi: ['Airnya jernih dan ikan kembali berenang', 'Airnya semakin keruh', 'Sampah bertambah banyak', 'Warga tidak datang lagi'], k: 0, bahas: 'Buktinya tertulis di paragraf terakhir: air jernih dan ikan kembali.' },
+        { q: 'Nilai baik apa yang ditunjukkan warga desa?', opsi: ['Bersaing satu sama lain', 'Gotong royong dan peduli lingkungan', 'Bekerja sendiri-sendiri', 'Menunggu bantuan kota'], k: 1, bahas: 'Warga menunjukkan gotong royong dan kepedulian pada lingkungan.' } ],
+      ringkasan: { benar: 'Warga Desa Sukamaju bergotong royong membersihkan sungai hingga airnya jernih dan ikan kembali.', salah: ['Warga Desa Sukamaju pindah karena sungainya kotor dan berbau.', 'Anak-anak bermain di sungai yang penuh sampah setiap hari Minggu.'] } },
+    { judul: 'Layang-Layang Rani',
+      teks: 'Rani ingin membuat layang-layang sendiri. Ia meminta bantuan Ayah memotong bambu tipis untuk rangka.\n\nRani menempelkan kertas warna-warni pada rangka itu. Ia menggambar matahari tersenyum di tengahnya. Setelah kering, Rani memasang tali yang panjang.\n\nDi lapangan, layang-layang Rani terbang tinggi. Rani berlari sambil tertawa. Kerja kerasnya terbayar sudah.',
+      soal: [
+        { q: 'Dari bahan apa rangka layang-layang Rani dibuat?', opsi: ['Kayu jati', 'Bambu tipis', 'Plastik tebal', 'Ranting pohon'], k: 1, bahas: 'Rangkanya dibuat dari bambu tipis.' },
+        { q: 'Gambar apa yang digambar Rani pada layang-layangnya?', opsi: ['Bulan sabit', 'Bintang besar', 'Matahari tersenyum', 'Burung terbang'], k: 2, bahas: 'Rani menggambar matahari tersenyum.' },
+        { q: 'Di mana Rani menerbangkan layang-layangnya?', opsi: ['Di halaman sekolah', 'Di lapangan', 'Di tepi pantai', 'Di atas bukit'], k: 1, bahas: 'Rani menerbangkannya di lapangan.' } ],
+      analisis: [
+        { q: 'Mengapa di akhir cerita dikatakan "kerja kerasnya terbayar"?', opsi: ['Karena layang-layangnya berhasil terbang tinggi', 'Karena Rani mendapat uang', 'Karena Ayah membelikan layang-layang baru', 'Karena Rani memenangkan lomba'], k: 0, bahas: 'Layang-layang buatannya berhasil terbang tinggi, jadi usahanya tidak sia-sia.' },
+        { q: 'Siapa yang membantu Rani memotong bambu?', opsi: ['Ibu', 'Ayah', 'Teman Rani', 'Kakek'], k: 1, bahas: 'Ayah membantu memotong bambu tipis.' } ],
+      ringkasan: { benar: 'Rani membuat layang-layang sendiri dari bambu dan kertas, lalu menerbangkannya di lapangan dengan gembira.', salah: ['Rani membeli layang-layang bergambar matahari di toko mainan.', 'Layang-layang Rani rusak sebelum sempat diterbangkan.'] } }
+  ],
+  C: [
+    { judul: 'Perpustakaan Keliling Pak Danu',
+      teks: 'Setiap Sabtu, Pak Danu berkeliling desa dengan sepeda motor yang dimodifikasi menjadi perpustakaan keliling. Di kanan dan kiri motornya tergantung rak berisi puluhan buku cerita, ensiklopedia, dan komik sains.\n\nAnak-anak selalu menanti kedatangannya di balai desa. Mereka boleh meminjam dua buku selama satu minggu. Pak Danu mencatat setiap peminjaman di buku tulis besar.\n\nMenurut Pak Danu, buku adalah jendela dunia. Ia ingin anak-anak desa gemar membaca meskipun mereka tinggal jauh dari perpustakaan kota.',
+      soal: [
+        { q: 'Kapan Pak Danu berkeliling desa?', opsi: ['Setiap hari', 'Setiap Sabtu', 'Setiap Senin', 'Setiap akhir bulan'], k: 1, bahas: 'Pak Danu berkeliling setiap hari Sabtu.' },
+        { q: 'Berapa buku yang boleh dipinjam setiap anak?', opsi: ['Satu buku', 'Dua buku', 'Tiga buku', 'Lima buku'], k: 1, bahas: 'Setiap anak boleh meminjam dua buku selama satu minggu.' },
+        { q: 'Mengapa Pak Danu menjalankan perpustakaan keliling?', opsi: ['Agar terkenal di desa', 'Agar anak-anak desa gemar membaca', 'Agar bukunya cepat habis', 'Agar bisa berkeliling desa'], k: 1, bahas: 'Ia ingin anak-anak desa gemar membaca.' } ],
+      analisis: [
+        { q: 'Apa bukti Pak Danu sungguh peduli pada anak-anak desa?', opsi: ['Ia memodifikasi motornya menjadi perpustakaan dan berkeliling tiap Sabtu', 'Ia menjual buku dengan harga murah', 'Ia membangun gedung perpustakaan', 'Ia memberi hadiah uang'], k: 0, bahas: 'Buktinya ada di teks: motor dimodifikasi dan ia berkeliling setiap Sabtu.' },
+        { q: 'Apa maksud ungkapan "buku adalah jendela dunia"?', opsi: ['Buku harus diletakkan dekat jendela', 'Dengan membaca, kita bisa mengetahui banyak hal tentang dunia', 'Buku berbentuk seperti jendela', 'Membaca membuat mata lelah'], k: 1, bahas: 'Ungkapan itu berarti membaca membuka pengetahuan tentang dunia.' } ],
+      ringkasan: { benar: 'Pak Danu berkeliling desa membawa perpustakaan keliling agar anak-anak gemar membaca.', salah: ['Pak Danu menjual buku keliling desa dengan sepeda motornya setiap Sabtu.', 'Anak-anak desa pergi ke perpustakaan kota untuk meminjam buku.'] } },
+    { judul: 'Embung Penolong Musim Kemarau',
+      teks: 'Musim kemarau panjang membuat sumur-sumur di Desa Tirtamulya mengering. Warga harus berjalan jauh untuk mendapatkan air bersih.\n\nKepala desa mengajak warga membangun embung, yaitu kolam besar penampung air hujan. Selama musim hujan, embung menampung air sebanyak-banyaknya. Saat kemarau tiba, air embung dipakai untuk menyiram tanaman dan memberi minum ternak.\n\nBerkat embung, warga tidak lagi kekurangan air. Mereka merawat embung bersama-sama agar tetap bersih dan tidak dangkal.',
+      soal: [
+        { q: 'Apa yang dimaksud embung?', opsi: ['Sumur yang sangat dalam', 'Kolam besar penampung air hujan', 'Sungai buatan', 'Menara penampung air'], k: 1, bahas: 'Embung adalah kolam besar penampung air hujan.' },
+        { q: 'Kapan embung menampung air?', opsi: ['Saat musim kemarau', 'Saat musim hujan', 'Setiap malam', 'Saat warga membutuhkannya'], k: 1, bahas: 'Embung menampung air selama musim hujan.' },
+        { q: 'Untuk apa air embung dipakai saat kemarau?', opsi: ['Menyiram tanaman dan memberi minum ternak', 'Mengisi kolam renang', 'Mencuci kendaraan', 'Mengairi sawah di desa lain'], k: 0, bahas: 'Airnya dipakai menyiram tanaman dan memberi minum ternak.' } ],
+      analisis: [
+        { q: 'Apa masalah utama yang dihadapi warga di awal cerita?', opsi: ['Banjir saat musim hujan', 'Sumur mengering saat kemarau panjang', 'Embung yang kotor', 'Ternak yang hilang'], k: 1, bahas: 'Masalahnya: sumur-sumur mengering saat kemarau panjang.' },
+        { q: 'Bagaimana warga menjaga agar embung tetap bermanfaat?', opsi: ['Merawatnya bersama-sama agar tetap bersih', 'Melarang anak mendekat', 'Mengurasnya setiap minggu', 'Menutupnya dengan terpal'], k: 0, bahas: 'Warga merawat embung bersama-sama agar tetap bersih dan tidak dangkal.' } ],
+      ringkasan: { benar: 'Warga Desa Tirtamulya membangun embung untuk menampung air hujan agar tidak kekurangan air saat kemarau.', salah: ['Warga Desa Tirtamulya menggali sumur baru yang sangat dalam untuk menghadapi kemarau.', 'Kepala desa membagikan air bersih kepada warga setiap musim kemarau.'] } }
+  ]
+};
+/* ================= BANK SOAL LAINNYA ================= */
+const TEBAK = {
+  A: [
+    { q: 'Aku dipakai untuk menulis di buku. Badanku panjang dan ujungku runcing. Siapakah aku?', opsi: ['Pensil', 'Penghapus', 'Penggaris', 'Tas'], k: 0, bahas: 'Itu adalah pensil.' },
+    { q: 'Aku adalah tempat menyimpan buku dan alat tulis saat pergi ke sekolah. Siapakah aku?', opsi: ['Lemari', 'Tas sekolah', 'Kotak sampah', 'Meja'], k: 1, bahas: 'Buku dan alat tulis disimpan di tas sekolah.' },
+    { q: 'Di dalamku banyak cerita dan gambar. Membacaku membuka jendela dunia. Siapakah aku?', opsi: ['Televisi', 'Buku', 'Radio', 'Papan tulis'], k: 1, bahas: 'Itu adalah buku.' },
+    { q: 'Aku dipakai untuk mewarnai gambar. Warnaku banyak: merah, kuning, hijau, biru. Siapakah aku?', opsi: ['Pensil warna', 'Penghapus', 'Lem', 'Gunting'], k: 0, bahas: 'Itu adalah pensil warna.' },
+    { q: 'Aku ada di depan kelas. Guru menulis di mukaku dengan spidol. Siapakah aku?', opsi: ['Jendela', 'Papan tulis', 'Pintu', 'Jam dinding'], k: 1, bahas: 'Guru menulis di papan tulis.' },
+    { q: 'Aku jernih dan tidak berwarna. Kamu meminumku setiap hari agar sehat. Siapakah aku?', opsi: ['Susu cokelat', 'Air putih', 'Sirup', 'Teh manis'], k: 1, bahas: 'Itu adalah air putih.' }
+  ],
+  B: [
+    { q: 'Aku adalah alat untuk melihat benda yang sangat jauh, misalnya bintang di langit. Siapakah aku?', opsi: ['Mikroskop', 'Teleskop', 'Kaca pembesar', 'Kacamata'], k: 1, bahas: 'Benda jauh seperti bintang dilihat dengan teleskop.' },
+    { q: 'Di tempatku, ribuan buku disimpan rapi dan boleh dipinjam. Siapakah aku?', opsi: ['Toko buku', 'Perpustakaan', 'Kantor pos', 'Museum'], k: 1, bahas: 'Itu adalah perpustakaan.' },
+    { q: 'Aku berjalan di atas rel dan bisa membawa banyak penumpang. Siapakah aku?', opsi: ['Bus', 'Kereta api', 'Becak', 'Truk'], k: 1, bahas: 'Kendaraan yang berjalan di rel adalah kereta api.' },
+    { q: 'Aku adalah tempat petani menanam padi. Aku berisi air dan lumpur. Siapakah aku?', opsi: ['Kebun', 'Sawah', 'Ladang teh', 'Hutan'], k: 1, bahas: 'Padi ditanam di sawah.' },
+    { q: 'Aku menunjukkan waktu. Aku punya jarum pendek dan jarum panjang. Siapakah aku?', opsi: ['Kalender', 'Jam', 'Kompas', 'Termometer'], k: 1, bahas: 'Itu adalah jam.' },
+    { q: 'Aku adalah orang yang pekerjaannya mengajar dan mendidik di sekolah. Siapakah aku?', opsi: ['Dokter', 'Guru', 'Petani', 'Polisi'], k: 1, bahas: 'Itu adalah guru.' }
+  ],
+  C: [
+    { q: 'Aku adalah ilmu yang mempelajari makhluk hidup. Siapakah aku?', opsi: ['Geografi', 'Biologi', 'Kimia', 'Astronomi'], k: 1, bahas: 'Ilmu tentang makhluk hidup adalah biologi.' },
+    { q: 'Aku adalah alat untuk mengukur suhu badan seseorang. Siapakah aku?', opsi: ['Stetoskop', 'Termometer', 'Timbangan', 'Mikroskop'], k: 1, bahas: 'Suhu badan diukur dengan termometer.' },
+    { q: 'Aku adalah gelombang laut raksasa yang terjadi karena gempa di dasar laut. Siapakah aku?', opsi: ['Ombak', 'Tsunami', 'Banjir', 'Badai'], k: 1, bahas: 'Itu adalah tsunami.' },
+    { q: 'Aku adalah garis khayal yang membagi Bumi menjadi bagian utara dan selatan. Siapakah aku?', opsi: ['Garis bujur', 'Garis khatulistiwa', 'Garis lintang selatan', 'Sumbu bumi'], k: 1, bahas: 'Garis itu adalah khatulistiwa.' },
+    { q: 'Aku adalah bahan bakar yang berasal dari sisa makhluk hidup zaman dahulu. Siapakah aku?', opsi: ['Batu bara saja', 'Minyak bumi', 'Gas elpiji kemasan', 'Baterai'], k: 1, bahas: 'Itu adalah minyak bumi, bahan bakar fosil.' },
+    { q: 'Aku adalah tempat menyimpan uang dengan aman di lembaga resmi. Siapakah aku?', opsi: ['Celengan', 'Bank', 'Dompet', 'Brankas rumah'], k: 1, bahas: 'Lembaga resmi tempat menyimpan uang adalah bank.' }
+  ]
+};
+const LABIRIN = {
+  A: [
+    { q: 'Kata yang artinya sama dengan "gembira" adalah...', opsi: ['Sedih', 'Senang', 'Marah', 'Takut'], k: 1, bahas: 'Sinonim gembira adalah senang.' },
+    { q: 'Lawan kata "besar" adalah...', opsi: ['Luas', 'Kecil', 'Tinggi', 'Panjang'], k: 1, bahas: 'Antonim besar adalah kecil.' },
+    { q: 'Lawan kata "panas" adalah...', opsi: ['Hangat', 'Dingin', 'Terik', 'Gerah'], k: 1, bahas: 'Antonim panas adalah dingin.' },
+    { q: 'Kata yang artinya sama dengan "cepat" adalah...', opsi: ['Lambat', 'Lekas', 'Pelan', 'Santai'], k: 1, bahas: 'Sinonim cepat adalah lekas.' },
+    { q: '"Bersih" berlawanan arti dengan...', opsi: ['Rapi', 'Kotor', 'Wangi', 'Sehat'], k: 1, bahas: 'Antonim bersih adalah kotor.' },
+    { q: 'Anak yang rajin belajar artinya anak yang...', opsi: ['Suka bermain terus', 'Tekun dan giat belajar', 'Sering terlambat', 'Suka tidur di kelas'], k: 1, bahas: 'Rajin berarti tekun dan giat.' }
+  ],
+  B: [
+    { q: 'Sinonim kata "bahagia" adalah...', opsi: ['Gembira', 'Kecewa', 'Gelisah', 'Lelah'], k: 0, bahas: 'Sinonim bahagia adalah gembira.' },
+    { q: 'Antonim kata "tinggi" adalah...', opsi: ['Besar', 'Rendah', 'Jauh', 'Luas'], k: 1, bahas: 'Antonim tinggi adalah rendah.' },
+    { q: 'Hidup hemat artinya...', opsi: ['Suka menabung dan tidak boros', 'Tidak pernah membeli apa pun', 'Selalu meminta uang', 'Membeli barang mahal'], k: 0, bahas: 'Hemat berarti tidak boros.' },
+    { q: 'Antonim kata "berani" adalah...', opsi: ['Gagah', 'Penakut', 'Kuat', 'Tegas'], k: 1, bahas: 'Antonim berani adalah penakut.' },
+    { q: 'Orang yang peduli adalah orang yang...', opsi: ['Hanya memikirkan diri sendiri', 'Memperhatikan keadaan orang lain', 'Suka memerintah', 'Banyak berbicara'], k: 1, bahas: 'Peduli berarti memperhatikan orang lain.' },
+    { q: 'Sinonim kata "memandang" adalah...', opsi: ['Melihat', 'Mendengar', 'Menyentuh', 'Menghindar'], k: 0, bahas: 'Sinonim memandang adalah melihat.' }
+  ],
+  C: [
+    { q: 'Sinonim kata "cakap" dalam kalimat "Ia cakap berbahasa Inggris" adalah...', opsi: ['Berani', 'Mahir', 'Sopan', 'Cepat'], k: 1, bahas: 'Cakap di sini berarti mahir.' },
+    { q: 'Antonim kata "optimis" adalah...', opsi: ['Realistis', 'Pesimis', 'Aktif', 'Kreatif'], k: 1, bahas: 'Antonim optimis adalah pesimis.' },
+    { q: 'Sinonim kata "teliti" adalah...', opsi: ['Ceroboh', 'Cermat', 'Terburu-buru', 'Sederhana'], k: 1, bahas: 'Sinonim teliti adalah cermat.' },
+    { q: 'Antonim kata "sementara" adalah...', opsi: ['Sebentar', 'Tetap', 'Kadang-kadang', 'Segera'], k: 1, bahas: 'Antonim sementara adalah tetap.' },
+    { q: 'Kata "prioritas" artinya...', opsi: ['Hal yang didahulukan', 'Hal yang ditinggalkan', 'Hal yang sulit', 'Hal yang mahal'], k: 0, bahas: 'Prioritas adalah hal yang didahulukan.' },
+    { q: 'Sesuatu yang "signifikan" berarti sesuatu yang...', opsi: ['Kecil', 'Penting dan berarti', 'Mahal', 'Langka'], k: 1, bahas: 'Signifikan berarti penting/berarti.' }
+  ]
+};
+const SIAPA_AKU = {
+  A: [
+    { q: 'Aku punya jarum, tetapi tidak bisa menjahit. Aku menunjukkan waktu. Siapakah aku?', opsi: ['Jam dinding', 'Jarum pentul', 'Mesin jahit', 'Kalender'], k: 0, bahas: 'Jam dinding punya jarum penunjuk waktu.' },
+    { q: 'Aku punya empat kaki, tetapi tidak bisa berjalan. Orang duduk di atasku. Siapakah aku?', opsi: ['Kuda', 'Kursi', 'Meja makan', 'Sepeda'], k: 1, bahas: 'Kursi punya empat kaki dan diduduki orang.' },
+    { q: 'Aku turun dari langit dan membuat tanah menjadi basah. Siapakah aku?', opsi: ['Salju', 'Hujan', 'Embun pagi', 'Angin'], k: 1, bahas: 'Hujan turun dari langit dan membasahi tanah.' },
+    { q: 'Aku bersinar terang di siang hari dan membuat tubuhmu hangat. Siapakah aku?', opsi: ['Bulan', 'Bintang', 'Matahari', 'Lampu'], k: 2, bahas: 'Matahari bersinar di siang hari.' },
+    { q: 'Aku punya dua roda dan harus dikayuh dengan kaki. Siapakah aku?', opsi: ['Motor', 'Sepeda', 'Mobil', 'Becak'], k: 1, bahas: 'Sepeda dikayuh dengan kaki.' }
+  ],
+  B: [
+    { q: 'Aku bisa terbang, tetapi aku bukan burung. Aku membawa banyak penumpang di langit. Siapakah aku?', opsi: ['Layang-layang', 'Pesawat terbang', 'Balon udara', 'Capung'], k: 1, bahas: 'Pesawat terbang membawa penumpang di langit.' },
+    { q: 'Aku hidup di air dan bernapas dengan insang. Siapakah aku?', opsi: ['Katak', 'Ikan', 'Bebek', 'Penyu'], k: 1, bahas: 'Ikan bernapas dengan insang.' },
+    { q: 'Aku disebut raja hutan. Suaraku mengaum dengan keras. Siapakah aku?', opsi: ['Harimau', 'Singa', 'Serigala', 'Beruang'], k: 1, bahas: 'Singa disebut raja hutan.' },
+    { q: 'Aku menunjukkan arah utara, selatan, timur, dan barat. Para penjelajah selalu membawaku. Siapakah aku?', opsi: ['Peta', 'Kompas', 'Senter', 'Teropong'], k: 1, bahas: 'Kompas menunjukkan arah mata angin.' },
+    { q: 'Aku manis dan dingin. Aku dibuat dari susu dan mudah lumer di mulut. Siapakah aku?', opsi: ['Permen', 'Es krim', 'Cokelat batangan', 'Agar-agar'], k: 1, bahas: 'Es krim manis, dingin, dan mudah lumer.' }
+  ],
+  C: [
+    { q: 'Aku adalah organ tubuh yang memompa darah ke seluruh tubuh tanpa berhenti. Siapakah aku?', opsi: ['Paru-paru', 'Jantung', 'Hati', 'Ginjal'], k: 1, bahas: 'Jantung memompa darah ke seluruh tubuh.' },
+    { q: 'Aku adalah gaya yang membuat benda jatuh ke Bumi. Siapakah aku?', opsi: ['Magnet', 'Gravitasi', 'Gesekan', 'Listrik'], k: 1, bahas: 'Gravitasi menarik benda ke Bumi.' },
+    { q: 'Aku adalah alat untuk melihat benda yang sangat kecil, seperti bakteri. Siapakah aku?', opsi: ['Teleskop', 'Mikroskop', 'Kaca pembesar', 'Periskop'], k: 1, bahas: 'Benda sangat kecil dilihat dengan mikroskop.' },
+    { q: 'Aku adalah satelit alami Bumi yang bersinar di malam hari. Siapakah aku?', opsi: ['Bintang', 'Bulan', 'Komet', 'Mars'], k: 1, bahas: 'Bulan adalah satelit alami Bumi.' },
+    { q: 'Aku adalah cara tumbuhan membuat makanannya dengan bantuan cahaya matahari. Siapakah aku?', opsi: ['Respirasi', 'Fotosintesis', 'Fermentasi', 'Evaporasi'], k: 1, bahas: 'Proses itu disebut fotosintesis.' }
+  ]
+};
+const SUSUN_HURUF = {
+  A: [ { kata: 'BUKU', petunjuk: 'Tempat membaca cerita' }, { kata: 'SAPU', petunjuk: 'Alat untuk membersihkan lantai' }, { kata: 'SUSU', petunjuk: 'Minuman sehat dari sapi' }, { kata: 'MATA', petunjuk: 'Dipakai untuk melihat' }, { kata: 'KAKI', petunjuk: 'Dipakai untuk berjalan' } ],
+  B: [ { kata: 'SEKOLAH', petunjuk: 'Tempat kita belajar' }, { kata: 'JENDELA', petunjuk: 'Tempat masuknya cahaya ke rumah' }, { kata: 'SEPEDA', petunjuk: 'Kendaraan beroda dua yang dikayuh' }, { kata: 'PELANGI', petunjuk: 'Warna-warni di langit setelah hujan' }, { kata: 'GURU', petunjuk: 'Mengajar di sekolah' } ],
+  C: [ { kata: 'GRAVITASI', petunjuk: 'Gaya tarik Bumi' }, { kata: 'ENERGI', petunjuk: 'Kemampuan untuk melakukan usaha' }, { kata: 'SEJARAH', petunjuk: 'Ilmu tentang peristiwa masa lalu' }, { kata: 'BUDAYA', petunjuk: 'Kebiasaan dan karya suatu bangsa' }, { kata: 'TEKNOLOGI', petunjuk: 'Alat dan cara modern hasil ilmu pengetahuan' } ]
+};
+const PUZZLE_KALIMAT = {
+  A: [ ['Aku', 'suka', 'membaca', 'buku'], ['Ibu', 'memasak', 'nasi', 'di', 'dapur'], ['Kami', 'bermain', 'di', 'halaman'], ['Adik', 'minum', 'susu', 'pagi', 'ini'] ],
+  B: [ ['Siswa', 'kelas', 'tiga', 'sedang', 'belajar', 'di', 'kelas'], ['Ayah', 'pergi', 'ke', 'pasar', 'pagi', 'tadi'], ['Kami', 'harus', 'menjaga', 'kebersihan', 'lingkungan'], ['Buku', 'itu', 'berisi', 'cerita', 'yang', 'menarik'] ],
+  C: [ ['Membaca', 'buku', 'dapat', 'menambah', 'pengetahuan', 'kita'], ['Kita', 'wajib', 'melestarikan', 'budaya', 'bangsa', 'Indonesia'], ['Olahraga', 'teratur', 'membuat', 'tubuh', 'menjadi', 'sehat'], ['Teknologi', 'membantu', 'manusia', 'dalam', 'bekerja'] ]
+};
+const PERBAIKI = {
+  A: [
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['saya Pergi ke Sekolah.', 'Saya pergi ke sekolah.', 'saya pergi ke sekolah'], k: 1, bahas: 'Kalimat diawali huruf kapital dan diakhiri tanda titik.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Ibu membeli Sayur di Pasar.', 'Ibu membeli sayur di pasar.', 'ibu membeli sayur di pasar.'], k: 1, bahas: 'Awal kalimat huruf kapital; kata biasa tidak perlu kapital.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Nama saya rani.', 'nama saya Rani.', 'Nama saya Rani.'], k: 2, bahas: 'Nama orang ditulis dengan huruf kapital.' },
+    { q: 'Pilih kalimat tanya yang paling tepat!', opsi: ['Siapa nama kamu.', 'Siapa nama kamu?', 'siapa nama kamu?'], k: 1, bahas: 'Kalimat tanya diawali huruf kapital dan diakhiri tanda tanya.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Aku dan Dodi bermain Bola.', 'aku dan dodi bermain bola.', 'Aku dan Dodi bermain bola.'], k: 2, bahas: 'Nama orang kapital; kata "bola" tidak perlu kapital.' }
+  ],
+  B: [
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Kami bermain dilapangan.', 'Kami bermain di lapangan.', 'Kami bermain di Lapangan.'], k: 1, bahas: '"Di" sebagai kata depan ditulis terpisah: di lapangan.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Rani pergi ke jakarta.', 'Rani pergi ke Jakarta.', 'rani pergi ke Jakarta.'], k: 1, bahas: 'Nama kota ditulis dengan huruf kapital.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Ayah membaca koran, dan majalah.', 'Ayah membaca koran dan majalah.', 'Ayah membaca, koran dan majalah.'], k: 1, bahas: 'Tidak perlu koma sebelum "dan" untuk dua benda.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Budi berkata saya lapar.', 'Budi berkata, "Saya lapar."', 'Budi berkata "saya lapar"'], k: 1, bahas: 'Kalimat langsung memakai koma dan tanda petik.' },
+    { q: 'Pilih kalimat yang penulisannya paling tepat!', opsi: ['Setiap hari senin kami upacara.', 'Setiap hari Senin kami upacara.', 'Setiap Hari Senin Kami Upacara.'], k: 1, bahas: 'Nama hari ditulis dengan huruf kapital.' }
+  ],
+  C: [
+    { q: 'Pilih kalimat dengan kata baku yang tepat!', opsi: ['Dia sedang mempraktekkan gerak tari.', 'Dia sedang mempraktikkan gerak tari.', 'Dia sedang mepraktekkan gerak tari.'], k: 1, bahas: 'Bentuk bakunya adalah "mempraktikkan".' },
+    { q: 'Pilih kalimat yang paling efektif!', opsi: ['Para siswa-siswa sedang berdiskusi.', 'Para siswa sedang berdiskusi.', 'Siswa para sedang berdiskusi-diskusi.'], k: 1, bahas: '"Para" sudah menunjukkan banyak, tidak perlu pengulangan kata.' },
+    { q: 'Pilih kalimat dengan ejaan yang tepat!', opsi: ['Apotik itu buka dua puluh empat jam.', 'Apotek itu buka dua puluh empat jam.', 'Apotek itu buka duapuluh empat jam.'], k: 1, bahas: 'Bentuk bakunya "apotek" dan bilangan ditulis terpisah.' },
+    { q: 'Pilih kalimat dengan kata baku yang tepat!', opsi: ['Ia adalah atlit bulutangkis sekolah.', 'Ia adalah atlet bulutangkis sekolah.', 'Ia adalah atlit bulu tangkis sekolah.'], k: 1, bahas: 'Bentuk bakunya adalah "atlet".' },
+    { q: 'Pilih kalimat yang paling tepat!', opsi: ['Kami mengadakan perpisahan di aula sekolah pada hari Sabtu.', 'Kami mengadakan perpisahan diaula sekolah pada hari sabtu.', 'Kami mengadakan perpisahan di aula sekolah pada hari sabtu.'], k: 0, bahas: '"Di" kata depan terpisah dan nama hari diawali kapital.' }
+  ]
+};
+const LANJUTKAN = {
+  A: [
+    { awal: 'Pagi ini Dodi menemukan seekor anak burung di bawah pohon. Anak burung itu tidak bisa terbang dan terlihat kedinginan.', opsi: ['Dodi merawat anak burung itu dan memberinya tempat hangat.', 'Dodi membiarkan anak burung itu kehujanan.', 'Dodi membawa anak burung itu untuk bermain bola.'], k: 0, bahas: 'Kelanjutan yang paling baik dan nyambung adalah Dodi menolong anak burung itu.' },
+    { awal: 'Sinta membawa bekal roti ke sekolah. Saat istirahat, ia melihat temannya, Lala, tidak membawa bekal dan tampak lapar.', opsi: ['Sinta menyembunyikan rotinya.', 'Sinta membagi rotinya kepada Lala.', 'Sinta memakan rotinya dengan cepat sendirian.'], k: 1, bahas: 'Kelanjutan yang paling nyambung adalah Sinta berbagi bekal.' },
+    { awal: 'Hari ini kelas Dita akan melukis. Dita membuka tasnya, tetapi cat warnanya tertinggal di rumah.', opsi: ['Dita menangis dan tidak mau melukis.', 'Dita meminjam cat warna milik temannya dengan sopan.', 'Dita mengambil cat warna teman tanpa izin.'], k: 1, bahas: 'Meminjam dengan sopan adalah kelanjutan yang paling tepat.' }
+  ],
+  B: [
+    { awal: 'Saat pulang sekolah, hujan turun sangat deras. Sari tidak membawa payung, sedangkan rumahnya masih cukup jauh.', opsi: ['Sari berlari menembus hujan sampai basah kuyup.', 'Sari menunggu hujan reda di teras sekolah sambil membaca buku.', 'Sari membatalkan pulang dan tidur di sekolah.'], k: 1, bahas: 'Menunggu hujan reda adalah pilihan yang paling masuk akal dan aman.' },
+    { awal: 'Kelompok belajar Bimo mendapat tugas membuat poster hemat air. Mereka berkumpul di rumah Bimo pada hari Sabtu.', opsi: ['Mereka bermain gim sampai sore tanpa mengerjakan tugas.', 'Mereka membagi tugas: ada yang menggambar, ada yang menulis slogan.', 'Mereka membatalkan tugas kelompok itu.'], k: 1, bahas: 'Kelanjutan yang nyambung adalah mereka bekerja sama menyelesaikan poster.' },
+    { awal: 'Di perpustakaan, Raka menemukan sebuah buku cerita yang sangat menarik. Namun, buku itu hanya boleh dibaca di tempat.', opsi: ['Raka menyelipkan buku itu ke dalam tasnya.', 'Raka membaca buku itu dengan tekun sampai bel berbunyi.', 'Raka merobek halaman yang ia sukai.'], k: 1, bahas: 'Raka mematuhi aturan dengan membaca di tempat.' }
+  ],
+  C: [
+    { awal: 'Tim pramuka sekolah akan berkemah di lereng gunung. Malam sebelum berangkat, ketua regu memeriksa kembali daftar perlengkapan.', opsi: ['Ia menemukan senter dan jas hujan belum masuk tas, lalu segera menyiapkannya.', 'Ia membuang daftar itu karena dianggap tidak penting.', 'Ia memutuskan tidak jadi berangkat berkemah.'], k: 0, bahas: 'Kelanjutan yang paling logis adalah ia melengkapi perlengkapan yang kurang.' },
+    { awal: 'Sungai di dekat sekolah mulai dangkal karena sampah menumpuk. Kepala sekolah mengajak seluruh siswa membahas masalah ini.', opsi: ['Para siswa sepakat mengadakan kerja bakti dan memasang papan larangan membuang sampah.', 'Para siswa memutuskan pindah sekolah.', 'Para siswa membiarkan sungai itu apa adanya.'], k: 0, bahas: 'Kelanjutan yang paling nyambung adalah siswa bertindak membersihkan sungai.' },
+    { awal: 'Nadia bercita-cita menjadi penulis. Setiap hari ia menulis satu halaman di buku hariannya, meskipun kadang ia merasa tulisannya belum bagus.', opsi: ['Nadia berhenti menulis selamanya.', 'Nadia terus berlatih dan mengirim tulisannya ke majalah sekolah.', 'Nadia membakar semua buku hariannya.'], k: 1, bahas: 'Kelanjutan yang paling nyambung adalah Nadia terus berlatih mewujudkan cita-citanya.' }
+  ]
+};
+const SIMAK = {
+  A: [
+    { judul: 'Kupu-Kupu di Kebun', teks: 'Hari ini kelas satu belajar di kebun sekolah. Mereka melihat seekor kupu-kupu berwarna kuning. Kupu-kupu itu hinggap di bunga yang berwarna merah.',
+      soal: [ { q: 'Apa warna kupu-kupu dalam cerita yang kamu dengar?', opsi: ['Biru', 'Kuning', 'Putih', 'Hijau'], k: 1, bahas: 'Kupu-kupunya berwarna kuning.' }, { q: 'Di mana kupu-kupu itu hinggap?', opsi: ['Di daun', 'Di bunga merah', 'Di pohon', 'Di jendela kelas'], k: 1, bahas: 'Kupu-kupu hinggap di bunga berwarna merah.' } ] },
+    { judul: 'Lomba Mewarnai', teks: 'Besok sekolah mengadakan lomba mewarnai. Setiap anak membawa pensil warna sendiri dari rumah. Lomba dimulai pukul delapan pagi di aula sekolah.',
+      soal: [ { q: 'Lomba apa yang akan diadakan sekolah?', opsi: ['Lomba lari', 'Lomba mewarnai', 'Lomba menyanyi', 'Lomba membaca puisi'], k: 1, bahas: 'Lombanya adalah lomba mewarnai.' }, { q: 'Pukul berapa lomba dimulai?', opsi: ['Pukul tujuh', 'Pukul delapan pagi', 'Pukul sembilan', 'Pukul sepuluh'], k: 1, bahas: 'Lomba dimulai pukul delapan pagi.' } ] }
+  ],
+  B: [
+    { judul: 'Aturan Perpustakaan', teks: 'Perpustakaan sekolah buka setiap hari Senin sampai Jumat. Setiap siswa boleh meminjam buku selama tiga hari. Buku harus dikembalikan tepat waktu agar bisa dipakai teman lain.',
+      soal: [ { q: 'Berapa lama siswa boleh meminjam buku?', opsi: ['Satu hari', 'Dua hari', 'Tiga hari', 'Satu minggu'], k: 2, bahas: 'Buku boleh dipinjam selama tiga hari.' }, { q: 'Kapan perpustakaan sekolah buka?', opsi: ['Senin sampai Jumat', 'Setiap hari termasuk Minggu', 'Hanya hari Sabtu', 'Senin dan Kamis saja'], k: 0, bahas: 'Perpustakaan buka Senin sampai Jumat.' } ] },
+    { judul: 'Latihan Pramuka', teks: 'Ekstrakurikuler pramuka berlatih setiap hari Jumat sore. Mereka belajar tali-temali dan sandi. Bulan depan, mereka akan berkemah di bumi perkemahan dekat danau.',
+      soal: [ { q: 'Kapan pramuka berlatih?', opsi: ['Rabu pagi', 'Jumat sore', 'Sabtu malam', 'Senin sore'], k: 1, bahas: 'Pramuka berlatih setiap Jumat sore.' }, { q: 'Di mana mereka akan berkemah bulan depan?', opsi: ['Di sekolah', 'Di bumi perkemahan dekat danau', 'Di gunung', 'Di pantai'], k: 1, bahas: 'Mereka akan berkemah di bumi perkemahan dekat danau.' } ] }
+  ],
+  C: [
+    { judul: 'Kebiasaan Membaca', teks: 'Penelitian menunjukkan membaca lima belas menit setiap hari dapat memperkaya kosakata seseorang. Selain itu, membaca sebelum tidur membantu otak menjadi lebih rileks. Kebiasaan kecil ini berdampak besar dalam jangka panjang.',
+      soal: [ { q: 'Berapa menit membaca setiap hari menurut bacaan tadi?', opsi: ['Lima menit', 'Sepuluh menit', 'Lima belas menit', 'Tiga puluh menit'], k: 2, bahas: 'Membaca lima belas menit setiap hari.' }, { q: 'Apa manfaat membaca sebelum tidur?', opsi: ['Membuat cepat mengantuk karena lelah', 'Membantu otak lebih rileks', 'Menambah tinggi badan', 'Melatih kecepatan mata'], k: 1, bahas: 'Membaca sebelum tidur membantu otak lebih rileks.' } ] },
+    { judul: 'Kurangi Plastik', teks: 'Sampah plastik membutuhkan waktu ratusan tahun untuk terurai di alam. Karena itu, banyak sekolah mengajak siswa membawa botol minum sendiri dari rumah. Langkah sederhana ini mengurangi sampah plastik sekali pakai.',
+      soal: [ { q: 'Mengapa sampah plastik berbahaya bagi alam?', opsi: ['Karena warnanya mencolok', 'Karena membutuhkan ratusan tahun untuk terurai', 'Karena baunya tidak sedap', 'Karena beratnya ringan'], k: 1, bahas: 'Plastik sangat lama terurai, sampai ratusan tahun.' }, { q: 'Apa ajakan sekolah kepada siswa?', opsi: ['Membawa botol minum sendiri', 'Membeli air kemasan setiap hari', 'Tidak minum di sekolah', 'Membawa kantong plastik'], k: 0, bahas: 'Siswa diajak membawa botol minum sendiri.' } ] }
+  ]
+};
+const BENAR_SALAH = {
+  A: { teks: 'Lala mempunyai kucing bernama Momo. Momo suka makan ikan. Setiap sore, Lala bermain dengan Momo di halaman rumah.',
+    pernyataan: [ { t: 'Kucing Lala bernama Momo.', benar: true }, { t: 'Momo suka makan ayam.', benar: false }, { t: 'Lala bermain dengan Momo di dapur.', benar: false }, { t: 'Lala bermain dengan Momo setiap sore.', benar: true } ] },
+  B: { teks: 'Kelas empat akan mengadakan kunjungan ke museum pada hari Kamis. Mereka berangkat pukul tujuh pagi dengan bus. Setiap siswa membawa bekal dan buku catatan.',
+    pernyataan: [ { t: 'Kelas empat akan berkunjung ke museum.', benar: true }, { t: 'Mereka berangkat pukul delapan pagi.', benar: false }, { t: 'Setiap siswa membawa buku catatan.', benar: true }, { t: 'Kunjungan dilakukan pada hari Jumat.', benar: false } ] },
+  C: { teks: 'Gunung berapi terbentuk dari letusan magma yang keluar dari perut bumi. Lava yang mendingin akan berubah menjadi batuan. Daerah di sekitar gunung berapi biasanya subur untuk pertanian.',
+    pernyataan: [ { t: 'Gunung berapi terbentuk dari letusan magma.', benar: true }, { t: 'Lava yang mendingin berubah menjadi tanah liat.', benar: false }, { t: 'Daerah di sekitar gunung berapi biasanya subur.', benar: true }, { t: 'Magma berasal dari permukaan bumi.', benar: false } ] }
+};
+const IDE_POKOK = {
+  A: [
+    { teks: 'Bermain sepeda membuat badan menjadi sehat. Bermain sepeda juga membuat hati senang. Selain itu, kita bisa bermain sepeda bersama teman-teman.', opsi: ['Bermain sepeda hanya untuk anak besar', 'Bermain sepeda mempunyai banyak manfaat', 'Sepeda harus berwarna cerah', 'Bermain sepeda dilakukan di jalan raya'], k: 1, bahas: 'Semua kalimat menjelaskan manfaat bermain sepeda.' },
+    { teks: 'Kucingku bernama Belang. Belang suka bermain bola. Belang juga suka tidur di dekat jendela. Aku sayang sekali kepada Belang.', opsi: ['Kucingku bernama Belang dan aku menyayanginya', 'Belang suka tidur di dapur', 'Bola adalah mainan semua kucing', 'Jendela tempat Belang makan'], k: 0, bahas: 'Paragraf ini menceritakan Belang, kucing kesayangan penulis.' },
+    { teks: 'Sebelum berangkat sekolah, aku sarapan dulu. Sarapan membuatku kenyang. Sarapan juga membuatku semangat belajar.', opsi: ['Sarapan dilakukan di sekolah', 'Sarapan itu penting dan bermanfaat', 'Aku tidak suka sarapan', 'Sarapan harus dengan nasi'], k: 1, bahas: 'Ide pokoknya adalah manfaat sarapan.' },
+    { teks: 'Di sekolahku ada taman kecil. Di taman itu tumbuh bunga mawar, melati, dan matahari. Taman sekolahku indah dan bersih.', opsi: ['Bunga mawar berwarna merah', 'Tamanku ada di rumah', 'Sekolahku mempunyai taman yang indah', 'Melati adalah bunga yang wangi'], k: 2, bahas: 'Paragraf ini menggambarkan taman sekolah yang indah.' }
+  ],
+  B: [
+    { teks: 'Kelas yang bersih membuat siswa nyaman belajar. Lantai yang bersih membuat kelas wangi dan sehat. Selain itu, kelas yang bersih membuat guru senang mengajar. Oleh karena itu, kebersihan kelas harus dijaga bersama.', opsi: ['Siswa harus datang pagi', 'Kebersihan kelas penting dan harus dijaga bersama', 'Guru senang kelas yang ramai', 'Lantai kelas harus dipel setiap jam'], k: 1, bahas: 'Semua kalimat mendukung pentingnya kebersihan kelas.' },
+    { teks: 'Sarapan memberi energi untuk beraktivitas. Sarapan juga membantu kita berkonsentrasi saat belajar. Anak yang sarapan biasanya tidak mudah mengantuk di kelas. Jadi, jangan lewatkan sarapan setiap pagi.', opsi: ['Sarapan harus selalu nasi goreng', 'Sarapan mempunyai banyak manfaat', 'Anak yang sarapan selalu juara kelas', 'Mengantuk disebabkan oleh pelajaran'], k: 1, bahas: 'Ide pokoknya adalah manfaat sarapan.' },
+    { teks: 'Pohon memberikan banyak manfaat bagi manusia. Daun pohon menghasilkan udara bersih. Akar pohon menahan air hujan agar tidak banjir. Buah dan kayunya pun bisa dimanfaatkan manusia.', opsi: ['Pohon hanya tumbuh di hutan', 'Pohon memberikan banyak manfaat bagi manusia', 'Buah pohon rasanya manis', 'Akar pohon berwarna cokelat'], k: 1, bahas: 'Seluruh paragraf menjelaskan manfaat pohon.' },
+    { teks: 'Membaca buku cerita melatih imajinasi anak. Saat membaca, anak membayangkan tokoh dan tempat dalam cerita. Imajinasi yang terlatih membantu anak menjadi kreatif. Karena itu, membaca cerita sangat baik untuk anak.', opsi: ['Buku cerita harus bergambar', 'Membaca cerita melatih imajinasi dan kreativitas', 'Anak harus membaca setiap jam', 'Tokoh cerita selalu anak-anak'], k: 1, bahas: 'Ide pokoknya: membaca cerita melatih imajinasi.' }
+  ],
+  C: [
+    { teks: 'Teknologi telah mengubah cara manusia belajar. Kini siswa dapat mengakses ribuan buku melalui gawai. Pelajaran dari guru di negara lain pun bisa diikuti secara daring. Perubahan ini membuat belajar tidak lagi terbatas ruang dan waktu.', opsi: ['Gawai harus dimiliki semua siswa', 'Teknologi mengubah cara manusia belajar', 'Belajar daring lebih baik daripada di kelas', 'Buku cetak sudah tidak berguna'], k: 1, bahas: 'Kalimat pertama adalah ide pokok; kalimat lain menjelaskannya.' },
+    { teks: 'Gotong royong adalah budaya bangsa Indonesia yang harus dilestarikan. Dengan bergotong royong, pekerjaan berat menjadi ringan. Gotong royong juga mempererat persatuan warga. Nilai ini membedakan bangsa Indonesia dari bangsa lain.', opsi: ['Pekerjaan berat harus dihindari', 'Gotong royong harus dilestarikan karena banyak manfaatnya', 'Warga Indonesia selalu bekerja bersama', 'Budaya asing lebih modern'], k: 1, bahas: 'Ide pokoknya adalah pentingnya melestarikan gotong royong.' },
+    { teks: 'Menghemat energi listrik dapat dilakukan dengan cara sederhana. Matikan lampu saat siang hari atau ketika ruangan tidak dipakai. Cabut pengisi daya gawai setelah selesai digunakan. Kebiasaan kecil ini membantu mengurangi pemanasan global.', opsi: ['Lampu harus selalu menyala', 'Pemanasan global tidak bisa dicegah', 'Menghemat listrik bisa dilakukan dengan cara sederhana', 'Gawai menghabiskan banyak listrik'], k: 2, bahas: 'Paragraf ini berisi cara-cara sederhana menghemat listrik.' },
+    { teks: 'Bahasa Indonesia adalah bahasa persatuan bangsa. Dengan bahasa Indonesia, suku-suku yang berbeda dapat saling berkomunikasi. Bahasa ini juga menjadi bahasa pengantar di sekolah-sekolah. Oleh sebab itu, kita harus bangga dan mahir berbahasa Indonesia.', opsi: ['Bahasa daerah tidak boleh dipakai', 'Bahasa Indonesia adalah bahasa persatuan yang harus dibanggakan', 'Semua suku berbicara bahasa yang sama', 'Bahasa Indonesia sulit dipelajari'], k: 1, bahas: 'Ide pokoknya: bahasa Indonesia sebagai bahasa persatuan.' }
+  ]
+};
+const KUIS = {
+  A: [
+    { q: 'Kalimat yang benar diawali dengan huruf...', opsi: ['Kecil', 'Kapital', 'Tebal', 'Miring'], k: 1, bahas: 'Kalimat diawali huruf kapital.' },
+    { q: 'Tanda baca untuk mengakhiri kalimat berita adalah...', opsi: ['Tanda tanya (?)', 'Tanda seru (!)', 'Tanda titik (.)', 'Tanda koma (,)'], k: 2, bahas: 'Kalimat berita diakhiri tanda titik.' },
+    { q: 'Kata tanya untuk menanyakan tempat adalah...', opsi: ['Siapa', 'Di mana', 'Kapan', 'Mengapa'], k: 1, bahas: '"Di mana" dipakai menanyakan tempat.' },
+    { q: 'Lawan kata "rajin" adalah...', opsi: ['Pintar', 'Malas', 'Cepat', 'Baik'], k: 1, bahas: 'Antonim rajin adalah malas.' },
+    { q: 'Bagian luar buku yang memuat judul dan nama pengarang disebut...', opsi: ['Daftar isi', 'Sampul', 'Halaman terakhir', 'Kata pengantar'], k: 1, bahas: 'Itu adalah sampul buku.' },
+    { q: 'Huruf vokal dalam abjad adalah...', opsi: ['b, c, d, f, g', 'a, i, u, e, o', 'k, l, m, n, p', 'Semua huruf'], k: 1, bahas: 'Huruf vokal adalah a, i, u, e, o.' }
+  ],
+  B: [
+    { q: 'Cerita rekaan yang tokohnya hewan dan berperilaku seperti manusia disebut...', opsi: ['Legenda', 'Fabel', 'Mite', 'Berita'], k: 1, bahas: 'Cerita hewan seperti itu disebut fabel.' },
+    { q: 'Ide pokok biasanya terletak pada kalimat...', opsi: ['Terakhir saja', 'Utama', 'Penjelas', 'Tersembunyi'], k: 1, bahas: 'Ide pokok ada pada kalimat utama.' },
+    { q: 'Bentuk baku dari kata "apotik" adalah...', opsi: ['Apotik', 'Apotek', 'Apoteker saja', 'Apotex'], k: 1, bahas: 'Bentuk bakunya adalah "apotek".' },
+    { q: 'Kalimat tanya diakhiri tanda...', opsi: ['Titik', 'Koma', 'Tanya (?)', 'Seru'], k: 2, bahas: 'Kalimat tanya diakhiri tanda tanya.' },
+    { q: 'Kata yang artinya sama dengan "gembira" adalah...', opsi: ['Senang', 'Sedih', 'Lelah', 'Marah'], k: 0, bahas: 'Sinonim gembira adalah senang.' },
+    { q: 'Fungsi tanda koma adalah...', opsi: ['Mengakhiri kalimat', 'Memisahkan bagian kalimat atau perincian', 'Menandai kalimat tanya', 'Mengawali nama orang'], k: 1, bahas: 'Koma memisahkan bagian kalimat/perincian.' }
+  ],
+  C: [
+    { q: 'Kalimat "Angin malam membelai wajahku" mengandung majas...', opsi: ['Metafora', 'Personifikasi', 'Hiperbola', 'Litotes'], k: 1, bahas: 'Angin digambarkan seperti manusia: personifikasi.' },
+    { q: 'Paragraf yang kalimat utamanya di awal paragraf disebut paragraf...', opsi: ['Induktif', 'Deduktif', 'Campuran', 'Naratif'], k: 1, bahas: 'Itu paragraf deduktif.' },
+    { q: 'Kata penghubung yang menyatakan sebab-akibat adalah...', opsi: ['Dan, atau', 'Karena, sehingga', 'Tetapi, melainkan', 'Lalu, kemudian'], k: 1, bahas: '"Karena" dan "sehingga" menyatakan sebab-akibat.' },
+    { q: 'Teks yang menjelaskan proses terjadinya suatu fenomena disebut teks...', opsi: ['Narasi', 'Eksplanasi', 'Persuasi', 'Deskripsi tempat'], k: 1, bahas: 'Itu adalah teks eksplanasi.' },
+    { q: 'Simpulan suatu bacaan adalah...', opsi: ['Isi bacaan secara ringkas dan menyeluruh', 'Judul bacaan', 'Nama pengarang', 'Kalimat pertama bacaan'], k: 0, bahas: 'Simpulan adalah ringkasan menyeluruh isi bacaan.' },
+    { q: 'Kata "komunikasi" berasal dari bahasa asing dan sudah diserap. Kata serapan yang benar ejaannya adalah...', opsi: ['Komunikasih', 'Komunikasi', 'Komunikasie', 'Komonikasi'], k: 1, bahas: 'Ejaan serapan yang benar: komunikasi.' }
+  ]
+};
+const TULIS = {
+  A: [
+    { judul: 'Hewan Kesayanganku', perintah: 'Ceritakan hewan kesayanganmu atau hewan yang ingin kamu pelihara. Tulis namanya, warnanya, dan kegiatan yang kamu lakukan bersamanya.', kunci: ['bernama', 'suka', 'bermain'], target: 20 },
+    { judul: 'Hari Pertamaku di Sekolah', perintah: 'Ceritakan pengalaman hari pertamamu masuk sekolah. Apa yang kamu lihat dan siapa teman barumu?', kunci: ['pertama', 'teman', 'senang'], target: 20 },
+    { judul: 'Bermain Bersama Teman', perintah: 'Ceritakan permainan yang paling kamu sukai bersama teman-teman. Di mana kalian bermain dan mengapa seru?', kunci: ['bermain', 'bersama', 'seru'], target: 20 }
+  ],
+  B: [
+    { judul: 'Pengalaman Tak Terlupakan', perintah: 'Tuliskan pengalaman yang paling tidak bisa kamu lupakan. Ceritakan urutannya dari awal sampai akhir dengan jelas.', kunci: ['pertama', 'kemudian', 'akhirnya'], target: 40 },
+    { judul: 'Jika Aku Menjadi Guru Sehari', perintah: 'Bayangkan kamu menjadi guru selama satu hari. Pelajaran apa yang kamu ajarkan dan bagaimana caramu mengajar?', kunci: ['jika', 'mengajar', 'siswa'], target: 40 },
+    { judul: 'Petualangan di Hutan Ajaib', perintah: 'Buatlah cerita petualangan di hutan ajaib. Siapa tokohnya, apa yang ia temukan, dan bagaimana cerita berakhir?', kunci: ['tiba-tiba', 'menemukan', 'akhirnya'], target: 40 }
+  ],
+  C: [
+    { judul: 'Cita-Citaku untuk Indonesia', perintah: 'Tuliskan cita-citamu dan bagaimana cita-cita itu bermanfaat bagi Indonesia. Jelaskan langkah yang akan kamu lakukan untuk mencapainya.', kunci: ['karena', 'agar', 'langkah'], target: 60 },
+    { judul: 'Surat untuk Sahabatku', perintah: 'Tulis surat untuk sahabatmu. Ceritakan kabarmu, kegiatanmu akhir-akhir ini, dan harapanmu untuknya.', kunci: ['salam', 'kabar', 'semoga'], target: 60 },
+    { judul: 'Dunia Tanpa Sampah Plastik', perintah: 'Bayangkan dunia tanpa sampah plastik. Tuliskan bagaimana keadaan lingkungan dan apa yang dilakukan orang-orang untuk menjaganya.', kunci: ['sehingga', 'contohnya', 'oleh karena itu'], target: 60 }
+  ]
+};
+/* ================= KAMUS & TUTOR ================= */
+const KAMUS = [
+  { kata: 'Abrasi', arti: 'Pengikisan tanah pantai oleh air laut.', contoh: 'Akar bakau mencegah abrasi.' },
+  { kata: 'Antonim', arti: 'Kata yang artinya berlawanan.', contoh: 'Antonim panas adalah dingin.' },
+  { kata: 'Budaya', arti: 'Kebiasaan, adat, dan karya yang hidup dalam masyarakat.', contoh: 'Tari tradisional adalah budaya daerah.' },
+  { kata: 'Cermat', arti: 'Teliti dan hati-hati dalam mengerjakan sesuatu.', contoh: 'Ia memeriksa jawaban dengan cermat.' },
+  { kata: 'Dongeng', arti: 'Cerita rekaan lama yang biasanya mengandung pesan moral.', contoh: 'Nenek mendongeng sebelum tidur.' },
+  { kata: 'Embung', arti: 'Kolam besar penampung air hujan.', contoh: 'Air embung dipakai saat kemarau.' },
+  { kata: 'Fabel', arti: 'Cerita yang tokohnya hewan dan berperilaku seperti manusia.', contoh: 'Kancil dan Buaya adalah fabel terkenal.' },
+  { kata: 'Fotosintesis', arti: 'Cara tumbuhan membuat makanan dengan bantuan cahaya matahari.', contoh: 'Daun melakukan fotosintesis pada siang hari.' },
+  { kata: 'Gotong royong', arti: 'Bekerja bersama-sama untuk tujuan bersama.', contoh: 'Warga bergotong royong membersihkan sungai.' },
+  { kata: 'Gravitasi', arti: 'Gaya tarik Bumi yang membuat benda jatuh ke bawah.', contoh: 'Bola jatuh karena gravitasi.' },
+  { kata: 'Hemat', arti: 'Tidak boros dalam memakai sesuatu.', contoh: 'Kita harus hemat air dan listrik.' },
+  { kata: 'Ide pokok', arti: 'Gagasan utama dalam sebuah paragraf.', contoh: 'Ide pokok biasanya ada di kalimat utama.' },
+  { kata: 'Khatulistiwa', arti: 'Garis khayal yang membagi Bumi menjadi utara dan selatan.', contoh: 'Indonesia dilalui garis khatulistiwa.' },
+  { kata: 'Kosakata', arti: 'Perbendaharaan kata yang dimiliki seseorang atau bahasa.', contoh: 'Membaca memperkaya kosakata.' },
+  { kata: 'Legenda', arti: 'Cerita lama tentang asal-usul suatu tempat atau peristiwa.', contoh: 'Legenda Danau Toba berasal dari Sumatra Utara.' },
+  { kata: 'Peduli', arti: 'Memperhatikan dan mau membantu keadaan orang lain.', contoh: 'Kita harus peduli pada teman yang kesulitan.' },
+  { kata: 'Prioritas', arti: 'Hal yang didahulukan karena lebih penting.', contoh: 'Belajar adalah prioritas utama siswa.' },
+  { kata: 'Pustakawan', arti: 'Orang yang bekerja mengelola perpustakaan.', contoh: 'Pustakawan membantu mencari buku.' },
+  { kata: 'Sinonim', arti: 'Kata yang artinya sama atau mirip.', contoh: 'Sinonim senang adalah gembira.' },
+  { kata: 'Teknologi', arti: 'Alat dan cara modern hasil penerapan ilmu pengetahuan.', contoh: 'Teknologi membantu manusia bekerja lebih cepat.' }
+];
+const TUTOR_JAWAB = [
+  { kunci: ['ide pokok'], jawab: 'Ide pokok adalah gagasan utama paragraf. Cara mencarinya: baca seluruh paragraf, lalu tanyakan "paragraf ini sebenarnya membicarakan apa?" Biasanya ide pokok ada pada kalimat utama, di awal atau akhir paragraf. Coba latih di permainan Puzzle Ide Pokok ya!' },
+  { kunci: ['fabel'], jawab: 'Fabel adalah cerita yang tokohnya hewan tetapi berperilaku seperti manusia, misalnya bisa berbicara dan berpikir. Fabel selalu mengandung pesan moral. Contohnya kisah Kancil yang cerdik. Mau membuat fabel? Buka tab Asisten Cerita untuk meracik idenya!' },
+  { kunci: ['sinonim'], jawab: 'Sinonim adalah kata yang artinya sama atau mirip. Contoh: senang = gembira, cepat = lekas, melihat = memandang. Menguasai sinonim membuat tulisanmu tidak membosankan karena kata-katanya bervariasi.' },
+  { kunci: ['antonim'], jawab: 'Antonim adalah kata yang artinya berlawanan. Contoh: panas ↔ dingin, besar ↔ kecil, berani ↔ penakut. Sinonim artinya sama, antonim artinya berlawanan — jangan tertukar ya!' },
+  { kunci: ['membaca'], jawab: 'Tips membaca yang baik: 1) Duduk tegak dengan cahaya cukup. 2) Baca dengan suara pelan dan jelas. 3) Berhenti sejenak di setiap tanda titik. 4) Setelah membaca, coba ceritakan kembali isinya dengan bahasamu sendiri. Latihan rutin 15 menit sehari sangat membantu!' },
+  { kunci: ['menulis'], jawab: 'Cara mudah mulai menulis: 1) Tentukan dulu mau bercerita tentang apa. 2) Tulis kalimat pertama yang menarik. 3) Ceritakan urutannya: awal, tengah, akhir. 4) Akhiri dengan kesimpulan atau perasaanmu. Tidak perlu langsung sempurna — yang penting berani mulai!' },
+  { kunci: ['kalimat'], jawab: 'Kalimat yang baik diawali huruf kapital, mempunyai subjek dan predikat, dan diakhiri tanda titik (.), tanda tanya (?), atau tanda seru (!). Contoh: "Rani membaca buku." Latih menyusun kalimat di Puzzle Kalimat, ya!' },
+  { kunci: ['tanda baca'], jawab: 'Tanda baca utama: titik (.) untuk mengakhiri kalimat berita, tanda tanya (?) untuk kalimat tanya, tanda seru (!) untuk perintah/seruan, dan koma (,) untuk memisahkan bagian kalimat atau perincian.' },
+  { kunci: ['kosakata', 'kata baru'], jawab: 'Cara menambah kosakata: baca buku setiap hari, catat kata baru beserta artinya di buku kecil, lalu pakai kata itu saat berbicara atau menulis. Kamu juga bisa membuka tab Kamus Kosakata di sini!' },
+  { kunci: ['cerita'], jawab: 'Sebuah cerita yang baik mempunyai: tokoh (siapa), latar (di mana dan kapan), masalah (apa yang terjadi), dan penyelesaian (bagaimana akhirnya). Coba buka tab Asisten Cerita — aku bantu meracik ide ceritanya!' },
+  { kunci: ['halo', 'hai', 'selamat'], jawab: 'Halo juga! Senang bertemu denganmu. Kamu bisa bertanya tentang ide pokok, fabel, sinonim, antonim, tanda baca, atau tips membaca dan menulis. Silakan ketik pertanyaanmu!' },
+  { kunci: ['terima kasih'], jawab: 'Sama-sama! Senang bisa membantumu belajar. Terus semangat berpetualang di Kepulauan Aksara ya!' }
+];
+const IDE_TOKOH = ['seekor kancil yang cerdik', 'seorang anak penjelajah pemberani', 'seekor burung kecil yang baik hati', 'seorang penjaga perpustakaan tua', 'seekor penyu yang bijaksana', 'seorang anak nelayan yang rajin'];
+const IDE_TEMPAT = ['di hutan bambu yang lebat', 'di desa di tepi sungai', 'di sebuah pulau kecil', 'di perpustakaan tua yang berdebu', 'di puncak bukit yang sejuk', 'di pasar malam yang ramai'];
+const IDE_MASALAH = ['harus menemukan jalan pulang sebelum hujan turun', 'harus menolong teman yang tersesat', 'harus menjaga sebuah buku ajaib agar tidak hilang', 'harus membantu memperbaiki jembatan desa', 'harus mencari sumber air bersih untuk warga', 'harus berani tampil bercerita di depan banyak orang'];
+/* ================= TOKO & BADGE ================= */
+const TOKO = {
+  avatar: [ { e: '🦊', n: 'Rubah Cendekia', harga: 0 }, { e: '🦉', n: 'Burung Hantu Bijak', harga: 80 }, { e: '🐯', n: 'Harimau Sumatera', harga: 100 }, { e: '🦁', n: 'Singa Pemberani', harga: 120 }, { e: '🐼', n: 'Panda Pembaca', harga: 130 }, { e: '🦄', n: 'Unicorn Aksara', harga: 180 } ],
+  kostum: [ { e: '🧢', n: 'Topi Penjelajah', harga: 60 }, { e: '🎩', n: 'Topi Penyihir Kata', harga: 70 }, { e: '👑', n: 'Mahkota Aksara', harga: 90 }, { e: '🎓', n: 'Topi Wisuda Cilik', harga: 110 } ],
+  peliharaan: [ { e: '🦋', n: 'Kupu-Kupu Kata', harga: 75 }, { e: '🐤', n: 'Anak Burung Emas', harga: 85 }, { e: '🐱', n: 'Kucing Pustaka', harga: 95 }, { e: '🐶', n: 'Anjing Setia', harga: 105 } ]
+};
+const BADGES = [
+  { id: 'langkah', e: '👣', n: 'Langkah Pertama', syarat: 'Selesaikan 1 permainan apa pun' },
+  { id: 'pembaca', e: '📚', n: 'Pembaca Giat', syarat: 'Selesaikan Petualangan Membaca 3 kali' },
+  { id: 'detektif', e: '🔍', n: 'Detektif Ulung', syarat: 'Selesaikan Detektif Cerita 1 kali' },
+  { id: 'penulis', e: '✍️', n: 'Penulis Muda', syarat: 'Kirim 1 karya di Misi Menulis' },
+  { id: 'kolektor', e: '🪙', n: 'Kolektor Koin', syarat: 'Kumpulkan total 500 XP' },
+  { id: 'penjelajah', e: '🗺️', n: 'Penjelajah Kepulauan', syarat: 'Bermain di 7 wilayah berbeda' },
+  { id: 'juara', e: '🏆', n: 'Juara Kepulauan', syarat: 'Capai Level 5' }
+];
+const MISI_POOL = [
+  { game: 'baca', label: 'Selesaikan 1x Petualangan Membaca', xp: 40, koin: 30 },
+  { game: 'detektifsuara', label: 'Latih pendengaran di Detektif Suara', xp: 45, koin: 35 },
+  { game: 'tulis', label: 'Tulis 1 karya di Misi Menulis', xp: 60, koin: 50 },
+  { game: 'tebak', label: 'Mainkan Tebak Kata 1x', xp: 30, koin: 25 },
+  { game: 'idepokok', label: 'Temukan ide pokok di Puzzle Ide Pokok', xp: 45, koin: 35 },
+  { game: 'puzzlekal', label: 'Susun kalimat di Puzzle Kalimat', xp: 35, koin: 25 },
+  { game: 'labirin', label: 'Jelajahi Labirin Kosakata 1x', xp: 40, koin: 30 },
+  { game: 'benarsalah', label: 'Mainkan Benar atau Salah 1x', xp: 30, koin: 25 }
+];
+const PERINGKAT_CONTOH = [
+  { nama: 'Dina Prasetyo', kelas: '5A', xp: 320 },
+  { nama: 'Rafi Ahmad', kelas: '3A', xp: 230 },
+  { nama: 'Sinta Maharani', kelas: '3A', xp: 175 },
+  { nama: 'Bimo Aditya', kelas: '2B', xp: 95 }
+];
+/* ================= TAMPILAN UMUM ================= */
+function segarHeader() {
+  const p = S.profil;
+  $('pAvatar').textContent = p.avatar + (S.kostum || '');
+  $('avatarJalan').textContent = p.avatar + (S.kostum || '') + (S.peliharaan ? ' ' + S.peliharaan : '');
+  $('pName').textContent = 'Halo, ' + p.nama + '!';
+  $('pTitle').textContent = p.gelar;
+  $('pKelas').textContent = 'Kelas ' + p.kelas + p.rombel;
+  const lv = levelDari(S.xp);
+  $('pLevel').textContent = lv;
+  const dasar = xpUntukLevel(lv), berikut = xpUntukLevel(lv + 1);
+  $('xpBar').style.width = Math.min(100, Math.round((S.xp - dasar) / (berikut - dasar) * 100)) + '%';
+  $('xpText').textContent = S.xp + ' XP';
+  $('coinVal').textContent = S.koin;
+  $('jenjangSel').value = String(p.kelas);
+  $('btnSuara').textContent = S.suara ? '🔊' : '🔇';
+}
+function gantiView(v) {
+  document.querySelectorAll('#navSiswa button').forEach(b => b.classList.toggle('aktif', b.dataset.view === v));
+  ['peta', 'games', 'avatar', 'misi', 'statistik', 'tutor', 'guru'].forEach(x => {
+    const el = $('view-' + x); if (el) el.classList.toggle('aktif', x === v);
+  });
+  if (v === 'avatar') renderToko(), renderBadge();
+  if (v === 'misi') renderMisi(), renderPeringkat();
+  if (v === 'statistik') renderStatistik();
+  if (v === 'guru') renderGuru();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+}
+document.querySelectorAll('#navSiswa button').forEach(b => b.addEventListener('click', () => gantiView(b.dataset.view)));
+
+/* ================= PETA & WILAYAH ================= */
+let wilayahPilih = 'hutan';
+function buatPeta() {
+  const wrap = $('petaWrap');
+  wrap.querySelectorAll('.pulau').forEach(e => e.remove());
+  WILAYAH.forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'pulau' + (w.id === wilayahPilih ? ' terpilih' : '');
+    b.style.left = w.x + '%'; b.style.top = w.y + '%';
+    b.innerHTML = '<div class="tanah" style="background:' + w.warna + '">' + w.ikon + '</div><span class="nm">' + w.nama + '</span>';
+    b.addEventListener('click', () => pilihWilayah(w.id));
+    wrap.appendChild(b);
+  });
+  const av = $('avatarJalan');
+  const w = WILAYAH.find(x => x.id === wilayahPilih);
+  av.style.left = w.x + '%'; av.style.top = w.y + '%';
+}
+function pilihWilayah(id) {
+  wilayahPilih = id;
+  buatPeta();
+  const w = WILAYAH.find(x => x.id === id);
+  let html = '<div class="panel-wilayah"><div class="info"><h2>' + w.ikon + ' ' + w.nama + '</h2>' +
+    '<p class="redup">Kompetensi: <b>' + w.komp + '</b> • ' + faseNama() + ' (Kelas ' + S.profil.kelas + ' SD)</p>' +
+    '<p style="line-height:1.65; margin-top:6px;">' + w.deskripsi + '</p>' +
+    '<div class="pemandu"><div class="wajah">' + w.pemandu + '</div><div><b>' + w.namaPemandu + '</b><div class="redup">Pemandu wilayah ini. Selesaikan tantangannya untuk membuka hadiah!</div></div></div></div></div>';
+  w.tantangan.forEach(gid => {
+    const g = GAMES[gid];
+    html += '<div class="tantangan"><div class="t-ikon">' + g.ikon + '</div><div><div class="t-nama">' + g.nama + '</div><div class="t-hadiah">+' + g.xp + ' XP • +' + g.koin + ' 🪙 — ' + g.ket + '</div></div><button class="btn btn-ungu" data-main="' + gid + '">▶ Mainkan</button></div>';
+  });
+  $('regionPanel').innerHTML = html;
+  $('regionPanel').querySelectorAll('[data-main]').forEach(b => b.addEventListener('click', () => bukaGame(b.dataset.main)));
+}
+
+/* ================= DAFTAR GAME ================= */
+let filterGame = 'Semua';
+function renderGames() {
+  const komps = ['Semua', 'Membaca', 'Kosakata', 'Tata Bahasa', 'Berbicara', 'Menyimak', 'Berpikir Kritis', 'Menulis'];
+  $('gameFilters').innerHTML = komps.map(k => '<button class="filter-chip' + (k === filterGame ? ' aktif' : '') + '" data-f="' + k + '">' + k + '</button>').join('');
+  $('gameFilters').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { filterGame = b.dataset.f; renderGames(); }));
+  const grid = $('gameGrid');
+  grid.innerHTML = '';
+  URUT_GAME.forEach(gid => {
+    const g = GAMES[gid];
+    if (filterGame !== 'Semua' && g.komp !== filterGame) return;
+    const w = WILAYAH.find(x => x.id === g.wilayah);
+    const d = document.createElement('div');
+    d.className = 'game-card';
+    d.innerHTML = '<div class="g-ikon">' + g.ikon + '</div><h3>' + g.nama + '</h3><div class="g-wil">' + w.ikon + ' ' + w.nama + ' • ' + g.komp + '</div><p class="redup">' + g.ket + '</p><div class="g-hadiah">+' + g.xp + ' XP • +' + g.koin + ' 🪙</div><button class="btn btn-teal" style="width:100%;">▶ Mainkan</button>';
+    d.querySelector('button').addEventListener('click', () => bukaGame(gid));
+    grid.appendChild(d);
+  });
+}
+
+/* ================= MESIN PERMAINAN ================= */
+let run = null;
+function hariIni() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function buatRonde(gid) {
+  const t = tier(), g = GAMES[gid];
+  const mc = (sumber, ekstra) => sumber.map(s => Object.assign({ tipe: 'mc', q: s.q, opsi: s.opsi, k: s.k, bahas: s.bahas }, ekstra || {}));
+  if (g.jenis === 'baca' || g.jenis === 'detektif') {
+    const c = acak(CERITA[t]);
+    const soal = g.jenis === 'baca' ? c.soal : c.analisis;
+    return { cerita: c, ronde: mc(soal), bicaraTeks: c.judul + '. ' + c.teks.replace(/\n/g, ' ') };
+  }
+  if (g.jenis === 'ceritakan') {
+    const c = acak(CERITA[t]);
+    const opsi = kocok([c.ringkasan.benar].concat(c.ringkasan.salah));
+    return { cerita: c, ronde: [{ tipe: 'mc', q: 'Pilih ringkasan yang paling tepat untuk menceritakan kembali isi cerita di atas!', opsi: opsi, k: opsi.indexOf(c.ringkasan.benar), bahas: 'Ringkasan yang tepat memuat tokoh dan peristiwa penting cerita secara singkat.' }], bicaraTeks: c.judul + '. ' + c.teks.replace(/\n/g, ' ') };
+  }
+  if (g.jenis === 'tebak') return { ronde: mc(kocok(TEBAK[t])) };
+  if (g.jenis === 'labirin') return { ronde: mc(kocok(LABIRIN[t])) };
+  if (g.jenis === 'siapaaku') return { ronde: mc(kocok(SIAPA_AKU[t])) };
+  if (g.jenis === 'perbaiki') return { ronde: mc(kocok(PERBAIKI[t])) };
+  if (g.jenis === 'idepokok') return { ronde: IDE_POKOK[t].map(s => ({ tipe: 'mc', q: 'Apa ide pokok paragraf berikut?', ceritaKecil: s.teks, opsi: s.opsi, k: s.k, bahas: s.bahas })) };
+  if (g.jenis === 'kuis') return { ronde: mc(kocok(KUIS[t])) };
+  if (g.jenis === 'lanjutkan') return { ronde: LANJUTKAN[t].map(s => ({ tipe: 'mc', q: 'Pilih kelanjutan cerita yang paling nyambung!', ceritaKecil: s.awal, opsi: s.opsi, k: s.k, bahas: s.bahas })) };
+  if (g.jenis === 'susunhuruf') return { ronde: SUSUN_HURUF[t].map(s => ({ tipe: 'susun', target: s.kata, petunjuk: s.petunjuk, huruf: true })) };
+  if (g.jenis === 'puzzlekal') return { ronde: PUZZLE_KALIMAT[t].map(kata => ({ tipe: 'susun', target: kata.join(' '), petunjuk: 'Susun kata-kata ini menjadi kalimat yang benar.', kata: kata })) };
+  if (g.jenis === 'simak') {
+    const c = acak(SIMAK[t]);
+    return { simak: c, ronde: mc(c.soal), bicaraTeks: c.teks };
+  }
+  if (g.jenis === 'benarsalah') {
+    const c = BENAR_SALAH[t];
+    return { simak: { judul: 'Bacaan Menyimak', teks: c.teks }, ronde: c.pernyataan.map(p => ({ tipe: 'mc', q: 'Benar atau salah pernyataan ini menurut bacaan yang kamu dengar?', ceritaKecil: '"' + p.t + '"', opsi: ['Benar', 'Salah'], k: p.benar ? 0 : 1, bahas: p.benar ? 'Betul, pernyataan itu sesuai isi bacaan.' : 'Pernyataan itu tidak sesuai isi bacaan.' })), bicaraTeks: c.teks };
+  }
+  if (g.jenis === 'tulis') return { ronde: [{ tipe: 'tulis', misi: acak(TULIS[t]) }] };
+  return { ronde: [] };
+}
+function bukaGame(gid) {
+  const g = GAMES[gid];
+  const paket = buatRonde(gid);
+  run = { gid: gid, g: g, ronde: paket.ronde, idx: 0, skor: 0, kombo: 0, benar: 0, cerita: paket.cerita || null, simak: paket.simak || null, bicaraTeks: paket.bicaraTeks || '', terjawab: false };
+  $('gTitle').textContent = g.ikon + ' ' + g.nama;
+  $('gMeta').textContent = 'Kelas ' + S.profil.kelas + ' SD • ' + faseNama() + ' • Kompetensi ' + g.komp;
+  $('modalGame').classList.add('tampil');
+  gambarRonde();
+}
+function tutupGame() { $('modalGame').classList.remove('tampil'); try { speechSynthesis.cancel(); } catch (e) {} run = null; }
+$('gClose').addEventListener('click', tutupGame);
+function segarSkor() {
+  $('gScore').textContent = run.skor;
+  $('gProg').textContent = Math.min(run.idx + 1, run.ronde.length) + '/' + run.ronde.length;
+  $('gCombo').textContent = run.kombo + 'x';
+}
+function gambarRonde() {
+  if (!run) return;
+  segarSkor();
+  const body = $('gBody'), foot = $('gFoot'), feed = $('gFeed');
+  feed.className = 'umpan'; feed.textContent = '';
+  foot.innerHTML = '';
+  run.terjawab = false;
+  let atas = '';
+  if (run.cerita) atas += '<div class="teks-cerita"><h3>📖 ' + run.cerita.judul + '</h3>' + run.cerita.teks.split('\n\n').map(p => '<p style="margin-bottom:8px;">' + p + '</p>').join('') + '</div>';
+  if (run.simak) atas += '<div class="teks-cerita"><h3>🎧 Dengarkan baik-baik!</h3><p>Tekan tombol <b>Putar Suara Cerita</b>, dengarkan sampai selesai, lalu jawab pertanyaannya. Kamu boleh memutar ulang.</p><button class="btn btn-ungu" id="btnPutarSimak" style="margin-top:8px;">▶️ Putar Suara Cerita</button></div>';
+  const r = run.ronde[run.idx];
+  if (!r) { selesaiGame(); return; }
+  if (r.tipe === 'mc') {
+    body.innerHTML = atas + (r.ceritaKecil ? '<div class="teks-cerita">' + r.ceritaKecil + '</div>' : '') + '<div class="soal-teks" id="gSoalTeks">' + r.q + '</div><div id="gOpsi"></div>';
+    const wadah = $('gOpsi');
+    r.opsi.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opsi';
+      b.textContent = 'ABCD'[i] + '. ' + o;
+      b.addEventListener('click', () => jawabMC(i));
+      wadah.appendChild(b);
+    });
+  } else if (r.tipe === 'susun') {
+    const potongan = r.huruf ? r.target.split('') : r.kata.slice();
+    let acakan = kocok(potongan);
+    if (acakan.join(' ') === potongan.join(' ') && potongan.length > 2) acakan = acakan.slice(1).concat(acakan[0]);
+    run.susunPilih = [];
+    run.susunAcak = acakan;
+    body.innerHTML = atas + '<div class="soal-teks">Susun menjadi kata/kalimat yang benar!</div><p class="redup" style="margin-bottom:10px;">💡 Petunjuk: ' + r.petunjuk + '</p><div class="area-susun" id="gAreaSusun">…</div><div id="gChip"></div>';
+    gambarChipSusun();
+  } else if (r.tipe === 'tulis') {
+    const m = r.misi;
+    body.innerHTML = '<div class="teks-cerita"><h3>📝 ' + m.judul + '</h3><p>' + m.perintah + '</p><p style="margin-top:8px;">Target: minimal <b>' + m.target + ' kata</b>. Usahakan memakai kata: <b>' + m.kunci.join(', ') + '</b>.</p></div>' +
+      '<textarea id="gTulis" placeholder="Tulis ceritamu di sini..."></textarea><div class="redup" id="gHitungKata" style="margin-top:6px;">0 kata</div>';
+    $('gTulis').addEventListener('input', () => { $('gHitungKata').textContent = hitungKata($('gTulis').value) + ' kata'; });
+    const kirim = document.createElement('button');
+    kirim.className = 'btn btn-teal'; kirim.textContent = '📨 Kirim Karya';
+    kirim.addEventListener('click', kirimTulisan);
+    foot.appendChild(kirim);
+  }
+  const ps = $('btnPutarSimak');
+  if (ps) ps.addEventListener('click', () => bicara(run.bicaraTeks));
+}
+function hitungKata(t) { const m = t.trim().match(/\S+/g); return m ? m.length : 0; }
+function gambarChipSusun() {
+  const r = run.ronde[run.idx];
+  const wadah = $('gChip');
+  wadah.innerHTML = '';
+  run.susunAcak.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip-susun';
+    b.textContent = p;
+    if (run.susunPilih.indexOf(i) >= 0) b.disabled = true;
+    b.addEventListener('click', () => {
+      run.susunPilih.push(i);
+      gambarChipSusun();
+      if (run.susunPilih.length === run.susunAcak.length) periksaSusun();
+    });
+    wadah.appendChild(b);
+  });
+  const terpilih = run.susunPilih.map(i => run.susunAcak[i]);
+  $('gAreaSusun').textContent = terpilih.length ? terpilih.join(r.huruf ? '' : ' ') + (r.huruf ? '' : '.') : '…';
+  if (terpilih.length) {
+    const undo = document.createElement('button');
+    undo.className = 'btn btn-abu'; undo.textContent = '↩️ Urungkan'; undo.style.marginTop = '4px';
+    undo.addEventListener('click', () => { run.susunPilih.pop(); gambarChipSusun(); });
+    wadah.appendChild(document.createElement('br'));
+    wadah.appendChild(undo);
+  }
+}
+function nilaiRonde(benar, bahas) {
+  const per = Math.round(100 / run.ronde.length);
+  if (benar) { run.skor += per; run.benar++; run.kombo++; bunyi(true); }
+  else { run.kombo = 0; bunyi(false); }
+  segarSkor();
+  const feed = $('gFeed');
+  feed.className = 'umpan ' + (benar ? 'bagus' : 'coba');
+  feed.innerHTML = (benar ? '🌟 <b>Luar biasa, kamu benar!</b> ' : '💪 <b>Belum tepat, tidak apa-apa.</b> ') + (bahas || '');
+  const foot = $('gFoot');
+  foot.innerHTML = '';
+  const lanjut = document.createElement('button');
+  lanjut.className = 'btn btn-ungu';
+  lanjut.textContent = run.idx + 1 >= run.ronde.length ? '🏆 Selesaikan Misi' : 'Lanjut ➡️';
+  lanjut.addEventListener('click', () => { run.idx++; if (run.idx >= run.ronde.length) selesaiGame(); else gambarRonde(); });
+  foot.appendChild(lanjut);
+  run.terjawab = true;
+}
+function jawabMC(i) {
+  if (!run || run.terjawab) return;
+  const r = run.ronde[run.idx];
+  document.querySelectorAll('#gOpsi .opsi').forEach((b, j) => {
+    b.disabled = true;
+    if (j === r.k) b.classList.add('benar');
+    else if (j === i) b.classList.add('kurang');
+  });
+  nilaiRonde(i === r.k, r.bahas);
+}
+function periksaSusun() {
+  const r = run.ronde[run.idx];
+  const hasil = run.susunPilih.map(i => run.susunAcak[i]).join(r.huruf ? '' : ' ');
+  const benar = hasil === r.target;
+  nilaiRonde(benar, benar ? 'Kamu berhasil menyusun "' + r.target + (r.huruf ? '' : '.') + '" dengan benar.' : 'Susunan yang benar adalah "' + r.target + (r.huruf ? '' : '.') + '". Ingat-ingat ya!');
+  if (!benar) { /* beri kesempatan melihat susunan benar */ }
+}
+function kirimTulisan() {
+  const r = run.ronde[run.idx];
+  const teks = $('gTulis').value.trim();
+  const kata = hitungKata(teks);
+  if (kata < 5) { toast('Tulis sedikit lebih panjang dulu ya, minimal 5 kata.'); return; }
+  let skor = 40;
+  if (kata >= r.misi.target) skor += 30; else if (kata >= r.misi.target / 2) skor += 18;
+  if (/^[A-Z]/.test(teks)) skor += 10;
+  if (/[.!?]$/.test(teks)) skor += 10;
+  const pakai = r.misi.kunci.filter(k => teks.toLowerCase().includes(k.toLowerCase())).length;
+  skor += Math.round(pakai / r.misi.kunci.length * 10);
+  run.skor = Math.min(100, skor);
+  const catatan = 'Karyamu berisi ' + kata + ' kata. ' + (pakai ? 'Kata kunci yang sudah kamu pakai: ' + r.misi.kunci.filter(k => teks.toLowerCase().includes(k.toLowerCase())).join(', ') + '. ' : '') + 'Terus berlatih menulis setiap hari ya!';
+  run.idx = run.ronde.length;
+  selesaiGame(catatan);
+}
+function selesaiGame(catatanKhusus) {
+  const g = run.g;
+  const skor = Math.min(100, run.skor);
+  const xpDapat = Math.max(5, Math.round(g.xp * skor / 100));
+  const koinDapat = Math.max(2, Math.round(g.koin * skor / 100));
+  S.xp += xpDapat; S.koin += koinDapat;
+  S.komp[g.komp] = (S.komp[g.komp] || 0) + skor;
+  S.kompMain[g.komp] = (S.kompMain[g.komp] || 0) + 1;
+  S.wilayahMain[g.wilayah] = true;
+  const w = new Date();
+  S.riwayat.unshift({ g: run.gid, nama: g.nama, skor: skor, xp: xpDapat, tgl: hariIni(), jam: String(w.getHours()).padStart(2, '0') + ':' + String(w.getMinutes()).padStart(2, '0') });
+  if (S.riwayat.length > 40) S.riwayat.length = 40;
+  const badgeBaru = cekBadge();
+  simpan(); segarHeader();
+  const bintang = skor >= 85 ? '⭐⭐⭐' : (skor >= 60 ? '⭐⭐' : '⭐');
+  $('gBody').innerHTML = '<div class="hasil-besar"><div class="bintang">🎉</div><h3>Petualangan Selesai!</h3><div class="skor">' + skor + '</div><div style="font-size:1.3rem;">' + bintang + '</div>' +
+    '<p style="margin-top:8px;">XP +<b>' + xpDapat + '</b> • Koin +<b>' + koinDapat + '</b> 🪙</p>' +
+    (catatanKhusus ? '<p class="redup" style="margin-top:6px;">' + catatanKhusus + '</p>' : '') +
+    (badgeBaru.length ? '<p style="margin-top:8px;">🏅 Badge baru: <b>' + badgeBaru.join(', ') + '</b></p>' : '') + '</div>';
+  $('gFeed').className = 'umpan'; $('gFeed').textContent = '';
+  $('gProg').textContent = run.ronde.length + '/' + run.ronde.length;
+  const foot = $('gFoot');
+  foot.innerHTML = '';
+  const lagi = document.createElement('button');
+  lagi.className = 'btn btn-teal'; lagi.textContent = '🔄 Main Lagi';
+  lagi.addEventListener('click', () => bukaGame(run.gid));
+  const pulang = document.createElement('button');
+  pulang.className = 'btn btn-ungu'; pulang.textContent = '🌍 Kembali ke Dunia';
+  pulang.addEventListener('click', () => { const v = document.querySelector('#navSiswa button.aktif'); tutupGame(); if (v && v.dataset.view === 'peta') pilihWilayah(wilayahPilih); });
+  foot.appendChild(lagi); foot.appendChild(pulang);
+  run.selesaiFlag = true;
+}
+$('gSpeak').addEventListener('click', () => {
+  if (!run) return;
+  if (run.bicaraTeks) { bicara(run.bicaraTeks); return; }
+  const r = run.ronde[run.idx];
+  if (r && r.tipe === 'mc') bicara((r.ceritaKecil ? r.ceritaKecil + ' ' : '') + r.q + ' Pilihan: ' + r.opsi.join(', '));
+  else if (r && r.tipe === 'susun') bicara('Petunjuk: ' + r.petunjuk);
+  else bicara('Selesaikan misinya ya!');
+});
+$('gHint').addEventListener('click', () => {
+  if (!run) return;
+  const r = run.ronde[run.idx];
+  const feed = $('gFeed');
+  feed.className = 'umpan coba';
+  if (run.cerita) feed.innerHTML = '💡 <b>Petunjuk Kak Aksara:</b> baca kembali ceritanya pelan-pelan, jawabannya ada di dalam teks.';
+  else if (r && r.tipe === 'susun') feed.innerHTML = '💡 <b>Petunjuk:</b> ' + r.petunjuk + (r.huruf ? ' Kata yang dicari adalah "' + r.target + '" — susun hurufnya ya!' : '');
+  else if (run.simak) feed.innerHTML = '💡 <b>Petunjuk:</b> putar ulang suara ceritanya dan dengarkan bagian pentingnya.';
+  else feed.innerHTML = '💡 <b>Petunjuk Kak Aksara:</b> baca pertanyaannya baik-baik, singkirkan pilihan yang jelas salah, lalu pilih yang paling masuk akal.';
+});
+function cekBadge() {
+  const baru = [];
+  const beri = id => { if (!S.badge[id]) { S.badge[id] = true; baru.push(BADGES.find(b => b.id === id).n); } };
+  const jumlahMain = S.riwayat.length;
+  if (jumlahMain >= 1) beri('langkah');
+  if (S.riwayat.filter(r => r.g === 'baca').length >= 3) beri('pembaca');
+  if (S.riwayat.some(r => r.g === 'detektifcerita')) beri('detektif');
+  if (S.riwayat.some(r => r.g === 'tulis')) beri('penulis');
+  if (S.xp >= 500) beri('kolektor');
+  if (Object.keys(S.wilayahMain).length >= 7) beri('penjelajah');
+  if (levelDari(S.xp) >= 5) beri('juara');
+  return baru;
+}
+/* ================= TOKO & BADGE ================= */
+function renderToko() {
+  const wrap = $('shopWrap');
+  const bagian = [
+    { kunci: 'avatar', judul: '🦸 Avatar', milik: 'milikAvatar' },
+    { kunci: 'kostum', judul: '👕 Kostum', milik: 'milikKostum' },
+    { kunci: 'peliharaan', judul: '🐾 Hewan Peliharaan', milik: 'milikPeliharaan' }
+  ];
+  wrap.innerHTML = '';
+  bagian.forEach(b => {
+    const kartu = document.createElement('div');
+    kartu.className = 'kartu';
+    kartu.innerHTML = '<h3>' + b.judul + '</h3>';
+    const grid = document.createElement('div');
+    grid.className = 'grid-toko';
+    TOKO[b.kunci].forEach(item => {
+      const punya = S[b.milik].indexOf(item.e) >= 0;
+      const dipakai = (b.kunci === 'avatar' && S.profil.avatar === item.e) || (b.kunci === 'kostum' && S.kostum === item.e) || (b.kunci === 'peliharaan' && S.peliharaan === item.e);
+      const d = document.createElement('div');
+      d.className = 'item-toko';
+      let tombol;
+      if (dipakai) tombol = '<button class="btn btn-abu" disabled>✓ Dipakai</button>';
+      else if (punya) tombol = '<button class="btn btn-teal" data-pakai="1">Pakai</button>';
+      else tombol = '<button class="btn btn-kuning" data-beli="1" ' + (S.koin < item.harga ? 'disabled' : '') + '>Beli • ' + item.harga + ' 🪙</button>';
+      d.innerHTML = '<div class="besar">' + item.e + '</div><div class="nm">' + item.n + '</div>' + tombol;
+      const btn = d.querySelector('button');
+      if (btn && btn.dataset.beli) btn.addEventListener('click', () => {
+        if (S.koin < item.harga) { toast('Koinmu belum cukup. Selesaikan tantangan dulu ya!'); return; }
+        S.koin -= item.harga; S[b.milik].push(item.e); simpan(); segarHeader(); renderToko();
+        toast(item.n + ' berhasil dibeli! 🎉');
+      });
+      if (btn && btn.dataset.pakai) btn.addEventListener('click', () => {
+        if (b.kunci === 'avatar') S.profil.avatar = item.e;
+        if (b.kunci === 'kostum') S.kostum = item.e;
+        if (b.kunci === 'peliharaan') S.peliharaan = item.e;
+        simpan(); segarHeader(); buatPeta(); renderToko();
+        toast(item.n + ' dipakai!');
+      });
+      grid.appendChild(d);
+    });
+    kartu.appendChild(grid);
+    wrap.appendChild(kartu);
+  });
+}
+function renderBadge() {
+  $('badgeWrap').innerHTML = BADGES.map(b => {
+    const dapat = !!S.badge[b.id];
+    return '<div class="badge' + (dapat ? '' : ' terkunci') + '"><div class="besar">' + (dapat ? b.e : '🔒') + '</div><div class="nm">' + b.n + '</div><div class="ktr">' + b.syarat + '</div></div>';
+  }).join('');
+}
+
+/* ================= MISI & PERINGKAT ================= */
+function misiHarian() {
+  const now = new Date();
+  const awal = new Date(now.getFullYear(), 0, 0);
+  const seed = Math.floor((now - awal) / 86400000);
+  return [0, 3, 6].map(off => { const i = (seed + off) % MISI_POOL.length; return Object.assign({ id: 'h' + i }, MISI_POOL[i]); });
+}
+function renderMisi() {
+  if (S.misiTanggal !== hariIni()) { S.misiTanggal = hariIni(); S.misiKlaim = []; simpan(); }
+  const tgl = hariIni();
+  $('misiHarian').innerHTML = '';
+  misiHarian().forEach(m => {
+    const selesai = S.riwayat.some(r => r.g === m.game && r.tgl === tgl);
+    const klaim = S.misiKlaim.indexOf(m.id) >= 0;
+    const d = document.createElement('div');
+    d.className = 'misi';
+    d.innerHTML = '<div class="m-ikon">' + GAMES[m.game].ikon + '</div><div><div class="m-nama">' + m.label + '</div><div class="m-prog">Hadiah: +' + m.xp + ' XP • +' + m.koin + ' 🪙 • Status: ' + (klaim ? 'Sudah diklaim ✓' : (selesai ? 'Selesai, siap diklaim' : 'Belum selesai')) + '</div></div>';
+    const b = document.createElement('button');
+    if (klaim) { b.className = 'btn btn-abu'; b.textContent = '✓ Diterima'; b.disabled = true; }
+    else if (selesai) { b.className = 'btn btn-kuning'; b.textContent = '🎁 Klaim Hadiah'; b.addEventListener('click', () => { S.xp += m.xp; S.koin += m.koin; S.misiKlaim.push(m.id); simpan(); segarHeader(); renderMisi(); toast('Hadiah misi diterima: +' + m.xp + ' XP, +' + m.koin + ' koin!'); }); }
+    else { b.className = 'btn btn-ungu'; b.textContent = '▶ Mainkan'; b.addEventListener('click', () => bukaGame(m.game)); }
+    d.appendChild(b);
+    $('misiHarian').appendChild(d);
+  });
+  const kg = $('kartuMisiGuru');
+  if (S.misiGuru.length) {
+    kg.style.display = 'block';
+    $('misiGuru').innerHTML = '';
+    S.misiGuru.forEach((m, i) => {
+      const sudah = S.misiGuruSelesai.indexOf(i) >= 0;
+      const d = document.createElement('div');
+      d.className = 'misi';
+      d.innerHTML = '<div class="m-ikon">🎯</div><div><div class="m-nama">' + m.judul + '</div><div class="m-prog">Mainkan: ' + GAMES[m.game].nama + ' • Hadiah ' + m.koin + ' 🪙</div></div>';
+      const b = document.createElement('button');
+      if (sudah) { b.className = 'btn btn-abu'; b.textContent = '✓ Selesai'; b.disabled = true; }
+      else { b.className = 'btn btn-teal'; b.textContent = 'Tandai Selesai'; b.addEventListener('click', () => { S.misiGuruSelesai.push(i); S.koin += m.koin; simpan(); segarHeader(); renderMisi(); toast('Misi guru selesai! +' + m.koin + ' koin.'); }); }
+      d.appendChild(b);
+      $('misiGuru').appendChild(d);
+    });
+  } else kg.style.display = 'none';
+}
+function renderPeringkat() {
+  const baris = PERINGKAT_CONTOH.map(s => ({ nama: s.nama, kelas: s.kelas, xp: s.xp, kamu: false }));
+  baris.push({ nama: S.profil.nama, kelas: S.profil.kelas + S.profil.rombel, xp: S.xp, kamu: true });
+  baris.sort((a, b) => b.xp - a.xp);
+  $('leaderBody').innerHTML = baris.map((s, i) => '<tr class="' + (s.kamu ? 'kamu' : '') + '"><td>' + (i + 1) + '</td><td>' + s.nama + (s.kamu ? ' (Kamu)' : '') + '</td><td>' + s.kelas + '</td><td>' + levelDari(s.xp) + '</td><td>' + s.xp + '</td></tr>').join('');
+}
+
+/* ================= STATISTIK ================= */
+function renderStatistik() {
+  const total = S.riwayat.length;
+  const rata = total ? Math.round(S.riwayat.reduce((a, r) => a + r.skor, 0) / total) : 0;
+  $('statAngka').innerHTML =
+    '<div class="kotak"><div class="angka">' + total + '</div><div class="ket">Misi Selesai</div></div>' +
+    '<div class="kotak"><div class="angka">' + rata + '%</div><div class="ket">Rata-rata Skor</div></div>' +
+    '<div class="kotak"><div class="angka">' + levelDari(S.xp) + '</div><div class="ket">Level</div></div>' +
+    '<div class="kotak"><div class="angka">' + S.xp + '</div><div class="ket">Total XP</div></div>';
+  const komps = ['Membaca', 'Kosakata', 'Tata Bahasa', 'Berbicara', 'Menyimak', 'Berpikir Kritis', 'Menulis'];
+  $('statKomp').innerHTML = komps.map(k => {
+    const n = S.kompMain[k] || 0;
+    const persen = n ? Math.round((S.komp[k] || 0) / n) : 0;
+    return '<div class="bar-komp"><div class="lbl"><span>' + k + '</span><span>' + persen + '%</span></div><div class="rel"><div class="isi-bar" style="width:' + persen + '%"></div></div></div>';
+  }).join('');
+  $('statRiwayat').innerHTML = S.riwayat.length ? S.riwayat.slice(0, 10).map(r => '<div class="misi"><div class="m-ikon">🎮</div><div><div class="m-nama">' + r.nama + '</div><div class="m-prog">Skor ' + r.skor + ' • +' + r.xp + ' XP • ' + r.tgl + ' ' + r.jam + '</div></div></div>').join('') : '<p class="redup">Belum ada petualangan. Ayo mulai dari Peta Dunia!</p>';
+}
+$('btnReset').addEventListener('click', () => {
+  if (!confirm('Ulang semua progres dari awal? XP, koin, badge, dan riwayat akan dihapus.')) return;
+  try { localStorage.removeItem(KUNCI); } catch (e) {}
+  S = stateBaru(); simpan(); segarHeader(); renderStatistik(); pilihWilayah('hutan');
+  toast('Progres dimulai dari awal. Selamat berpetualang!');
+});
+
+/* ================= TUTOR KAK AKSARA ================= */
+function tambahChat(teks, siapa) {
+  const d = document.createElement('div');
+  d.className = 'gelembung ' + siapa;
+  d.textContent = teks;
+  $('chatLog').appendChild(d);
+  $('chatLog').scrollTop = $('chatLog').scrollHeight;
+}
+function jawabTutor(teks) {
+  const t = teks.toLowerCase();
+  for (const a of TUTOR_JAWAB) if (a.kunci.some(k => t.includes(k))) return a.jawab;
+  return 'Pertanyaan yang bagus! Aku bisa membantu tentang: ide pokok, fabel, sinonim dan antonim, tanda baca, kalimat, serta tips membaca dan menulis. Coba tanyakan salah satu topik itu ya. Kamu juga bisa membuka tab Kamus Kosakata atau Asisten Cerita.';
+}
+function kirimChat() {
+  const inp = $('chatInput');
+  const teks = inp.value.trim();
+  if (!teks) return;
+  tambahChat(teks, 'aku');
+  inp.value = '';
+  setTimeout(() => tambahChat(jawabTutor(teks), 'kak'), 250);
+}
+$('chatKirim').addEventListener('click', kirimChat);
+$('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter') kirimChat(); });
+document.querySelectorAll('[data-tanya]').forEach(b => b.addEventListener('click', () => { $('chatInput').value = b.dataset.tanya; kirimChat(); }));
+document.querySelectorAll('#tutorTabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#tutorTabs button').forEach(x => x.classList.toggle('aktif', x === b));
+  $('tutorTanya').style.display = b.dataset.tab === 'tanya' ? 'block' : 'none';
+  $('tutorKamus').style.display = b.dataset.tab === 'kamus' ? 'block' : 'none';
+  $('tutorCerita').style.display = b.dataset.tab === 'cerita' ? 'block' : 'none';
+}));
+function renderKamus(saring) {
+  const daftar = KAMUS.filter(k => !saring || (k.kata + ' ' + k.arti).toLowerCase().includes(saring.toLowerCase()));
+  $('kamusList').innerHTML = daftar.length ? daftar.map(k => '<div class="kamus-item"><b>' + k.kata + '</b> — ' + k.arti + '<br><span class="redup">Contoh: ' + k.contoh + '</span></div>').join('') : '<p class="redup">Kata tidak ditemukan di kamus kecil ini.</p>';
+}
+$('kamusCari').addEventListener('input', e => renderKamus(e.target.value));
+$('btnIdeCerita').addEventListener('click', () => {
+  $('ideCerita').innerHTML = '✨ <b>Ide Ceritamu:</b> ' + acak(IDE_TOKOH) + ' yang tinggal ' + acak(IDE_TEMPAT) + '. Suatu hari, ia ' + acak(IDE_MASALAH) + '.<br><br><span class="redup">Sekarang kembangkan menjadi ceritamu sendiri di permainan Misi Menulis!</span>';
+});
+
+/* ================= PROFIL & PENGATURAN ================= */
+function bukaProfil() {
+  $('fNama').value = S.profil.nama;
+  $('fKelas').value = String(S.profil.kelas);
+  $('fRombel').value = S.profil.rombel;
+  $('fTitle').value = S.profil.gelar;
+  $('fAvatarPilih').innerHTML = S.milikAvatar.map(e => '<button class="chip-susun" data-av="' + e + '" style="font-size:1.5rem;">' + e + '</button>').join('');
+  $('fAvatarPilih').querySelectorAll('[data-av]').forEach(b => b.addEventListener('click', () => { S.profil.avatar = b.dataset.av; segarHeader(); buatPeta(); }));
+  $('modalProfil').classList.add('tampil');
+}
+$('btnEditProfil').addEventListener('click', bukaProfil);
+$('pClose').addEventListener('click', () => $('modalProfil').classList.remove('tampil'));
+$('pSimpan').addEventListener('click', () => {
+  S.profil.nama = $('fNama').value.trim() || 'Teman Kecil';
+  S.profil.kelas = parseInt($('fKelas').value, 10) || 3;
+  S.profil.rombel = ($('fRombel').value.trim() || 'A').toUpperCase();
+  S.profil.gelar = $('fTitle').value;
+  simpan(); segarHeader(); pilihWilayah(wilayahPilih);
+  $('modalProfil').classList.remove('tampil');
+  toast('Profil tersimpan! Halo, ' + S.profil.nama + ' 👋');
+});
+$('jenjangSel').addEventListener('change', e => { S.profil.kelas = parseInt(e.target.value, 10); simpan(); segarHeader(); pilihWilayah(wilayahPilih); toast('Jenjang diganti ke Kelas ' + S.profil.kelas + ' SD. Materi menyesuaikan!'); });
+$('btnSuara').addEventListener('click', () => { S.suara = !S.suara; simpan(); segarHeader(); toast(S.suara ? 'Suara dinyalakan 🔊' : 'Suara dimatikan 🔇'); });
+$('selTeks').addEventListener('change', e => {
+  S.ukuranTeks = e.target.value;
+  document.documentElement.className = S.ukuranTeks === 'normal' ? '' : S.ukuranTeks;
+  simpan();
+});
+
+/* ================= MODE GURU ================= */
+$('modeGuru').addEventListener('click', () => {
+  $('modeGuru').classList.add('aktif'); $('modeSiswa').classList.remove('aktif');
+  $('navSiswa').style.display = 'none';
+  gantiView('guru');
+});
+$('modeSiswa').addEventListener('click', () => {
+  $('modeSiswa').classList.add('aktif'); $('modeGuru').classList.remove('aktif');
+  $('navSiswa').style.display = 'flex';
+  gantiView('peta');
+});
+function renderGuru() {
+  const n = S.siswa.length;
+  const avg = f => n ? Math.round(S.siswa.reduce((a, s) => a + s[f], 0) / n) : 0;
+  $('guruStats').innerHTML =
+    '<div class="kotak"><div class="angka">' + n + '</div><div class="ket">Total Siswa</div></div>' +
+    '<div class="kotak"><div class="angka">' + avg('membaca') + '%</div><div class="ket">Rata-rata Membaca</div></div>' +
+    '<div class="kotak"><div class="angka">' + avg('pemahaman') + '%</div><div class="ket">Rata-rata Pemahaman</div></div>' +
+    '<div class="kotak"><div class="angka">' + S.misiGuru.length + '</div><div class="ket">Misi Kelas Aktif</div></div>';
+  $('guruBody').innerHTML = S.siswa.map((s, i) => '<tr><td>' + s.nama + '</td><td>' + s.kelas + '</td><td>' + s.membaca + '</td><td>' + s.pemahaman + '</td><td>' + s.menulis + '</td><td style="white-space:nowrap;"><button class="btn btn-abu" data-edit="' + i + '" style="padding:6px 10px;">Edit</button> <button class="btn btn-abu" data-rapor="' + i + '" style="padding:6px 10px;">Rapor</button> <button class="btn btn-abu" data-hapus="' + i + '" style="padding:6px 10px;">Hapus</button></td></tr>').join('');
+  $('guruBody').querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
+    const s = S.siswa[+b.dataset.edit];
+    const mb = prompt('Nilai Membaca untuk ' + s.nama + ' (0-100):', s.membaca); if (mb === null) return;
+    const pm = prompt('Nilai Pemahaman untuk ' + s.nama + ' (0-100):', s.pemahaman); if (pm === null) return;
+    const mn = prompt('Nilai Menulis untuk ' + s.nama + ' (0-100):', s.menulis); if (mn === null) return;
+    s.membaca = Math.max(0, Math.min(100, parseInt(mb, 10) || 0));
+    s.pemahaman = Math.max(0, Math.min(100, parseInt(pm, 10) || 0));
+    s.menulis = Math.max(0, Math.min(100, parseInt(mn, 10) || 0));
+    simpan(); renderGuru(); toast('Nilai ' + s.nama + ' diperbarui.');
+  }));
+  $('guruBody').querySelectorAll('[data-hapus]').forEach(b => b.addEventListener('click', () => {
+    if (!confirm('Hapus siswa ini dari daftar contoh?')) return;
+    S.siswa.splice(+b.dataset.hapus, 1); simpan(); renderGuru();
+  }));
+  $('guruBody').querySelectorAll('[data-rapor]').forEach(b => b.addEventListener('click', () => cetakRapor(+b.dataset.rapor)));
+  $('misiGame').innerHTML = URUT_GAME.map(gid => '<option value="' + gid + '">' + GAMES[gid].nama + '</option>').join('');
+  $('misiGuruList').innerHTML = S.misiGuru.length ? S.misiGuru.map((m, i) => '<div class="misi"><div class="m-ikon">🎯</div><div><div class="m-nama">' + m.judul + '</div><div class="m-prog">' + GAMES[m.game].nama + ' • Hadiah ' + m.koin + ' 🪙</div></div><button class="btn btn-abu" data-hapmisi="' + i + '">Hapus</button></div>').join('') : '<p class="redup">Belum ada misi khusus. Buat misi pertama untuk kelasmu!</p>';
+  $('misiGuruList').querySelectorAll('[data-hapmisi]').forEach(b => b.addEventListener('click', () => { S.misiGuru.splice(+b.dataset.hapmisi, 1); S.misiGuruSelesai = []; simpan(); renderGuru(); }));
+}
+function cetakRapor(i) {
+  const s = S.siswa[i];
+  const rata = Math.round((s.membaca + s.pemahaman + s.menulis) / 3);
+  $('areaCetak').innerHTML = '<h1 style="font-size:22px; margin-bottom:4px;">📚 Rapor Literasi — AksaraKu</h1><p>Nama: <b>' + s.nama + '</b> • Kelas: <b>' + s.kelas + '</b></p><hr style="margin:12px 0;"><p>Membaca: <b>' + s.membaca + '</b></p><p>Pemahaman: <b>' + s.pemahaman + '</b></p><p>Menulis: <b>' + s.menulis + '</b></p><p style="margin-top:8px;">Rata-rata: <b>' + rata + '</b></p><p style="margin-top:14px;">Catatan: Terus berlatih membaca dan menulis setiap hari. Membaca buku membuka jendela dunia!</p>';
+  window.print();
+}
+$('btnTambahSiswa').addEventListener('click', () => {
+  const nama = prompt('Nama siswa baru:'); if (!nama) return;
+  const kelas = prompt('Kelas (cth. 3A):', '3A'); if (kelas === null) return;
+  S.siswa.push({ nama: nama, kelas: kelas, membaca: 0, pemahaman: 0, menulis: 0 });
+  simpan(); renderGuru(); toast('Siswa ditambahkan.');
+});
+$('btnExcel').addEventListener('click', () => {
+  let csv = 'Nama,Kelas,Membaca,Pemahaman,Menulis,Rata-rata\n';
+  S.siswa.forEach(s => { csv += '"' + s.nama + '",' + s.kelas + ',' + s.membaca + ',' + s.pemahaman + ',' + s.menulis + ',' + Math.round((s.membaca + s.pemahaman + s.menulis) / 3) + '\n'; });
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'rapor-literasi-kelas.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Berkas Excel (CSV) diunduh.');
+});
+$('btnKirimMisi').addEventListener('click', () => {
+  const judul = $('misiJudul').value.trim();
+  if (!judul) { toast('Isi dulu judul misinya ya.'); return; }
+  S.misiGuru.push({ judul: judul, game: $('misiGame').value, koin: Math.max(0, parseInt($('misiKoin').value, 10) || 0) });
+  $('misiJudul').value = '';
+  simpan(); renderGuru();
+  toast('Misi terkirim ke kelas! Siswa bisa melihatnya di menu Misi & Peringkat.');
+});
+
+/* ================= INIT ================= */
+muat();
+document.documentElement.className = S.ukuranTeks === 'normal' ? '' : S.ukuranTeks;
+$('selTeks').value = S.ukuranTeks;
+segarHeader();
+buatPeta();
+pilihWilayah('hutan');
+renderGames();
+renderKamus('');
+tambahChat('Halo, ' + S.profil.nama + '! Aku Kak Aksara, teman belajar literasimu. 📚 Tanyakan apa saja tentang membaca, menulis, kosakata, atau ide pokok ya!', 'kak');
+</script>
+</body>
+</html>
