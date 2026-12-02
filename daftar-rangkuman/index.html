@@ -54,10 +54,6 @@ const DATA = [
   ]},
 ];
 
-function teksWA(mapel, kelas, url) {
-  return 'Rangkuman ' + mapel + ' ' + kelas + ' — Semester 1 SMP Tarung Riwut.\nSilakan pelajari materinya (ada juga Latihan 100 Soal) melalui link berikut:\n' + url;
-}
-
 const isi = document.getElementById('isi');
 DATA.forEach(function (k) {
   const div = document.createElement('div');
@@ -71,8 +67,7 @@ DATA.forEach(function (k) {
     kartu.innerHTML = '<div class="mapel">' + m.nama + '</div><div class="isi">' + m.isi + '</div>';
     const aksi = document.createElement('div');
     aksi.className = 'aksi';
-    aksi.innerHTML = '<a class="btn btn-buka" href="' + m.url + '" target="_blank" rel="noopener">Buka Rangkuman</a>' +
-      '<a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(teksWA(m.nama, k.kelas, m.url)) + '" target="_blank" rel="noopener">Kirim WA</a>';
+    aksi.innerHTML = '<a class="btn btn-buka" href="' + m.url + '" target="_blank" rel="noopener">Buka Rangkuman</a>';
     const salin = document.createElement('button');
     salin.className = 'btn btn-salin';
     salin.textContent = 'Salin';
@@ -86,7 +81,7 @@ DATA.forEach(function (k) {
 
 const catatan = document.createElement('div');
 catatan.className = 'catatan';
-catatan.innerHTML = '<b>Cara pakai:</b> bagikan halaman ini ke grup kelas, atau ketuk <b>Kirim WA</b> pada mapel yang diinginkan — pesan berisi link rangkuman langsung siap terkirim. Di dalam setiap rangkuman ada tanda centang per bab dan Latihan 100 Soal untuk persiapan ulangan.';
+catatan.innerHTML = '<b>Cara pakai:</b> bagikan link halaman ini ke grup kelas, lalu siswa memilih kelas dan mapelnya. Tombol <b>Salin</b> untuk menyalin link rangkuman tertentu. Di dalam setiap rangkuman ada tanda centang per bab dan Latihan 100 Soal untuk persiapan ulangan.';
 isi.appendChild(catatan);
 
 function salinLink(url) {
