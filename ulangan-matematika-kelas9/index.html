@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulangan Matematika Kelas IX — SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fdf8ee; color: #2b2118; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, #7c4a12, #b8860b); color: #fff; padding: 18px 16px 14px; text-align: center; }
+  header h1 { font-size: 20px; margin-bottom: 3px; }
+  header p { font-size: 13px; opacity: .92; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+  .kartu { background: #fff; border: 1px solid #eadfc2; border-radius: 14px; padding: 16px; box-shadow: 0 1px 3px rgba(124,74,18,.08); margin-bottom: 14px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 5px; color: #7c4a12; }
+  input[type=text], select, textarea { width: 100%; border: 2px solid #e3d3a5; border-radius: 10px; padding: 11px 12px; font-size: 15px; font-family: inherit; background: #fffdf6; color: #2b2118; }
+  textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+  .btn { display: inline-block; border: none; border-radius: 11px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-emas { background: #b8860b; color: #fff; width: 100%; }
+  .btn-cokelat { background: #7c4a12; color: #fff; }
+  .btn-abu { background: #f3e9cf; color: #7c4a12; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .bar-ujian { position: sticky; top: 0; z-index: 30; background: #fff8e6; border-bottom: 2px solid #e8d5a8; padding: 9px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .bar-ujian .waktu { font-weight: 800; font-size: 17px; color: #7c4a12; }
+  .bar-ujian .nama { font-size: 13px; font-weight: 600; }
+  .tab-bagian { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab-bagian button { flex: 1; border: 2px solid #e3d3a5; background: #fff; color: #7c4a12; font-weight: 700; padding: 10px; border-radius: 11px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  .tab-bagian button.aktif { background: #7c4a12; color: #fff; border-color: #7c4a12; }
+  .soal-no { font-size: 12px; font-weight: 800; color: #b8860b; letter-spacing: .5px; margin-bottom: 6px; }
+  .soal-teks { font-size: 16px; line-height: 1.65; margin-bottom: 14px; white-space: pre-wrap; }
+  .opsi { display: block; width: 100%; text-align: left; background: #fffdf6; border: 2px solid #eadfc2; border-radius: 11px; padding: 12px 14px; font-size: 15px; margin-bottom: 9px; cursor: pointer; font-family: inherit; color: #2b2118; line-height: 1.5; }
+  .opsi.terpilih { border-color: #b8860b; background: #fdf3d7; font-weight: 600; }
+  .nav-soal { display: flex; gap: 8px; margin-top: 6px; }
+  .nav-soal .btn { flex: 1; }
+  .grid-no { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .grid-no button { width: 40px; height: 40px; border-radius: 10px; border: 2px solid #e3d3a5; background: #fff; font-weight: 700; cursor: pointer; font-family: inherit; color: #7c4a12; }
+  .grid-no button.terisi { background: #b8860b; color: #fff; border-color: #b8860b; }
+  .grid-no button.sekarang { outline: 3px solid #7c4a12; }
+  .esai-blok { margin-bottom: 16px; }
+  .esai-blok .soal-teks { margin-bottom: 8px; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(43,33,24,.6); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+  .modal.tampil { display: flex; }
+  .modal-box { background: #fff; border-radius: 16px; max-width: 440px; width: 100%; padding: 22px; text-align: center; }
+  .modal-box h3 { margin-bottom: 8px; }
+  .modal-box p { font-size: 14.5px; line-height: 1.6; color: #5c4c33; }
+  .skor-besar { font-size: 52px; font-weight: 800; color: #7c4a12; text-align: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #f0e5c8; text-align: left; vertical-align: top; }
+  th { color: #7c4a12; font-size: 12px; text-transform: uppercase; }
+  .redup { color: #8a7757; font-size: 13px; line-height: 1.55; }
+  .sembunyi { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📝 Ulangan Matematika Kelas IX</h1>
+  <p>Asesmen Akhir Semester 1 — SMP Tarung Riwut • Tahun Pelajaran 2026/2027</p>
+</header>
+
+<div class="bar-ujian sembunyi" id="barUjian">
+  <span class="waktu" id="waktu">120:00</span>
+  <span class="nama" id="namaBar"></span>
+  <span class="redup" id="progresBar"></span>
+</div>
+
+<div class="wrap">
+  <!-- LOGIN -->
+  <div class="kartu" id="layarLogin">
+    <h3 style="margin-bottom:4px;">Masuk Ujian</h3>
+    <p class="redup">Isi nama lengkap dan kelasmu, lalu tekan Mulai. Waktu mengerjakan 120 menit. Jangan keluar dari halaman ini selama ujian — keluar tercatat sebagai peringatan, dan pada peringatan ke-5 jawabanmu terkirim otomatis.</p>
+    <label>Nama Lengkap</label>
+    <input type="text" id="inpNama" placeholder="Tulis nama lengkapmu" autocomplete="off">
+    <label>Kelas</label>
+    <select id="inpKelas"></select>
+    <div style="height:14px;"></div>
+    <button class="btn btn-emas" id="btnMulai">Mulai Ujian</button>
+    <div style="height:10px;"></div>
+    <button class="btn btn-abu" id="btnGuru" style="width:100%;">👩‍🏫 Mode Guru (Rekap Nilai)</button>
+  </div>
+
+  <!-- UJIAN -->
+  <div id="layarUjian" class="sembunyi">
+    <div class="tab-bagian" id="tabBagian">
+      <button id="tabPG" class="aktif">Pilihan Ganda</button>
+      <button id="tabEsai">Esai / Uraian</button>
+    </div>
+
+    <div id="bagianPG">
+      <div class="kartu">
+        <div class="soal-no" id="pgNo"></div>
+        <div class="soal-teks" id="pgTeks"></div>
+        <div id="pgOpsi"></div>
+        <div class="nav-soal">
+          <button class="btn btn-abu" id="btnPrev">⬅️ Sebelumnya</button>
+          <button class="btn btn-cokelat" id="btnNext">Berikutnya ➡️</button>
+        </div>
+        <div class="grid-no" id="pgGrid"></div>
+      </div>
+    </div>
+
+    <div id="bagianEsai" class="sembunyi">
+      <div class="kartu">
+        <p class="redup" style="margin-bottom:12px;">Jawablah dengan jelas pada kotak yang tersedia. Tulis langkah-langkahnya untuk soal hitungan.</p>
+        <div id="esaiWadah"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-emas" id="btnKirim" style="margin-top:4px;">✅ Kirim Jawaban</button>
+    <p class="redup" style="text-align:center; margin-top:8px;">Periksa kembali semua jawaban sebelum mengirim. Jawaban yang sudah terkirim tidak dapat diubah.</p>
+  </div>
+
+  <!-- HASIL -->
+  <div class="kartu sembunyi" id="layarHasil" style="text-align:center;">
+    <h3>🎉 Jawaban Terkirim!</h3>
+    <div id="hasilIsi"></div>
+  </div>
+
+  <!-- GURU -->
+  <div class="kartu sembunyi" id="layarGuru">
+    <h3 style="margin-bottom:6px;">👩‍🏫 Rekap — Matematika Kelas IX</h3>
+    <div id="guruIsi"><p class="redup">Memuat data...</p></div>
+    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+      <button class="btn btn-cokelat" id="btnCSV">⬇️ Unduh CSV</button>
+      <button class="btn btn-abu" id="btnTutupGuru">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalPeringatan">
+  <div class="modal-box">
+    <h3>⚠️ Peringatan <span id="peringkatKe">1</span> dari 4</h3>
+    <p>Kamu terdeteksi keluar dari halaman ujian. Tetaplah di halaman ini sampai selesai. Pada peringatan ke-5, jawabanmu akan <b>terkirim otomatis</b> dan ujian berakhir.</p>
+    <div style="height:14px;"></div>
+    <button class="btn btn-cokelat" id="btnKembaliUjian" style="width:100%;">Kembali ke Ujian</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+const UJIAN = 'MTK9';
+const MAPEL = 'Matematika';
+const WEBAPP = 'https://script.google.com/macros/s/AKfycbwG9_Q77g1J2xElDD_5rrmbzeEEpnGtWxgn6bVm413u_DnKDQn1lZPp3pvo8F-bP6E/exec';
+const DATA = {"pg": [], "esai": [{"judul": "Soal 1", "teks": "Tentukan titik potong sumbu X dan sumbu Y dari sistem persamaan berikut:\n8x – 4y = 24\n2x – y = 10\ndan gambarkan pula grafiknya."}, {"judul": "Soal 2", "teks": "Lengkapi tabel berikut di bawah ini yang memenuhi persamaan pasangan bilangan cacah X dan Y yang memenuhi persamaan 4x + y = 12 dan buatlah grafiknya.\nX | Y | 4x + y\n12 | 1 | 12\n2 | 0 | 12\n5 | |"}, {"judul": "Soal 3", "teks": "Selesaikan persamaan berikut dengan menggunakan metode eliminasi variabel X dan Y\na. 3x – 4y = -11\n2x + 6y = 4\nb. 4x + 5y = -5\n8x - 5y = 5"}, {"judul": "Soal 4", "teks": "Tentukanlah volume balok yang berukuran panjang 6 cm, lebar 12 cm, dan tinggi 12 cm."}, {"judul": "Soal 5", "teks": "Alas sebuah limas berbentuk segitiga siku-siku dengan panjang sisi-sisi 8 dan 13. Jika volume limas 432 cm2, tentukan tinggi limas tersebut."}]};
+const ROMBEL = ["IX A", "IX B", "IX C"];
+const DURASI = 120 * 60;
+
+let nama = '', kelas = '', mulai = false, terkirim = false;
+let idxPG = 0;
+const jawabPG = {};    // indeks -> pilihan
+const jawabEsai = {};  // indeks -> teks
+let sisa = DURASI, timerId = null, jumlahKeluar = 0, sedangPeringatan = false;
+
+const $ = id => document.getElementById(id);
+const punyaPG = DATA.pg.length > 0;
+
+$('inpKelas').innerHTML = ROMBEL.map(r => '<option>' + r + '</option>').join('');
+if (!punyaPG) { $('tabPG').style.display = 'none'; $('bagianPG').classList.add('sembunyi'); $('bagianEsai').classList.remove('sembunyi'); $('tabEsai').classList.add('aktif'); }
+
+function kunciNama() { return 'selesai_' + UJIAN + '_' + nama.trim().toLowerCase() + '_' + kelas; }
+
+$('btnMulai').addEventListener('click', () => {
+  nama = $('inpNama').value.trim();
+  kelas = $('inpKelas').value;
+  if (nama.length < 3) { alert('Tulis nama lengkapmu dulu ya.'); return; }
+  try { if (localStorage.getItem(kunciNama())) { tampilHasilSudah(); return; } } catch (e) {}
+  mulai = true;
+  $('layarLogin').classList.add('sembunyi');
+  $('layarUjian').classList.remove('sembunyi');
+  $('barUjian').classList.remove('sembunyi');
+  $('namaBar').textContent = nama + ' • ' + kelas;
+  gambarPG(); gambarEsai(); segarProgres();
+  timerId = setInterval(() => {
+    sisa--;
+    const m = String(Math.floor(sisa / 60)).padStart(2, '0'), d = String(sisa % 60).padStart(2, '0');
+    $('waktu').textContent = m + ':' + d;
+    if (sisa <= 0) { clearInterval(timerId); kirimJawaban(true); }
+  }, 1000);
+});
+
+function tampilHasilSudah() {
+  $('layarLogin').classList.add('sembunyi');
+  $('layarHasil').classList.remove('sembunyi');
+  $('hasilIsi').innerHTML = '<p style="margin-top:8px;">Kamu sudah mengirim jawaban untuk ujian ini dari perangkat ini. Jika ada kendala, hubungi gurumu.</p>';
+}
+
+function segarProgres() {
+  const terisiPG = Object.keys(jawabPG).length;
+  const terisiEsai = Object.values(jawabEsai).filter(v => v && v.trim().length > 0).length;
+  let t = '';
+  if (punyaPG) t += 'PG terisi ' + terisiPG + '/' + DATA.pg.length;
+  if (DATA.esai.length) t += (t ? ' • ' : '') + 'Esai terisi ' + terisiEsai + '/' + DATA.esai.length;
+  $('progresBar').textContent = t;
+}
+
+$('tabPG').addEventListener('click', () => { $('tabPG').classList.add('aktif'); $('tabEsai').classList.remove('aktif'); $('bagianPG').classList.remove('sembunyi'); $('bagianEsai').classList.add('sembunyi'); });
+$('tabEsai').addEventListener('click', () => { $('tabEsai').classList.add('aktif'); $('tabPG').classList.remove('aktif'); $('bagianEsai').classList.remove('sembunyi'); $('bagianPG').classList.add('sembunyi'); });
+
+function gambarPG() {
+  if (!punyaPG) return;
+  const s = DATA.pg[idxPG];
+  $('pgNo').textContent = 'SOAL ' + (idxPG + 1) + ' DARI ' + DATA.pg.length;
+  $('pgTeks').textContent = s.q;
+  const wadah = $('pgOpsi');
+  wadah.innerHTML = '';
+  s.opsi.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opsi' + (jawabPG[idxPG] === i ? ' terpilih' : '');
+    b.textContent = 'ABCD'[i] + '. ' + o;
+    b.addEventListener('click', () => { jawabPG[idxPG] = i; gambarPG(); segarProgres(); });
+    wadah.appendChild(b);
+  });
+  $('btnPrev').disabled = idxPG === 0;
+  $('btnNext').disabled = idxPG === DATA.pg.length - 1;
+  const grid = $('pgGrid');
+  grid.innerHTML = '';
+  DATA.pg.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    if (jawabPG[i] !== undefined) b.classList.add('terisi');
+    if (i === idxPG) b.classList.add('sekarang');
+    b.addEventListener('click', () => { idxPG = i; gambarPG(); });
+    grid.appendChild(b);
+  });
+}
+$('btnPrev').addEventListener('click', () => { if (idxPG > 0) { idxPG--; gambarPG(); } });
+$('btnNext').addEventListener('click', () => { if (idxPG < DATA.pg.length - 1) { idxPG++; gambarPG(); } });
+
+function gambarEsai() {
+  const wadah = $('esaiWadah');
+  wadah.innerHTML = '';
+  DATA.esai.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'esai-blok';
+    const judul = s.judul ? '<div class="soal-no">' + s.judul.toUpperCase() + '</div>' : '<div class="soal-no">SOAL ESAI ' + (i + 1) + '</div>';
+    d.innerHTML = judul + '<div class="soal-teks">' + escapeHtml(s.teks).replace(/\n/g, '<br>') + '</div>';
+    const ta = document.createElement('textarea');
+    ta.placeholder = 'Tulis jawabanmu di sini...';
+    ta.value = jawabEsai[i] || '';
+    ta.addEventListener('input', () => { jawabEsai[i] = ta.value; segarProgres(); });
+    d.appendChild(ta);
+    wadah.appendChild(d);
+  });
+}
+function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+/* Penjaga keluar halaman */
+document.addEventListener('visibilitychange', () => {
+  if (!mulai || terkirim) return;
+  if (document.hidden) {
+    jumlahKeluar++;
+    if (jumlahKeluar >= 5) { kirimJawaban(true); return; }
+    sedangPeringatan = true;
+  } else if (sedangPeringatan) {
+    sedangPeringatan = false;
+    $('peringkatKe').textContent = jumlahKeluar;
+    $('modalPeringatan').classList.add('tampil');
+  }
+});
+$('btnKembaliUjian').addEventListener('click', () => $('modalPeringatan').classList.remove('tampil'));
+
+$('btnKirim').addEventListener('click', () => {
+  const kosongPG = punyaPG ? DATA.pg.length - Object.keys(jawabPG).length : 0;
+  const kosongEsai = DATA.esai.length - Object.values(jawabEsai).filter(v => v && v.trim().length > 0).length;
+  let pesan = 'Kirim jawaban sekarang?';
+  if (kosongPG > 0) pesan += '\nMasih ada ' + kosongPG + ' soal PG yang belum dijawab.';
+  if (kosongEsai > 0) pesan += '\nMasih ada ' + kosongEsai + ' soal esai yang belum dijawab.';
+  if (!confirm(pesan)) return;
+  kirimJawaban(false);
+});
+
+function kirimJawaban(otomatis) {
+  if (terkirim) return;
+  terkirim = true;
+  if (timerId) clearInterval(timerId);
+  let benar = 0;
+  if (punyaPG) DATA.pg.forEach((s, i) => { if (jawabPG[i] === s.k) benar++; });
+  const total = DATA.pg.length;
+  const skor = punyaPG ? Math.round(benar / total * 100) : null;
+  const muatan = { aksi: 'kirim', ujian: UJIAN, nama: nama, kelas: kelas, skor: skor, benar: benar, total: total, esai: jawabEsai, otomatis: !!otomatis };
+  fetch(WEBAPP, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(muatan) }).catch(() => {});
+  try { localStorage.setItem(kunciNama(), '1'); } catch (e) {}
+  $('layarUjian').classList.add('sembunyi');
+  $('barUjian').classList.add('sembunyi');
+  $('modalPeringatan').classList.remove('tampil');
+  $('layarHasil').classList.remove('sembunyi');
+  let isi = '<p style="margin-top:6px;">Terima kasih, <b>' + escapeHtml(nama) + '</b> (' + kelas + ').</p>';
+  if (punyaPG) isi += '<div class="skor-besar">' + skor + '</div><p>Jawaban benar: ' + benar + ' dari ' + total + ' soal pilihan ganda.</p>';
+  if (DATA.esai.length) isi += '<p style="margin-top:6px;">Jawaban esaimu sudah tersimpan dan akan dinilai oleh guru.</p>';
+  if (otomatis) isi += '<p class="redup" style="margin-top:6px;">(Jawaban terkirim otomatis karena waktu habis atau peringatan ke-5.)</p>';
+  $('hasilIsi').innerHTML = isi;
+  window.scrollTo({ top: 0 });
+}
+
+/* Mode Guru */
+let dataGuru = [];
+$('btnGuru').addEventListener('click', async () => {
+  const pin = prompt('Masukkan PIN Guru:');
+  if (!pin) return;
+  $('layarLogin').classList.add('sembunyi');
+  $('layarGuru').classList.remove('sembunyi');
+  $('guruIsi').innerHTML = '<p class="redup">Memuat data...</p>';
+  try {
+    const r = await fetch(WEBAPP + '?aksi=rekap&ujian=' + UJIAN + '&pin=' + encodeURIComponent(pin));
+    const j = await r.json();
+    if (!j.ok) { $('guruIsi').innerHTML = '<p>PIN salah atau data tidak dapat dimuat.</p>'; return; }
+    dataGuru = j.rows;
+    if (!dataGuru.length) { $('guruIsi').innerHTML = '<p class="redup">Belum ada jawaban masuk.</p>'; return; }
+    let h = '<table><thead><tr><th>Waktu</th><th>Nama</th><th>Kelas</th>' + (punyaPG ? '<th>Skor PG</th>' : '') + '<th>Esai</th></tr></thead><tbody>';
+    dataGuru.forEach((row, i) => {
+      const esaiTerisi = row.esai ? Object.values(row.esai).filter(v => v && String(v).trim()).length : 0;
+      h += '<tr><td>' + row.waktu + '</td><td>' + escapeHtml(row.nama) + '</td><td>' + row.kelas + '</td>' + (punyaPG ? '<td><b>' + row.skor + '</b> (' + row.benar + '/' + row.total + ')</td>' : '') + '<td>' + esaiTerisi + ' terisi <button class="btn btn-abu" style="padding:4px 10px; font-size:12px;" onclick="lihatEsai(' + i + ')">Lihat</button></td></tr>';
+    });
+    h += '</tbody></table><div id="detailEsai" style="margin-top:12px;"></div>';
+    $('guruIsi').innerHTML = h;
+  } catch (e) {
+    $('guruIsi').innerHTML = '<p>Gagal memuat data. Periksa koneksi internet lalu coba lagi.</p>';
+  }
+});
+function lihatEsai(i) {
+  const row = dataGuru[i];
+  let h = '<h4 style="margin-bottom:8px;">Jawaban Esai — ' + escapeHtml(row.nama) + '</h4>';
+  if (!row.esai || !Object.keys(row.esai).length) h += '<p class="redup">Tidak ada jawaban esai.</p>';
+  else Object.keys(row.esai).sort((a, b) => a - b).forEach(k => {
+    const soal = DATA.esai[+k];
+    h += '<div style="margin-bottom:10px;"><div class="soal-no">' + (soal && soal.judul ? soal.judul.toUpperCase() : 'ESAI ' + (+k + 1)) + '</div><div style="white-space:pre-wrap; line-height:1.6; font-size:14.5px;">' + escapeHtml(String(row.esai[k] || '(kosong)')) + '</div></div>';
+  });
+  $('detailEsai').innerHTML = h;
+}
+$('btnTutupGuru').addEventListener('click', () => { $('layarGuru').classList.add('sembunyi'); $('layarLogin').classList.remove('sembunyi'); });
+$('btnCSV').addEventListener('click', () => {
+  if (!dataGuru.length) { alert('Belum ada data.'); return; }
+  let csv = 'Waktu,Nama,Kelas,Skor PG,Benar,Total PG';
+  DATA.esai.forEach((_, i) => { csv += ',Esai ' + (i + 1); });
+  csv += '\n';
+  dataGuru.forEach(r => {
+    const sel = [r.waktu, '"' + String(r.nama).replace(/"/g, '""') + '"', r.kelas, r.skor === null || r.skor === '' ? '' : r.skor, r.benar, r.total];
+    DATA.esai.forEach((_, i) => sel.push('"' + String((r.esai && r.esai[i]) || '').replace(/"/g, '""') + '"'));
+    csv += sel.join(',') + '\n';
+  });
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rekap-' + UJIAN.toLowerCase() + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+</script>
+</body>
+</html>
