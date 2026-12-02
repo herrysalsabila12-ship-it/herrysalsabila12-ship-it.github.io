@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkuman Agama Islam Kelas 8 — Semester 1</title>
+<style>
+:root{
+  --hijau:#0e7a4f; --hijau2:#12a065; --emas:#e9a13b; --emas2:#f6c453;
+  --tinta:#17352a; --tinta2:#52796a; --latar:#f2faf5; --kartu:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--latar);color:var(--tinta);line-height:1.6}
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(135deg,#0b5c3c 0%,#0e7a4f 45%,#12a065 100%);color:#fff;padding:44px 20px 64px;text-align:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:rgba(246,196,83,.35);font-size:120px;line-height:1}
+.hero:before{top:-30px;left:-10px;transform:rotate(-15deg)}
+.hero:after{bottom:-46px;right:-6px;transform:rotate(20deg)}
+.hero .lencana{display:inline-block;background:rgba(246,196,83,.22);border:1px solid rgba(246,196,83,.65);color:#ffe9b8;padding:5px 14px;border-radius:99px;font-weight:700;font-size:13px;letter-spacing:.4px}
+.hero h1{font-size:clamp(28px,5.5vw,44px);margin:14px 0 6px;line-height:1.15}
+.hero h1 .emas{color:var(--emas2)}
+.hero p{opacity:.92;max-width:640px;margin:0 auto;font-size:clamp(14px,2.5vw,17px)}
+.hero .statistik{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hero .statistik div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:9px 16px;font-weight:700;font-size:14px}
+.hero .statistik b{color:var(--emas2);font-size:19px;display:block}
+/* ---------- NAV BAB ---------- */
+.navbab{position:sticky;top:0;z-index:50;background:rgba(242,250,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dcefe3;padding:10px 12px;display:flex;gap:8px;overflow-x:auto;justify-content:flex-start}
+.navbab a{flex:none;text-decoration:none;color:var(--hijau);background:#fff;border:1.5px solid #bfe6d2;padding:8px 14px;border-radius:99px;font-weight:700;font-size:13.5px;transition:.15s}
+.navbab a:hover,.navbab a.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.bungkus{max-width:920px;margin:-34px auto 0;padding:0 14px 30px;position:relative;z-index:2}
+/* ---------- KARTU BAB ---------- */
+.bab{background:var(--kartu);border-radius:22px;box-shadow:0 12px 30px rgba(11,92,60,.10);margin-bottom:22px;overflow:hidden;border:1px solid #e2f1e8}
+.bab .kepala-bab{padding:20px 22px 6px;display:flex;gap:14px;align-items:flex-start}
+.bab .nomor{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.bab h2{font-size:clamp(19px,3.4vw,24px);line-height:1.25;color:var(--tinta)}
+.bab .sub{color:var(--tinta2);font-size:13.5px;font-weight:600}
+.bab .isi{padding:8px 22px 22px;font-size:15px}
+.bab h4{margin:16px 0 6px;color:var(--hijau);font-size:15.5px}
+.bab p{margin:6px 0}
+.bab ul{margin:6px 0 6px 20px}
+.bab li{margin:3px 0}
+.gampangnya{background:linear-gradient(120deg,#fff7e6,#ffefc9);border:1.5px dashed var(--emas);border-radius:14px;padding:12px 15px;margin:12px 0;font-size:14.5px}
+.gampangnya b{color:#a86e0c}
+.dalil{background:#eefaf2;border-left:5px solid var(--hijau2);border-radius:0 14px 14px 0;padding:12px 15px;margin:12px 0;font-size:14.5px}
+.dalil .sumber{font-weight:800;color:var(--hijau);font-size:13px;letter-spacing:.3px}
+.dalil .arab{font-size:19px;direction:rtl;text-align:right;font-family:'Traditional Arabic','Amiri',serif;margin:4px 0;color:#0b5c3c}
+.fakta{background:#eef4ff;border:1.5px solid #c4d9fb;border-radius:14px;padding:12px 15px;margin:12px 0;font-size:14.5px}
+.fakta b{color:#2050a0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th{background:var(--hijau);color:#fff;padding:9px 10px;text-align:left}
+td{padding:8px 10px;border-bottom:1px solid #e4efe8}
+tr:nth-child(even) td{background:#f5fbf7}
+.ringkas60{background:#0b5c3c;color:#eafff3;border-radius:14px;padding:13px 16px;margin:14px 0 2px;font-size:14.5px}
+.ringkas60 b{color:var(--emas2)}
+/* ---------- KAMUS & PENUTUP ---------- */
+.kamus{background:var(--kartu);border-radius:22px;box-shadow:0 12px 30px rgba(11,92,60,.10);padding:22px;border:1px solid #e2f1e8;margin-bottom:22px}
+.kamus h2{color:var(--hijau);font-size:21px;margin-bottom:8px}
+.kamus dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 22px;margin-top:8px}
+.kamus dt{font-weight:800;color:var(--tinta)}
+.kamus dd{color:var(--tinta2);font-size:14px;margin-bottom:6px}
+/* ---------- KUIS ---------- */
+.kuis{background:linear-gradient(150deg,#0b5c3c,#0e7a4f);border-radius:22px;padding:24px 22px;color:#fff;margin-bottom:22px;box-shadow:0 12px 30px rgba(11,92,60,.25)}
+.kuis h2{font-size:22px}
+.kuis .soal{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:15px 16px;margin-top:14px}
+.kuis .soal p{font-weight:700;margin-bottom:9px}
+.kuis .opsi{display:grid;gap:7px}
+.kuis .opsi button{text-align:left;background:rgba(255,255,255,.92);border:none;color:var(--tinta);padding:10px 13px;border-radius:11px;font-weight:600;font-size:14.5px;transition:.15s}
+.kuis .opsi button:hover{transform:translateX(3px)}
+.kuis .opsi button.benar{background:#27c07d;color:#fff}
+.kuis .opsi button.salah{background:#e45757;color:#fff}
+.kuis .opsi button:disabled{cursor:default;opacity:.95}
+.kuis .ket{font-size:13.5px;margin-top:8px;min-height:18px;color:#ffe9b8;font-weight:600}
+.kuis .skor{margin-top:16px;background:rgba(246,196,83,.2);border:1px solid rgba(246,196,83,.6);border-radius:14px;padding:13px 16px;font-weight:800;display:none}
+.tombol-cetak{display:block;margin:0 auto 26px;background:var(--emas);color:#5c3a00;border:none;font-weight:800;padding:13px 26px;border-radius:99px;font-size:15px;box-shadow:0 8px 18px rgba(233,161,59,.4);cursor:pointer}
+.kaki{text-align:center;color:var(--tinta2);font-size:13px;padding:0 16px 34px}
+@media print{
+  .navbab,.kuis,.tombol-cetak{display:none!important}
+  .hero{padding:20px 10px 26px}
+  .bungkus{margin-top:-8px}
+  .bab{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+}
+
+/* === Perbaikan: tabel & teks anti-terpotong (2026-12-02) === */
+table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: .93rem; }
+table th { text-align: left; padding: 8px 10px; background: var(--ink, #3B2A1A); color: var(--cream, #FFF6DE); font-size: .82rem; letter-spacing: .4px; }
+table td { padding: 8px 10px; border-bottom: 1.5px solid #F1E3B8; vertical-align: top; line-height: 1.5; }
+table th, table td { overflow-wrap: break-word; word-break: break-word; }
+.tabel-geser { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.note .body, .note p, .note li { overflow-wrap: break-word; }
+img, svg, video, iframe { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="lencana">📚 RANGKUMAN SUPER — PENDIDIKAN AGAMA ISLAM</span>
+  <h1>Agama Islam Kelas 8<br><span class="emas">Semester 1</span></h1>
+  <p>Lima bab penting dirangkum jadi ringan dan seru: ada bahasa gampangnya, dalil, fakta menarik, ringkasan 60 detik, dan kuis kilat di akhir. Selamat belajar! 🌟</p>
+  <div class="statistik">
+    <div><b>5</b>Bab Materi</div>
+    <div><b>4</b>Kitab Suci</div>
+    <div><b>10</b>Soal Kuis Kilat</div>
+    <div><b>±15</b>Menit Tuntas</div>
+  </div>
+</header>
+
+<nav class="navbab" id="navBab">
+  <a href="#bab1">1️⃣ Kitab Allah</a>
+  <a href="#bab2">2️⃣ Jauhi Khamr &amp; Judi</a>
+  <a href="#bab3">3️⃣ Jujur &amp; Adil</a>
+  <a href="#bab4">4️⃣ Puasa</a>
+  <a href="#bab5">5️⃣ Bani Umayyah</a>
+  <a href="#kamus">📖 Kamus Kilat</a>
+  <a href="#kuis">🎯 Kuis Kilat</a>
+</nav>
+
+<main class="bungkus">
+
+  <!-- ================= BAB 1 ================= -->
+  <article class="bab" id="bab1">
+    <div class="kepala-bab">
+      <div class="nomor" style="background:linear-gradient(145deg,#12a065,#0b5c3c)">📖</div>
+      <div><h2>Bab 1 — Meyakini Kitab-Kitab Allah, Mencintai Al-Qur'an</h2>
+      <div class="sub">Rukun iman ketiga • Fondasi semua bab berikutnya</div></div>
+    </div>
+    <div class="isi">
+      <p><b>Iman kepada kitab-kitab Allah</b> adalah rukun iman yang ketiga: meyakini bahwa Allah menurunkan wahyu-Nya sebagai <b>pedoman hidup</b> manusia melalui para rasul. Kitab yang wajib diketahui ada empat:</p>
+      <table>
+        <tr><th>Kitab</th><th>Dituturunkan kepada</th><th>Isi pokok</th></tr>
+        <tr><td><b>Taurat</b></td><td>Nabi Musa a.s.</td><td>Hukum &amp; syariat untuk Bani Israil</td></tr>
+        <tr><td><b>Zabur</b></td><td>Nabi Daud a.s.</td><td>Zikir, pujian, dan doa kepada Allah</td></tr>
+        <tr><td><b>Injil</b></td><td>Nabi Isa a.s.</td><td>Kabar gembira &amp; penyempurna ajaran Taurat</td></tr>
+        <tr><td><b>Al-Qur'an</b></td><td>Nabi Muhammad saw.</td><td>Penyempurna kitab sebelumnya, berlaku untuk seluruh umat manusia hingga akhir zaman</td></tr>
+      </table>
+      <p>Selain kitab, ada juga <b>suhuf</b> — lembaran wahyu yang lebih ringkas, diberikan antara lain kepada <b>Nabi Ibrahim a.s.</b> dan <b>Nabi Musa a.s.</b></p>
+      <div class="gampangnya">💡 <b>Gampangnya gini:</b> kitab-kitab itu seperti buku panduan dari Allah yang terbit bertahap sesuai zaman. Al-Qur'an adalah <b>edisi terakhir dan terlengkap</b> — sudah final, tidak ada revisi lagi, dan berlaku untuk semua orang di semua zaman.</div>
+      <h4>⭐ Kenalan dengan Al-Qur'an</h4>
+      <ul>
+        <li>Diturunkan <b>bertahap selama ±23 tahun</b> (22 tahun 2 bulan 22 hari): ayat-ayat di Makkah disebut <b>Makkiyah</b>, di Madinah disebut <b>Madaniyah</b>.</li>
+        <li>Terdiri dari <b>114 surah</b>, <b>30 juz</b>, dan <b>6.236 ayat</b>; ayat pertama turun adalah QS. Al-'Alaq ayat 1–5 di Gua Hira.</li>
+        <li>Nama lain Al-Qur'an: <b>Al-Kitab</b> (buku), <b>Al-Furqan</b> (pembeda benar-salah), <b>Asy-Syifa</b> (penyembuh), <b>Adz-Dzikr</b> (peringatan), <b>Al-Huda</b> (petunjuk).</li>
+        <li>Kemurniannya <b>dijamin Allah sendiri</b> — tidak berubah sejak diturunkan.</li>
+      </ul>
+      <div class="dalil"><span class="sumber">📜 DALIL — QS. AL-HIJR AYAT 9</span>
+        <div class="arab">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ</div>
+        "Sesungguhnya Kamilah yang menurunkan Al-Qur'an, dan pasti Kami (pula) yang memeliharanya."</div>
+      <h4>❤️ Perilaku orang yang mencintai Al-Qur'an</h4>
+      <p>Rajin <b>membaca</b> dengan tartil • berusaha <b>memahami</b> artinya • <b>mengamalkan</b> isinya • <b>menghafal</b> sedikit demi sedikit • menjaga <b>adab</b>: berwudu dulu, membaca ta'awudz, tidak meletakkan Al-Qur'an di tempat rendah.</p>
+      <div class="fakta">🤩 <b>Fakta seru:</b> Al-Qur'an dihafal utuh oleh jutaan orang di seluruh dunia — termasuk anak-anak seusiamu! Ini salah satu bukti nyata janji Allah dalam QS. Al-Hijr ayat 9 tadi.</div>
+      <div class="ringkas60">⏱️ <b>Ringkasan 60 detik:</b> Iman kepada kitab = rukun iman ke-3. Empat kitab: Taurat–Musa, Zabur–Daud, Injil–Isa, Al-Qur'an–Muhammad. Al-Qur'an adalah kitab terakhir, terlengkap, dan terjaga kemurniannya. Wujud cinta kita: dibaca, dipahami, diamalkan. ✔</div>
+    </div>
+  </article>
+
+  <!-- ================= BAB 2 ================= -->
+  <article class="bab" id="bab2">
+    <div class="kepala-bab">
+      <div class="nomor" style="background:linear-gradient(145deg,#e45757,#b02a2a)">🚫</div>
+      <div><h2>Bab 2 — Menghindari Minuman Keras, Judi, dan Pertengkaran</h2>
+      <div class="sub">Tiga racun perusak diri, keluarga, dan pertemanan</div></div>
+    </div>
+    <div class="isi">
+      <h4>🍺 1. Minuman keras (khamr)</h4>
+      <p><b>Khamr</b> adalah segala yang memabukkan dan menghilangkan akal — termasuk minuman beralkohol dan narkoba. Hukumnya <b>haram</b>. Uniknya, Allah mengharamkannya <b>bertahap empat kali</b> agar umat mudah menerimanya:</p>
+      <table>
+        <tr><th>Tahap</th><th>Ayat</th><th>Isi tahapan</th></tr>
+        <tr><td>1</td><td>QS. An-Nahl: 67</td><td>Disampaikan ada minuman memabukkan dari kurma &amp; anggur, berdampingan dengan rezeki yang baik</td></tr>
+        <tr><td>2</td><td>QS. Al-Baqarah: 219</td><td>Dinyatakan dosa &amp; bahayanya <b>lebih besar</b> daripada manfaatnya</td></tr>
+        <tr><td>3</td><td>QS. An-Nisa': 43</td><td>Dilarang salat dalam keadaan mabuk</td></tr>
+        <tr><td>4</td><td>QS. Al-Maidah: 90</td><td><b>Diharamkan total</b> — disebut perbuatan setan, wajib dijauhi</td></tr>
+      </table>
+      <p><b>Bahayanya:</b> merusak otak, hati, dan lambung • menguras uang • memicu kecelakaan &amp; tindak kriminal • merusak nama baik keluarga • menjauhkan dari ibadah.</p>
+      <h4>🎲 2. Judi (maisir)</h4>
+      <p>Judi adalah memperoleh harta lewat <b>untung-untungan</b> tanpa kerja yang jelas. Bahayanya: <b>kecanduan</b>, harta habis, berutang ke mana-mana, waktu terbuang, dan menumbuhkan permusuhan dengan lawan main. Ingat: dalam judi, yang pasti untung hanya <b>bandarnya</b>!</p>
+      <h4>😤 3. Pertengkaran</h4>
+      <p>Pertengkaran lahir dari emosi yang tidak terkendali. Akibatnya: pertemanan putus, hati tidak tenang, bahkan bisa berujung kekerasan. Cara menghindarinya:</p>
+      <ul>
+        <li><b>Menahan amarah</b> — diam dulu, tarik napas, berwudu.</li>
+        <li><b>Tabayun</b> — cek kebenaran berita sebelum bereaksi.</li>
+        <li><b>Musyawarah</b> — selesaikan perbedaan dengan kepala dingin.</li>
+        <li><b>Memaafkan</b> — memaafkan itu tanda kuat, bukan lemah.</li>
+      </ul>
+      <div class="dalil"><span class="sumber">📜 DALIL — QS. AL-MAIDAH AYAT 90</span>
+        <p>"Wahai orang-orang yang beriman! Sesungguhnya minuman keras, berjudi, (berkurban untuk) berhala, dan mengundi nasib dengan anak panah, adalah perbuatan keji dan termasuk perbuatan setan. Maka jauhilah (perbuatan-perbuatan) itu agar kamu beruntung."</p></div>
+      <div class="dalil"><span class="sumber">📜 DALIL — QS. AL-HUJURAT AYAT 10</span>
+        <p>"Sesungguhnya orang-orang mukmin itu bersaudara, karena itu damaikanlah kedua saudaramu (yang berselisih)…"</p></div>
+      <div class="gampangnya">💡 <b>Gampangnya gini:</b> khamr merusak <b>akal</b>, judi merusak <b>harta</b>, pertengkaran merusak <b>hubungan</b>. Tiga-tiganya membuat hidup berantakan — makanya Allah bilang tegas: <b>"jauhilah!"</b>, bukan sekadar "kurangi".</div>
+      <div class="fakta">🤩 <b>Fakta seru:</b> begitu ayat pengharaman khamr tahap terakhir turun, para sahabat langsung menumpahkan semua minuman keras mereka sampai jalanan Madinah mengalir seperti sungai kecil. Totalitas!</div>
+      <div class="ringkas60">⏱️ <b>Ringkasan 60 detik:</b> Khamr, judi, dan pertengkaran = haram &amp; merusak. Khamr diharamkan bertahap dalam 4 ayat. Antidot pertengkaran: tahan amarah, tabayun, musyawarah, memaafkan. ✔</div>
+    </div>
+  </article>
+
+  <!-- ================= BAB 3 ================= -->
+  <article class="bab" id="bab3">
+    <div class="kepala-bab">
+      <div class="nomor" style="background:linear-gradient(145deg,#3f9bf0,#1d6fd1)">⚖️</div>
+      <div><h2>Bab 3 — Mengutamakan Kejujuran dan Menegakkan Keadilan</h2>
+      <div class="sub">Dua akhlak yang membuat seseorang dipercaya seumur hidup</div></div>
+    </div>
+    <div class="isi">
+      <h4>🗣️ A. Kejujuran (siddiq)</h4>
+      <p><b>Jujur</b> artinya kesesuaian antara niat, ucapan, dan perbuatan. Lawannya adalah <b>dusta</b> (kidzib). Jujur itu ada tiga lapis:</p>
+      <ul>
+        <li><b>Jujur dalam niat</b> — berbuat baik bukan demi pujian.</li>
+        <li><b>Jujur dalam perkataan</b> — bicara apa adanya, tidak menambah-nambahi.</li>
+        <li><b>Jujur dalam perbuatan</b> — amanah: mengerjakan tugas tanpa mengawasi pun tetap beres, tidak menyontek, mengakui kesalahan.</li>
+      </ul>
+      <p><b>Buah kejujuran:</b> dipercaya orang, hati tenang, disayang Allah dan manusia. Bukti nyatanya: Nabi Muhammad saw. sejak muda dijuluki <b>Al-Amin</b> ("yang terpercaya") oleh penduduk Makkah — termasuk oleh orang yang belum beriman sekalipun!</p>
+      <div class="dalil"><span class="sumber">📜 DALIL — QS. AT-TAUBAH AYAT 119</span>
+        <p>"Wahai orang-orang yang beriman! Bertakwalah kepada Allah, dan hendaklah kamu bersama orang-orang yang benar (jujur)."</p></div>
+      <h4>⚖️ B. Keadilan</h4>
+      <p><b>Adil</b> artinya menempatkan sesuatu pada tempatnya dan memberi hak kepada yang berhak, tanpa pandang bulu. Lawannya adalah <b>zalim</b>. Keadilan ditegakkan mulai dari:</p>
+      <ul>
+        <li><b>Diri sendiri</b> — seimbang antara belajar, bermain, dan istirahat.</li>
+        <li><b>Keluarga</b> — tidak pilih kasih antarsaudara.</li>
+        <li><b>Sekolah &amp; masyarakat</b> — piket sesuai jadwal, antre dengan tertib, menjadi saksi/berpendapat tanpa membela yang salah hanya karena teman.</li>
+      </ul>
+      <div class="dalil"><span class="sumber">📜 DALIL — QS. AN-NAHL AYAT 90</span>
+        <p>"Sesungguhnya Allah menyuruh (kamu) berlaku adil dan berbuat kebajikan, memberi bantuan kepada kerabat, dan Dia melarang perbuatan keji, kemungkaran, dan permusuhan…"</p></div>
+      <div class="gampangnya">💡 <b>Gampangnya gini:</b> jujur itu <b>"omongan dan kenyataan sama persis"</b>, adil itu <b>"timbangan tidak miring ke siapa pun"</b>. Orang jujur + adil = orang yang kata-katanya bisa dipegang. Sekali ketahuan bohong, kepercayaan yang dibangun bertahun-tahun bisa runtuh dalam sehari!</div>
+      <div class="fakta">🤩 <b>Fakta seru:</b> ayat QS. An-Nahl ayat 90 di atas dibaca khatib di hampir setiap khutbah Jumat di seluruh dunia — sampai dijuluki ayat yang paling lengkap memuat perintah kebaikan.</div>
+      <div class="ringkas60">⏱️ <b>Ringkasan 60 detik:</b> Jujur = niat, kata, dan perbuatan selaras; Nabi bergelar Al-Amin. Adil = memberi hak tanpa pandang bulu, lawan kata zalim. Keduanya fondasi kepercayaan — modal terbesar dalam pergaulan. ✔</div>
+    </div>
+  </article>
+
+  <!-- ================= BAB 4 ================= -->
+  <article class="bab" id="bab4">
+    <div class="kepala-bab">
+      <div class="nomor" style="background:linear-gradient(145deg,#9b59d0,#6d28a8)">🌙</div>
+      <div><h2>Bab 4 — Ibadah Puasa Membentuk Pribadi yang Bertakwa</h2>
+      <div class="sub">Latihan menahan diri sebulan, manfaatnya sepanjang tahun</div></div>
+    </div>
+    <div class="isi">
+      <p><b>Puasa (saum)</b> artinya menahan diri dari segala yang membatalkan — makan, minum, dan hawa nafsu — mulai <b>terbit fajar sampai terbenam matahari</b>, disertai niat karena Allah.</p>
+      <div class="dalil"><span class="sumber">📜 DALIL — QS. AL-BAQARAH AYAT 183</span>
+        <p>"Wahai orang-orang yang beriman! Diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang sebelum kamu agar kamu bertakwa."</p></div>
+      <h4>📌 Macam-macam puasa</h4>
+      <table>
+        <tr><th>Hukum</th><th>Contoh</th></tr>
+        <tr><td><b>Wajib</b></td><td>Puasa Ramadan • puasa nazar • puasa kafarat (denda) • puasa qadha (mengganti)</td></tr>
+        <tr><td><b>Sunnah</b></td><td>Senin–Kamis • 6 hari Syawal • Arafah (9 Zulhijah) • Asyura (10 Muharam) • Ayyamul Bidh (13, 14, 15 Hijriah) • puasa Daud (sehari puasa, sehari tidak)</td></tr>
+        <tr><td><b>Haram</b></td><td>Idul Fitri (1 Syawal) • Idul Adha (10 Zulhijah) • hari tasyrik (11, 12, 13 Zulhijah)</td></tr>
+      </table>
+      <h4>✅ Syarat &amp; rukun singkat</h4>
+      <ul>
+        <li><b>Syarat wajib:</b> Islam, balig, berakal sehat, mampu, dan mukim (khusus Ramadan).</li>
+        <li><b>Syarat sah:</b> Islam, berakal (tamyiz), suci dari haid dan nifas, pada hari yang diperbolehkan berpuasa.</li>
+        <li><b>Rukun:</b> (1) niat, (2) menahan diri (imsak) dari yang membatalkan.</li>
+        <li><b>Yang membatalkan:</b> makan/minum dengan sengaja, muntah disengaja, haid/nifas, hilang akal, murtad, dan hubungan suami-istri di siang Ramadan.</li>
+      </ul>
+      <div class="gampangnya">💡 <b>Gampangnya gini:</b> puasa itu seperti <b>latihan mengendalikan remote diri sendiri</b>. Yang biasanya "ingin → langsung dituruti", dilatih jadi "ingin → bisa ditahan". Hasilnya: sabar naik, disiplin naik, empati ke orang yang kekurangan ikut terasa nyata — itulah takwa yang dimaksud ayatnya.</div>
+      <div class="fakta">🤩 <b>Fakta seru:</b> puasa Arafah (9 Zulhijah) yang hanya sehari disebut dalam hadis dapat menghapus dosa setahun yang lalu dan setahun yang akan datang. Kecil-kecil cabai rawit!</div>
+      <div class="ringkas60">⏱️ <b>Ringkasan 60 detik:</b> Puasa = menahan diri dari fajar sampai magrib dengan niat. Ada yang wajib (Ramadan, nazar, kafarat, qadha), sunnah (Senin–Kamis, Arafah, Asyura, Syawal…), dan haram (dua hari raya + tasyrik). Tujuannya satu: menjadi orang bertakwa. ✔</div>
+    </div>
+  </article>
+
+  <!-- ================= BAB 5 ================= -->
+  <article class="bab" id="bab5">
+    <div class="kepala-bab">
+      <div class="nomor" style="background:linear-gradient(145deg,#e9a13b,#c67c14)">🏛️</div>
+      <div><h2>Bab 5 — Pertumbuhan Ilmu Pengetahuan pada Masa Bani Umayyah</h2>
+      <div class="sub">Tahun 661–750 M • Ibu kota Damaskus • Ilmu mulai bersinar</div></div>
+    </div>
+    <div class="isi">
+      <p><b>Daulah Bani Umayyah</b> berdiri tahun <b>41 H / 661 M</b>, didirikan oleh <b>Muawiyah bin Abu Sufyan</b>, dengan ibu kota <b>Damaskus</b> (kini di Suriah). Berkuasa sekitar 90 tahun hingga 750 M, wilayahnya membentang dari Spanyol di barat sampai Asia Tengah di timur!</p>
+      <h4>👑 Khalifah-khalifah terkenal</h4>
+      <ul>
+        <li><b>Muawiyah bin Abu Sufyan</b> — pendiri daulah, membangun administrasi negara.</li>
+        <li><b>Abdul Malik bin Marwan</b> — menjadikan bahasa Arab sebagai bahasa resmi negara dan mencetak mata uang Islam sendiri (dinar).</li>
+        <li><b>Al-Walid bin Abdul Malik</b> — membangun Masjid Umayyah di Damaskus; pada masanya Islam sampai ke Spanyol lewat panglima <b>Thariq bin Ziyad</b> (711 M).</li>
+        <li><b>Umar bin Abdul Aziz</b> — khalifah yang sangat adil dan zuhud; memerintahkan <b>pembukuan hadis</b> secara resmi.</li>
+      </ul>
+      <h4>🔬 Ilmu pengetahuan yang tumbuh</h4>
+      <table>
+        <tr><th>Bidang</th><th>Perkembangan</th></tr>
+        <tr><td>Ilmu Al-Qur'an &amp; hadis</td><td>Qiraat dan tafsir berkembang; hadis mulai dikumpulkan &amp; dibukukan (tokoh: Ibnu Syihab az-Zuhri)</td></tr>
+        <tr><td>Bahasa Arab</td><td>Ilmu nahwu (tata bahasa) disusun, dipelopori Abu al-Aswad ad-Du'ali</td></tr>
+        <tr><td>Kedokteran</td><td>Rumah sakit dan penerjemahan buku-buku medis mulai dirintis</td></tr>
+        <tr><td>Arsitektur</td><td>Kubah Shakhrah (Dome of the Rock) di Yerusalem &amp; Masjid Umayyah di Damaskus</td></tr>
+        <tr><td>Administrasi</td><td>Kantor pos, mata uang sendiri, bahasa Arab sebagai bahasa resmi pemerintahan</td></tr>
+      </table>
+      <div class="gampangnya">💡 <b>Gampangnya gini:</b> masa Umayyah itu seperti <b>masa pembangunan fondasi</b>: negara diperluas dan dirapikan dulu, lalu ilmu mulai ditata — hadis dibukukan, bahasa dibakukan, uang dicetak sendiri. Fondasi inilah yang nanti membuat masa Abbasiyah meledak jadi zaman keemasan ilmu.</div>
+      <div class="fakta">🤩 <b>Fakta seru:</b> nama "Gibraltar" di Spanyol berasal dari bahasa Arab <b>Jabal Thariq</b> — "Gunung Thariq", tempat Thariq bin Ziyad mendarat tahun 711 M. Jejak sejarahnya abadi sampai di peta dunia!</div>
+      <div class="ringkas60">⏱️ <b>Ringkasan 60 detik:</b> Bani Umayyah (661–750 M), ibu kota Damaskus, pendiri Muawiyah. Prestasi: bahasa Arab resmi, dinar sendiri, hadis dibukukan, ilmu bahasa &amp; kedokteran tumbuh, bangunan megah berdiri, wilayah sampai Spanyol. ✔</div>
+    </div>
+  </article>
+
+  <!-- ================= KAMUS KILAT ================= -->
+  <section class="kamus" id="kamus">
+    <h2>📖 Kamus Kilat — Kata Sulit Jadi Gampang</h2>
+    <dl>
+      <div><dt>Khamr</dt><dd>Segala minuman/zat yang memabukkan dan menghilangkan akal; haram dikonsumsi.</dd></div>
+      <div><dt>Maisir</dt><dd>Judi — memperoleh harta lewat untung-untungan.</dd></div>
+      <div><dt>Tabayun</dt><dd>Memeriksa kebenaran berita sebelum mempercayai dan menyebarkannya.</dd></div>
+      <div><dt>Siddiq</dt><dd>Jujur/benar — keselarasan niat, ucapan, dan perbuatan.</dd></div>
+      <div><dt>Al-Amin</dt><dd>"Yang terpercaya" — gelar Nabi Muhammad saw. karena kejujurannya.</dd></div>
+      <div><dt>Zalim</dt><dd>Lawan kata adil — tidak menempatkan sesuatu pada tempatnya / menganiaya.</dd></div>
+      <div><dt>Saum</dt><dd>Puasa — menahan diri dari yang membatalkan sejak fajar hingga magrib.</dd></div>
+      <div><dt>Imsak</dt><dd>Menahan diri; juga tanda waktu mulai berpuasa sebelum Subuh.</dd></div>
+      <div><dt>Ayyamul Bidh</dt><dd>"Hari-hari putih" — tanggal 13, 14, 15 Hijriah, disunnahkan berpuasa.</dd></div>
+      <div><dt>Suhuf</dt><dd>Lembaran-lembaran wahyu sebelum berbentuk kitab lengkap.</dd></div>
+      <div><dt>Makkiyah / Madaniyah</dt><dd>Ayat yang turun di Makkah (sebelum hijrah) / di Madinah (setelah hijrah).</dd></div>
+      <div><dt>Daulah</dt><dd>Dinasti atau kekuasaan pemerintahan Islam.</dd></div>
+    </dl>
+  </section>
+
+  <!-- ================= KUIS KILAT ================= -->
+  <section class="kuis" id="kuis">
+    <h2>🎯 Kuis Kilat — Uji Ingatanmu!</h2>
+    <p style="opacity:.92">10 soal dari kelima bab. Klik jawabanmu — langsung ketahuan benar atau salahnya. Kumpulkan skor setinggi-tingginya!</p>
+    <div id="wadahSoal"></div>
+    <div class="skor" id="kotakSkor"></div>
+    <button class="tombol-cetak" id="btnUlangi" style="display:none;margin:16px 0 0;background:#fff;color:#0b5c3c;box-shadow:none">🔁 Ulangi Kuis</button>
+  </section>
+
+  <button class="tombol-cetak" onclick="window.print()">🖨️ Cetak / Simpan PDF Rangkuman</button>
+
+  <p class="kaki">Rangkuman Agama Islam Kelas 8 — Semester 1 • Disusun dari materi buku PAI Kurikulum Merdeka • Baca, pahami, amalkan 🌟</p>
+</main>
+
+<script>
+"use strict";
+var SOAL = [
+  {t:"Iman kepada kitab-kitab Allah merupakan rukun iman yang ke-…", o:["Dua","Tiga","Empat","Lima"], b:1, k:"Rukun iman: (1) Allah, (2) malaikat, (3) kitab-kitab, (4) rasul, (5) hari akhir, (6) qada & qadar."},
+  {t:"Kitab Zabur diturunkan Allah kepada Nabi…", o:["Musa a.s.","Isa a.s.","Daud a.s.","Ibrahim a.s."], b:2, k:"Pasangan kitab: Taurat–Musa, Zabur–Daud, Injil–Isa, Al-Qur'an–Muhammad."},
+  {t:"Nama lain Al-Qur'an yang berarti 'pembeda antara yang benar dan yang salah' adalah…", o:["Asy-Syifa","Al-Furqan","Al-Huda","Adz-Dzikr"], b:1, k:"Al-Furqan = pembeda. Asy-Syifa = penyembuh, Al-Huda = petunjuk, Adz-Dzikr = peringatan."},
+  {t:"Ayat yang mengharamkan minuman keras secara total dan tegas adalah…", o:["QS. An-Nahl: 67","QS. Al-Baqarah: 219","QS. An-Nisa': 43","QS. Al-Maidah: 90"], b:3, k:"Pengharaman khamr bertahap 4 kali; tahap terakhir QS. Al-Maidah ayat 90."},
+  {t:"Memperoleh harta melalui untung-untungan tanpa kerja yang jelas disebut…", o:["Maisir (judi)","Khamr","Tabayun","Kafarat"], b:0, k:"Maisir = judi. Dalam judi yang pasti untung hanyalah bandar."},
+  {t:"Gelar yang diberikan penduduk Makkah kepada Nabi Muhammad saw. karena kejujurannya adalah…", o:["Al-Faruq","Al-Amin","As-Siddiq","Al-Karim"], b:1, k:"Al-Amin artinya 'yang terpercaya'. As-Siddiq adalah gelar Abu Bakar."},
+  {t:"Perintah berlaku adil dan berbuat kebajikan terdapat dalam QS. An-Nahl ayat…", o:["9","19","90","183"], b:2, k:"QS. An-Nahl ayat 90 — sering dibacakan dalam khutbah Jumat."},
+  {t:"Menurut QS. Al-Baqarah ayat 183, tujuan diwajibkannya puasa adalah agar manusia menjadi…", o:["Kaya","Terkenal","Bertakwa","Sabar sesaat"], b:2, k:"'…agar kamu bertakwa.' Takwa = buah utama puasa."},
+  {t:"Puasa sunnah Ayyamul Bidh dikerjakan pada tanggal…", o:["1, 2, 3 Hijriah","10, 11, 12 Hijriah","13, 14, 15 Hijriah","Akhir bulan saja"], b:2, k:"Ayyamul Bidh = 'hari-hari putih', tanggal 13, 14, 15 setiap bulan Hijriah."},
+  {t:"Ibu kota Daulah Bani Umayyah adalah kota…", o:["Bagdad","Kairo","Damaskus","Cordoba"], b:2, k:"Damaskus (Suriah). Bagdad adalah ibu kota masa Abbasiyah."}
+];
+var terjawab = 0, skor = 0;
+function gambarSoal(){
+  var html = "";
+  SOAL.forEach(function(s, i){
+    html += '<div class="soal"><p>' + (i+1) + '. ' + s.t + '</p><div class="opsi">';
+    s.o.forEach(function(op, j){
+      html += '<button data-soal="' + i + '" data-opsi="' + j + '">' + "ABCD"[j] + '. ' + op + '</button>';
+    });
+    html += '</div><div class="ket" id="ket' + i + '"></div></div>';
+  });
+  document.getElementById("wadahSoal").innerHTML = html;
+}
+gambarSoal();
+document.getElementById("wadahSoal").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn || btn.disabled) return;
+  var i = +btn.getAttribute("data-soal"), j = +btn.getAttribute("data-opsi"), s = SOAL[i];
+  var wadah = btn.parentElement, tombol = wadah.querySelectorAll("button");
+  for(var x=0; x<tombol.length; x++){
+    tombol[x].disabled = true;
+    if(+tombol[x].getAttribute("data-opsi") === s.b) tombol[x].classList.add("benar");
+  }
+  var ket = document.getElementById("ket" + i);
+  if(j === s.b){ skor += 10; ket.textContent = "✅ Benar! " + s.k; }
+  else { btn.classList.add("salah"); ket.textContent = "❌ Kurang tepat. " + s.k; }
+  terjawab++;
+  if(terjawab === SOAL.length){
+    var kotak = document.getElementById("kotakSkor");
+    var pesan = skor >= 90 ? "🏆 Luar biasa! Kamu siap ulangan!" : skor >= 70 ? "🎉 Hebat! Sedikit lagi sempurna." : skor >= 50 ? "💪 Lumayan! Baca lagi bab yang belum dikuasai ya." : "📖 Jangan menyerah — baca ulang rangkumannya lalu coba lagi!";
+    kotak.innerHTML = "Skor akhir kamu: " + skor + " / 100<br>" + pesan;
+    kotak.style.display = "block";
+    document.getElementById("btnUlangi").style.display = "block";
+    kotak.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+});
+document.getElementById("btnUlangi").addEventListener("click", function(){
+  terjawab = 0; skor = 0;
+  document.getElementById("kotakSkor").style.display = "none";
+  this.style.display = "none";
+  gambarSoal();
+  document.getElementById("kuis").scrollIntoView({behavior:"smooth"});
+});
+// Sorot menu bab yang diklik
+var tautan = document.querySelectorAll("#navBab a");
+for(var n=0; n<tautan.length; n++){
+  tautan[n].addEventListener("click", function(){
+    for(var m=0; m<tautan.length; m++) tautan[m].classList.remove("aktif");
+    this.classList.add("aktif");
+  });
+}
+</script>
+
+<script>
+/* Bungkus semua tabel agar bisa digeser bila lebih lebar dari layar (2026-12-02) */
+document.querySelectorAll('table').forEach(function (t) {
+  var d = document.createElement('div');
+  d.className = 'tabel-geser';
+  t.parentNode.insertBefore(d, t);
+  d.appendChild(t);
+});
+</script>
+</body>
+</html>
