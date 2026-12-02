@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Ujian — Asesmen Akhir Semester 1 SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fdf8ee; color: #2b2118; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, #7c4a12, #b8860b); color: #fff; padding: 22px 18px 18px; text-align: center; }
+  header h1 { font-size: 21px; margin-bottom: 4px; }
+  header p { font-size: 13px; opacity: .92; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 14px; }
+  .hari { margin-top: 20px; }
+  .hari h2 { font-size: 16px; color: #7c4a12; border-bottom: 2px solid #e8d5a8; padding-bottom: 6px; margin-bottom: 10px; }
+  .sesi { background: #fff; border: 1px solid #eadfc2; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(124,74,18,.08); }
+  .sesi .jam { font-size: 12px; font-weight: 700; color: #b8860b; letter-spacing: .4px; }
+  .sesi .mapel { font-size: 17px; font-weight: 700; margin: 2px 0 2px; }
+  .sesi .guru { font-size: 12.5px; color: #6d5c43; margin-bottom: 10px; }
+  .kelas-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px dashed #eee0bd; }
+  .kelas-row:first-of-type { border-top: none; }
+  .kelas-label { font-weight: 700; font-size: 14px; min-width: 74px; }
+  .btn { flex: 1; text-align: center; text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 9px 6px; border-radius: 9px; border: none; cursor: pointer; }
+  .btn-buka { background: #7c4a12; color: #fff; }
+  .btn-wa { background: #25d366; color: #fff; }
+  .btn-salin { background: #f3e9cf; color: #7c4a12; flex: 0 0 74px; }
+  .belum { font-size: 13px; color: #a08b62; background: #faf3dd; border: 1px dashed #d9c48a; border-radius: 9px; padding: 9px 10px; text-align: center; }
+  .catatan { font-size: 12.5px; color: #6d5c43; background: #fff8e6; border: 1px solid #eadfc2; border-radius: 10px; padding: 10px 12px; margin-top: 18px; line-height: 1.55; }
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px); background: #2b2118; color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 24px; opacity: 0; transition: all .25s; pointer-events: none; }
+  #toast.tampil { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔗 Link Ujian</h1>
+  <p>Asesmen Akhir Semester 1 — SMP Tarung Riwut<br>Tahun Pelajaran 2026/2027</p>
+</header>
+<div class="wrap" id="isi"></div>
+<div id="toast">Link tersalin ✓</div>
+
+<script>
+const GH = 'https://herrysalsabila12-ship-it.github.io';
+const JADWAL = [
+  { hari: 'Senin, 7 Desember 2026', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Matematika', guru: 'Sri Marisa Hetty', link: {} },
+    { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Bahasa Inggris', guru: 'Christiana Yentlinova', link: {
+      'VII': 'https://forms.gle/wtizynLNVBCsJj68A', 'VIII': 'https://forms.gle/DxdSDiGDdcA2N5Es8', 'IX': 'https://forms.gle/jeK6cuCKVUPkgH868' } },
+  ]},
+  { hari: 'Selasa, 8 Desember 2026', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'IPA', guru: 'Sri Marisa Hetty', link: {} },
+    { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'IPS', guru: 'Herry Gunawan', link: {
+      'VII': GH + '/ulangan-ips-kelas7/', 'VIII': GH + '/ulangan-ips-kelas8/', 'IX': GH + '/ulangan-ips-kelas9/' } },
+  ]},
+  { hari: 'Rabu, 9 Desember 2026', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Bahasa Indonesia', guru: 'Christiana Yentlinova', link: {
+      'VIII': 'https://forms.gle/KnZUtRxWEkQYAuYp6', 'IX': 'https://forms.gle/NTBmMyNFTww9biGy6' } },
+    { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Pendidikan Agama Islam', guru: 'Karnoansah', link: {} },
+  ]},
+  { hari: 'Kamis, 10 Desember 2026', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Prakarya', guru: 'Ira Veronika Saputri', link: {} },
+    { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Informatika', guru: 'Herry Gunawan', link: {
+      'VII': GH + '/ulangan-informatika-kelas7/', 'VIII': GH + '/ulangan-informatika-kelas8/', 'IX': GH + '/ulangan-informatika-kelas9/' } },
+  ]},
+  { hari: 'Jumat, 11 Desember 2026', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'PJOK', guru: 'Karnoansah', link: {} },
+  ]},
+  { hari: 'Link Lainnya (Bu Erna)', sesi: [
+    { jam: 'Di luar jadwal di atas', mapel: 'PKN', guru: 'Ernawati', link: {
+      'VII': 'https://forms.gle/jAkjd65jvCwe3wbt6', 'IX': 'https://forms.gle/jdPEvD6uDXkuLJsJ9' } },
+    { jam: 'Di luar jadwal di atas', mapel: 'Agama Hindu', guru: 'Ernawati', link: {
+      'VII': 'https://forms.gle/DaG1nVS6NZX8PpVM6', 'VIII': 'https://forms.gle/aAo9Hc9eUqYxDsif6', 'IX': 'https://forms.gle/WbESxSQLcfP3FGCT7' } },
+  ]},
+];
+
+function teksWA(mapel, kelas, url) {
+  return 'Ujian ' + mapel + ' Kelas ' + kelas + ' — Asesmen Akhir Semester 1 SMP Tarung Riwut.\nSilakan buka soal melalui link berikut:\n' + url;
+}
+
+const isi = document.getElementById('isi');
+JADWAL.forEach(function (h) {
+  const divHari = document.createElement('div');
+  divHari.className = 'hari';
+  const judul = document.createElement('h2');
+  judul.textContent = '📅 ' + h.hari;
+  divHari.appendChild(judul);
+  h.sesi.forEach(function (s) {
+    const kartu = document.createElement('div');
+    kartu.className = 'sesi';
+    kartu.innerHTML = '<div class="jam">' + s.jam + '</div>' +
+      '<div class="mapel">' + s.mapel + '</div>' +
+      '<div class="guru">Guru: ' + s.guru + '</div>';
+    const kelasTersedia = Object.keys(s.link);
+    if (kelasTersedia.length === 0) {
+      const belum = document.createElement('div');
+      belum.className = 'belum';
+      belum.textContent = 'Link belum ada';
+      kartu.appendChild(belum);
+    } else {
+      ['VII', 'VIII', 'IX'].forEach(function (k) {
+        if (!s.link[k]) return;
+        const url = s.link[k];
+        const row = document.createElement('div');
+        row.className = 'kelas-row';
+        row.innerHTML = '<span class="kelas-label">Kelas ' + k + '</span>' +
+          '<a class="btn btn-buka" href="' + url + '" target="_blank" rel="noopener">Buka Soal</a>' +
+          '<a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(teksWA(s.mapel, k, url)) + '" target="_blank" rel="noopener">Kirim WA</a>';
+        const salin = document.createElement('button');
+        salin.className = 'btn btn-salin';
+        salin.textContent = 'Salin';
+        salin.addEventListener('click', function () { salinLink(url); });
+        row.appendChild(salin);
+        kartu.appendChild(row);
+      });
+      const hilang = ['VII', 'VIII', 'IX'].filter(function (k) { return !s.link[k]; });
+      if (hilang.length) {
+        const belum = document.createElement('div');
+        belum.className = 'belum';
+        belum.style.marginTop = '8px';
+        belum.textContent = 'Kelas ' + hilang.join(' & ') + ': link belum ada';
+        kartu.appendChild(belum);
+      }
+    }
+    divHari.appendChild(kartu);
+  });
+  isi.appendChild(divHari);
+});
+
+const catatan = document.createElement('div');
+catatan.className = 'catatan';
+catatan.innerHTML = '<b>Cara pakai:</b> pada hari ujian, buka halaman ini lalu ketuk <b>Kirim WA</b> pada mapel & kelas yang sedang ujian — pesan berisi link soal langsung siap dikirim ke grup kelas. Tombol <b>Salin</b> untuk menyalin link, <b>Buka Soal</b> untuk memeriksa soalnya.';
+isi.appendChild(catatan);
+
+function salinLink(url) {
+  function selesai() {
+    const t = document.getElementById('toast');
+    t.classList.add('tampil');
+    setTimeout(function () { t.classList.remove('tampil'); }, 1600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(selesai).catch(function () { salinManual(url); selesai(); });
+  } else { salinManual(url); selesai(); }
+}
+function salinManual(url) {
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
