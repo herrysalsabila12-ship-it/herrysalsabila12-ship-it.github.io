@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Rangkuman — SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fdf8ee; color: #2b2118; padding-bottom: 40px; }
+  header { background: linear-gradient(135deg, #7c4a12, #b8860b); color: #fff; padding: 22px 18px 18px; text-align: center; }
+  header h1 { font-size: 21px; margin-bottom: 4px; }
+  header p { font-size: 13px; opacity: .92; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 14px; }
+  .kelas { margin-top: 20px; }
+  .kelas h2 { font-size: 16px; color: #7c4a12; border-bottom: 2px solid #e8d5a8; padding-bottom: 6px; margin-bottom: 10px; }
+  .kartu { background: #fff; border: 1px solid #eadfc2; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(124,74,18,.08); }
+  .mapel { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .isi { font-size: 12.5px; color: #6d5c43; margin-bottom: 10px; line-height: 1.5; }
+  .aksi { display: flex; gap: 8px; }
+  .btn { flex: 1; text-align: center; text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 9px 6px; border-radius: 9px; border: none; cursor: pointer; }
+  .btn-buka { background: #7c4a12; color: #fff; }
+  .btn-wa { background: #25d366; color: #fff; }
+  .btn-salin { background: #f3e9cf; color: #7c4a12; flex: 0 0 74px; }
+  .catatan { font-size: 12.5px; color: #6d5c43; background: #fff8e6; border: 1px solid #eadfc2; border-radius: 10px; padding: 10px 12px; margin-top: 18px; line-height: 1.55; }
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px); background: #2b2118; color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 24px; opacity: 0; transition: all .25s; pointer-events: none; }
+  #toast.tampil { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Daftar Rangkuman</h1>
+  <p>Materi Belajar Semester 1 — SMP Tarung Riwut<br>Setiap rangkuman dilengkapi Latihan 100 Soal</p>
+</header>
+<div class="wrap" id="isi"></div>
+<div id="toast">Link tersalin ✓</div>
+
+<script>
+const GH = 'https://herrysalsabila12-ship-it.github.io';
+const DATA = [
+  { kelas: 'Kelas 7', mapel: [
+    { nama: 'Informatika', isi: 'Bab 1–6: Berpikir Komputasional, Perangkat Komputer, Sistem Komputer, Jaringan & Internet, Analisis Data, Etika Digital & Keamanan.', url: GH + '/rangkuman-informatika-kelas7/' },
+    { nama: 'IPS', isi: 'Rangkuman lengkap semua bab Semester 1, dilengkapi Latihan 100 Soal.', url: GH + '/rangkuman-ips-kelas7/' },
+    { nama: 'Pendidikan Agama Islam', isi: 'Bab 1–5: Al-Qur\u2019an & Sunah pedoman hidup, Asmaulhusna, salat & zikir, sujud, dan sejarah Damaskus (Bani Umayyah).', url: GH + '/rangkuman-pai-kelas7/' },
+  ]},
+  { kelas: 'Kelas 8', mapel: [
+    { nama: 'Informatika', isi: 'Bab 1–6: Berpikir Komputasional Lanjutan, Sistem Bilangan, Sistem Komputer Lanjutan, Jaringan Komputer, Analisis Data, Pemrograman Visual (Scratch).', url: GH + '/rangkuman-informatika-kelas8/' },
+    { nama: 'IPS', isi: 'Rangkuman lengkap semua bab Semester 1, dilengkapi Latihan 100 Soal.', url: GH + '/rangkuman-ips-kelas8/' },
+    { nama: 'Pendidikan Agama Islam', isi: 'Bab 1–5: kitab-kitab Allah, menghindari khamr/judi/pertengkaran, jujur & adil, puasa, dan sejarah Bani Abbasiyah.', url: GH + '/rangkuman-pai-kelas8/' },
+  ]},
+  { kelas: 'Kelas 9', mapel: [
+    { nama: 'Informatika', isi: 'Bab 1–6: Berpikir Komputasional Lanjutan, Gerbang Logika, Jaringan & Keamanan Siber, Analisis Data Lanjutan, Pemrograman Python, Kriptografi & Hak Cipta.', url: GH + '/rangkuman-informatika-kelas9/' },
+    { nama: 'IPS', isi: 'Rangkuman lengkap semua bab Semester 1, dilengkapi Latihan 100 Soal.', url: GH + '/rangkuman-ips-kelas9/' },
+    { nama: 'Pendidikan Agama Islam', isi: 'Bab 1–5: hari akhir, akhlak terpuji & tabayun, zakat, haji & umrah, dan Islam di Indonesia.', url: GH + '/rangkuman-pai-kelas9/' },
+  ]},
+];
+
+function teksWA(mapel, kelas, url) {
+  return 'Rangkuman ' + mapel + ' ' + kelas + ' — Semester 1 SMP Tarung Riwut.\nSilakan pelajari materinya (ada juga Latihan 100 Soal) melalui link berikut:\n' + url;
+}
+
+const isi = document.getElementById('isi');
+DATA.forEach(function (k) {
+  const div = document.createElement('div');
+  div.className = 'kelas';
+  const judul = document.createElement('h2');
+  judul.textContent = '🎓 ' + k.kelas;
+  div.appendChild(judul);
+  k.mapel.forEach(function (m) {
+    const kartu = document.createElement('div');
+    kartu.className = 'kartu';
+    kartu.innerHTML = '<div class="mapel">' + m.nama + '</div><div class="isi">' + m.isi + '</div>';
+    const aksi = document.createElement('div');
+    aksi.className = 'aksi';
+    aksi.innerHTML = '<a class="btn btn-buka" href="' + m.url + '" target="_blank" rel="noopener">Buka Rangkuman</a>' +
+      '<a class="btn btn-wa" href="https://wa.me/?text=' + encodeURIComponent(teksWA(m.nama, k.kelas, m.url)) + '" target="_blank" rel="noopener">Kirim WA</a>';
+    const salin = document.createElement('button');
+    salin.className = 'btn btn-salin';
+    salin.textContent = 'Salin';
+    salin.addEventListener('click', function () { salinLink(m.url); });
+    aksi.appendChild(salin);
+    kartu.appendChild(aksi);
+    div.appendChild(kartu);
+  });
+  isi.appendChild(div);
+});
+
+const catatan = document.createElement('div');
+catatan.className = 'catatan';
+catatan.innerHTML = '<b>Cara pakai:</b> bagikan halaman ini ke grup kelas, atau ketuk <b>Kirim WA</b> pada mapel yang diinginkan — pesan berisi link rangkuman langsung siap terkirim. Di dalam setiap rangkuman ada tanda centang per bab dan Latihan 100 Soal untuk persiapan ulangan.';
+isi.appendChild(catatan);
+
+function salinLink(url) {
+  function selesai() {
+    const t = document.getElementById('toast');
+    t.classList.add('tampil');
+    setTimeout(function () { t.classList.remove('tampil'); }, 1600);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(selesai).catch(function () { salinManual(url); selesai(); });
+  } else { salinManual(url); selesai(); }
+}
+function salinManual(url) {
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
