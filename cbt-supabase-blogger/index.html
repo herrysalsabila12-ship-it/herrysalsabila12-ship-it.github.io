@@ -347,7 +347,7 @@ const L = {
   async seed() { /* data awal dibuat oleh autoSetupDatabase() lewat RPC setup_initial_data */ },
   async getSettings() { const { data, error } = await sb.from('settings').select('*').eq('id', 1).maybeSingle(); if (error) throw new Error(error.message); return data; },
   async saveSettings(s) { const { error } = await sb.from('settings').update(s).eq('id', 1); if (error) throw new Error(error.message); },
-  async adminLogin(email, pw) { const { data, error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) throw new Error('Email atau password admin salah!'); return data.user; },
+  async adminLogin(email, pw) { const em = email.includes('@') ? email : (email.trim().toLowerCase() === 'herry' ? 'herrysalsabila12@gmail.com' : email); const { data, error } = await sb.auth.signInWithPassword({ email: em, password: pw }); if (error) throw new Error('Email atau password admin salah!'); return data.user; },
   async adminSession() { const { data } = await sb.auth.getSession(); return data && data.session ? data.session.user : null; },
   async adminLogout() { await sb.auth.signOut(); },
   async loginUser(u, p) { return L.rpc('login_user', { p_username: u, p_password: p }); },
@@ -428,7 +428,7 @@ function renderLogin() {
       <button class="btn ${t === 'admin' ? 'btn-p' : 'btn-g'} !shadow-none" onclick="A.loginTab('admin')"><i data-lucide="shield-check" style="width:16px;height:16px"></i> Admin</button>
     </div>
     <form onsubmit="return A.doLogin(event)" class="space-y-4">
-      <div><label class="lbl">${t === 'admin' ? 'Email Admin' : 'Username / ID'}</label><input id="lg-u" class="inp" type="${t === 'admin' ? 'email' : 'text'}" required autocomplete="username" placeholder="${t === 'admin' ? 'admin@email.com' : 'Masukkan username'}"></div>
+      <div><label class="lbl">${t === 'admin' ? 'Username / Email Admin' : 'Username / ID'}</label><input id="lg-u" class="inp" type="text" required autocomplete="username" placeholder="${t === 'admin' ? 'herry / email admin' : 'Masukkan username'}"></div>
       <div><label class="lbl">Password</label><div class="relative"><input id="lg-p" class="inp pr-10" type="password" required autocomplete="current-password" placeholder="••••••••"><button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" onclick="A.togglePw()"><i data-lucide="eye" style="width:18px;height:18px"></i></button></div></div>
       <button class="btn btn-p w-full !py-3" type="submit">Masuk</button>
     </form>
