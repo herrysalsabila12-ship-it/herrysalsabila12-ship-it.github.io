@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPMB SMP Tarung Riwut</title>
+<style>
+:root{--hijau:#166534;--hijau2:#15803d;--bg:#f4f7f4;--kartu:#fff;--teks:#1f2937;--redup:#6b7280;--garis:#d1d5db;--kuning:#fef9c3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--teks)}
+header{background:var(--hijau);color:#fff;padding:20px 16px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#14532d;padding:8px}
+nav button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px}
+nav button.aktif{background:#fff;color:var(--hijau);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:16px}
+section.halaman{display:none}section.halaman.aktif{display:block}
+.kartu{background:var(--kartu);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{margin-top:0;color:var(--hijau);font-size:19px}h3{color:var(--hijau);font-size:16px}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--garis);border-radius:8px;font-size:15px;background:#fff}
+.tombol{background:var(--hijau2);color:#fff;border:none;padding:12px 18px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:14px}
+.tombol.sekunder{background:#e5e7eb;color:var(--teks)}
+.tombol.kecil{padding:7px 10px;font-size:13px;margin-top:0}
+.baris{display:flex;gap:10px;flex-wrap:wrap}.baris>*{flex:1;min-width:150px}
+.isi-kosong{background:var(--kuning);padding:1px 6px;border-radius:4px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--garis);padding:7px;text-align:left;vertical-align:top}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-size:12px;font-weight:700}
+.badge.kuning{background:#fef9c3;color:#854d0e}.badge.merah{background:#fee2e2;color:#991b1b}.badge.biru{background:#dbeafe;color:#1e40af}
+.pesan{padding:12px;border-radius:8px;margin-top:12px;display:none}
+.pesan.sukses{background:#dcfce7;display:block}.pesan.gagal{background:#fee2e2;display:block}
+.nomor-besar{font-size:26px;font-weight:800;color:var(--hijau);letter-spacing:1px}
+footer{text-align:center;color:var(--redup);font-size:13px;padding:18px}
+.tab-panitia{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab-panitia button{padding:8px 12px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.tab-panitia button.aktif{background:var(--hijau);color:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>SPMB SMP Tarung Riwut</h1>
+<p>Luwuk Kanan, Tasik Payawan, Katingan</p>
+</header>
+<nav>
+<button data-halaman="beranda" class="aktif">Beranda</button>
+<button data-halaman="info">Info SPMB</button>
+<button data-halaman="formulir">Formulir Pendaftaran</button>
+<button data-halaman="cek">Cek Status</button>
+<button data-halaman="panitia">Dashboard Panitia</button>
+</nav>
+<main>
+
+<section id="hal-beranda" class="halaman aktif">
+<div class="kartu">
+<h2>Selamat Datang di SPMB SMP Tarung Riwut</h2>
+<p>Penerimaan murid baru SMP Tarung Riwut, Luwuk Kanan, Kecamatan Tasik Payawan, Kabupaten Katingan.</p>
+<p>Tahun ajaran: <span id="beranda-tahun">[ISI]</span></p>
+<div class="baris">
+<button class="tombol" onclick="bukaHalaman('formulir')">Daftar Sekarang</button>
+<button class="tombol sekunder" onclick="bukaHalaman('cek')">Cek Status</button>
+</div>
+</div>
+<div class="kartu"><h3>Ringkasan Info</h3><div id="beranda-ringkas">Memuat…</div></div>
+</section>
+
+<section id="hal-info" class="halaman">
+<div class="kartu"><h2>Info SPMB</h2><div id="info-isi">Memuat…</div></div>
+</section>
+
+<section id="hal-formulir" class="halaman">
+<div class="kartu">
+<h2>Formulir Pendaftaran</h2>
+<form id="form-daftar">
+<h3>Data Siswa</h3>
+<label>Nama lengkap *</label><input name="nama" required>
+<div class="baris"><div><label>Tempat lahir *</label><input name="tempatLahir" required></div>
+<div><label>Tanggal lahir *</label><input name="tanggalLahir" type="date" required></div></div>
+<div class="baris"><div><label>Jenis kelamin *</label><select name="jenisKelamin" required><option value="">— pilih —</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+<div><label>NISN (bila ada)</label><input name="nisn"></div></div>
+<label>Asal sekolah SD/MI *</label><input name="asalSekolah" required>
+<label>Alamat *</label><textarea name="alamat" required></textarea>
+<label>Nomor HP/WA *</label><input name="hp" required>
+<h3>Data Orang Tua/Wali</h3>
+<label>Nama ayah *</label><input name="namaAyah" required>
+<label>Nama ibu/wali *</label><input name="namaIbu" required>
+<div class="baris"><div><label>Pekerjaan</label><input name="pekerjaan"></div>
+<div><label>Nomor HP/WA orang tua *</label><input name="hpOrangTua" required></div></div>
+<h3>Pendaftaran</h3>
+<label>Jalur pendaftaran *</label><input name="jalur" required placeholder="Isi sesuai jalur resmi sekolah">
+<h3>Dokumen (foto/scan, maks. 2 MB per file)</h3>
+<label>Akta kelahiran</label><input type="file" id="doc-akta" accept="image/*,.pdf">
+<label>Kartu Keluarga</label><input type="file" id="doc-kk" accept="image/*,.pdf">
+<label>Rapor / Surat Keterangan Lulus</label><input type="file" id="doc-rapor" accept="image/*,.pdf">
+<label>Pas foto</label><input type="file" id="doc-foto" accept="image/*">
+<label style="font-weight:400"><input type="checkbox" id="pernyataan" style="width:auto"> Saya menyatakan data yang diisi adalah benar. *</label>
+<button class="tombol" type="submit" id="btn-daftar">Kirim Pendaftaran</button>
+<div id="pesan-daftar" class="pesan"></div>
+</form>
+</div>
+</section>
+
+<section id="hal-cek" class="halaman">
+<div class="kartu">
+<h2>Cek Status Pendaftaran</h2>
+<form id="form-cek">
+<label>Nomor pendaftaran *</label><input name="nomor" required placeholder="SPMB-0001">
+<label>Tanggal lahir siswa *</label><input name="tanggalLahir" type="date" required>
+<button class="tombol" type="submit">Cek Status</button>
+<div id="pesan-cek" class="pesan"></div>
+</form>
+</div>
+</section>
+
+<section id="hal-panitia" class="halaman">
+<div class="kartu" id="panitia-login">
+<h2>Dashboard Panitia</h2>
+<div id="pin-setup" style="display:none">
+<p>PIN panitia belum dibuat. Buat PIN pertama (minimal 4 karakter) dan simpan baik-baik.</p>
+<label>PIN baru</label><input type="password" id="pin-baru">
+<button class="tombol" onclick="buatPin()">Buat PIN & Masuk</button>
+</div>
+<div id="pin-login" style="display:none">
+<label>PIN panitia</label><input type="password" id="pin-masuk">
+<button class="tombol" onclick="login()">Masuk</button>
+</div>
+<div id="pesan-login" class="pesan"></div>
+</div>
+
+<div id="panitia-isi" style="display:none">
+<div class="tab-panitia">
+<button data-tab="daftar" class="aktif">Daftar Pendaftar</button>
+<button data-tab="pengaturan">Pengaturan SPMB</button>
+<button onclick="keluar()">Keluar</button>
+</div>
+<div class="kartu" id="tab-daftar">
+<h2>Daftar Pendaftar</h2>
+<div class="baris">
+<div><label>Cari nama/nomor</label><input id="filter-q"></div>
+<div><label>Status</label><select id="filter-status"><option value="">Semua</option><option>Menunggu Verifikasi</option><option>Diterima</option><option>Cadangan</option><option>Tidak Diterima</option></select></div>
+<div><label>Jalur</label><input id="filter-jalur"></div>
+</div>
+<button class="tombol kecil" onclick="muatPendaftar()">Terapkan Filter</button>
+<button class="tombol kecil sekunder" onclick="unduhCsv()">Unduh Rekap CSV</button>
+<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Nomor</th><th>Nama</th><th>Jalur</th><th>Status</th><th>Berkas</th><th>Aksi</th></tr></thead><tbody id="tabel-pendaftar"></tbody></table></div>
+<div id="detail-pendaftar"></div>
+</div>
+<div class="kartu" id="tab-pengaturan" style="display:none">
+<h2>Pengaturan SPMB</h2>
+<p>Isi detail resmi sekolah di sini. Kolom yang kosong tampil sebagai [ISI] di halaman Info SPMB.</p>
+<form id="form-pengaturan"></form>
+<div id="pesan-pengaturan" class="pesan"></div>
+</div>
+</div>
+</section>
+
+</main>
+<footer>SMP Tarung Riwut — Luwuk Kanan, Tasik Payawan, Katingan</footer>
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzbT7GKgqZMhSkfRAE3U8ZXpFPEBn6G3zzYy32ottEHZPqXn3OJJazgEsjo3nHPig4/exec';
+let token = sessionStorage.getItem('spmb_token') || '';
+const LABEL_PENGATURAN = {
+  tahunAjaran:'Tahun ajaran', jadwalDibuka:'Pendaftaran dibuka', jadwalDitutup:'Pendaftaran ditutup',
+  jadwalPengumuman:'Pengumuman hasil', jadwalDaftarUlang:'Daftar ulang', jalurKuota:'Jalur & kuota',
+  syaratDokumen:'Syarat dokumen', biaya:'Biaya', waPanitia:'Nomor/WA panitia', penanggungJawab:'Penanggung jawab'
+};
+async function api(aksi, data){
+  const body = Object.assign({aksi: aksi}, data || {});
+  if(token) body.token = token;
+  const r = await fetch(API_URL, {method:'POST', body: JSON.stringify(body)});
+  const d = await r.json();
+  if(!d.ok) throw new Error(d.error || 'Terjadi kesalahan');
+  return d;
+}
+function bukaHalaman(nama){
+  document.querySelectorAll('section.halaman').forEach(s=>s.classList.remove('aktif'));
+  document.getElementById('hal-'+nama).classList.add('aktif');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('aktif', b.dataset.halaman===nama));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>bukaHalaman(b.dataset.halaman));
+function tampil(v){ return v && String(v).trim() ? String(v) : '<span class="isi-kosong">[ISI]</span>'; }
+async function muatInfo(){
+  try{
+    const d = await api('info'); const p = d.pengaturan;
+    document.getElementById('beranda-tahun').innerHTML = tampil(p.tahunAjaran);
+    const baris = Object.keys(LABEL_PENGATURAN).map(k=>'<p><strong>'+LABEL_PENGATURAN[k]+':</strong> '+tampil(p[k])+'</p>').join('');
+    document.getElementById('info-isi').innerHTML = baris;
+    document.getElementById('beranda-ringkas').innerHTML =
+      '<p><strong>Pendaftaran:</strong> '+tampil(p.jadwalDibuka)+' s.d. '+tampil(p.jadwalDitutup)+'</p>'+
+      '<p><strong>Pengumuman:</strong> '+tampil(p.jadwalPengumuman)+'</p>'+
+      '<p><strong>Kontak panitia:</strong> '+tampil(p.waPanitia)+'</p>';
+  }catch(e){
+    document.getElementById('beranda-ringkas').textContent = 'Gagal memuat info. Periksa koneksi internet.';
+  }
+}
+function pesan(id, teks, ok){ const el=document.getElementById(id); el.className='pesan '+(ok?'sukses':'gagal'); el.innerHTML=teks; }
+function bacaFile(input){
+  return new Promise(res=>{
+    const f = input.files[0]; if(!f) return res(null);
+    if(f.size > 2*1024*1024){ alert('File '+f.name+' melebihi 2 MB'); return res(null); }
+    const r = new FileReader(); r.onload=()=>res({name:f.name, mime:f.type || 'application/octet-stream', data:String(r.result).split(',')[1]}); r.readAsDataURL(f);
+  });
+}
+document.getElementById('form-daftar').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const btn = document.getElementById('btn-daftar');
+  const fd = new FormData(e.target); const body = {};
+  fd.forEach((v,k)=>body[k]=v);
+  body.pernyataan = document.getElementById('pernyataan').checked;
+  btn.disabled = true; btn.textContent = 'Mengirim…';
+  try{
+    body.dokumen = { akta: await bacaFile(document.getElementById('doc-akta')), kk: await bacaFile(document.getElementById('doc-kk')), rapor: await bacaFile(document.getElementById('doc-rapor')), foto: await bacaFile(document.getElementById('doc-foto')) };
+    const d = await api('daftar', body);
+    pesan('pesan-daftar','Pendaftaran terkirim. Nomor pendaftaran Anda: <div class="nomor-besar">'+d.nomor+'</div>Simpan nomor ini untuk cek status.', true); e.target.reset();
+  }catch(err){ pesan('pesan-daftar', err.message || 'Gagal mengirim', false); }
+  btn.disabled = false; btn.textContent = 'Kirim Pendaftaran';
+});
+document.getElementById('form-cek').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  try{
+    const d = await api('cekStatus', {nomor:fd.get('nomor'), tanggalLahir:fd.get('tanggalLahir')});
+    pesan('pesan-cek','<strong>'+d.nomor+'</strong><br>Status: <span class="badge">'+d.status+'</span><br>Status berkas: '+d.statusBerkas+(d.catatan?'<br>Catatan panitia: '+d.catatan:''), true);
+  }catch(err){ pesan('pesan-cek', err.message || 'Tidak ditemukan', false); }
+});
+async function cekPin(){
+  try{
+    const d = await api('adminStatus');
+    document.getElementById('pin-setup').style.display = d.pinSet ? 'none':'block';
+    document.getElementById('pin-login').style.display = d.pinSet ? 'block':'none';
+    if(token) tampilDashboard();
+  }catch(e){ /* abaikan */ }
+}
+async function buatPin(){
+  const pin = document.getElementById('pin-baru').value;
+  try{
+    const d = await api('setupPin', {pin: pin});
+    token=d.token; sessionStorage.setItem('spmb_token',token); tampilDashboard();
+  }catch(err){ pesan('pesan-login', err.message||'Gagal', false); }
+}
+async function login(){
+  const pin = document.getElementById('pin-masuk').value;
+  try{
+    const d = await api('login', {pin: pin});
+    token=d.token; sessionStorage.setItem('spmb_token',token); tampilDashboard();
+  }catch(err){ pesan('pesan-login', err.message||'PIN salah', false); }
+}
+function keluar(){ token=''; sessionStorage.removeItem('spmb_token'); document.getElementById('panitia-isi').style.display='none'; document.getElementById('panitia-login').style.display='block'; cekPin(); }
+function tampilDashboard(){
+  document.getElementById('panitia-login').style.display='none';
+  document.getElementById('panitia-isi').style.display='block';
+  muatPendaftar(); muatPengaturan();
+}
+document.querySelectorAll('.tab-panitia button[data-tab]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab-panitia button').forEach(x=>x.classList.remove('aktif')); b.classList.add('aktif');
+  document.getElementById('tab-daftar').style.display = b.dataset.tab==='daftar'?'block':'none';
+  document.getElementById('tab-pengaturan').style.display = b.dataset.tab==='pengaturan'?'block':'none';
+});
+function badgeStatus(s){ return '<span class="badge '+(s==='Diterima'?'':s==='Cadangan'?'kuning':s==='Tidak Diterima'?'merah':'biru')+'">'+s+'</span>'; }
+async function muatPendaftar(){
+  try{
+    const d = await api('listPendaftar', {q:document.getElementById('filter-q').value, status:document.getElementById('filter-status').value, jalur:document.getElementById('filter-jalur').value});
+    document.getElementById('tabel-pendaftar').innerHTML = d.pendaftar.map(x=>
+      '<tr><td>'+x.nomor+'</td><td>'+x.nama+'</td><td>'+x.jalur+'</td><td>'+badgeStatus(x.status)+'</td><td>'+x.statusBerkas+'</td>'+
+      '<td><button class="tombol kecil" onclick="lihatDetail(\''+x.id+'\')">Detail</button></td></tr>').join('') || '<tr><td colspan="6">Belum ada pendaftar.</td></tr>';
+  }catch(e){ keluar(); }
+}
+async function lihatDetail(id){
+  try{
+    const d = await api('detail', {id: id}); const x = d.pendaftar;
+    const labelDoc = {akta:'Akta kelahiran', kk:'Kartu Keluarga', rapor:'Rapor/SKL', foto:'Pas foto'};
+    const docs = Object.keys(labelDoc).map(k=>{ const v=(x.dokumen||{})[k]; return v ? '<li>'+labelDoc[k]+': <a href="'+v.url+'" target="_blank" rel="noopener">'+v.namaAsli+'</a></li>' : '<li>'+labelDoc[k]+': —</li>'; }).join('');
+    document.getElementById('detail-pendaftar').innerHTML =
+      '<div class="kartu"><h3>'+x.nomor+' — '+x.nama+'</h3>'+
+      '<p>Lahir: '+x.tempatLahir+', '+x.tanggalLahir+' | '+x.jenisKelamin+' | NISN: '+(x.nisn||'-')+'</p>'+
+      '<p>Asal sekolah: '+x.asalSekolah+' | Alamat: '+x.alamat+' | HP: '+x.hp+'</p>'+
+      '<p>Ayah: '+x.namaAyah+' | Ibu/Wali: '+x.namaIbu+' | Pekerjaan: '+(x.pekerjaan||'-')+' | HP ortu: '+x.hpOrangTua+'</p>'+
+      '<p>Jalur: '+x.jalur+'</p><ul>'+docs+'</ul>'+
+      '<label>Status berkas</label><select id="d-berkas"><option '+(x.statusBerkas==='Belum Diverifikasi'?'selected':'')+'>Belum Diverifikasi</option><option '+(x.statusBerkas==='Lengkap'?'selected':'')+'>Lengkap</option><option '+(x.statusBerkas==='Kurang'?'selected':'')+'>Kurang</option></select>'+
+      '<label>Status</label><select id="d-status"><option '+(x.status==='Menunggu Verifikasi'?'selected':'')+'>Menunggu Verifikasi</option><option '+(x.status==='Diterima'?'selected':'')+'>Diterima</option><option '+(x.status==='Cadangan'?'selected':'')+'>Cadangan</option><option '+(x.status==='Tidak Diterima'?'selected':'')+'>Tidak Diterima</option></select>'+
+      '<label>Catatan untuk pendaftar</label><textarea id="d-catatan">'+(x.catatan||'')+'</textarea>'+
+      '<button class="tombol" onclick="simpanDetail(\''+x.id+'\')">Simpan</button></div>';
+  }catch(e){ alert(e.message); }
+}
+async function simpanDetail(id){
+  try{
+    await api('updatePendaftar', {id: id, statusBerkas:document.getElementById('d-berkas').value, status:document.getElementById('d-status').value, catatan:document.getElementById('d-catatan').value});
+    alert('Tersimpan'); muatPendaftar();
+  }catch(e){ alert('Gagal menyimpan: '+e.message); }
+}
+function csvEscape(v){ const s = String(v==null?'':v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+async function unduhCsv(){
+  try{
+    const d = await api('listPendaftar', {});
+    const head = ['Nomor','Nama','Tempat Lahir','Tanggal Lahir','Jenis Kelamin','NISN','Asal Sekolah','Alamat','HP','Nama Ayah','Nama Ibu/Wali','Pekerjaan','HP Orang Tua','Jalur','Status','Status Berkas','Catatan','Dibuat Pada'];
+    const kunci = ['nomor','nama','tempatLahir','tanggalLahir','jenisKelamin','nisn','asalSekolah','alamat','hp','namaAyah','namaIbu','pekerjaan','hpOrangTua','jalur','status','statusBerkas','catatan','dibuatPada'];
+    const rows = d.pendaftar.map(x=>kunci.map(k=>csvEscape(x[k])).join(','));
+    const blob = new Blob(['\ufeff'+head.join(',')+'\n'+rows.join('\n')], {type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='rekap-spmb.csv'; a.click();
+  }catch(e){ alert('Gagal mengunduh: '+e.message); }
+}
+async function muatPengaturan(){
+  try{
+    const d = await api('getPengaturan'); const p = d.pengaturan;
+    document.getElementById('form-pengaturan').innerHTML = Object.keys(LABEL_PENGATURAN).map(k=>
+      '<label>'+LABEL_PENGATURAN[k]+'</label><input name="'+k+'" value="'+String(p[k]||'').replace(/"/g,'&quot;')+'">').join('') +
+      '<button class="tombol" type="submit">Simpan Pengaturan</button>';
+  }catch(e){ keluar(); }
+}
+document.getElementById('form-pengaturan').addEventListener('submit', async e=>{
+  e.preventDefault(); const fd=new FormData(e.target); const body={}; fd.forEach((v,k)=>body[k]=v);
+  try{
+    await api('savePengaturan', body);
+    pesan('pesan-pengaturan','Pengaturan tersimpan.', true); muatInfo();
+  }catch(err){ pesan('pesan-pengaturan','Gagal menyimpan: '+err.message, false); }
+});
+muatInfo(); cekPin();
+</script>
+</body>
+</html>
