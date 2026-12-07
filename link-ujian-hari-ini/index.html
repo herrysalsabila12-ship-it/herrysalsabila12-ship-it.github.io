@@ -17,15 +17,19 @@
   .jam1 { background: #dcfce7; color: #166534; }
   .jam2 { background: #e0e7ff; color: #3730a3; }
   .kartu h2 { font-size: 21px; color: #1e1b4b; }
-  .kartu .guru { color: #64748b; font-weight: 600; font-size: 13.5px; margin: 2px 0 14px; }
+  .kartu .guru { color: #64748b; font-weight: 600; font-size: 13.5px; margin: 2px 0 6px; }
+  .status-kunci { font-weight: 800; font-size: 13.5px; margin: 4px 0 8px; }
+  .status-kunci.terkunci { color: #b45309; }
+  .status-kunci.terbuka { color: #15803d; }
   .kelas { display: flex; align-items: center; gap: 9px; padding: 11px 0; border-top: 1.5px dashed #e2e8f0; }
-  .kelas:first-of-type { border-top: none; }
   .kelas .nama { font-weight: 800; font-size: 16.5px; min-width: 74px; }
   .btn { border: none; cursor: pointer; font-weight: 800; font-size: 14px; padding: 10px 15px; border-radius: 12px; text-decoration: none; display: inline-block; text-align: center; }
   .btn-buka { background: linear-gradient(90deg, #4f46e5, #7c3aed); color: #fff; flex: 1; font-size: 15.5px; padding: 12px 10px; box-shadow: 0 6px 14px rgba(124,58,237,.28); }
   .btn-salin { background: #eef2ff; color: #4338ca; }
   .btn-wa { background: #dcfce7; color: #15803d; }
+  .terkunci-tombol { opacity: .45; pointer-events: none; filter: grayscale(.5); }
   .catatan { text-align: center; color: #64748b; font-weight: 600; font-size: 13.5px; line-height: 1.6; margin-top: 6px; }
+  .btn-guru { display: block; margin: 16px auto 0; background: none; border: none; color: #94a3b8; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; }
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(70px); background: #1e293b; color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 12px; opacity: 0; transition: .25s; z-index: 50; }
   #toast.tampil { transform: translateX(-50%) translateY(0); opacity: 1; }
 </style>
@@ -38,52 +42,77 @@
     <p>Senin, 7 Desember 2026 — pilih mata pelajaran dan kelasmu, lalu klik <b>Buka Soal</b>.</p>
   </header>
 
-  <div class="kartu">
+  <div class="kartu" data-seksi="agama">
     <span class="jam jam1">JAM 1 • 07.30 – 09.30</span>
     <h2>🕌 Pendidikan Agama Islam</h2>
     <p class="guru">Guru: Karnoansah</p>
+    <p class="status-kunci"></p>
     <div id="pai"></div>
   </div>
 
-  <div class="kartu">
+  <div class="kartu" data-seksi="agama">
     <span class="jam jam1">JAM 1 • 07.30 – 09.30</span>
     <h2>🕉️ Pendidikan Agama Hindu</h2>
     <p class="guru">Guru: Ernawati</p>
+    <p class="status-kunci"></p>
     <div id="hindu"></div>
   </div>
 
-  <div class="kartu">
+  <div class="kartu" data-seksi="ijin">
     <span class="jam jam2">JAM 2 • 10.00 – 12.00</span>
     <h2>🇬🇧 Bahasa Inggris</h2>
     <p class="guru">Guru: Christiana Yentlinova</p>
+    <p class="status-kunci"></p>
     <div id="inggris"></div>
   </div>
 
   <p class="catatan">Kerjakan dengan jujur dan tenang. Jangan keluar dari halaman ujian sebelum selesai mengumpulkan jawaban. Semangat! 💪<br><br>Semua link ujian minggu ini ada di <a href="https://herrysalsabila12-ship-it.github.io/link-ujian/" style="color:#4f46e5;font-weight:800">Link Ujian</a>.</p>
+  <button class="btn-guru" id="btnGuru" type="button">🔑 Khusus guru — buka kunci</button>
 </div>
 <div id="toast">Link tersalin ✓</div>
 
 <script>
-const GH = 'https://herrysalsabila12-ship-it.github.io';
-const DATA = {
+var GH = 'https://herrysalsabila12-ship-it.github.io';
+var DATA = {
   pai: { mapel: 'Pendidikan Agama Islam', link: { 'VII': GH + '/ulangan-pai-kelas7/', 'VIII': GH + '/ulangan-pai-kelas8/', 'IX': GH + '/ulangan-pai-kelas9/' } },
   hindu: { mapel: 'Pendidikan Agama Hindu', link: { 'VII': 'https://forms.gle/DaG1nVS6NZX8PpVM6', 'VIII': 'https://forms.gle/aAo9Hc9eUqYxDsif6', 'IX': 'https://forms.gle/WbESxSQLcfP3FGCT7' } },
   inggris: { mapel: 'Bahasa Inggris', link: { 'VII': 'https://forms.gle/wtizynLNVBCsJj68A', 'VIII': 'https://forms.gle/DxdSDiGDdcA2N5Es8', 'IX': 'https://forms.gle/jeK6cuCKVUPkgH868' } }
 };
+var KODE_GURU = '123456';
+var BUKA_AGAMA_MENIT = 7 * 60 + 15; // 07.15 WIB
+
+function sekarangWIB() {
+  return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Pontianak' }));
+}
+function guruMembuka() {
+  try { return sessionStorage.getItem('kunciGuru') === 'ya'; } catch (e) { return false; }
+}
+function seksiTerbuka(seksi) {
+  if (guruMembuka()) return true;
+  if (seksi === 'agama') {
+    var n = sekarangWIB();
+    return (n.getHours() * 60 + n.getMinutes()) >= BUKA_AGAMA_MENIT;
+  }
+  return false; // seksi 'ijin' hanya terbuka lewat kode guru
+}
 function teksWA(mapel, kelas, url) {
   return 'Ujian ' + mapel + ' Kelas ' + kelas + ' — Asesmen Akhir Semester 1 SMP Tarung Riwut (Senin, 7 Desember 2026).\nSilakan buka soal melalui link berikut:\n' + url;
 }
-function salin(teks) {
-  const t = document.getElementById('toast');
-  const tampil = () => { t.classList.add('tampil'); setTimeout(() => t.classList.remove('tampil'), 1800); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(tampil).catch(tampil);
-  else { const ta = document.createElement('textarea'); ta.value = teks; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); tampil(); }
+function tampilToast(pesan) {
+  var t = document.getElementById('toast');
+  t.textContent = pesan; t.classList.add('tampil');
+  setTimeout(function () { t.classList.remove('tampil'); }, 1800);
 }
+function salin(teks) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(function () { tampilToast('Link tersalin ✓'); }).catch(function () { tampilToast('Link tersalin ✓'); });
+  else { var ta = document.createElement('textarea'); ta.value = teks; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); tampilToast('Link tersalin ✓'); }
+}
+
 Object.keys(DATA).forEach(function (kunci) {
-  const d = DATA[kunci], wadah = document.getElementById(kunci);
+  var d = DATA[kunci], wadah = document.getElementById(kunci);
   Object.keys(d.link).forEach(function (kelas) {
-    const url = d.link[kelas];
-    const baris = document.createElement('div');
+    var url = d.link[kelas];
+    var baris = document.createElement('div');
     baris.className = 'kelas';
     baris.innerHTML = '<span class="nama">Kelas ' + kelas + '</span>' +
       '<a class="btn btn-buka" href="' + url + '" target="_blank" rel="noopener">Buka Soal →</a>' +
@@ -93,6 +122,30 @@ Object.keys(DATA).forEach(function (kunci) {
     wadah.appendChild(baris);
   });
 });
+
+function segarkanKunci() {
+  document.querySelectorAll('[data-seksi]').forEach(function (kartu) {
+    var seksi = kartu.getAttribute('data-seksi');
+    var terbuka = seksiTerbuka(seksi);
+    kartu.querySelectorAll('.btn').forEach(function (b) { b.classList.toggle('terkunci-tombol', !terbuka); });
+    var st = kartu.querySelector('.status-kunci');
+    if (terbuka) { st.textContent = '🟢 Link sudah dibuka — silakan klik Buka Soal.'; st.className = 'status-kunci terbuka'; }
+    else if (seksi === 'agama') { st.textContent = '🔒 Link terkunci — dibuka otomatis pukul 07.15 WIB.'; st.className = 'status-kunci terkunci'; }
+    else { st.textContent = '🔒 Link terkunci — dibuka atas ijin guru.'; st.className = 'status-kunci terkunci'; }
+  });
+}
+document.getElementById('btnGuru').onclick = function () {
+  var kode = prompt('Masukkan kode guru untuk membuka semua link:');
+  if (kode === null) return;
+  if (kode === KODE_GURU) {
+    try { sessionStorage.setItem('kunciGuru', 'ya'); } catch (e) {}
+    segarkanKunci(); tampilToast('Semua link dibuka 🔓');
+  } else {
+    tampilToast('Kode salah — link tetap terkunci.');
+  }
+};
+segarkanKunci();
+setInterval(segarkanKunci, 20000);
 </script>
 </body>
 </html>
