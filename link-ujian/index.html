@@ -95,7 +95,7 @@ JADWAL.forEach(function (h) {
       '<div class="mapel">' + s.mapel + '</div>' +
       '<div class="guru">Guru: ' + s.guru + '</div>';
     kartu.setAttribute('data-tanggal', h.tanggal);
-    kartu.setAttribute('data-tipe', s.jam.indexOf('Jam 1') === 0 ? 'jam1' : 'ijin');
+    kartu.setAttribute('data-tipe', s.mapel === 'Bahasa Inggris' ? 'terbuka' : (s.jam.indexOf('Jam 1') === 0 ? 'jam1' : 'ijin'));
     const st = document.createElement('p');
     st.className = 'status-kunci';
     kartu.appendChild(st);
@@ -164,6 +164,7 @@ function sekarangWIB() { return new Date(new Date().toLocaleString('en-US', { ti
 function guruMembuka() { try { return sessionStorage.getItem('kunciGuru') === 'ya'; } catch (e) { return false; } }
 function kunciTerbuka(kartu) {
   if (guruMembuka()) return true;
+  if (kartu.getAttribute('data-tipe') === 'terbuka') return true;
   const tgl = kartu.getAttribute('data-tanggal'), tipe = kartu.getAttribute('data-tipe');
   const n = sekarangWIB();
   const hariIni = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');

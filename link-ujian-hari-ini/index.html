@@ -58,7 +58,7 @@
     <div id="hindu"></div>
   </div>
 
-  <div class="kartu" data-seksi="ijin">
+  <div class="kartu" data-seksi="terbuka">
     <span class="jam jam2">JAM 2 • 10.00 – 12.00</span>
     <h2>🇬🇧 Bahasa Inggris</h2>
     <p class="guru">Guru: Christiana Yentlinova</p>
@@ -88,6 +88,7 @@ function guruMembuka() {
   try { return sessionStorage.getItem('kunciGuru') === 'ya'; } catch (e) { return false; }
 }
 function seksiTerbuka(seksi) {
+  if (seksi === 'terbuka') return true;
   if (guruMembuka()) return true;
   if (seksi === 'agama') {
     var n = sekarangWIB();
