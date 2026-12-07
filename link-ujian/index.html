@@ -28,6 +28,11 @@
   .catatan { font-size: 12.5px; color: #6d5c43; background: #fff8e6; border: 1px solid #eadfc2; border-radius: 10px; padding: 10px 12px; margin-top: 18px; line-height: 1.55; }
   #toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(80px); background: #2b2118; color: #fff; font-size: 14px; padding: 10px 18px; border-radius: 24px; opacity: 0; transition: all .25s; pointer-events: none; }
   #toast.tampil { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .terkunci-tombol { opacity: .45; pointer-events: none; filter: grayscale(.5); }
+  .status-kunci { font-weight: 700; font-size: 13px; margin: 2px 0 10px; }
+  .status-kunci.terkunci { color: #b45309; }
+  .status-kunci.terbuka { color: #15803d; }
+  .btn-guru { display: block; margin: 18px auto 0; background: none; border: none; color: #a08b62; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -41,37 +46,34 @@
 <script>
 const GH = 'https://herrysalsabila12-ship-it.github.io';
 const JADWAL = [
-  { hari: 'Senin, 7 Desember 2026', sesi: [
-    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Matematika', guru: 'Sri Marisa Hetty', link: {
-      'VII': GH + '/ulangan-matematika-kelas7/', 'VIII': GH + '/ulangan-matematika-kelas8/', 'IX': GH + '/ulangan-matematika-kelas9/' } },
+  { hari: 'Senin, 7 Desember 2026', tanggal: '2026-12-07', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Pendidikan Agama Islam', guru: 'Karnoansah', link: {
+      'VII': GH + '/ulangan-pai-kelas7/', 'VIII': GH + '/ulangan-pai-kelas8/', 'IX': GH + '/ulangan-pai-kelas9/' } },
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Agama Hindu', guru: 'Ernawati', link: {
+      'VII': 'https://forms.gle/DaG1nVS6NZX8PpVM6', 'VIII': 'https://forms.gle/aAo9Hc9eUqYxDsif6', 'IX': 'https://forms.gle/WbESxSQLcfP3FGCT7' } },
     { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Bahasa Inggris', guru: 'Christiana Yentlinova', link: {
       'VII': 'https://forms.gle/wtizynLNVBCsJj68A', 'VIII': 'https://forms.gle/DxdSDiGDdcA2N5Es8', 'IX': 'https://forms.gle/jeK6cuCKVUPkgH868' } },
   ]},
-  { hari: 'Selasa, 8 Desember 2026', sesi: [
+  { hari: 'Selasa, 8 Desember 2026', tanggal: '2026-12-08', sesi: [
     { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'IPA', guru: 'Sri Marisa Hetty', link: {
       'VIII': GH + '/ulangan-ipa-kelas8/', 'IX': GH + '/ulangan-ipa-kelas9/' } },
     { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'IPS', guru: 'Herry Gunawan', link: {
       'VII': GH + '/ulangan-ips-kelas7/', 'VIII': GH + '/ulangan-ips-kelas8/', 'IX': GH + '/ulangan-ips-kelas9/' } },
   ]},
-  { hari: 'Rabu, 9 Desember 2026', sesi: [
+  { hari: 'Rabu, 9 Desember 2026', tanggal: '2026-12-09', sesi: [
     { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Bahasa Indonesia', guru: 'Christiana Yentlinova', link: {
       'VIII': 'https://forms.gle/KnZUtRxWEkQYAuYp6', 'IX': 'https://forms.gle/NTBmMyNFTww9biGy6' } },
-    { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Pendidikan Agama Islam', guru: 'Karnoansah', link: {
-      'VII': GH + '/ulangan-pai-kelas7/', 'VIII': GH + '/ulangan-pai-kelas8/', 'IX': GH + '/ulangan-pai-kelas9/' } },
+    { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Matematika', guru: 'Sri Marisa Hetty', link: {
+      'VII': GH + '/ulangan-matematika-kelas7/', 'VIII': GH + '/ulangan-matematika-kelas8/', 'IX': GH + '/ulangan-matematika-kelas9/' } },
   ]},
-  { hari: 'Kamis, 10 Desember 2026', sesi: [
+  { hari: 'Kamis, 10 Desember 2026', tanggal: '2026-12-10', sesi: [
     { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'Prakarya', guru: 'Ira Veronika Saputri', link: {} },
     { jam: 'Jam 2 • 10.00 – 12.00', mapel: 'Informatika', guru: 'Herry Gunawan', link: {
       'VII': GH + '/ulangan-informatika-kelas7/', 'VIII': GH + '/ulangan-informatika-kelas8/', 'IX': GH + '/ulangan-informatika-kelas9/' } },
   ]},
-  { hari: 'Jumat, 11 Desember 2026', sesi: [
-    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'PJOK', guru: 'Karnoansah', link: {} },
-  ]},
-  { hari: 'Link Lainnya (Bu Erna)', sesi: [
-    { jam: 'Di luar jadwal di atas', mapel: 'PKN', guru: 'Ernawati', link: {
+  { hari: 'Jumat, 11 Desember 2026', tanggal: '2026-12-11', sesi: [
+    { jam: 'Jam 1 • 07.30 – 09.30', mapel: 'PKN', guru: 'Ernawati', link: {
       'VII': 'https://forms.gle/jAkjd65jvCwe3wbt6', 'IX': 'https://forms.gle/jdPEvD6uDXkuLJsJ9' } },
-    { jam: 'Di luar jadwal di atas', mapel: 'Agama Hindu', guru: 'Ernawati', link: {
-      'VII': 'https://forms.gle/DaG1nVS6NZX8PpVM6', 'VIII': 'https://forms.gle/aAo9Hc9eUqYxDsif6', 'IX': 'https://forms.gle/WbESxSQLcfP3FGCT7' } },
   ]},
 ];
 
@@ -92,6 +94,11 @@ JADWAL.forEach(function (h) {
     kartu.innerHTML = '<div class="jam">' + s.jam + '</div>' +
       '<div class="mapel">' + s.mapel + '</div>' +
       '<div class="guru">Guru: ' + s.guru + '</div>';
+    kartu.setAttribute('data-tanggal', h.tanggal);
+    kartu.setAttribute('data-tipe', s.jam.indexOf('Jam 1') === 0 ? 'jam1' : 'ijin');
+    const st = document.createElement('p');
+    st.className = 'status-kunci';
+    kartu.appendChild(st);
     const kelasTersedia = Object.keys(s.link);
     if (kelasTersedia.length === 0) {
       const belum = document.createElement('div');
@@ -151,6 +158,43 @@ function salinManual(url) {
   try { document.execCommand('copy'); } catch (e) {}
   document.body.removeChild(ta);
 }
+
+const KODE_GURU = '123456';
+function sekarangWIB() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Pontianak' })); }
+function guruMembuka() { try { return sessionStorage.getItem('kunciGuru') === 'ya'; } catch (e) { return false; } }
+function kunciTerbuka(kartu) {
+  if (guruMembuka()) return true;
+  const tgl = kartu.getAttribute('data-tanggal'), tipe = kartu.getAttribute('data-tipe');
+  const n = sekarangWIB();
+  const hariIni = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  if (hariIni > tgl) return true;
+  if (hariIni < tgl) return false;
+  if (tipe === 'jam1') return (n.getHours() * 60 + n.getMinutes()) >= 7 * 60 + 15;
+  return false;
+}
+function segarkanKunci() {
+  document.querySelectorAll('.sesi').forEach(function (kartu) {
+    const terbuka = kunciTerbuka(kartu);
+    kartu.querySelectorAll('.btn').forEach(function (b) { b.classList.toggle('terkunci-tombol', !terbuka); });
+    const st = kartu.querySelector('.status-kunci');
+    if (!st) return;
+    if (terbuka) { st.textContent = '\uD83D\uDFE2 Link sudah dibuka.'; st.className = 'status-kunci terbuka'; }
+    else if (kartu.getAttribute('data-tipe') === 'jam1') { st.textContent = '\uD83D\uDD12 Terkunci \u2014 dibuka otomatis pukul 07.15 WIB pada hari ujian.'; st.className = 'status-kunci terkunci'; }
+    else { st.textContent = '\uD83D\uDD12 Terkunci \u2014 dibuka atas ijin guru.'; st.className = 'status-kunci terkunci'; }
+  });
+}
+const btnGuru = document.createElement('button');
+btnGuru.className = 'btn-guru'; btnGuru.type = 'button';
+btnGuru.textContent = '\uD83D\uDD11 Khusus guru \u2014 buka kunci';
+btnGuru.addEventListener('click', function () {
+  const kode = prompt('Masukkan kode guru untuk membuka semua link:');
+  if (kode === null) return;
+  if (kode === KODE_GURU) { try { sessionStorage.setItem('kunciGuru', 'ya'); } catch (e) {} segarkanKunci(); alert('Semua link dibuka'); }
+  else alert('Kode salah \u2014 link tetap terkunci.');
+});
+document.getElementById('isi').appendChild(btnGuru);
+segarkanKunci();
+setInterval(segarkanKunci, 20000);
 </script>
 </body>
 </html>
