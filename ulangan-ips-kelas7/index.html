@@ -138,7 +138,7 @@
     <div class="brand">
       <div class="logo">🌿</div>
       <div class="sekolah">SMP Tarung Riwut</div>
-      <h1>ULANGAN <span class="emas">INFORMATIKA</span></h1>
+      <h1>ULANGAN <span class="emas">IPS</span></h1>
       <p>Kelas 7 • Semester 1 • 50 Soal Pilihan Ganda</p>
     </div>
     <div class="card">
@@ -391,7 +391,7 @@ function renderQuestion() {
   const terjawab = answers.filter(a => a !== null).length;
   $("q-answered").textContent = "Terjawab " + terjawab;
   $("q-progress-fill").style.width = (terjawab / TOTAL * 100) + "%";
-  $("q-num-badge").textContent = "INFORMATIKA • SOAL " + (current + 1);
+  $("q-num-badge").textContent = "IPS • SOAL " + (current + 1);
   $("q-text").textContent = q[0];
   const box = $("q-opts"); box.innerHTML = "";
   q[1].forEach(function (opt, i) {
