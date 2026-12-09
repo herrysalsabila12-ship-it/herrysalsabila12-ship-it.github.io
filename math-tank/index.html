@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#030712">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Math Tank SMP">
+  <title>MATH TANK: CYBER CORPS — Game Berhitung Taktis SMP</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --u: min(1vh, 0.5625vw);
+      --font-main: system-ui, -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
+      --font-mono: "Consolas", "Courier New", monospace;
+
+      /* Tactical Cyber Palette */
+      --cyber-cyan: #06b6d4;
+      --cyber-neon: #22d3ee;
+      --cyber-blue: #0284c7;
+      --cyber-deep: #082f49;
+      --cyber-dark: #030712;
+      --cyber-gold: #facc15;
+      --cyber-amber: #f59e0b;
+      --cyber-emerald: #10b981;
+      --cyber-red: #ef4444;
+      --cyber-slate: #1e293b;
+      --glass-bg: rgba(15, 23, 42, 0.85);
+      --glass-border: rgba(56, 189, 248, 0.35);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--cyber-dark);
+      font-family: var(--font-main);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 100%;
+      max-height: 100%;
+      overflow: hidden;
+      font-size: clamp(12px, 1.8vmin, 18px);
+      background: radial-gradient(circle at 50% 30%, #0c2340 0%, #030f1e 65%, #01060f 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 1024px) and (min-aspect-ratio: 16/10) {
+      :root {
+        --u: clamp(8px, 1.05vh, 13px);
+      }
+      #app {
+        width: min(100vw, calc(100vh * 16 / 9));
+        height: min(100vh, calc(100vw * 9 / 16));
+        border-radius: calc(var(--u) * 1.5);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(6, 182, 212, 0.15);
+      }
+    }
+
+    #tacticalCanvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    #radarGrid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: 
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      padding: clamp(10px, 2.2vmin, 24px);
+      z-index: 2;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .screen.on {
+      display: flex;
+      animation: screenIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 16px rgba(56, 189, 248, 0.05);
+    }
+
+    .btn, .pill, .mini-btn, .icon-btn {
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9999px;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      padding: clamp(8px, 1.5vmin, 14px) clamp(16px, 2.8vmin, 28px);
+      font-size: clamp(13px, 1.8vmin, 17px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6);
+      filter: brightness(1.1);
+    }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #451a03;
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
+    }
+
+    .btn.danger {
+      background: linear-gradient(135deg, #f87171, #dc2626);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      backdrop-filter: blur(6px);
+    }
+    .btn.ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.7);
+      color: #94a3b8;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 6px 14px;
+      font-size: clamp(11px, 1.5vmin, 14px);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+    .pill:hover { color: #f8fafc; border-color: var(--cyber-neon); }
+    .pill.sel {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(2, 132, 199, 0.55));
+      color: #38bdf8;
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .mini-btn {
+      flex: 1;
+      padding: 7px 4px;
+      font-size: clamp(11px, 1.4vmin, 13px);
+      background: rgba(56, 189, 248, 0.12);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+    }
+    .mini-btn.go {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      border-color: #38bdf8;
+    }
+
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      width: clamp(36px, 5.5vmin, 44px);
+      height: clamp(36px, 5.5vmin, 44px);
+      font-size: clamp(16px, 2.5vmin, 20px);
+      flex-shrink: 0;
+    }
+    .icon-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+
+    .topBar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: clamp(11px, 1.5vmin, 14px);
+      color: #e0f2fe;
+    }
+    .who span { color: #38bdf8; font-weight: normal; font-size: 0.85em; }
+
+    #hud {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1.5vmin, 16px);
+      padding: clamp(6px, 1vmin, 10px) clamp(10px, 2vmin, 20px);
+      background: rgba(3, 7, 18, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      backdrop-filter: blur(10px);
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    .chip {
+      font-size: clamp(9px, 1.2vmin, 12px);
+      color: #7dd3fc;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+    .chip b {
+      display: block;
+      font-size: clamp(14px, 2vmin, 20px);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 800;
+    }
+
+    #bar {
+      flex: 1;
+      height: clamp(8px, 1.4vmin, 12px);
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      min-width: 60px;
+    }
+    #barIn {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+      transition: width 0.2s linear;
+    }
+    #barIn.low {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+    }
+
+    #combo {
+      font-size: clamp(11px, 1.6vmin, 15px);
+      font-weight: 900;
+      color: var(--cyber-gold);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    #combo.on { opacity: 1; text-shadow: 0 0 10px rgba(250, 204, 21, 0.6); }
+
+    /* Arena Lane (Combat field) */
+    #lane {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      min-height: 0; /* Prevents overflow pushing the tank out */
+    }
+
+    /* Math Target Cards inside battlefield */
+    .word {
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--rot));
+      text-align: center;
+      padding: clamp(3px, 0.8vmin, 6px) clamp(5px, 1.2vmin, 10px);
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.96));
+      border: 2px solid var(--accent-color, #38bdf8);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 8px rgba(56, 189, 248, 0.15);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .word .q {
+      font-size: clamp(11px, 1.8vmin, 17px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .word .hint {
+      font-size: clamp(8.5px, 1vmin, 10.5px);
+      color: #94a3b8;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      margin-top: 1px;
+    }
+
+    .word.lock {
+      transform: translate(-50%, -50%) scale(1.08);
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+    }
+    .word.target {
+      border-color: var(--cyber-gold) !important;
+      transform: translate(-50%, -50%) scale(1.15) !important;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.9) !important;
+    }
+    .word.target .hint { color: var(--cyber-gold); }
+
+    .word.dead {
+      animation: explode 0.35s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+      pointer-events: none;
+    }
+    @keyframes explode {
+      0% { filter: brightness(3); }
+      100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; filter: blur(5px) brightness(4); }
+    }
+
+    /* Glowing Defense Trench for Tank */
+    #defenseTrench {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: clamp(35px, 7vmin, 60px);
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(180deg, transparent 0%, rgba(2, 132, 199, 0.12) 60%, rgba(2, 132, 199, 0.28) 100%);
+      border-top: 1px dashed rgba(56, 189, 248, 0.35);
+    }
+
+    #tankWrapper {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(6px, 1.2vmin, 14px);
+      width: clamp(70px, 14vmin, 110px);
+      height: clamp(70px, 14vmin, 110px);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 6;
+      transition: transform 0.1s ease;
+      filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.35));
+    }
+
+    #app.kick #tankWrapper {
+      animation: tankRecoil 0.16s ease-out;
+    }
+    @keyframes tankRecoil {
+      50% { transform: translateX(-50%) translateY(7px); }
+    }
+
+    #aimLine {
+      position: absolute;
+      height: 2px;
+      transform-origin: 0 50%;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.95), rgba(34, 211, 238, 0));
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    #aimLine.on { opacity: 0.9; }
+
+    .laser-beam {
+      position: absolute;
+      height: clamp(4px, 1vmin, 8px);
+      transform-origin: 0 50%;
+      z-index: 7;
+      pointer-events: none;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, rgba(2, 132, 199, 0.1));
+      box-shadow: 0 0 16px #38bdf8;
+      animation: beamPulse 0.22s forwards;
+    }
+    @keyframes beamPulse {
+      0% { opacity: 1; transform: scaleY(1.4); }
+      100% { opacity: 0; transform: scaleY(0.2); }
+    }
+
+    .tank-shell {
+      position: absolute;
+      width: clamp(10px, 2vmin, 18px);
+      height: clamp(10px, 2vmin, 18px);
+      border-radius: 50%;
+      z-index: 8;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 35%, #fff 0%, #38bdf8 55%, #0284c7 90%);
+      box-shadow: 0 0 18px #38bdf8, 0 0 8px #fff;
+    }
+
+    .muzzle-flash {
+      position: absolute;
+      width: clamp(30px, 6vmin, 55px);
+      height: clamp(30px, 6vmin, 55px);
+      border-radius: 50%;
+      z-index: 8;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, #fff 0%, #38bdf8 40%, rgba(6, 182, 212, 0) 75%);
+      animation: muzzleOut 0.18s forwards;
+    }
+    @keyframes muzzleOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+    }
+
+    .shock-ring {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 8;
+      pointer-events: none;
+      border: 3px solid #38bdf8;
+      transform: translate(-50%, -50%);
+      animation: shockExpand 0.38s forwards cubic-bezier(0.1, 0.8, 0.3, 1);
+    }
+    @keyframes shockExpand {
+      0% { width: 0; height: 0; opacity: 1; border-color: #fff; }
+      100% { width: clamp(80px, 18vmin, 160px); height: clamp(80px, 18vmin, 160px); opacity: 0; border-color: #0284c7; }
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      z-index: 9;
+      pointer-events: none;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .score-fly {
+      position: absolute;
+      font-size: clamp(16px, 2.8vmin, 26px);
+      font-weight: 900;
+      color: #34d399;
+      pointer-events: none;
+      animation: flyUp 0.85s forwards ease-out;
+      z-index: 10;
+      transform: translate(-50%, -50%);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .score-fly.minus { color: #f87171; }
+    @keyframes flyUp { to { transform: translate(-50%, calc(-50% - 40px)); opacity: 0; } }
+
+    /* Tactical Cockpit Console (Houses Input & Numpad cleanly below lane) */
+    #cockpitConsole {
+      display: flex;
+      flex-direction: column;
+      background: rgba(3, 7, 18, 0.97);
+      border-top: 1px solid rgba(56, 189, 248, 0.35);
+      z-index: 15;
+      flex-shrink: 0;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.6);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    #inputWrap {
+      padding: clamp(6px, 1vmin, 10px) clamp(8px, 1.8vmin, 16px);
+      display: flex;
+      gap: clamp(5px, 1vmin, 10px);
+      align-items: center;
+      width: 100%;
+    }
+
+    #targetTag {
+      min-width: clamp(80px, 15vmin, 140px);
+      font-size: clamp(10px, 1.4vmin, 13px);
+      color: #7dd3fc;
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #targetTag b {
+      color: var(--cyber-gold);
+      font-size: 1.15em;
+      margin-left: 3px;
+    }
+
+    #typed {
+      flex: 1;
+      font-size: clamp(15px, 2.4vmin, 22px);
+      padding: clamp(5px, 0.9vmin, 8px) clamp(8px, 1.4vmin, 14px);
+      border-radius: 999px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      color: #f8fafc;
+      outline: none;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+    #typed:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.4), inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    #typed.bad {
+      border-color: #ef4444;
+      animation: shake 0.3s;
+    }
+
+    /* Virtual Tactical Numpad (Integrated into bottom console, never covers the tank) */
+    #numpadDock {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(4px, 0.8vmin, 8px);
+      padding: 0 clamp(8px, 1.8vmin, 16px) clamp(6px, 1vmin, 10px);
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    #numpadDock.on { display: grid; }
+
+    .npBtn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      font-size: clamp(16px, 2.8vmin, 22px);
+      font-weight: 800;
+      padding: clamp(6px, 1.3vmin, 11px) 0;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.1s ease;
+      touch-action: manipulation;
+    }
+    .npBtn:active {
+      transform: scale(0.95);
+      background: rgba(56, 189, 248, 0.35);
+    }
+    .npBtn.fire {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .npBtn.del {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+
+    .ovl {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.92);
+      display: none;
+      z-index: 30;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: clamp(16px, 3vmin, 32px);
+      backdrop-filter: blur(10px);
+      overflow-y: auto;
+    }
+    .ovl.on { display: flex; animation: fadeIn 0.25s; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(2px, -2px); }
+      60% { transform: translate(-2px, -1px); }
+      80% { transform: translate(2px, 1px); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1;
+      padding: 10px;
+    }
+    .grid::-webkit-scrollbar, .cards::-webkit-scrollbar, .tbl::-webkit-scrollbar { width: 6px; }
+    .grid::-webkit-scrollbar-thumb, .cards::-webkit-scrollbar-thumb, .tbl::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.4);
+      border-radius: 99px;
+    }
+
+    .lvl-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .lvl-card:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 41, 59, 0.85);
+      border-color: #38bdf8;
+    }
+    .lvl-card .n {
+      font-size: 11px;
+      color: var(--cyber-gold);
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+    .lvl-card .t {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      flex: 1;
+      color: #f8fafc;
+    }
+
+    .dots { display: flex; gap: 4px; }
+    .dots i {
+      width: 16px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .dots i.f {
+      background: linear-gradient(90deg, #f59e0b, #facc15);
+      box-shadow: 0 0 6px rgba(250, 204, 21, 0.5);
+    }
+
+    /* Study Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1;
+      padding: 10px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .card .q { font-size: 18px; font-weight: 900; color: #bae6fd; }
+    .card .tip { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+    .card .a {
+      font-size: 20px;
+      color: #34d399;
+      font-weight: 900;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+    .card .a.hide {
+      color: transparent;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    /* Score Board & Tables */
+    .tbl { flex: 1; overflow-y: auto; padding: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      position: sticky; top: 0; background: #0b192c; color: var(--cyber-gold);
+      font-size: 12px; letter-spacing: 0.1em; text-align: left;
+      padding: 8px 10px;
+    }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    tr.me td { background: rgba(56, 189, 248, 0.15); font-weight: 700; color: #38bdf8; }
+    td.sc { text-align: right; color: #34d399; font-weight: 700; font-family: var(--font-mono); }
+
+    .stats { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .stats div { text-align: center; }
+    .stats span { display: block; font-size: 11px; color: #94a3b8; letter-spacing: 0.1em; font-weight: 700; }
+    .stats b { font-size: clamp(20px, 3.2vmin, 28px); color: var(--cyber-gold); font-family: var(--font-mono); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+    @media (max-width: 768px), (max-aspect-ratio: 1/1) {
+      .topBar { gap: 4px; }
+      .who { padding: 3px 8px; font-size: 11px; }
+      .pill { padding: 5px 9px; font-size: 11px; }
+      #hud { padding: 5px 8px; gap: 6px; }
+      #hud .who { display: none; }
+      #bar { min-width: 45px; }
+      #targetTag { min-width: 55px; font-size: 10px; }
+      #targetTag span { display: none; }
+      #typed { font-size: 16px; padding: 4px 8px; }
+      .grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+      #tankWrapper {
+        bottom: 4px;
+        width: clamp(60px, 14vmin, 86px);
+        height: clamp(60px, 14vmin, 86px);
+      }
+      .word {
+        padding: 3px 4px;
+        border-radius: 6px;
+      }
+      .word .q { font-size: 12px; }
+      .word .hint { font-size: 8.5px; }
+      .npBtn {
+        padding: clamp(5px, 1.2vmin, 9px) 0;
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="radarGrid"></div>
+  <canvas id="tacticalCanvas"></canvas>
+
+  <!-- SCREEN 1: COVER SCREEN -->
+  <div id="coverScreen" class="screen on" style="padding:0; cursor:pointer; justify-content:center; align-items:center;">
+    <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:clamp(12px, 2vmin, 24px); padding:20px; z-index:3; max-width:90%;">
+      <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(6,182,212,0.15); border:1px solid rgba(6,182,212,0.4); padding:6px 14px; border-radius:999px; font-size:clamp(11px, 1.4vmin, 14px); color:#38bdf8; font-weight:700; letter-spacing:0.15em;">
+        <span>⚡ MEDIA BERHITUNG CEPAT TANK TEMPUR SMP ⚡</span>
+      </div>
+
+      <h1 class="title-hero" style="font-size:clamp(38px, 9vmin, 86px); font-weight:900; font-style:italic; line-height:0.95; letter-spacing:0.02em;">
+        <span style="color:#ffffff;">MATH</span> <span style="color:#38bdf8; text-shadow:0 0 25px rgba(56,189,248,0.7);">TANK</span>
+      </h1>
+      
+      <div style="font-size:clamp(13px, 2vmin, 18px); color:#94a3b8; max-width:620px; line-height:1.45;">
+        Kendalikan Tank Baja Digital! Kuasai Penjumlahan, Pengurangan, Perkalian, Pembagian & Operasi Campuran.
+      </div>
+
+      <div style="margin-top:10px; font-size:clamp(13px, 1.8vmin, 17px); font-weight:900; color:var(--cyber-gold); letter-spacing:0.12em; animation:pulseText 1.5s infinite;">
+        ▶ KLIK ATAU TAP DI MANA SAJA UNTUK MEMULAI ◀
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: PILOT / COMMANDER NAME -->
+  <div id="nameScreen" class="screen" style="align-items:center; justify-content:center; gap:16px;">
+    <div style="font-size:clamp(22px, 4vmin, 36px); font-weight:900; text-align:center;">KOMANDAN TANK MATEMATIKA</div>
+    <div style="font-size:clamp(12px, 1.6vmin, 15px); color:#94a3b8; text-align:center; max-width:480px;">
+      Masukkan nama panggilanmu untuk identifikasi radio militer & papan skor kehormatan.
+    </div>
+
+    <input id="nameIn" maxlength="18" placeholder="Nama Komandan..." autocomplete="off" spellcheck="false"
+      style="font-size:clamp(16px, 2.5vmin, 22px); padding:10px 20px; width:min(90%, 360px); text-align:center; border-radius:999px; background:rgba(15,23,42,0.9); border:2px solid rgba(56,189,248,0.5); color:#fff; font-weight:900; font-family:var(--font-mono); outline:none;">
+
+    <button class="pill sel" id="fsToggle"></button>
+    <button class="btn" id="nameGo">MASUK KE KOKPIT TANK</button>
+  </div>
+
+  <!-- SCREEN 3: MISSION MENU & TOPICS -->
+  <div id="menuScreen" class="screen">
+    <div class="topBar">
+      <div class="who" id="whoChip"></div>
+      <button class="pill" id="renameBtn">GANTI NAMA</button>
+      <div style="flex:1;"></div>
+      <button class="pill" id="installPwaBtn" style="display:none; border-color:#10b981; color:#34d399;">📲 INSTAL APLIKASI</button>
+      <button class="pill" id="fsBtn"></button>
+      <button class="pill" id="openSet"></button>
+      <button class="pill" id="openDev"></button>
+      <button class="pill" id="openBoard"></button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; flex-wrap:wrap; gap:4px;">
+      <h2 style="font-size:clamp(18px, 3vmin, 28px); font-weight:900; font-style:italic;">
+        MATH <span style="color:#38bdf8;">TANK</span> BATTLEGROUND
+      </h2>
+      <div id="modeLine" style="color:var(--cyber-gold); font-size:clamp(11px, 1.4vmin, 14px); font-weight:700;"></div>
+    </div>
+
+    <div class="setup row" id="topicBar" style="justify-content:flex-start; margin-bottom:8px; gap:6px;"></div>
+    <div class="grid glass-panel" id="lvlGrid"></div>
+
+    <div style="text-align:center; font-size:clamp(10px, 1.3vmin, 12px); color:#94a3b8; padding-top:8px;">
+      Semua target armada muncul serentak — ketik jawaban langsung atau tap target untuk mengunci meriam!
+    </div>
+  </div>
+
+  <!-- SCREEN 4: STUDY / TRAINING DRILL -->
+  <div id="studyScreen" class="screen">
+    <div class="topBar">
+      <div style="flex:1;">
+        <div id="stLvl" style="font-size:clamp(10px, 1.3vmin, 12px); color:var(--cyber-gold); font-weight:700; letter-spacing:0.1em;"></div>
+        <div id="stName" style="font-size:clamp(16px, 2.2vmin, 22px); font-weight:900; color:#fff;"></div>
+      </div>
+      <button class="pill" id="hideBtn"></button>
+      <button class="pill" id="readAllBtn"></button>
+    </div>
+    <div class="cards glass-panel" id="cardGrid"></div>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn" id="studyPlayBtn">KERAHKAN TANK KE LEVEL INI</button>
+      <button class="btn ghost" id="studyBackBtn">KEMBALI KE HANGAR</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: LEADERBOARD -->
+  <div id="boardScreen" class="screen">
+    <div class="topBar">
+      <div style="flex:1;">
+        <div style="font-size:clamp(10px, 1.3vmin, 12px); color:var(--cyber-gold); font-weight:700;">REKOR KELAS & MISI</div>
+        <div id="bdName" style="font-size:clamp(16px, 2.2vmin, 22px); font-weight:900;"></div>
+      </div>
+      <button class="pill" id="refreshBoard"></button>
+      <button class="pill" id="boardBack"></button>
+    </div>
+    <div class="setup row" id="boardTopicBar" style="justify-content:flex-start; margin-bottom:8px;"></div>
+    <div class="tbl glass-panel" id="boardBody"></div>
+  </div>
+
+  <!-- SCREEN 6: GAME ARENA & TANK BATTLE -->
+  <div id="playScreen" class="screen" style="padding:0; overflow:hidden;">
+    <div id="hud">
+      <div class="who" id="hudWho"></div>
+      <div class="chip">LVL<b id="hLvl">1</b></div>
+      <div class="chip">SKOR<b id="hScore">0</b></div>
+      <div class="chip">STREAK<b id="hStreak">0</b></div>
+      <div class="chip">SISA<b id="hLeft">0</b></div>
+      <div id="combo"></div>
+      <div class="chip" style="margin-left:auto;">WAKTU<b id="hTime">0:00</b></div>
+      <div id="bar"><div id="barIn"></div></div>
+    </div>
+
+    <!-- TACTICAL BATTLEFIELD (Targets at top, Tank at bottom) -->
+    <div id="lane">
+      <div id="aimLine"></div>
+      <div id="defenseTrench"></div>
+
+      <div id="tankWrapper">
+        <svg id="tankSvg" viewBox="0 0 160 160" width="100%" height="100%">
+          <defs>
+            <linearGradient id="treadGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="30%" stop-color="#334155"/>
+              <stop offset="70%" stop-color="#334155"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+            
+            <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="50%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+
+            <linearGradient id="turretGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="40%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#075985"/>
+            </linearGradient>
+
+            <linearGradient id="barrelGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="50%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            
+            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Tank Hull & Treads -->
+          <g id="tankBase">
+            <rect x="22" y="32" width="22" height="96" rx="6" fill="url(#treadGrad)" stroke="#64748b" stroke-width="1.5"/>
+            <rect x="116" y="32" width="22" height="96" rx="6" fill="url(#treadGrad)" stroke="#64748b" stroke-width="1.5"/>
+            <g fill="#0284c7" opacity="0.8">
+              <circle cx="33" cy="46" r="5"/>
+              <circle cx="33" cy="66" r="5"/>
+              <circle cx="33" cy="86" r="5"/>
+              <circle cx="33" cy="106" r="5"/>
+              <circle cx="127" cy="46" r="5"/>
+              <circle cx="127" cy="66" r="5"/>
+              <circle cx="127" cy="86" r="5"/>
+              <circle cx="127" cy="106" r="5"/>
+            </g>
+            <path d="M40 38 L120 38 L112 118 L48 118 Z" fill="url(#hullGrad)" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="46" y="52" width="28" height="18" rx="2" fill="#1e293b" stroke="#0ea5e9" stroke-width="1"/>
+            <rect x="86" y="52" width="28" height="18" rx="2" fill="#1e293b" stroke="#0ea5e9" stroke-width="1"/>
+            <rect x="52" y="80" width="56" height="24" rx="3" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+            <line x1="56" y1="112" x2="104" y2="112" stroke="#22d3ee" stroke-width="3" filter="url(#neonGlow)"/>
+          </g>
+
+          <!-- Rotating Turret & Barrel -->
+          <g id="tankTurret" transform-origin="80 78">
+            <rect x="74" y="10" width="12" height="66" rx="3" fill="url(#barrelGrad)" stroke="#0f172a" stroke-width="1.5"/>
+            <rect x="71" y="6" width="18" height="10" rx="2" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+            <line x1="73" y1="26" x2="87" y2="26" stroke="#22d3ee" stroke-width="2.5" filter="url(#neonGlow)"/>
+            <line x1="73" y1="42" x2="87" y2="42" stroke="#22d3ee" stroke-width="2.5" filter="url(#neonGlow)"/>
+            <ellipse cx="80" cy="78" rx="26" ry="24" fill="url(#turretGrad)" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="80" cy="78" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="80" cy="78" r="6" fill="#facc15" filter="url(#neonGlow)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- DEDICATED BOTTOM COCKPIT (Input & Numpad cleanly docked below the tank) -->
+    <div id="cockpitConsole">
+      <!-- INPUT CONTROL BAR -->
+      <div id="inputWrap">
+        <div id="targetTag"><span>KUNCI:</span> <b>—</b></div>
+        <input id="typed" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Hasil...">
+        <button class="icon-btn" id="npToggle" title="Keypad Sentuh">🔢</button>
+        <button class="icon-btn" id="setBtn">⚙️</button>
+        <button class="icon-btn" id="pauseBtn">⏸️</button>
+        <button class="icon-btn" id="giveBtn" style="background:#dc2626;">🏳️</button>
+      </div>
+
+      <!-- TOUCH VIRTUAL NUMPAD -->
+      <div id="numpadDock">
+        <button class="npBtn" data-key="1">1</button>
+        <button class="npBtn" data-key="2">2</button>
+        <button class="npBtn" data-key="3">3</button>
+        <button class="npBtn" data-key="4">4</button>
+        <button class="npBtn" data-key="5">5</button>
+        <button class="npBtn" data-key="6">6</button>
+        <button class="npBtn" data-key="7">7</button>
+        <button class="npBtn" data-key="8">8</button>
+        <button class="npBtn" data-key="9">9</button>
+        <button class="npBtn del" data-key="del">⌫</button>
+        <button class="npBtn" data-key="0">0</button>
+        <button class="npBtn fire" data-key="enter">💥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO SETTINGS MODAL -->
+  <div id="setOvl" class="ovl">
+    <div style="font-size:clamp(18px, 3vmin, 26px); font-weight:900;">PENGATURAN SUARA</div>
+    <div style="display:flex; flex-direction:column; gap:14px; width:min(90%, 360px);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label style="font-weight:700;">Musik Sintesis Tank</label>
+        <span id="musOut" style="color:var(--cyber-gold); font-family:var(--font-mono); font-weight:700;">35%</span>
+      </div>
+      <input type="range" id="musVol" min="0" max="100" step="5" style="width:100%; cursor:pointer;">
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label style="font-weight:700;">Efek Meriam & Ledakan</label>
+        <span id="sfxOut" style="color:var(--cyber-gold); font-family:var(--font-mono); font-weight:700;">80%</span>
+      </div>
+      <input type="range" id="sfxVol" min="0" max="100" step="5" style="width:100%; cursor:pointer;">
+    </div>
+    <button class="btn" id="setClose" style="margin-top:10px;">TUTUP</button>
+  </div>
+
+  <!-- DEVELOPER INFO MODAL -->
+  <div id="devOvl" class="ovl">
+    <div style="width:70px; height:70px; border-radius:50%; background:linear-gradient(135deg, #0284c7, #0f172a); border:3px solid #38bdf8; display:flex; align-items:center; justify-content:center; font-size:32px; color:var(--cyber-gold); box-shadow:0 0 25px rgba(56,189,248,0.5);">
+      ⚙️
+    </div>
+    <div style="font-size:clamp(16px, 2.4vmin, 22px); font-weight:900; text-align:center;">Muhammad Muslim Machbub Sulthony, M. Pd.</div>
+    <div style="font-size:clamp(11px, 1.4vmin, 14px); color:var(--cyber-gold); font-weight:700; letter-spacing:0.12em;">PENGEMBANG MATH TANK: CYBER CORPS</div>
+    <div style="font-size:clamp(11px, 1.4vmin, 13px); color:#94a3b8; text-align:center; max-width:440px; line-height:1.5;">
+      Media pembelajaran aritmatika berbasis Game-Based Learning dan gamifikasi aksi tank futuristik untuk mengasah kecepatan, kefasihan numerasi, dan ketangkasan kognitif siswa sekolah menengah pertama.
+    </div>
+    <button class="btn" id="devClose">KEMBALI</button>
+  </div>
+
+  <!-- COUNTDOWN OVERLAY -->
+  <div id="cdOvl" class="ovl">
+    <div id="cd" style="font-size:clamp(60px, 16vmin, 110px); font-weight:900; color:var(--cyber-gold); font-style:italic;">3</div>
+    <div id="cdTheme" style="font-size:clamp(13px, 2vmin, 18px); color:#e0f2fe; font-weight:700; text-align:center; padding:0 20px;"></div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div id="pauseOvl" class="ovl">
+    <div style="font-size:clamp(22px, 4vmin, 36px); font-weight:900; font-style:italic;">MISI TANK DIJEDA</div>
+    <div class="row">
+      <button class="btn" id="resumeBtn">LANJUTKAN TEMPUR</button>
+      <button class="btn ghost" id="quitBtn">KEMBALI KE HANGAR</button>
+    </div>
+  </div>
+
+  <!-- SURRENDER OVERLAY -->
+  <div id="giveOvl" class="ovl">
+    <div style="font-size:clamp(20px, 3.5vmin, 30px); font-weight:900; color:#ef4444;">TARIK MUNDUR TANK?</div>
+    <div style="font-size:clamp(12px, 1.6vmin, 14px); color:#94a3b8; text-align:center; max-width:380px;">
+      Tank akan ditarik ke pangkalan komando. Skor yang telah didapat tetap akan dicatat.
+    </div>
+    <div class="row">
+      <button class="btn danger" id="giveYes">YA, TARIK MUNDUR</button>
+      <button class="btn ghost" id="giveNo">LANJUTKAN</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER / REPORT OVERLAY -->
+  <div id="endOvl" class="ovl">
+    <div id="endTitle" style="font-size:clamp(24px, 4.5vmin, 38px); font-weight:900; font-style:italic;">MISI TUNTAS</div>
+    <div class="stats">
+      <div><span>SKOR TOTAL</span><b id="eScore">0</b></div>
+      <div><span>LEVEL</span><b id="eLvl">1</b></div>
+      <div><span>HANCUR</span><b id="eHit">0</b></div>
+      <div><span>MELESET</span><b id="eBad">0</b></div>
+      <div><span>REKOR COMBO</span><b id="eBest">0</b></div>
+    </div>
+    <div id="rankLine" style="font-size:clamp(12px, 1.6vmin, 15px); font-weight:700; color:#bae6fd; text-align:center; padding:0 10px;"></div>
+    <div id="missList" style="max-height:120px; overflow-y:auto; font-size:clamp(11px, 1.4vmin, 13px); text-align:center; max-width:90%; line-height:1.6; color:#cbd5e1;"></div>
+    <div class="row" style="margin-top:8px;">
+      <button class="btn" id="againBtn">ULANGI LEVEL</button>
+      <button class="btn ghost" id="studyFromEnd">PELAJARI KARTU</button>
+      <button class="btn ghost" id="boardFromEnd">PAPAN PERINGKAT</button>
+      <button class="btn ghost" id="menuBtn">MENU UTAMA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* PWA MANIFEST, ICON & OFFLINE SERVICE WORKER SETUP */
+(function setupPWA() {
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="112" fill="#030712"/>
+    <circle cx="256" cy="256" r="190" fill="none" stroke="#06b6d4" stroke-width="8" stroke-dasharray="18 12" opacity="0.5"/>
+    <rect x="110" y="150" width="56" height="230" rx="16" fill="#334155" stroke="#38bdf8" stroke-width="6"/>
+    <rect x="346" y="150" width="56" height="230" rx="16" fill="#334155" stroke="#38bdf8" stroke-width="6"/>
+    <path d="M156 170 L356 170 L338 360 L174 360 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="8"/>
+    <rect x="236" y="68" width="40" height="170" rx="10" fill="#94a3b8" stroke="#0f172a" stroke-width="6"/>
+    <rect x="228" y="56" width="56" height="28" rx="6" fill="#0284c7" stroke="#38bdf8" stroke-width="6"/>
+    <circle cx="256" cy="265" r="68" fill="#0284c7" stroke="#ffffff" stroke-width="8"/>
+    <circle cx="256" cy="265" r="24" fill="#facc15"/>
+  </svg>`;
+  const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+
+  // Inject Apple Touch Icon & Favicon
+  const appleIcon = document.createElement("link");
+  appleIcon.rel = "apple-touch-icon";
+  appleIcon.href = iconDataUrl;
+  document.head.appendChild(appleIcon);
+
+  const favIcon = document.createElement("link");
+  favIcon.rel = "icon";
+  favIcon.type = "image/svg+xml";
+  favIcon.href = iconDataUrl;
+  document.head.appendChild(favIcon);
+
+  // Dynamic Web App Manifest
+  const manifestData = {
+    name: "MATH TANK: CYBER CORPS — Game Berhitung Taktis SMP",
+    short_name: "Math Tank SMP",
+    description: "Media Pembelajaran Berhitung Cepat Tank Tempur SMP",
+    start_url: location.href,
+    scope: location.href.substring(0, location.href.lastIndexOf("/") + 1),
+    display: "standalone",
+    orientation: "any",
+    background_color: "#030712",
+    theme_color: "#030712",
+    icons: [
+      { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+      { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+  const manifestLink = document.createElement("link");
+  manifestLink.rel = "manifest";
+  manifestLink.href = URL.createObjectURL(manifestBlob);
+  document.head.appendChild(manifestLink);
+
+  // Register Inline Offline Service Worker
+  if ("serviceWorker" in navigator) {
+    const swCode = `
+      const CACHE_NAME = "math-tank-smp-v1";
+      self.addEventListener("install", (event) => {
+        self.skipWaiting();
+        event.waitUntil(
+          caches.open(CACHE_NAME).then((cache) => {
+            return cache.addAll([self.registration.scope]).catch(() => {});
+          })
+        );
+      });
+      self.addEventListener("activate", (event) => {
+        event.waitUntil(self.clients.claim());
+      });
+      self.addEventListener("fetch", (event) => {
+        if (event.request.method !== "GET") return;
+        const url = new URL(event.request.url);
+        if (url.hostname.includes("script.google.com")) return;
+        event.respondWith(
+          caches.match(event.request).then((cached) => {
+            const networkFetch = fetch(event.request).then((response) => {
+              if (response && response.status === 200) {
+                const clone = response.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+              }
+              return response;
+            }).catch(() => cached);
+            return cached || networkFetch;
+          })
+        );
+      });
+    `;
+    try {
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    } catch (e) {}
+  }
+
+  // Handle Android Install Prompt
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const btn = document.getElementById("installPwaBtn");
+    if (btn) {
+      btn.style.display = "inline-flex";
+      btn.onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === "accepted") {
+          btn.style.display = "none";
+        }
+        deferredPrompt = null;
+      };
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    const btn = document.getElementById("installPwaBtn");
+    if (btn) btn.style.display = "none";
+    deferredPrompt = null;
+  });
+})();
+
+const API = "https://script.google.com/macros/s/AKfycbwENkFC_3gqmwoNn5EoRdY2dIcMVl2WKQzmeQQaM5_r__hBfR_fcLRhKk8LLvpWxfZJ/exec";
+const I = {
+  book: '📖', play: '▶️', sound: '🔊', eye: '👁️', eyeOff: '🔒',
+  trophy: '🏆', back: '⬅️', pause: '⏸️', again: '🔄', user: '🎖️',
+  gear: '⚙️', info: 'ℹ️', flag: '🏳️', expand: '⛶', shrink: '🗗',
+  check: '✔️', cross: '✖️'
+};
+
+const CARD_COLORS = ["#0ea5e9", "#10b981", "#f59e0b", "#a855f7", "#ec4899", "#06b6d4"];
+
+const TOPIK = {
+  add: { id: "add", nama: "Penjumlahan", symbol: "+", icon: "➕" },
+  sub: { id: "sub", nama: "Pengurangan", symbol: "−", icon: "➖" },
+  mul: { id: "mul", nama: "Perkalian",   symbol: "×", icon: "✖️" },
+  div: { id: "div", nama: "Pembagian",   symbol: "÷", icon: "➗" },
+  mix: { id: "mix", nama: "Campuran",    symbol: "±", icon: "⚡" }
+};
+
+function buildMathLevels(topicKey) {
+  const lvls = [];
+  for (let L = 1; L <= 10; L++) {
+    const list = [];
+    const seen = new Set();
+    let title = "";
+
+    if (topicKey === "add") {
+      title = L <= 3 ? `Penjumlahan Dasar (1 - ${L * 10})` : L <= 6 ? `Penjumlahan Puluhan (Level ${L})` : `Penjumlahan Ratusan (Level ${L})`;
+      while (list.length < 18) {
+        let a, b;
+        if (L === 1) { a = 1 + Math.floor(Math.random() * 9); b = 1 + Math.floor(Math.random() * 9); }
+        else if (L === 2) { a = 5 + Math.floor(Math.random() * 15); b = 2 + Math.floor(Math.random() * 12); }
+        else if (L <= 4) { a = 10 + Math.floor(Math.random() * 30); b = 10 + Math.floor(Math.random() * 30); }
+        else if (L <= 7) { a = 25 + Math.floor(Math.random() * 60); b = 15 + Math.floor(Math.random() * 50); }
+        else { a = 70 + Math.floor(Math.random() * 150); b = 40 + Math.floor(Math.random() * 140); }
+        const q = `${a} + ${b}`;
+        if (seen.has(q)) continue;
+        seen.add(q);
+        list.push({ q: q, a: String(a + b), tip: `Satuan: ${(a%10)} + ${(b%10)} = ${(a%10)+(b%10)}` });
+      }
+    } else if (topicKey === "sub") {
+      title = L <= 3 ? `Pengurangan Dasar (1 - ${L * 10})` : L <= 6 ? `Pengurangan Puluhan (Level ${L})` : `Pengurangan Angka Besar (Level ${L})`;
+      while (list.length < 18) {
+        let a, b;
+        if (L === 1) { a = 5 + Math.floor(Math.random() * 10); b = 1 + Math.floor(Math.random() * (a - 1)); }
+        else if (L <= 3) { a = 12 + Math.floor(Math.random() * 20); b = 2 + Math.floor(Math.random() * (a - 3)); }
+        else if (L <= 6) { a = 30 + Math.floor(Math.random() * 50); b = 10 + Math.floor(Math.random() * (a - 11)); }
+        else { a = 80 + Math.floor(Math.random() * 150); b = 25 + Math.floor(Math.random() * (a - 21)); }
+        const q = `${a} − ${b}`;
+        if (seen.has(q)) continue;
+        seen.add(q);
+        list.push({ q: q, a: String(a - b), tip: `Selisih: ${a} - ${b}` });
+      }
+    } else if (topicKey === "mul") {
+      title = L <= 2 ? `Tabel Perkalian 2, 3, 4` : L <= 5 ? `Tabel Perkalian 5, 6, 7, 8` : L <= 8 ? `Perkalian 9 - 12` : `Perkalian Belasan & Puluhan`;
+      while (list.length < 18) {
+        let a, b;
+        if (L === 1) { a = [2, 3, 4][Math.floor(Math.random() * 3)]; b = 1 + Math.floor(Math.random() * 9); }
+        else if (L === 2) { a = [3, 4, 5][Math.floor(Math.random() * 3)]; b = 2 + Math.floor(Math.random() * 9); }
+        else if (L <= 4) { a = [6, 7, 8][Math.floor(Math.random() * 3)]; b = 2 + Math.floor(Math.random() * 9); }
+        else if (L <= 6) { a = [7, 8, 9][Math.floor(Math.random() * 3)]; b = 3 + Math.floor(Math.random() * 9); }
+        else if (L <= 8) { a = [8, 9, 11, 12][Math.floor(Math.random() * 4)]; b = 4 + Math.floor(Math.random() * 9); }
+        else { a = 11 + Math.floor(Math.random() * 8); b = 2 + Math.floor(Math.random() * 8); }
+        const q = `${a} × ${b}`;
+        if (seen.has(q)) continue;
+        seen.add(q);
+        list.push({ q: q, a: String(a * b), tip: `${b} kali angka ${a}` });
+      }
+    } else if (topicKey === "div") {
+      title = L <= 3 ? `Pembagian Sederhana (Level ${L})` : L <= 6 ? `Fakta Pembagian 5 - 9` : `Pembagian Angka Menantang`;
+      while (list.length < 18) {
+        let b, ans;
+        if (L <= 2) { b = 2 + Math.floor(Math.random() * 4); ans = 1 + Math.floor(Math.random() * 9); }
+        else if (L <= 5) { b = 4 + Math.floor(Math.random() * 6); ans = 2 + Math.floor(Math.random() * 9); }
+        else if (L <= 8) { b = 6 + Math.floor(Math.random() * 7); ans = 3 + Math.floor(Math.random() * 11); }
+        else { b = 7 + Math.floor(Math.random() * 9); ans = 6 + Math.floor(Math.random() * 12); }
+        const a = b * ans;
+        const q = `${a} ÷ ${b}`;
+        if (seen.has(q)) continue;
+        seen.add(q);
+        list.push({ q: q, a: String(ans), tip: `${b} × ? = ${a}` });
+      }
+    } else {
+      title = L <= 3 ? `Campur Pemula (+ dan −)` : L <= 6 ? `Campur Menengah (+, −, ×)` : `Operasi Kombinasi Lengkap`;
+      while (list.length < 18) {
+        if (L <= 3) {
+          const isAdd = Math.random() > 0.5;
+          const a = 10 + Math.floor(Math.random() * 35), b = 5 + Math.floor(Math.random() * 25);
+          const q = isAdd ? `${a} + ${b}` : `${Math.max(a, b)} − ${Math.min(a, b)}`;
+          if (seen.has(q)) continue;
+          seen.add(q);
+          list.push({ q: q, a: String(isAdd ? (a + b) : (Math.max(a, b) - Math.min(a, b))), tip: isAdd ? "Penjumlahan" : "Pengurangan" });
+        } else if (L <= 6) {
+          const op = Math.floor(Math.random() * 3);
+          let q = "", ans = 0, tip = "";
+          if (op === 0) {
+            const a = 20 + Math.floor(Math.random() * 50), b = 15 + Math.floor(Math.random() * 40);
+            q = `${a} + ${b}`; ans = a + b; tip = "Penjumlahan";
+          } else if (op === 1) {
+            const a = 30 + Math.floor(Math.random() * 45), b = 10 + Math.floor(Math.random() * 25);
+            q = `${a} − ${b}`; ans = a - b; tip = "Pengurangan";
+          } else {
+            const a = 4 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 8);
+            q = `${a} × ${b}`; ans = a * b; tip = "Perkalian";
+          }
+          if (seen.has(q)) continue;
+          seen.add(q);
+          list.push({ q: q, a: String(ans), tip: tip });
+        } else {
+          const op = Math.floor(Math.random() * 4);
+          let q = "", ans = 0, tip = "";
+          if (op === 0) {
+            const a = 50 + Math.floor(Math.random() * 100), b = 30 + Math.floor(Math.random() * 80);
+            q = `${a} + ${b}`; ans = a + b; tip = "Penjumlahan";
+          } else if (op === 1) {
+            const a = 60 + Math.floor(Math.random() * 100), b = 25 + Math.floor(Math.random() * 50);
+            q = `${a} − ${b}`; ans = a - b; tip = "Pengurangan";
+          } else if (op === 2) {
+            const a = 7 + Math.floor(Math.random() * 7), b = 6 + Math.floor(Math.random() * 8);
+            q = `${a} × ${b}`; ans = a * b; tip = "Perkalian";
+          } else {
+            const b = 4 + Math.floor(Math.random() * 9), divAns = 4 + Math.floor(Math.random() * 11);
+            q = `${b * divAns} ÷ ${b}`; ans = divAns; tip = "Pembagian";
+          }
+          if (seen.has(q)) continue;
+          seen.add(q);
+          list.push({ q: q, a: String(ans), tip: tip });
+        }
+      }
+    }
+    lvls.push({ level: L, nama: title, words: list });
+  }
+  return lvls;
+}
+
+const $ = id => document.getElementById(id);
+let curTopic = "add", player = "", LV = [];
+const AUD = { mus: 0.35, sfx: 0.8, step: 0, iv: null };
+let ac = null;
+
+function ensureAC() {
+  if (!ac) {
+    try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+  if (ac && ac.state === "suspended") ac.resume();
+  return ac;
+}
+
+function tone(f, d, type, v) {
+  if (!ac || v <= 0) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || "sawtooth";
+  o.frequency.value = f;
+  const attack = Math.min(0.01, d * 0.15);
+  g.gain.setValueAtTime(0.0001, ac.currentTime);
+  g.gain.linearRampToValueAtTime(v, ac.currentTime + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
+  o.connect(g);
+  g.connect(ac.destination);
+  o.start();
+  o.stop(ac.currentTime + d + 0.02);
+}
+
+function noise(dur, vol) {
+  if (!ac || vol <= 0) return;
+  const n = ac.sampleRate * dur, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+  const s = ac.createBufferSource();
+  s.buffer = buf;
+  const g = ac.createGain();
+  g.gain.value = vol;
+  const f = ac.createBiquadFilter();
+  f.type = "lowpass";
+  f.frequency.value = 1100;
+  s.connect(f);
+  f.connect(g);
+  g.connect(ac.destination);
+  s.start();
+}
+
+const sfx = {
+  shoot: () => {
+    const v = AUD.sfx;
+    noise(0.2, 0.28 * v);
+    tone(140, 0.18, "sawtooth", 0.18 * v);
+    setTimeout(() => tone(60, 0.25, "sine", 0.2 * v), 25);
+  },
+  boom: () => {
+    const v = AUD.sfx;
+    noise(0.4, 0.35 * v);
+    tone(220, 0.18, "sawtooth", 0.15 * v);
+    setTimeout(() => tone(50, 0.35, "sine", 0.22 * v), 30);
+  },
+  bad: () => {
+    const v = AUD.sfx;
+    tone(130, 0.2, "sawtooth", 0.15 * v);
+    setTimeout(() => tone(90, 0.25, "sawtooth", 0.12 * v), 70);
+  },
+  up: () => {
+    const v = AUD.sfx;
+    [440, 554, 659, 880, 1108].forEach((f, i) => setTimeout(() => tone(f, 0.14, "triangle", 0.08 * v), i * 75));
+  },
+  over: () => {
+    const v = AUD.sfx;
+    [330, 261, 196, 130].forEach((f, i) => setTimeout(() => tone(f, 0.3, "sawtooth", 0.12 * v), i * 150));
+  },
+  tick: () => { tone(700, 0.04, "sine", 0.04 * AUD.sfx); }
+};
+
+const BASSLINE = [110, 110, 130.81, 146.83, 98, 98, 123.47, 130.81];
+function musicTick() {
+  if (!ac || AUD.mus <= 0) return;
+  const note = BASSLINE[AUD.step % BASSLINE.length];
+  tone(note, 0.22, "triangle", 0.06 * AUD.mus);
+  if (AUD.step % 4 === 0) tone(note / 2, 0.4, "sine", 0.09 * AUD.mus);
+  if (AUD.step % 4 === 2) noise(0.05, 0.03 * AUD.mus);
+  AUD.step++;
+}
+
+function startMusic() {
+  ensureAC();
+  if (!AUD.iv) AUD.iv = setInterval(musicTick, 340);
+}
+
+function ucapkanMatematika(q, a) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    let teks = q.replace(/\+/g, " tambah ")
+                .replace(/[−-]/g, " kurang ")
+                .replace(/[×x*]/g, " kali ")
+                .replace(/[÷/:]/g, " bagi ");
+    if (a !== undefined) teks += " sama dengan " + a;
+    const u = new SpeechSynthesisUtterance(teks);
+    u.lang = "id-ID";
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch(e) {}
+}
+
+function simpanAudio() {
+  try { localStorage.setItem("mr_aud", JSON.stringify({ m: AUD.mus, s: AUD.sfx })); } catch(e) {}
+}
+function muatAudio() {
+  try {
+    const d = JSON.parse(localStorage.getItem("mr_aud") || "null");
+    if (d) { AUD.mus = d.m; AUD.sfx = d.s; }
+  } catch(e) {}
+  $("musVol").value = Math.round(AUD.mus * 100);
+  $("musOut").textContent = Math.round(AUD.mus * 100) + "%";
+  $("sfxVol").value = Math.round(AUD.sfx * 100);
+  $("sfxOut").textContent = Math.round(AUD.sfx * 100) + "%";
+}
+
+$("musVol").oninput = e => { AUD.mus = e.target.value / 100; $("musOut").textContent = e.target.value + "%"; simpanAudio(); };
+$("sfxVol").oninput = e => { AUD.sfx = e.target.value / 100; $("sfxOut").textContent = e.target.value + "%"; sfx.tick(); simpanAudio(); };
+$("setClose").onclick = () => ovl("setOvl", false);
+$("openSet").onclick = () => ovl("setOvl", true);
+$("setBtn").onclick = () => ovl("setOvl", true);
+$("openDev").onclick = () => ovl("devOvl", true);
+$("devClose").onclick = () => ovl("devOvl", false);
+
+function initTacticalRadar() {
+  const c = $("tacticalCanvas");
+  const ctx = c.getContext("2d");
+  let w = c.width = c.clientWidth || window.innerWidth;
+  let h = c.height = c.clientHeight || window.innerHeight;
+  
+  const particles = Array.from({ length: 40 }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    size: Math.random() * 2 + 1,
+    vy: Math.random() * 0.35 + 0.1,
+    alpha: Math.random() * 0.5 + 0.1
+  }));
+
+  function render() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.y += p.vy;
+      if (p.y > h) { p.y = 0; p.x = Math.random() * w; }
+      ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(render);
+  }
+
+  window.addEventListener("resize", () => {
+    w = c.width = c.clientWidth || window.innerWidth;
+    h = c.height = c.clientHeight || window.innerHeight;
+  });
+  render();
+}
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  $(id).classList.add("on");
+}
+function ovl(id, on) { $(id).classList.toggle("on", on); }
+function goto(id, callback) {
+  show(id);
+  if (callback) callback();
+}
+
+/* Fullscreen support */
+function fsSupported() {
+  return Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+}
+let mauFS = false;
+try {
+  const f = localStorage.getItem("mr_fs");
+  if (f !== null) mauFS = f === "1";
+} catch(e) {}
+
+function fsAktif() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function fsMasuk() {
+  if (!fsSupported()) return;
+  const el = document.documentElement;
+  const r = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if (r) { try { r.call(el).catch(() => {}); } catch(e) {} }
+}
+function fsKeluar() {
+  if (!fsSupported() || !fsAktif()) return;
+  const r = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+  if (r) { try { r.call(document).catch(() => {}); } catch(e) {} }
+}
+function fsToggle() {
+  if (!fsSupported()) return;
+  fsAktif() ? fsKeluar() : fsMasuk();
+  setTimeout(labelFS, 150);
+}
+
+function labelFS() {
+  const supported = fsSupported();
+  if (!supported) {
+    if ($("fsBtn")) $("fsBtn").style.display = "none";
+    if ($("fsToggle")) $("fsToggle").style.display = "none";
+    return;
+  }
+  if ($("fsBtn")) {
+    $("fsBtn").style.display = "";
+    $("fsBtn").innerHTML = (fsAktif() ? I.shrink + " KELUAR FULLSCREEN" : I.expand + " LAYAR PENUH");
+  }
+  if ($("fsToggle")) {
+    $("fsToggle").style.display = "";
+    $("fsToggle").className = "pill" + (mauFS ? " sel" : "");
+    $("fsToggle").innerHTML = (mauFS ? I.check : I.cross) + " MAIN LAYAR PENUH";
+  }
+}
+
+document.addEventListener("fullscreenchange", labelFS);
+document.addEventListener("webkitfullscreenchange", labelFS);
+$("fsBtn").onclick = fsToggle;
+$("fsToggle").onclick = () => {
+  mauFS = !mauFS;
+  try { localStorage.setItem("mr_fs", mauFS ? "1" : "0"); } catch(e) {}
+  labelFS();
+};
+
+let jn = 0;
+function api(params, cb) {
+  const nm = "mr_cb_" + (++jn), s = document.createElement("script");
+  let done = false;
+  const bersih = () => { try { delete window[nm]; } catch(e) { window[nm] = undefined; } s.remove(); };
+  window[nm] = d => { done = true; bersih(); cb(null, d); };
+  s.onerror = () => { if (!done) { bersih(); cb(new Error("jaringan")); } };
+  const q = Object.keys(params).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(params[k])).join("&");
+  s.src = API + "?" + q + "&callback=" + nm;
+  document.body.appendChild(s);
+  setTimeout(() => { if (!done) { bersih(); cb(new Error("waktu habis")); } }, 12000);
+}
+
+$("coverScreen").onclick = () => {
+  startMusic();
+  let simpan = "";
+  try { simpan = localStorage.getItem("mr_nama") || ""; } catch(e) {}
+  $("nameIn").value = simpan;
+  labelFS();
+  goto("nameScreen", () => setTimeout(() => $("nameIn").focus(), 120));
+};
+
+function masuk() {
+  const v = $("nameIn").value.trim();
+  if (!v) { $("nameIn").focus(); return; }
+  player = v.substring(0, 18);
+  try { localStorage.setItem("mr_nama", player); } catch(e) {}
+  if (mauFS && !fsAktif() && fsSupported()) fsMasuk();
+  startMusic();
+  refreshWho();
+  buildTopicBar();
+  buildMenu();
+  labelFS();
+  goto("menuScreen");
+}
+$("nameGo").onclick = masuk;
+$("nameIn").addEventListener("keydown", e => { if (e.key === "Enter") masuk(); });
+$("renameBtn").onclick = () => {
+  $("nameIn").value = player;
+  labelFS();
+  goto("nameScreen", () => setTimeout(() => $("nameIn").focus(), 120));
+};
+
+function refreshWho() {
+  const h = I.user + ' <span>KMD.</span> ' + player;
+  $("whoChip").innerHTML = h;
+  $("hudWho").innerHTML = h;
+}
+
+function buildTopicBar() {
+  const bar = $("topicBar");
+  bar.innerHTML = "";
+  Object.keys(TOPIK).forEach(k => {
+    const b = document.createElement("button");
+    b.className = "pill" + (k === curTopic ? " sel" : "");
+    b.innerHTML = `${TOPIK[k].icon} ${TOPIK[k].nama}`;
+    b.onclick = () => {
+      curTopic = k;
+      buildTopicBar();
+      buildMenu();
+    };
+    bar.appendChild(b);
+  });
+  $("modeLine").textContent = `TOPIK: ${TOPIK[curTopic].nama.toUpperCase()} (${TOPIK[curTopic].symbol})`;
+}
+
+function buildMenu() {
+  LV = buildMathLevels(curTopic);
+  const g = $("lvlGrid");
+  g.innerHTML = "";
+  LV.forEach((lv, i) => {
+    const L = i + 1;
+    const stars = Math.min(5, Math.ceil(L / 2));
+    const d = document.createElement("div");
+    d.className = "lvl-card";
+    d.innerHTML = `
+      <div class="n">MISI LEVEL ${L}</div>
+      <div class="t">${lv.nama}</div>
+      <div class="dots">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= stars ? 'f' : ''}"></i>`).join("")}</div>
+      <div style="display:flex; gap:6px; margin-top:4px;">
+        <button class="mini-btn">${I.book} LATIHAN</button>
+        <button class="mini-btn go">${I.play} TEMPUR</button>
+      </div>`;
+    const bs = d.querySelectorAll("button");
+    bs[0].onclick = () => openStudy(L);
+    bs[1].onclick = () => startLevel(L);
+    g.appendChild(d);
+  });
+}
+
+let studyLvl = 1, hideAns = false;
+function openStudy(L) {
+  studyLvl = L;
+  hideAns = false;
+  $("stLvl").textContent = `LEVEL ${L} — ${TOPIK[curTopic].nama.toUpperCase()}`;
+  $("stName").textContent = LV[L - 1].nama;
+  $("hideBtn").innerHTML = I.eye + " SEMBUNYIKAN HASIL";
+  $("readAllBtn").innerHTML = I.sound + " BUNYIKAN SOAL";
+  renderCards();
+  goto("studyScreen");
+}
+
+function renderCards() {
+  const g = $("cardGrid");
+  g.innerHTML = "";
+  LV[studyLvl - 1].words.forEach(item => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `
+      <div class="q">${item.q}</div>
+      <div class="tip">${item.tip || ''}</div>
+      <div class="a${hideAns ? ' hide' : ''}">${item.a}</div>
+    `;
+    c.onclick = () => {
+      const el = c.querySelector(".a");
+      if (el.classList.contains("hide")) el.classList.remove("hide");
+      sfx.tick();
+      ucapkanMatematika(item.q, item.a);
+    };
+    g.appendChild(c);
+  });
+}
+
+$("hideBtn").onclick = () => {
+  hideAns = !hideAns;
+  $("hideBtn").innerHTML = hideAns ? I.eyeOff + " TAMPILKAN HASIL" : I.eye + " SEMBUNYIKAN HASIL";
+  renderCards();
+};
+
+$("readAllBtn").onclick = () => {
+  sfx.up();
+  const words = LV[studyLvl - 1].words;
+  let idx = 0;
+  function speakNext() {
+    if (idx >= words.length) return;
+    const item = words[idx];
+    ucapkanMatematika(item.q, item.a);
+    idx++;
+    setTimeout(speakNext, 1800);
+  }
+  speakNext();
+};
+$("studyPlayBtn").onclick = () => { startLevel(studyLvl); };
+$("studyBackBtn").onclick = () => { goto("menuScreen"); };
+
+let boardTopic = "add";
+function openBoard(topKey) {
+  boardTopic = topKey || curTopic;
+  $("refreshBoard").innerHTML = I.again + " REFRESH";
+  $("boardBack").innerHTML = I.back + " KEMBALI";
+  buildBoardBar();
+  goto("boardScreen", loadBoard);
+}
+
+function buildBoardBar() {
+  const bar = $("boardTopicBar");
+  bar.innerHTML = "";
+  Object.keys(TOPIK).forEach(k => {
+    const b = document.createElement("button");
+    b.className = "pill" + (k === boardTopic ? " sel" : "");
+    b.innerHTML = `${TOPIK[k].icon} ${TOPIK[k].nama}`;
+    b.onclick = () => {
+      boardTopic = k;
+      buildBoardBar();
+      loadBoard();
+    };
+    bar.appendChild(b);
+  });
+  $("bdName").textContent = `Operasi: ${TOPIK[boardTopic].nama}`;
+}
+
+function loadBoard() {
+  $("boardBody").innerHTML = '<div style="text-align:center; padding:30px; color:#94a3b8;">Menghubungkan ke satelit data skor...</div>';
+  api({ action: "top", bahasa: "math_" + boardTopic }, (err, d) => {
+    if (err || !d || !d.ok) {
+      $("boardBody").innerHTML = '<div style="text-align:center; padding:30px; color:#94a3b8;">Data offline. Skor tetap dicatat di peramban lokal.</div>';
+      return;
+    }
+    if (!d.top || !d.top.length) {
+      $("boardBody").innerHTML = '<div style="text-align:center; padding:30px; color:#94a3b8;">Belum ada skor untuk kategori ini. Jadilah pemecah rekor pertama!</div>';
+      return;
+    }
+    let h = '<table><thead><tr><th>#</th><th>KOMANDAN</th><th>LEVEL</th><th style="text-align:right">SKOR</th></tr></thead><tbody>';
+    d.top.forEach((r, i) => {
+      h += `<tr class="${r.nama === player ? 'me' : ''}"><td>#${i + 1}</td><td>${esc(r.nama)}</td><td>Level ${r.level}</td><td class="sc">${r.skor}</td></tr>`;
+    });
+    $("boardBody").innerHTML = h + '</tbody></table>';
+  });
+}
+function esc(s) { return String(s).replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])); }
+$("openBoard").onclick = () => openBoard(curTopic);
+$("refreshBoard").onclick = loadBoard;
+$("boardBack").onclick = () => goto("menuScreen");
+
+let S = null, raf = null, lastT = 0, cdInterval = null;
+const POIN_DASAR = 100;
+const POIN_CEPAT = 160;
+const LAJU_SUSUT = 18;
+const DENDA_SALAH = 35;
+const detikPerSoal = L => Math.max(7, 16 - (L - 1) * 0.85);
+
+function startLevel(L, lanjutSkor) {
+  if (cdInterval) clearInterval(cdInterval);
+  const dataSoal = LV[L - 1].words.slice();
+  for (let i = dataSoal.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [dataSoal[i], dataSoal[j]] = [dataSoal[j], dataSoal[i]];
+  }
+  const totalWaktu = dataSoal.length * detikPerSoal(L);
+  S = {
+    level: L, score: lanjutSkor || 0, streak: 0, best: 0, hits: 0, salah: 0,
+    cards: [], sisa: dataSoal.length, tgt: null, aimAng: -Math.PI / 2,
+    total: totalWaktu, waktu: totalWaktu, lastHit: 0, running: false, paused: false
+  };
+  
+  renderBattlefield(dataSoal);
+  $("typed").value = "";
+  $("aimLine").classList.remove("on");
+  $("targetTag").innerHTML = "<span>KUNCI:</span> <b>—</b>";
+  $("pauseBtn").innerHTML = "⏸️";
+  $("tankTurret").setAttribute("transform", "rotate(0)");
+  refreshWho();
+  updHUD();
+
+  // Show virtual numpad by default on mobile for easy one-handed play
+  const isMobile = window.innerWidth <= 768 || ('ontouchstart' in window);
+  if (isMobile) {
+    $("numpadDock").classList.add("on");
+    $("npToggle").classList.add("active");
+  } else {
+    $("numpadDock").classList.remove("on");
+    $("npToggle").classList.remove("active");
+  }
+
+  goto("playScreen", countdown);
+}
+
+function renderBattlefield(soalList) {
+  const lane = $("lane");
+  [...lane.querySelectorAll(".word,.tank-shell,.laser-beam,.spark,.score-fly,.shock-ring,.muzzle-flash")].forEach(e => e.remove());
+  const n = soalList.length;
+  const laneW = lane.clientWidth || window.innerWidth;
+  const laneH = lane.clientHeight || window.innerHeight;
+  const isPortrait = laneW < (laneH * 0.95);
+
+  // Responsive grid allocation to avoid cards colliding with tank
+  let cols, rows;
+  if (isPortrait) {
+    cols = laneW < 360 ? 2 : 3;
+    rows = Math.ceil(n / cols);
+  } else {
+    cols = Math.min(6, Math.max(4, Math.ceil(n / 3)));
+    rows = Math.ceil(n / cols);
+  }
+
+  // Restrict cards strictly to the upper sky (max 52% of lane) so the tank and trajectory are always fully visible
+  const maxTopPct = isPortrait ? 52 : 58;
+  const minTopPct = isPortrait ? 6 : 8;
+
+  soalList.forEach((item, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const color = CARD_COLORS[i % CARD_COLORS.length];
+    const el = document.createElement("div");
+    el.className = "word";
+    el.style.setProperty("--accent-color", color);
+    el.style.setProperty("--rot", (Math.random() * 2.5 - 1.25).toFixed(2) + "deg");
+    
+    // Position cards evenly across available screen real-estate
+    const leftPct = ((c + 0.5) / cols) * 100;
+    const topPct = minTopPct + ((r + 0.5) / rows) * (maxTopPct - minTopPct);
+
+    el.style.left = `${leftPct}%`;
+    el.style.top = `${topPct}%`;
+    el.style.width = `calc(${(100 / cols).toFixed(2)}% - ${isPortrait ? 8 : 14}px)`;
+    el.innerHTML = `<div class="q">${item.q}</div><div class="hint">? = ${'_ '.repeat(item.a.length).trim()}</div>`;
+
+    el.onclick = (e) => {
+      e.stopPropagation();
+      if (!S || !S.running || S.paused) return;
+      const targetCard = S.cards.find(x => x.el === el && x.hidup);
+      if (targetCard) {
+        S.tgt = targetCard;
+        aimAtTarget();
+        sfx.tick();
+        if (!('ontouchstart' in window)) $("typed").focus();
+      }
+    };
+
+    lane.appendChild(el);
+    S.cards.push({ item: item, ans: item.a, el: el, hidup: true });
+  });
+}
+
+function countdown() {
+  $("cdTheme").textContent = `LEVEL ${S.level} — ${LV[S.level - 1].nama.toUpperCase()} · ${S.cards.length} TARGET`;
+  ovl("cdOvl", true);
+  let n = 3;
+  $("cd").textContent = n;
+  sfx.tick();
+  cdInterval = setInterval(() => {
+    n--;
+    if (n > 0) {
+      $("cd").textContent = n;
+      sfx.tick();
+    } else {
+      $("cd").textContent = "TEMBAK!";
+      sfx.up();
+      clearInterval(cdInterval);
+      cdInterval = null;
+      setTimeout(() => {
+        ovl("cdOvl", false);
+        S.running = true;
+        lastT = 0;
+        S.lastHit = performance.now();
+        if (!('ontouchstart' in window)) $("typed").focus();
+        raf = requestAnimationFrame(loop);
+      }, 500);
+    }
+  }, 700);
+}
+
+function fmt(d) {
+  d = Math.max(0, Math.ceil(d));
+  return Math.floor(d / 60) + ":" + String(d % 60).padStart(2, "0");
+}
+
+function loop(t) {
+  if (!S || !S.running) return;
+  if (!lastT) lastT = t;
+  const dt = Math.min((t - lastT) / 1000, 0.1);
+  lastT = t;
+  if (!S.paused) {
+    S.waktu -= dt;
+    const p = Math.max(0, (S.waktu / S.total) * 100);
+    $("barIn").style.width = p + "%";
+    $("barIn").classList.toggle("low", p < 25);
+    $("hTime").textContent = fmt(S.waktu);
+    $("hTime").style.color = S.waktu <= 15 ? "#ef4444" : "#ffffff";
+    if (S.waktu <= 0) {
+      gameOver("waktu");
+      return;
+    }
+    aimAtTarget();
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+function turretCenter() {
+  const lane = $("lane"), tank = $("tankWrapper");
+  const tRect = tank.getBoundingClientRect();
+  const lRect = lane.getBoundingClientRect();
+  return {
+    x: (tRect.left - lRect.left) + tRect.width / 2,
+    y: (tRect.top - lRect.top) + tRect.height * 0.48
+  };
+}
+
+function barrelMuzzlePos() {
+  const c = turretCenter(), tank = $("tankWrapper");
+  const r = S.tgt ? S.aimAng : -Math.PI / 2;
+  const barrelLength = tank.offsetHeight * 0.46;
+  return {
+    x: c.x + Math.cos(r) * barrelLength,
+    y: c.y + Math.sin(r) * barrelLength
+  };
+}
+
+function cardCenter(c) {
+  return { x: c.el.offsetLeft + c.el.offsetWidth / 2, y: c.el.offsetTop + c.el.offsetHeight / 2 };
+}
+
+function pickTarget(v) {
+  if (!v) {
+    if (S.tgt && !S.tgt.hidup) S.tgt = null;
+    return;
+  }
+  if (S.tgt && S.tgt.hidup && S.tgt.ans.startsWith(v)) return;
+  const cand = S.cards.filter(c => c.hidup && c.ans.startsWith(v));
+  S.tgt = cand.length ? cand[0] : null;
+}
+
+function aimAtTarget() {
+  const aim = $("aimLine"), turret = $("tankTurret");
+  S.cards.forEach(c => c.el.classList.toggle("target", c === S.tgt));
+
+  if (!S.tgt || !S.tgt.hidup) {
+    aim.classList.remove("on");
+    turret.setAttribute("transform", "rotate(0)");
+    S.aimAng = -Math.PI / 2;
+    $("targetTag").innerHTML = "<span>KUNCI:</span> <b>—</b>";
+    return;
+  }
+
+  const s = turretCenter(), p = cardCenter(S.tgt);
+  const ang = Math.atan2(p.y - s.y, p.x - s.x);
+  S.aimAng = ang;
+
+  const deg = (ang * 180 / Math.PI) + 90;
+  turret.setAttribute("transform", `rotate(${deg})`);
+
+  aim.style.left = s.x + "px";
+  aim.style.top = s.y + "px";
+  aim.style.width = Math.hypot(p.x - s.x, p.y - s.y) + "px";
+  aim.style.transform = `rotate(${ang * 180 / Math.PI}deg)`;
+  aim.classList.add("on");
+  $("targetTag").innerHTML = `<span>KUNCI:</span> <b>${S.tgt.item.q}</b>`;
+}
+
+function fireTankCannon(c, onImpact) {
+  const lane = $("lane"), n = barrelMuzzlePos(), p = cardCenter(c);
+  const ang = Math.atan2(p.y - n.y, p.x - n.x);
+  const dist = Math.hypot(p.x - n.x, p.y - n.y);
+
+  // Muzzle Flash
+  const mz = document.createElement("div");
+  mz.className = "muzzle-flash";
+  mz.style.left = n.x + "px"; mz.style.top = n.y + "px";
+  lane.appendChild(mz);
+  setTimeout(() => mz.remove(), 190);
+
+  // Railgun Laser Beam
+  const bm = document.createElement("div");
+  bm.className = "laser-beam";
+  bm.style.left = n.x + "px"; bm.style.top = n.y + "px";
+  bm.style.width = dist + "px";
+  bm.style.transform = `rotate(${ang * 180 / Math.PI}deg)`;
+  lane.appendChild(bm);
+  setTimeout(() => bm.remove(), 230);
+
+  // High Velocity Tank Shell
+  const shell = document.createElement("div");
+  shell.className = "tank-shell";
+  shell.style.left = n.x + "px"; shell.style.top = n.y + "px";
+  shell.style.transform = "translate(-50%, -50%)";
+  lane.appendChild(shell);
+
+  // Tank Recoil
+  $("app").classList.add("kick");
+  setTimeout(() => $("app").classList.remove("kick"), 160);
+  sfx.shoot();
+
+  const dur = 160, t0 = performance.now();
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur);
+    shell.style.left = (n.x + (p.x - n.x) * k) + "px";
+    shell.style.top = (n.y + (p.y - n.y) * k) + "px";
+    if (k < 1) requestAnimationFrame(step);
+    else {
+      shell.remove();
+      impactTarget(p.x, p.y);
+      onImpact();
+    }
+  })(t0);
+}
+
+function impactTarget(x, y) {
+  const lane = $("lane");
+  sfx.boom();
+
+  const ring = document.createElement("div");
+  ring.className = "shock-ring";
+  ring.style.left = x + "px"; ring.style.top = y + "px";
+  lane.appendChild(ring);
+  setTimeout(() => ring.remove(), 400);
+
+  // Sparks
+  for (let i = 0; i < 18; i++) {
+    const sp = document.createElement("div");
+    sp.className = "spark";
+    sp.style.left = x + "px"; sp.style.top = y + "px";
+    lane.appendChild(sp);
+    const a = Math.random() * Math.PI * 2, d = 16 + Math.random() * 65;
+    sp.animate([
+      { transform: "translate(-50%, -50%) scale(1.3)", opacity: 1 },
+      { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 10}px) scale(0)`, opacity: 0 }
+    ], {
+      duration: 340 + Math.random() * 200,
+      easing: "cubic-bezier(.1,.7,.4,1)"
+    }).onfinish = () => sp.remove();
+  }
+}
+
+function popScore(x, y, text, isMinus) {
+  const f = document.createElement("div");
+  f.className = "score-fly" + (isMinus ? " minus" : "");
+  f.textContent = text;
+  f.style.left = x + "px";
+  f.style.top = y + "px";
+  $("lane").appendChild(f);
+  setTimeout(() => f.remove(), 850);
+}
+
+function processInput(val) {
+  if (!S || !S.running || S.paused) return;
+  const v = val.trim();
+  S.cards.forEach(c => c.el.classList.toggle("lock", c.hidup && !!v && c.ans.startsWith(v)));
+  pickTarget(v);
+  aimAtTarget();
+
+  let c = null;
+  if (S.tgt && S.tgt.hidup && S.tgt.ans === v) {
+    c = S.tgt;
+  } else {
+    c = S.cards.find(x => x.hidup && x.ans === v);
+  }
+
+  if (c) {
+    hitTarget(c);
+    $("typed").value = "";
+    pickTarget("");
+  }
+}
+
+$("typed").addEventListener("input", e => processInput(e.target.value));
+
+$("typed").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (!S || !S.running || S.paused) return;
+  const v = e.target.value.trim();
+  if (!v) return;
+
+  let c = (S.tgt && S.tgt.hidup && S.tgt.ans === v) ? S.tgt : S.cards.find(x => x.hidup && x.ans === v);
+  if (c) hitTarget(c); else missShot();
+  e.target.value = "";
+  pickTarget("");
+});
+
+$("npToggle").onclick = () => {
+  $("numpadDock").classList.toggle("on");
+  $("npToggle").classList.toggle("active");
+  // Adjust battlefield and tank aim when numpad opens or closes
+  setTimeout(() => {
+    if (S && S.running) aimAtTarget();
+  }, 50);
+  if (!('ontouchstart' in window)) $("typed").focus();
+};
+
+document.querySelectorAll(".npBtn").forEach(btn => {
+  btn.onclick = (e) => {
+    e.preventDefault();
+    if (!S || !S.running || S.paused) return;
+    const key = btn.getAttribute("data-key");
+    sfx.tick();
+    if (key === "del") {
+      $("typed").value = $("typed").value.slice(0, -1);
+      processInput($("typed").value);
+    } else if (key === "enter") {
+      const v = $("typed").value.trim();
+      if (!v) return;
+      let c = (S.tgt && S.tgt.hidup && S.tgt.ans === v) ? S.tgt : S.cards.find(x => x.hidup && x.ans === v);
+      if (c) hitTarget(c); else missShot();
+      $("typed").value = "";
+      pickTarget("");
+    } else {
+      $("typed").value += key;
+      processInput($("typed").value);
+    }
+  };
+});
+
+function hitTarget(c) {
+  c.hidup = false;
+  if (S.tgt === c) S.tgt = null;
+  const now = performance.now();
+  const detik = (now - S.lastHit) / 1000;
+  S.lastHit = now;
+  S.streak++;
+  if (S.streak > S.best) S.best = S.streak;
+
+  const kombo = S.streak >= 12 ? 2.2 : S.streak >= 6 ? 1.6 : 1;
+  const cepat = Math.max(0, POIN_CEPAT - detik * LAJU_SUSUT);
+  const poin = Math.round((POIN_DASAR + cepat) * (1 + (S.level - 1) * 0.08) * kombo);
+
+  S.score += poin;
+  S.hits++;
+  S.sisa--;
+  c.el.classList.remove("lock", "target");
+  const p = cardCenter(c);
+
+  fireTankCannon(c, () => {
+    c.el.classList.add("dead");
+    popScore(p.x, p.y, "+" + poin, false);
+    setTimeout(() => c.el.remove(), 320);
+  });
+
+  updHUD();
+  if (S.sisa <= 0) setTimeout(levelUp, 600);
+}
+
+function missShot() {
+  S.salah++;
+  S.streak = 0;
+  S.score = Math.max(0, S.score - DENDA_SALAH);
+  sfx.bad();
+  $("typed").classList.add("bad");
+  setTimeout(() => $("typed").classList.remove("bad"), 260);
+
+  const tc = turretCenter();
+  popScore(tc.x, tc.y - 35, "−" + DENDA_SALAH, true);
+  updHUD();
+}
+
+function levelUp() {
+  S.running = false;
+  cancelAnimationFrame(raf);
+  sfx.up();
+  const next = S.level + 1;
+  if (next > LV.length) { gameOver("menang"); return; }
+  const bonus = Math.max(0, Math.round(S.waktu)) * 6;
+  S.score += bonus;
+  $("cd").textContent = "LEVEL " + next;
+  $("cdTheme").textContent = `BONUS WAKTU +${bonus} · ${LV[next - 1].nama.toUpperCase()}`;
+  ovl("cdOvl", true);
+  const sc = S.score;
+  setTimeout(() => {
+    ovl("cdOvl", false);
+    startLevel(next, sc);
+  }, 1700);
+}
+
+function gameOver(sebab) {
+  S.running = false;
+  cancelAnimationFrame(raf);
+  const menang = sebab === "menang";
+  if (!menang) sfx.over();
+  
+  $("endTitle").textContent = menang ? "SELURUH LEVEL TUNTAS!" : sebab === "menyerah" ? "MISI DIBATALKAN" : "WAKTU HABIS";
+  $("endTitle").style.color = menang ? "#34d399" : "#f87171";
+  $("eScore").textContent = S.score;
+  $("eLvl").textContent = S.level;
+  $("eHit").textContent = S.hits;
+  $("eBad").textContent = S.salah;
+  $("eBest").textContent = S.best;
+
+  const belum = S.cards.filter(c => c.hidup).map(c => c.item);
+  $("missList").innerHTML = belum.length
+    ? "<div style='margin-bottom:6px; color:var(--cyber-gold); font-weight:700;'>Target matematika belum terhitung:</div>" +
+      belum.map(m => `<span style="background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:4px; margin:2px; display:inline-block;">${m.q} = <b style="color:#34d399;">${m.a}</b></span>`).join(" ")
+    : "<div style='color:#34d399; font-weight:700;'>Sempurna! Seluruh target berhasil dihancurkan tanpa sisa!</div>";
+
+  $("rankLine").textContent = "Mengunggah skor ke pangkalan pusat...";
+  ovl("endOvl", true);
+
+  api({
+    action: "submit",
+    nama: player,
+    bahasa: "math_" + curTopic,
+    level: S.level,
+    skor: S.score,
+    benar: S.hits,
+    beruntun: S.best
+  }, (err, d) => {
+    if (err || !d || !d.ok) {
+      $("rankLine").textContent = "Skor berhasil disimpan di memori lokal peramban.";
+      return;
+    }
+    $("rankLine").textContent = d.peringkat
+      ? `Peringkat kamu sekarang: #${d.peringkat} di kategori ${TOPIK[curTopic].nama}`
+      : "Skor berhasil dicatat ke satelit!";
+  });
+}
+
+function togglePause() {
+  if (!S || !S.running) return;
+  if ($("giveOvl").classList.contains("on")) return;
+  S.paused = !S.paused;
+  ovl("pauseOvl", S.paused);
+  if (!S.paused) { 
+    lastT = 0; 
+    if (!('ontouchstart' in window)) $("typed").focus(); 
+  }
+}
+
+function mintaMenyerah() {
+  if (!S || !S.running) return;
+  S.paused = true;
+  ovl("pauseOvl", false);
+  ovl("giveOvl", true);
+}
+
+$("giveBtn").onclick = mintaMenyerah;
+$("giveNo").onclick = () => { 
+  ovl("giveOvl", false); 
+  S.paused = false; 
+  lastT = 0; 
+  if (!('ontouchstart' in window)) $("typed").focus(); 
+};
+$("giveYes").onclick = () => { ovl("giveOvl", false); gameOver("menyerah"); };
+
+function updHUD() {
+  $("hLvl").textContent = S.level;
+  $("hScore").textContent = S.score;
+  $("hStreak").textContent = S.streak;
+  $("hLeft").textContent = S.sisa;
+  const c = $("combo");
+  if (S.streak >= 12) {
+    c.textContent = "COMBO ×2.2";
+    c.classList.add("on");
+  } else if (S.streak >= 6) {
+    c.textContent = "COMBO ×1.6";
+    c.classList.add("on");
+  } else {
+    c.classList.remove("on");
+  }
+}
+
+$("pauseBtn").onclick = togglePause;
+$("resumeBtn").onclick = togglePause;
+$("quitBtn").onclick = () => {
+  ovl("pauseOvl", false);
+  S.running = false;
+  cancelAnimationFrame(raf);
+  goto("menuScreen");
+};
+$("againBtn").onclick = () => { ovl("endOvl", false); startLevel(S.level, 0); };
+$("studyFromEnd").onclick = () => { ovl("endOvl", false); openStudy(S.level); };
+$("boardFromEnd").onclick = () => { ovl("endOvl", false); openBoard(curTopic); };
+$("menuBtn").onclick = () => { ovl("endOvl", false); goto("menuScreen"); };
+$("lane").onclick = () => {
+  if (!('ontouchstart' in window)) $("typed").focus();
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") togglePause();
+});
+
+window.onload = () => {
+  initTacticalRadar();
+  $("openSet").innerHTML = "⚙️ AUDIO";
+  $("openDev").innerHTML = "ℹ️ INFO";
+  $("openBoard").innerHTML = "🏆 REKOR";
+  labelFS();
+  muatAudio();
+
+  window.addEventListener("resize", () => {
+    if (S && S.running && S.cards && S.cards.length > 0) {
+      aimAtTarget();
+    }
+  });
+};
+</script>
+</body>
+</html>
