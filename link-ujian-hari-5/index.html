@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Ujian Hari Ini — Jumat 11 Desember 2026 • SMP Tarung Riwut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(160deg, #eef2ff, #fdf4ff); color: #1e293b; min-height: 100vh; padding: 20px 14px 44px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  header .lencana { display: inline-block; background: #4f46e5; color: #fff; font-weight: 800; font-size: 12.5px; padding: 6px 14px; border-radius: 999px; letter-spacing: .4px; }
+  header h1 { font-size: 27px; margin: 12px 0 4px; color: #1e1b4b; }
+  header p { color: #64748b; font-weight: 600; font-size: 14.5px; }
+  .kartu { background: #fff; border-radius: 20px; box-shadow: 0 10px 26px rgba(79,70,229,.10); padding: 20px; margin-bottom: 18px; }
+  .kartu .jam { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin-bottom: 8px; }
+  .jam1 { background: #dcfce7; color: #166534; }
+  .kartu h2 { font-size: 21px; color: #1e1b4b; }
+  .kartu .guru { color: #64748b; font-weight: 600; font-size: 13.5px; margin: 2px 0 6px; }
+  .status-kunci { font-weight: 800; font-size: 13.5px; margin: 4px 0 8px; }
+  .status-kunci.terkunci { color: #b45309; }
+  .status-kunci.terbuka { color: #15803d; }
+  .kelas { display: flex; align-items: center; gap: 9px; padding: 11px 0; border-top: 1.5px dashed #e2e8f0; }
+  .kelas .nama { font-weight: 800; font-size: 16.5px; min-width: 74px; }
+  .btn { border: none; cursor: pointer; font-weight: 800; font-size: 14px; padding: 10px 15px; border-radius: 12px; text-decoration: none; display: inline-block; text-align: center; }
+  .btn-buka { background: linear-gradient(90deg, #4f46e5, #7c3aed); color: #fff; flex: 1; font-size: 15.5px; padding: 12px 10px; box-shadow: 0 6px 14px rgba(124,58,237,.28); }
+  .btn-salin { background: #eef2ff; color: #4338ca; }
+  .btn-wa { background: #dcfce7; color: #15803d; }
+  .terkunci-tombol { opacity: .45; pointer-events: none; filter: grayscale(.5); }
+  .catatan { text-align: center; color: #64748b; font-weight: 600; font-size: 13.5px; line-height: 1.6; margin-top: 6px; }
+  .btn-guru { display: block; margin: 16px auto 0; background: none; border: none; color: #94a3b8; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: underline; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(70px); background: #1e293b; color: #fff; font-weight: 700; padding: 11px 20px; border-radius: 12px; opacity: 0; transition: .25s; z-index: 50; }
+  #toast.tampil { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="lencana">ASESMEN AKHIR SEMESTER 1 • SMP TARUNG RIWUT</span>
+    <h1>📚 Link Ujian Hari Ini</h1>
+    <p>Jumat, 11 Desember 2026 — hari terakhir ulangan. Pilih mata pelajaran dan kelasmu, lalu klik <b>Buka Soal</b>.</p>
+  </header>
+
+  <div class="kartu" data-seksi="jam1">
+    <span class="jam jam1">JAM 1 • 07.30 – 09.30</span>
+    <h2>📜 PKN</h2>
+    <p class="guru">Guru: Ernawati</p>
+    <p class="status-kunci"></p>
+    <div id="pkn"></div>
+  </div>
+
+  <p class="catatan">Kerjakan dengan jujur dan tenang. Jangan keluar dari halaman ujian sebelum selesai mengumpulkan jawaban. Semangat! 💪</p>
+  <button class="btn-guru" id="btnGuru" type="button">🔑 Khusus guru — buka kunci</button>
+</div>
+<div id="toast">Link tersalin ✓</div>
+
+<script>
+var DATA = {
+  pkn: { mapel: 'PKN', link: { 'VII': 'https://forms.gle/jAkjd65jvCwe3wbt6', 'IX': 'https://forms.gle/jdPEvD6uDXkuLJsJ9' }, kosong: ['VIII'] }
+};
+var KODE_GURU = '123456';
+var BUKA_JAM1_MENIT = 7 * 60 + 15; // 07.15 WIB
+var TANGGAL_UJIAN = '2026-12-11';
+
+function sekarangWIB() {
+  return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Pontianak' }));
+}
+function guruMembuka() {
+  try { return sessionStorage.getItem('kunciGuru') === 'ya'; } catch (e) { return false; }
+}
+function seksiTerbuka(seksi) {
+  if (guruMembuka()) return true;
+  if (seksi === 'jam1') {
+    var n = sekarangWIB();
+    var tgl = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+    return tgl >= TANGGAL_UJIAN && (n.getHours() * 60 + n.getMinutes()) >= BUKA_JAM1_MENIT;
+  }
+  return false;
+}
+function teksWA(mapel, kelas, url) {
+  return 'Ujian ' + mapel + ' Kelas ' + kelas + ' — Asesmen Akhir Semester 1 SMP Tarung Riwut (Jumat, 11 Desember 2026).\nSilakan buka soal melalui link berikut:\n' + url;
+}
+function tampilToast(pesan) {
+  var t = document.getElementById('toast');
+  t.textContent = pesan; t.classList.add('tampil');
+  setTimeout(function () { t.classList.remove('tampil'); }, 1800);
+}
+function salin(teks) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(teks).then(function () { tampilToast('Link tersalin ✓'); }).catch(function () { tampilToast('Link tersalin ✓'); });
+  else { var ta = document.createElement('textarea'); ta.value = teks; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); tampilToast('Link tersalin ✓'); }
+}
+
+Object.keys(DATA).forEach(function (kunci) {
+  var d = DATA[kunci], wadah = document.getElementById(kunci);
+  (d.kosong || []).forEach(function (kelas) {
+    var baris = document.createElement('div');
+    baris.className = 'kelas';
+    baris.innerHTML = '<span class="nama">Kelas ' + kelas + '</span><span style="font-weight:700;color:#94a3b8">Link belum tersedia — menunggu guru</span>';
+    wadah.appendChild(baris);
+  });
+  Object.keys(d.link).forEach(function (kelas) {
+    var url = d.link[kelas];
+    var baris = document.createElement('div');
+    baris.className = 'kelas';
+    baris.innerHTML = '<span class="nama">Kelas ' + kelas + '</span>' +
+      '<a class="btn btn-buka" href="' + url + '" target="_blank" rel="noopener">Buka Soal →</a>' +
+      '<button class="btn btn-salin" type="button">Salin</button>' +
+      '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(teksWA(d.mapel, kelas, url)) + '">WA</a>';
+    baris.querySelector('.btn-salin').onclick = function () { salin(url); };
+    wadah.appendChild(baris);
+  });
+});
+
+function segarkanKunci() {
+  document.querySelectorAll('[data-seksi]').forEach(function (kartu) {
+    var seksi = kartu.getAttribute('data-seksi');
+    var terbuka = seksiTerbuka(seksi);
+    kartu.querySelectorAll('.btn').forEach(function (b) { b.classList.toggle('terkunci-tombol', !terbuka); });
+    var st = kartu.querySelector('.status-kunci');
+    if (terbuka) { st.textContent = '🟢 Link sudah dibuka — silakan klik Buka Soal.'; st.className = 'status-kunci terbuka'; }
+    else if (seksi === 'jam1') { st.textContent = '🔒 Link terkunci — dibuka otomatis Jumat pukul 07.15 WIB.'; st.className = 'status-kunci terkunci'; }
+    else { st.textContent = '🔒 Link terkunci — dibuka atas ijin guru.'; st.className = 'status-kunci terkunci'; }
+  });
+}
+document.getElementById('btnGuru').onclick = function () {
+  var kode = prompt('Masukkan kode guru untuk membuka semua link:');
+  if (kode === null) return;
+  if (kode === KODE_GURU) {
+    try { sessionStorage.setItem('kunciGuru', 'ya'); } catch (e) {}
+    segarkanKunci(); tampilToast('Semua link dibuka 🔓');
+  } else {
+    tampilToast('Kode salah — link tetap terkunci.');
+  }
+};
+segarkanKunci();
+setInterval(segarkanKunci, 20000);
+</script>
+</body>
+</html>
