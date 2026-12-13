@@ -1,388 +1,253 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=790b90e8-470e-45ff-a87b-1b9ee570fc5f
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Pengaturan Meta PWA untuk Android & Mobile -->
-    <meta name="theme-color" content="#16a34a">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Duel Durian">
-    <link id="pwa-manifest" rel="manifest">
-    <link id="pwa-icon" rel="icon" type="image/svg+xml">
-    <link id="pwa-apple-icon" rel="apple-touch-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balap Hitung Durian — Duel Pembagian Dua Pemain</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #e8f7ee; color: #1c2b21; min-height: 100vh; }
+  .bungkus { max-width: 880px; margin: 0 auto; padding: 14px; }
+  h1.judul { text-align: center; font-size: 30px; color: #14743c; margin: 10px 0 2px; }
+  .subjudul { text-align: center; color: #4b6353; margin-bottom: 16px; font-size: 15px; }
+  .kartu { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 3px 10px rgba(20,80,40,.10); }
+  label { font-weight: 700; font-size: 14px; display: block; margin: 10px 0 5px; }
+  input[type=text], input[type=number] { width: 100%; padding: 12px; font-size: 17px; border: 2px solid #cfe5d6; border-radius: 10px; outline: none; }
+  input:focus { border-color: #22a355; }
+  .tombol { display: block; width: 100%; padding: 14px; border: 0; border-radius: 12px; font-size: 18px; font-weight: 800; cursor: pointer; color: #fff; background: #1faa53; margin-top: 16px; }
+  .tombol:active { transform: scale(.98); }
+  .sembunyi { display: none !important; }
 
-    <title>Duel Durian Pembagian SMP</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'DM Sans', sans-serif; background-color: #f0fdf4; }
-        
-        @keyframes pulse-fast { 
-            0%, 100% { transform: scale(1); } 
-            50% { transform: scale(1.1); color: #ef4444; } 
-        }
-        .timer-urgent { animation: pulse-fast 0.5s infinite; color: #ef4444; }
+  .kepala-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; }
+  .info-soal { background: #14743c; color: #fff; padding: 6px 14px; border-radius: 999px; font-size: 14px; }
+  .info-waktu { background: #fff3d6; color: #8a6100; padding: 6px 14px; border-radius: 999px; font-size: 14px; border: 2px solid #f2d98c; }
+  .soal-besar { background: #fff; border-radius: 16px; text-align: center; padding: 18px 10px 14px; box-shadow: 0 3px 10px rgba(20,80,40,.10); margin-bottom: 12px; }
+  .soal-besar .label { font-size: 13px; letter-spacing: 1px; color: #7a8b7f; font-weight: 800; }
+  .soal-besar .angka { font-size: 52px; font-weight: 900; color: #173d26; line-height: 1.15; }
+  .kunci { min-height: 24px; font-size: 16px; font-weight: 800; color: #14743c; }
+  .arena { display: flex; gap: 12px; }
+  .pemain { flex: 1; border-radius: 16px; padding: 14px; color: #173d26; }
+  .pemain.p1 { background: #d9f5e2; border: 2px solid #35b263; }
+  .pemain.p2 { background: #ffecd2; border: 2px solid #f09c2c; }
+  .pemain .nama { font-weight: 900; font-size: 17px; text-align: center; }
+  .keranjang { text-align: center; font-size: 20px; font-weight: 900; margin: 6px 0 10px; }
+  .pemain input { text-align: center; font-size: 26px; font-weight: 800; }
+  .pemain .tombol { margin-top: 10px; }
+  .p1 .tombol { background: #1faa53; }
+  .p2 .tombol { background: #ef8f14; }
+  .pesan { min-height: 24px; text-align: center; font-weight: 800; font-size: 15px; margin-top: 10px; }
+  .pesan.betul { color: #14743c; }
+  .pesan.netral { color: #5b6b60; }
+  .pemain.terkunci input, .pemain.terkunci .tombol { opacity: .45; pointer-events: none; }
+  @media (max-width: 620px) {
+    .arena { gap: 8px; }
+    .pemain { padding: 9px; border-radius: 13px; }
+    .pemain .nama { font-size: 14px; }
+    .keranjang { font-size: 16px; margin: 4px 0 7px; }
+    .pemain input { font-size: 20px; padding: 9px; }
+    .pemain .tombol { font-size: 15px; padding: 11px; margin-top: 8px; }
+    .pemain .pesan { font-size: 13px; min-height: 20px; margin-top: 7px; }
+    .soal-besar { padding: 12px 8px 10px; }
+    .soal-besar .angka { font-size: 40px; }
+    .kepala-info { font-size: 13px; }
+  }
 
-        @keyframes shake { 
-            0%, 100% { transform: translateX(0); } 
-            25% { transform: translateX(-5px) rotate(-2deg); } 
-            75% { transform: translateX(5px) rotate(2deg); } 
-        }
-        .shake { animation: shake 0.3s ease-in-out; }
+  .akhir { text-align: center; }
+  .akhir .piala { font-size: 54px; }
+  .akhir h2 { color: #14743c; font-size: 26px; margin: 6px 0; }
+  .skor-akhir { display: flex; gap: 12px; justify-content: center; margin: 14px 0; }
+  .skor-akhir .kotak { flex: 1; max-width: 220px; border-radius: 14px; padding: 12px; font-weight: 900; font-size: 18px; }
+  .kredit { text-align: center; color: #8aa392; font-size: 12px; margin-top: 18px; }
+</style>
+<style id="gaya-portal-tr">
+#bar-portal-tr{position:fixed;top:0;left:0;right:0;z-index:99998;display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(95deg,#075985,#0284c7);color:#fff;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;box-shadow:0 8px 22px rgba(3,60,100,.35)}
+#bar-portal-tr a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
+#bar-portal-tr .judul{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
+#bar-portal-tr .logo{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+#nav-portal-tr{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99998;background:#fff;border-radius:22px;box-shadow:0 16px 36px rgba(3,60,100,.3);display:flex;padding:7px;gap:4px;width:min(520px,94vw);font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif}
+#nav-portal-tr a{flex:1;text-align:center;text-decoration:none;color:#7d99ad;font-weight:700;font-size:12px;padding:8px 2px;border-radius:16px;line-height:1.3}
+#nav-portal-tr a .ic{display:block;font-size:20px}
+#nav-portal-tr a.aktif{background:linear-gradient(150deg,#075985,#0284c7);color:#fff}
+body{padding-top:52px!important;padding-bottom:92px!important}
+</style></head>
+<body>
+<div class="bungkus">
 
-        @keyframes pop {
-            0% { transform: scale(0.8); opacity: 0; }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .pop-in { animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-        
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type=number] { -moz-appearance: textfield; }
-    </style>
-</head>
-<body class="min-h-screen flex items-center justify-center p-4 text-slate-800">
-
-    <div id="start-screen" class="w-full max-w-2xl text-center space-y-6 pop-in">
-        <div class="inline-block p-6 bg-white rounded-3xl shadow-xl border-4 border-green-100">
-            <h1 class="text-4xl md:text-5xl font-black text-green-600 mb-2">🍈 Duel Durian</h1>
-            <p class="text-xl font-bold text-slate-500">Siapa Cepat Dia Dapat!</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                <div class="space-y-2 text-left">
-                    <label for="p1-name" class="font-bold text-green-700 ml-1">Pemain 1</label>
-                    <input id="p1-name" type="text" value="Pemain 1" class="w-full px-4 py-3 rounded-xl border-2 border-green-300 focus:border-green-500 outline-none text-center text-lg font-bold transition-all">
-                </div>
-                <div class="space-y-2 text-left">
-                    <label for="p2-name" class="font-bold text-orange-700 ml-1">Pemain 2</label>
-                    <input id="p2-name" type="text" value="Pemain 2" class="w-full px-4 py-3 rounded-xl border-2 border-orange-300 focus:border-orange-500 outline-none text-center text-lg font-bold transition-all">
-                </div>
-            </div>
-            
-            <button class="mt-8 w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white px-10 py-4 rounded-2xl text-2xl font-black shadow-lg hover:scale-[1.02] active:scale-95 transition-all" onclick="startGame()">
-                MULAI BALAPAN!
-            </button>
-        </div>
+  <!-- LAYAR AWAL -->
+  <section id="layarAwal">
+    <h1 class="judul">🌳 Balap Hitung Durian 🍈</h1>
+    <p class="subjudul">Duel Pembagian Dua Pemain — Siapa Cepat &amp; Tepat, Dia Dapat!</p>
+    <div class="kartu">
+      <label for="nama1">Nama Pemain 1 (Hijau)</label>
+      <input type="text" id="nama1" placeholder="Contoh: Budi" maxlength="20" autocomplete="off">
+      <label for="nama2">Nama Pemain 2 (Oranye)</label>
+      <input type="text" id="nama2" placeholder="Contoh: Siti" maxlength="20" autocomplete="off">
+      <button class="tombol" id="btnMulai">🚀 MULAI BALAPAN!</button>
+      <p style="text-align:center;color:#7a8b7f;font-size:13px;margin-top:10px">10 soal pembagian • 20 detik per soal • jawaban benar pertama dapat 1 durian</p>
     </div>
+  </section>
 
-    <div id="game-screen" class="hidden w-full max-w-4xl pop-in">
-        <div class="flex justify-between items-center mb-6 px-4">
-            <div class="bg-white px-4 py-2 rounded-xl shadow-sm font-black text-slate-500">
-                <span id="round-display">Soal 1/10</span>
-            </div>
-            <div class="bg-white px-6 py-2 rounded-xl shadow-sm font-black text-3xl">
-                ⏱ <span id="timer">20</span>
-            </div>
-        </div>
-
-        <div class="bg-white text-center py-10 px-4 rounded-3xl mb-8 shadow-xl border-4 border-slate-50">
-            <p class="text-sm font-bold text-slate-400 mb-2 tracking-widest uppercase">Berpikir cepat! Hasil dari:</p>
-            <div id="question-text" class="text-6xl md:text-7xl font-black text-slate-800 tracking-tight"></div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 md:gap-8">
-            <div id="p1-card" class="rounded-3xl p-5 md:p-6 border-4 border-green-400 bg-green-50 shadow-lg relative transition-all duration-300">
-                <div id="p1-display" class="font-black text-xl md:text-2xl text-green-800 text-center truncate mb-4"></div>
-                <div class="flex flex-col md:flex-row items-center gap-2 mb-4">
-                    <input id="p1-answer" type="number" class="w-full px-4 py-3 rounded-xl border-2 border-green-300 text-center text-2xl font-black outline-none focus:border-green-600" placeholder="?"> 
-                    <button id="p1-btn" onclick="submitAnswer(1)" class="w-full md:w-auto px-6 py-3 bg-green-500 text-white font-bold rounded-xl hover:bg-green-600 transition-all shadow-md">Jawab!</button>
-                </div>
-                <div id="p1-status" class="text-center font-bold text-lg h-8 flex items-center justify-center"></div>
-                <div class="mt-4 bg-white/60 rounded-xl p-3 flex flex-col items-center justify-center border border-green-200">
-                    <div class="text-3xl min-h-[40px] flex flex-wrap justify-center gap-1 leading-none" id="p1-basket"></div>
-                    <div class="mt-2 text-sm font-black text-green-800">Durian Keranjang: <span id="p1-score">0</span></div>
-                </div>
-            </div>
-
-            <div id="p2-card" class="rounded-3xl p-5 md:p-6 border-4 border-orange-400 bg-orange-50 shadow-lg relative transition-all duration-300">
-                <div id="p2-display" class="font-black text-xl md:text-2xl text-orange-800 text-center truncate mb-4"></div>
-                <div class="flex flex-col md:flex-row items-center gap-2 mb-4">
-                    <input id="p2-answer" type="number" class="w-full px-4 py-3 rounded-xl border-2 border-orange-300 text-center text-2xl font-black outline-none focus:border-orange-600" placeholder="?"> 
-                    <button id="p2-btn" onclick="submitAnswer(2)" class="w-full md:w-auto px-6 py-3 bg-orange-500 text-white font-bold rounded-xl hover:bg-orange-600 transition-all shadow-md">Jawab!</button>
-                </div>
-                <div id="p2-status" class="text-center font-bold text-lg h-8 flex items-center justify-center"></div>
-                <div class="mt-4 bg-white/60 rounded-xl p-3 flex flex-col items-center justify-center border border-orange-200">
-                    <div class="text-3xl min-h-[40px] flex flex-wrap justify-center gap-1 leading-none" id="p2-basket"></div>
-                    <div class="mt-2 text-sm font-black text-orange-800">Durian Keranjang: <span id="p2-score">0</span></div>
-                </div>
-            </div>
-        </div>
+  <!-- LAYAR MAIN -->
+  <section id="layarMain" class="sembunyi">
+    <div class="kepala-info">
+      <span class="info-soal" id="infoSoal">Soal 1/10</span>
+      <span class="info-waktu">⏱ <span id="infoWaktu">20</span> detik</span>
     </div>
-
-    <div id="result-screen" class="hidden w-full max-w-2xl text-center space-y-6 pop-in">
-        <div class="bg-white p-8 rounded-3xl shadow-xl border-4 border-yellow-300">
-            <h2 class="text-2xl font-bold text-slate-400 mb-2">Raja Durian Telah Ditemukan!</h2>
-            <div id="winner-text" class="text-4xl md:text-5xl font-black text-slate-800 mb-8"></div>
-            <div id="result-details" class="space-y-4 text-lg mb-8"></div>
-            <button class="w-full bg-slate-800 text-white px-10 py-4 rounded-2xl text-xl font-black shadow-lg hover:bg-slate-700 transition-all" onclick="resetGame()">
-                Main Lagi 🔄
-            </button>
-        </div>
+    <div class="soal-besar">
+      <div class="label">BERPIKIR CEPAT! HASIL DARI:</div>
+      <div class="angka" id="teksSoal">… ÷ …</div>
+      <div class="kunci" id="teksKunci"></div>
     </div>
+    <div class="arena">
+      <div class="pemain p1" id="kartu1">
+        <div class="nama" id="labelNama1">Pemain 1</div>
+        <div class="keranjang">🍈 Keranjang: <span id="skor1">0</span></div>
+        <input type="number" id="jawab1" placeholder="?" inputmode="numeric" autocomplete="off">
+        <button class="tombol" id="btnJawab1">Jawab!</button>
+        <div class="pesan" id="pesan1"></div>
+      </div>
+      <div class="pemain p2" id="kartu2">
+        <div class="nama" id="labelNama2">Pemain 2</div>
+        <div class="keranjang">🍈 Keranjang: <span id="skor2">0</span></div>
+        <input type="number" id="jawab2" placeholder="?" inputmode="numeric" autocomplete="off">
+        <button class="tombol" id="btnJawab2">Jawab!</button>
+        <div class="pesan" id="pesan2"></div>
+      </div>
+    </div>
+  </section>
 
-    <script>
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playTone(freq, dur, type='sine') {
-            if(audioCtx.state === 'suspended') audioCtx.resume();
-            const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
-            o.type = type; o.frequency.value = freq;
-            g.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
-            o.connect(g); g.connect(audioCtx.destination);
-            o.start(); o.stop(audioCtx.currentTime + dur);
-        }
-        function playCorrect() { playTone(523, 0.15); setTimeout(()=>playTone(659, 0.15), 100); }
-        function playWrong() { playTone(200, 0.3, 'sawtooth'); }
+  <!-- LAYAR AKHIR -->
+  <section id="layarAkhir" class="sembunyi">
+    <div class="kartu akhir">
+      <div class="piala">🏆</div>
+      <h2 id="judulAkhir">Raja Durian Telah Ditemukan!</h2>
+      <p id="teksPemenang" style="font-weight:800;font-size:18px"></p>
+      <div class="skor-akhir">
+        <div class="kotak" style="background:#d9f5e2" id="skorAkhir1"></div>
+        <div class="kotak" style="background:#ffecd2" id="skorAkhir2"></div>
+      </div>
+      <button class="tombol" id="btnLagi">Main Lagi 🔄</button>
+    </div>
+  </section>
 
-        const problemPool = [
-            [48,6],[72,8],[56,7],[84,12],[63,9],[54,6],[42,7],
-            [96,12],[80,10],[90,15],[64,8],[72,9],[60,5],[45,9],
-            [81,9],[36,4],[49,7],[32,8],[28,4],[55,11]
-        ];
+  <p class="kredit">Balap Hitung Durian — media latihan pembagian untuk siswa SMP • dibuat untuk pembelajaran</p>
+</div>
 
-        let state = { questions: [], current: 0, timer: null, timeLeft: 20, scores: [0,0] };
+<script>
+(function () {
+  var TOTAL_SOAL = 10, WAKTU_SOAL = 20;
+  var nama = ['Pemain 1', 'Pemain 2'];
+  var skor = [0, 0];
+  var soalKe = 0, jawabanBenar = 0, sisaWaktu = WAKTU_SOAL, timer = null, rondeSelesai = false;
 
-        document.getElementById('p1-answer').addEventListener('keypress', (e) => e.key === 'Enter' && submitAnswer(1));
-        document.getElementById('p2-answer').addEventListener('keypress', (e) => e.key === 'Enter' && submitAnswer(2));
-
-        function generateQuestions() {
-            const shuffled = [...problemPool].sort(()=>Math.random()-0.5);
-            state.questions = shuffled.slice(0,10).map(([a,b])=>({text:`${a} ÷ ${b}`, answer: a/b}));
-        }
-
-        function startGame() {
-            const n1 = document.getElementById('p1-name').value.trim() || 'Pemain 1';
-            const n2 = document.getElementById('p2-name').value.trim() || 'Pemain 2';
-            document.getElementById('p1-display').textContent = n1;
-            document.getElementById('p2-display').textContent = n2;
-            state.scores = [0,0]; state.current = 0;
-            generateQuestions();
-            document.getElementById('start-screen').classList.add('hidden');
-            document.getElementById('game-screen').classList.remove('hidden');
-            updateScoresUI();
-            showQuestion();
-        }
-
-        function showQuestion() {
-            document.getElementById('question-text').textContent = state.questions[state.current].text + ' = ?';
-            document.getElementById('round-display').textContent = `Soal ${state.current+1}/10`;
-            
-            [1,2].forEach(p => {
-                const input = document.getElementById(`p${p}-answer`);
-                input.value = ''; input.disabled = false;
-                document.getElementById(`p${p}-btn`).disabled = false;
-                document.getElementById(`p${p}-status`).innerHTML = '';
-                document.getElementById(`p${p}-card`).classList.remove('shake', 'border-red-400', 'bg-red-100');
-            });
-
-            state.timeLeft = 20;
-            document.getElementById('timer').textContent = state.timeLeft;
-            document.getElementById('timer').classList.remove('timer-urgent');
-            
-            clearInterval(state.timer);
-            state.timer = setInterval(tick, 1000);
-        }
-
-        function tick() {
-            state.timeLeft--;
-            const el = document.getElementById('timer');
-            el.textContent = state.timeLeft;
-            if (state.timeLeft <= 5) el.classList.add('timer-urgent');
-            if (state.timeLeft <= 0) { clearInterval(state.timer); timeoutRound(); }
-        }
-
-        function submitAnswer(playerWhoAnswered) {
-            // LANGSUNG HENTIKAN WAKTU
-            clearInterval(state.timer);
-
-            // Kunci semua input agar pemain lain tidak bisa menyusul
-            [1,2].forEach(p => {
-                document.getElementById(`p${p}-answer`).disabled = true;
-                document.getElementById(`p${p}-btn`).disabled = true;
-            });
-
-            const correct = state.questions[state.current].answer;
-            const val = parseFloat(document.getElementById(`p${playerWhoAnswered}-answer`).value);
-            
-            const pIdx = playerWhoAnswered - 1;
-            const opponentIdx = playerWhoAnswered === 1 ? 1 : 0;
-            
-            const s1 = document.getElementById('p1-status');
-            const s2 = document.getElementById('p2-status');
-            const c1 = document.getElementById('p1-card');
-            const c2 = document.getElementById('p2-card');
-
-            // Cek kebenaran jawaban pemain yang menekan tombol duluan
-            if (val === correct) {
-                // Benar -> Dia dapat durian
-                state.scores[pIdx]++;
-                if (playerWhoAnswered === 1) {
-                    s1.innerHTML = '⚡ 🍈 <span class="text-green-600 font-black">Cepat & Benar!</span>';
-                    s2.innerHTML = '⏱️ <span class="text-slate-400">Waktu Habis!</span>';
-                } else {
-                    s2.innerHTML = '⚡ 🍈 <span class="text-green-600 font-black">Cepat & Benar!</span>';
-                    s1.innerHTML = '⏱️ <span class="text-slate-400">Waktu Habis!</span>';
-                }
-                playCorrect();
-            } else {
-                // Salah -> Durian diberikan ke lawannya secara otomatis!
-                state.scores[opponentIdx]++;
-                if (playerWhoAnswered === 1) {
-                    s1.innerHTML = '❌ <span class="text-red-500 font-black">Salah!</span>';
-                    s2.innerHTML = '🎁 🍈 <span class="text-green-600 font-black">Durian Gratis!</span>';
-                    c1.classList.add('shake', 'border-red-400');
-                } else {
-                    s2.innerHTML = '❌ <span class="text-red-500 font-black">Salah!</span>';
-                    s1.innerHTML = '🎁 🍈 <span class="text-green-600 font-black">Durian Gratis!</span>';
-                    c2.classList.add('shake', 'border-red-400');
-                }
-                playWrong();
-            }
-
-            document.getElementById('question-text').innerHTML = `${state.questions[state.current].text} = <span class="text-green-500">${correct}</span>`;
-            updateScoresUI();
-            state.current++;
-            
-            setTimeout(() => {
-                if (state.current < 10) showQuestion();
-                else showResults();
-            }, 2500);
-        }
-
-        function timeoutRound() {
-            document.getElementById('question-text').innerHTML = `Waktu Habis! Kunci: <span class="text-green-500">${state.questions[state.current].answer}</span>`;
-            [1,2].forEach(p => {
-                document.getElementById(`p${p}-answer`).disabled = true;
-                document.getElementById(`p${p}-btn`).disabled = true;
-                document.getElementById(`p${p}-status`).innerHTML = '⏳ Telat!';
-            });
-            playWrong();
-            state.current++;
-            setTimeout(() => {
-                if (state.current < 10) showQuestion();
-                else showResults();
-            }, 2500);
-        }
-
-        function updateScoresUI() {
-            document.getElementById('p1-score').textContent = state.scores[0];
-            document.getElementById('p2-score').textContent = state.scores[1];
-            document.getElementById('p1-basket').textContent = '🍈'.repeat(state.scores[0]);
-            document.getElementById('p2-basket').textContent = '🍈'.repeat(state.scores[1]);
-        }
-
-        function showResults() {
-            document.getElementById('game-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.remove('hidden');
-            
-            const n1 = document.getElementById('p1-display').textContent;
-            const n2 = document.getElementById('p2-display').textContent;
-            
-            let winner = state.scores[0] > state.scores[1] ? `🏆 ${n1} Juara!` : state.scores[1] > state.scores[0] ? `🏆 ${n2} Juara!` : '🤝 Hasil Seri!';
-            document.getElementById('winner-text').textContent = winner;
-            
-            document.getElementById('result-details').innerHTML = `
-                <div class="grid grid-cols-2 gap-4 text-left">
-                    <div class="bg-green-100 p-4 rounded-xl text-center"><b>${n1}</b><br><span class="text-3xl">🍈</span> x ${state.scores[0]}</div>
-                    <div class="bg-orange-100 p-4 rounded-xl text-center"><b>${n2}</b><br><span class="text-3xl">🍈</span> x ${state.scores[1]}</div>
-                </div>
-            `;
-        }
-
-        function resetGame() {
-            document.getElementById('result-screen').classList.add('hidden');
-            document.getElementById('start-screen').classList.remove('hidden');
-        }
-
-        // ==========================================
-        // INISIALISASI PWA (MANIFEST & SERVICE WORKER)
-        // ==========================================
-        (function initPWA() {
-            try {
-                // Membuat ikon aplikasi vektor (SVG) bertema Durian untuk layar utama Android
-                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <rect width="512" height="512" rx="110" fill="#16a34a"/>
-                    <circle cx="256" cy="256" r="190" fill="#f0fdf4"/>
-                    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="250">🍈</text>
-                </svg>`;
-                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-                
-                document.getElementById('pwa-icon').href = iconUrl;
-                document.getElementById('pwa-apple-icon').href = iconUrl;
-
-                // Membuat Web App Manifest secara dinamis dalam satu file
-                const manifest = {
-                    name: "Duel Durian Pembagian SMP",
-                    short_name: "Duel Durian",
-                    description: "Permainan edukasi duel pembagian cepat untuk SMP",
-                    start_url: window.location.href,
-                    display: "standalone",
-                    orientation: "any",
-                    background_color: "#f0fdf4",
-                    theme_color: "#16a34a",
-                    icons: [
-                        {
-                            src: iconUrl,
-                            sizes: "192x192",
-                            type: "image/svg+xml",
-                            purpose: "any maskable"
-                        },
-                        {
-                            src: iconUrl,
-                            sizes: "512x512",
-                            type: "image/svg+xml",
-                            purpose: "any maskable"
-                        }
-                    ]
-                };
-
-                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-                document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
-
-                // Mendaftarkan Service Worker agar memenuhi syarat instalasi PWA Android & mendukung mode offline
-                if ('serviceWorker' in navigator) {
-                    const swCode = `
-                        const CACHE_NAME = 'duel-durian-pwa-v1';
-                        self.addEventListener('install', (event) => {
-                            self.skipWaiting();
-                        });
-                        self.addEventListener('activate', (event) => {
-                            event.waitUntil(clients.claim());
-                        });
-                        self.addEventListener('fetch', (event) => {
-                            if (event.request.method !== 'GET') return;
-                            event.respondWith(
-                                fetch(event.request)
-                                    .then((response) => {
-                                        const resClone = response.clone();
-                                        caches.open(CACHE_NAME).then((cache) => {
-                                            cache.put(event.request, resClone);
-                                        });
-                                        return response;
-                                    })
-                                    .catch(() => caches.match(event.request))
-                            );
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {
-                        // Menangani pembatasan protokol lokal/blob jika dibuka tanpa server HTTPS
-                    });
-                }
-            } catch (e) {
-                console.warn('Inisialisasi PWA:', e);
-            }
-        })();
-    </script>
+  function el(id) { return document.getElementById(id); }
+  function buatSoal() {
+    var pembagi = 3 + Math.floor(Math.random() * 13);        // 3..15
+    var hasil = 3 + Math.floor(Math.random() * 13);          // 3..15
+    return { teks: (pembagi * hasil) + ' ÷ ' + pembagi, kunci: hasil };
+  }
+  function tampil(idLayar) {
+    ['layarAwal', 'layarMain', 'layarAkhir'].forEach(function (id) {
+      el(id).classList.toggle('sembunyi', id !== idLayar);
+    });
+  }
+  function kunciKartu(terkunci) {
+    [1, 2].forEach(function (n) { el('kartu' + n).classList.toggle('terkunci', terkunci); });
+  }
+  function mulaiRonde() {
+    rondeSelesai = false;
+    var s = buatSoal();
+    jawabanBenar = s.kunci;
+    el('teksSoal').textContent = s.teks;
+    el('teksKunci').textContent = '';
+    el('infoSoal').textContent = 'Soal ' + soalKe + '/' + TOTAL_SOAL;
+    [1, 2].forEach(function (n) {
+      el('jawab' + n).value = '';
+      el('pesan' + n).textContent = '';
+      el('pesan' + n).className = 'pesan';
+    });
+    kunciKartu(false);
+    sisaWaktu = WAKTU_SOAL;
+    el('infoWaktu').textContent = sisaWaktu;
+    clearInterval(timer);
+    timer = setInterval(function () {
+      sisaWaktu--;
+      el('infoWaktu').textContent = Math.max(0, sisaWaktu);
+      if (sisaWaktu <= 0) { clearInterval(timer); akhiriRonde(0); }
+    }, 1000);
+    el('jawab1').focus();
+  }
+  function akhiriRonde(pemenang) {
+    if (rondeSelesai) return;
+    rondeSelesai = true;
+    clearInterval(timer);
+    kunciKartu(true);
+    el('teksKunci').textContent = 'Jawaban: ' + jawabanBenar;
+    setTimeout(function () {
+      if (soalKe >= TOTAL_SOAL) { tampilAkhir(); }
+      else { soalKe++; mulaiRonde(); }
+    }, 2600);
+  }
+  function jawab(n) {
+    if (rondeSelesai) return;
+    var kolom = el('jawab' + n);
+    if (kolom.value === '') { kolom.focus(); return; }
+    var nilai = parseInt(kolom.value, 10);
+    var lawan = n === 1 ? 2 : 1;
+    if (nilai === jawabanBenar) {
+      skor[n - 1]++;
+      el('skor' + n).textContent = skor[n - 1];
+      el('pesan' + n).textContent = '🎉 Betul! +1 Durian!';
+      el('pesan' + n).className = 'pesan betul';
+      el('pesan' + lawan).textContent = 'Ronde selesai — lawanmu lebih cepat!';
+      el('pesan' + lawan).className = 'pesan netral';
+    } else {
+      el('pesan' + n).textContent = 'Belum tepat.';
+      el('pesan' + n).className = 'pesan netral';
+      el('pesan' + lawan).textContent = 'Ronde selesai.';
+      el('pesan' + lawan).className = 'pesan netral';
+    }
+    akhiriRonde(n);
+  }
+  function tampilAkhir() {
+    tampil('layarAkhir');
+    el('skorAkhir1').textContent = nama[0] + ' — 🍈 ' + skor[0];
+    el('skorAkhir2').textContent = nama[1] + ' — 🍈 ' + skor[1];
+    if (skor[0] === skor[1]) {
+      el('judulAkhir').textContent = 'Hasilnya Seri!';
+      el('teksPemenang').textContent = 'Kedua pemain sama kuat. Main lagi untuk menentukan Raja Durian!';
+    } else {
+      el('judulAkhir').textContent = 'Raja Durian Telah Ditemukan!';
+      el('teksPemenang').textContent = '🏆 ' + (skor[0] > skor[1] ? nama[0] : nama[1]) + ' Juara!';
+    }
+  }
+  function mulaiPermainan() {
+    nama[0] = el('nama1').value.trim() || 'Pemain 1';
+    nama[1] = el('nama2').value.trim() || 'Pemain 2';
+    el('labelNama1').textContent = nama[0];
+    el('labelNama2').textContent = nama[1];
+    skor = [0, 0];
+    el('skor1').textContent = '0';
+    el('skor2').textContent = '0';
+    soalKe = 1;
+    tampil('layarMain');
+    mulaiRonde();
+  }
+  el('btnMulai').addEventListener('click', mulaiPermainan);
+  el('btnLagi').addEventListener('click', function () { tampil('layarAwal'); });
+  el('btnJawab1').addEventListener('click', function () { jawab(1); });
+  el('btnJawab2').addEventListener('click', function () { jawab(2); });
+  el('jawab1').addEventListener('keydown', function (e) { if (e.key === 'Enter') jawab(1); });
+  el('jawab2').addEventListener('keydown', function (e) { if (e.key === 'Enter') jawab(2); });
+})();
+</script>
+<!-- gaya-portal-tarung-riwut -->
+<div id="bar-portal-tr"><a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="logo">🛶</span>Tarung Riwut Berbagi</a><span class="judul">Duel Durian</span></div>
+<nav id="nav-portal-tr">
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="ic">🏠</span>Beranda</a>
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/" class="aktif"><span class="ic">🎮</span>Aplikasi</a>
+<a href="https://herrysalsabila12-ship-it.github.io/daftar-rangkuman/"><span class="ic">📚</span>Rangkuman</a>
+<a href="https://wa.me/?text=%F0%9F%9B%B6%20TARUNG%20RIWUT%20BERBAGI%0Ahttps%3A%2F%2Fherrysalsabila12-ship-it.github.io%2Ftarung-riwut-berbagi%2F" target="_blank" rel="noopener"><span class="ic">💬</span>Bagikan</a>
+</nav>
 </body>
 </html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arung Kata &amp; Angka — Sungai Katingan | SMP Tarung Riwut</title>
+<style>
+:root{--biru:#0b5fa5;--biru2:#083b66;--toska:#0e9f8a;--kuning:#f5b301;--latar:#eef6fb;--kartu:#fff;--teks:#16324a;--lembut:#5b7a90}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:linear-gradient(180deg,#bfe3f5 0,#eef6fb 260px);color:var(--teks);min-height:100vh}
+.bungkus{max-width:880px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:22px 10px 6px}
+.logo{font-size:52px;line-height:1}
+h1{font-size:clamp(26px,6vw,40px);color:var(--biru2);letter-spacing:.5px}
+.sub{color:var(--biru);font-weight:600;margin-top:4px}
+.sekolah{color:var(--lembut);font-size:14px;margin-top:2px}
+.kartu{background:var(--kartu);border-radius:18px;box-shadow:0 6px 22px rgba(8,59,102,.10);padding:20px;margin-top:18px}
+label{font-weight:700;font-size:14px;display:block;margin:12px 0 6px}
+input,select{width:100%;padding:13px 14px;border:2px solid #cfe3f0;border-radius:12px;font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--biru)}
+.tombol{display:block;width:100%;padding:15px;border:none;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:16px}
+.utama{background:linear-gradient(90deg,var(--biru),var(--toska));color:#fff}
+.utama:active{transform:scale(.99)}
+.kedua{background:#e3f0f8;color:var(--biru2)}
+.profil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.profil .nama{font-size:19px;font-weight:800}
+.chip{background:#fff4d6;border:2px solid var(--kuning);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+h2.jalur{margin:26px 0 4px;font-size:22px;color:var(--biru2)}
+p.ket{color:var(--lembut);font-size:14px;margin-bottom:12px}
+.misi{display:flex;gap:14px;align-items:center;background:var(--kartu);border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 4px 16px rgba(8,59,102,.08);border-left:8px solid var(--biru)}
+.misi.angka{border-left-color:var(--toska)}
+.misi .ikon{font-size:34px;width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;background:#e8f3fb;border-radius:14px}
+.misi .isi{flex:1;min-width:0}
+.misi .judul{font-weight:800;font-size:17px}
+.misi .desc{color:var(--lembut);font-size:13.5px;margin-top:2px}
+.misi .bintang{font-size:16px;letter-spacing:2px;margin-top:4px}
+.mulai{flex:0 0 auto;background:var(--biru);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.misi.angka .mulai{background:var(--toska)}
+.bar{height:14px;background:#dcebf5;border-radius:999px;overflow:hidden;margin:14px 0 6px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--kuning),#ff8a00);border-radius:999px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;color:var(--lembut);font-size:14px;font-weight:700}
+.soal{font-size:19px;font-weight:700;line-height:1.5;margin:16px 0 6px;white-space:pre-line}
+.pilihan{display:block;width:100%;text-align:left;padding:15px 16px;margin-top:12px;border:2.5px solid #cfe3f0;background:#fff;border-radius:14px;font-size:16.5px;font-family:inherit;cursor:pointer;line-height:1.45}
+.pilihan:hover{border-color:var(--biru)}
+.pilihan.benar{border-color:var(--toska);background:#e6f7f3;font-weight:700}
+.pilihan.dipilih{border-color:var(--kuning);background:#fff8e1}
+.pilihan:disabled{cursor:default;opacity:.92}
+.umpan{margin-top:16px;padding:14px 16px;border-radius:14px;background:#eef6fb;font-size:15.5px;line-height:1.55;display:none}
+.umpan.tampil{display:block}
+.skor-besar{font-size:56px;font-weight:900;color:var(--biru2);text-align:center}
+.tengah{text-align:center}
+.lencana{font-size:64px;text-align:center;line-height:1.2}
+.kecil{font-size:13px;color:var(--lembut)}
+footer{text-align:center;color:var(--lembut);font-size:13px;margin-top:30px}
+.sembunyi{display:none!important}
+</style>
+<style id="gaya-portal-tr">
+#bar-portal-tr{position:fixed;top:0;left:0;right:0;z-index:99998;display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(95deg,#075985,#0284c7);color:#fff;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;box-shadow:0 8px 22px rgba(3,60,100,.35)}
+#bar-portal-tr a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
+#bar-portal-tr .judul{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
+#bar-portal-tr .logo{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+#nav-portal-tr{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99998;background:#fff;border-radius:22px;box-shadow:0 16px 36px rgba(3,60,100,.3);display:flex;padding:7px;gap:4px;width:min(520px,94vw);font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif}
+#nav-portal-tr a{flex:1;text-align:center;text-decoration:none;color:#7d99ad;font-weight:700;font-size:12px;padding:8px 2px;border-radius:16px;line-height:1.3}
+#nav-portal-tr a .ic{display:block;font-size:20px}
+#nav-portal-tr a.aktif{background:linear-gradient(150deg,#075985,#0284c7);color:#fff}
+body{padding-top:52px!important;padding-bottom:92px!important}
+</style></head>
+<body>
+<div class="bungkus">
+<header>
+  <div class="logo">🛶</div>
+  <h1>Arung Kata &amp; Angka</h1>
+  <div class="sub">Petualangan Literasi &amp; Numerasi Sungai Katingan</div>
+  <div class="sekolah">SMP Tarung Riwut · Luwuk Kanan</div>
+</header>
+
+<!-- MASUK -->
+<section id="layar-masuk" class="kartu">
+  <p style="line-height:1.6">Selamat datang, Penjelajah! Arungi Sungai Katingan, selesaikan misi <b>Kata</b> dan misi <b>Angka</b>, kumpulkan poin dan bintang, dan raih lencana penjelajah sungai. 🌊</p>
+  <label for="nama">Nama kamu</label>
+  <input id="nama" type="text" placeholder="Tulis namamu…" autocomplete="off">
+  <label for="kelas">Kelas</label>
+  <select id="kelas">
+    <option value="VII">Kelas VII</option>
+    <option value="VIII">Kelas VIII</option>
+    <option value="IX">Kelas IX</option>
+  </select>
+  <button class="tombol utama" id="btn-masuk">Mulai Berlayar 🚣</button>
+</section>
+
+<!-- PETA MISI -->
+<section id="layar-peta" class="sembunyi">
+  <div class="kartu profil">
+    <div>
+      <div class="nama" id="profil-nama">Halo!</div>
+      <div class="kecil" id="profil-kelas"></div>
+    </div>
+    <div class="chip">⭐ <span id="profil-poin">0</span> poin</div>
+  </div>
+  <div id="daftar-misi"></div>
+  <button class="tombol kedua" id="btn-ganti">Ganti Nama / Kelas</button>
+  <button class="tombol kedua" id="btn-reset">Atur Ulang Kemajuan</button>
+</section>
+
+<!-- KUIS -->
+<section id="layar-kuis" class="kartu sembunyi">
+  <div class="meta"><span id="kuis-judul"></span><span id="kuis-poin"></span></div>
+  <div class="bar"><div id="kuis-bar" style="width:0%"></div></div>
+  <div class="meta"><span id="kuis-nomor"></span><span id="kuis-skor"></span></div>
+  <div class="soal" id="kuis-soal"></div>
+  <div id="kuis-pilihan"></div>
+  <div class="umpan" id="kuis-umpan"></div>
+  <button class="tombol utama sembunyi" id="btn-lanjut">Lanjut ➜</button>
+  <button class="tombol kedua" id="btn-keluar">Keluar ke Peta Misi</button>
+</section>
+
+<!-- HASIL -->
+<section id="layar-hasil" class="kartu sembunyi">
+  <div class="lencana" id="hasil-lencana">🏅</div>
+  <h2 class="tengah" id="hasil-judul" style="color:var(--biru2)"></h2>
+  <div class="skor-besar" id="hasil-skor"></div>
+  <p class="tengah" id="hasil-teks" style="line-height:1.6"></p>
+  <div class="tengah" id="hasil-bintang" style="font-size:30px;letter-spacing:6px;margin-top:8px"></div>
+  <button class="tombol utama" id="btn-peta">Kembali ke Peta Misi 🗺️</button>
+  <button class="tombol kedua" id="btn-ulang">Ulangi Misi Ini</button>
+</section>
+
+<footer>© Herry Gunawan, S.Pd. · SMP Tarung Riwut — belajar sambil berlayar di Sungai Katingan 🛶</footer>
+</div>
+
+<script>
+var MISI = [
+ // ===== JALUR KATA (LITERASI) =====
+ {id:'kata1', jalur:'kata', ikon:'🚪', judul:'Dermaga Kata Baku', desc:'Memilih kata baku sesuai KBBI', soal:[
+   {t:'Kata baku dari “apotik” adalah …', p:['apotek','apotik','apotekk','apotheek'], j:0, u:'Bentuk bakunya “apotek”.'},
+   {t:'Kalimat yang menggunakan kata baku adalah …', p:['Ibu membeli cabe di pasar.','Kakak berangkat ke sekolah naik bis.','Ayah membaca koran di teras.','Adik memakai kaos merah.'], j:2, u:'“Koran” adalah kata baku; cabe→cabai, bis→bus, kaos→kaus.'},
+   {t:'Kata baku dari “ijin” adalah …', p:['ijin','izin','ijinn','izinn'], j:1, u:'Bentuk bakunya “izin”.'},
+   {t:'Penulisan kata yang baku adalah …', p:['sistim','sistem','sisteem','sistiem'], j:1, u:'Bentuk bakunya “sistem”.'},
+   {t:'Kata baku dari “nasehat” adalah …', p:['nasehat','nasihat','nasiihat','nasehaat'], j:1, u:'Bentuk bakunya “nasihat”.'},
+   {t:'Kalimat dengan kata baku yang tepat adalah …', p:['Kami mengadakan rapat di aula.','Dia sangat rajin dan pinter.','Tolong ambilkan sendok di dapur.','Besok kita praktek di lab.'], j:0, u:'“Pinter”→pintar dan “praktek”→praktik adalah bentuk tidak baku.'},
+   {t:'Kata baku dari “resiko” adalah …', p:['resiko','risiko','resikko','risikko'], j:1, u:'Bentuk bakunya “risiko”.'},
+   {t:'Penulisan yang baku adalah …', p:['jadual','jadwal','jaduwal','jadwaal'], j:1, u:'Bentuk bakunya “jadwal”.'}
+ ]},
+ {id:'kata2', jalur:'kata', ikon:'🔁', judul:'Arus Sinonim & Antonim', desc:'Persamaan dan lawan kata', soal:[
+   {t:'Sinonim kata “gembira” adalah …', p:['sedih','senang','marah','lelah'], j:1, u:'Gembira bersinonim dengan senang.'},
+   {t:'Antonim kata “rajin” adalah …', p:['tekun','giat','malas','cepat'], j:2, u:'Lawan kata rajin adalah malas.'},
+   {t:'Sinonim kata “cepat” adalah …', p:['lambat','lekas','pelan','jauh'], j:1, u:'Cepat bersinonim dengan lekas.'},
+   {t:'Antonim kata “terang” adalah …', p:['cerah','gelap','jelas','bersih'], j:1, u:'Lawan kata terang adalah gelap.'},
+   {t:'Sinonim kata “berani” adalah …', p:['takut','gagah','lemah','ragu'], j:1, u:'Berani bersinonim dengan gagah.'},
+   {t:'Antonim kata “naik” adalah …', p:['turun','tinggi','melompat','berlari'], j:0, u:'Lawan kata naik adalah turun.'},
+   {t:'Sinonim kata “sulit” adalah …', p:['mudah','sukar','ringan','sederhana'], j:1, u:'Sulit bersinonim dengan sukar.'},
+   {t:'Antonim kata “jauh” adalah …', p:['dekat','panjang','lebar','dalam'], j:0, u:'Lawan kata jauh adalah dekat.'}
+ ]},
+ {id:'kata3', jalur:'kata', ikon:'💡', judul:'Teluk Ide Pokok', desc:'Menemukan gagasan utama paragraf', soal:[
+   {t:'“Sungai Katingan adalah urat nadi kehidupan warga. Perahu mengangkut hasil kebun, ikan sungai menjadi lauk, dan airnya menghidupi sawah di tepian.”\nIde pokok paragraf itu adalah …', p:['Perahu mengangkut hasil kebun','Sungai Katingan penting bagi kehidupan warga','Ikan sungai menjadi lauk','Sawah berada di tepian sungai'], j:1, u:'Kalimat pertama adalah gagasan utama; kalimat lain penjelas.'},
+   {t:'“Membaca buku setiap hari menambah kosakata. Selain itu, membaca melatih daya ingat dan membuat kita mengenal dunia yang lebih luas.”\nIde pokoknya adalah …', p:['Membaca melatih daya ingat','Manfaat membaca buku setiap hari','Kosakata bertambah','Mengenal dunia luas'], j:1, u:'Seluruh kalimat menjelaskan manfaat membaca.'},
+   {t:'“Gotong royong masih hidup di desa kami. Warga bersama membersihkan jalan, memperbaiki jembatan, dan membantu tetangga yang kesusahan.”\nIde pokok paragraf tersebut …', p:['Warga membersihkan jalan','Jembatan diperbaiki bersama','Gotong royong masih hidup di desa','Tetangga yang kesusahan dibantu'], j:2, u:'Kalimat pertama adalah ide pokok.'},
+   {t:'“Durian adalah buah kebanggaan Kalimantan. Dagingnya tebal, rasanya manis legit, dan aromanya harum menyengat.”\nIde pokoknya adalah …', p:['Aroma durian menyengat','Daging durian tebal','Durian buah kebanggaan Kalimantan','Rasa durian manis'], j:2, u:'Kalimat pertama menyatakan gagasan utama.'},
+   {t:'“Olahraga teratur membuat tubuh bugar. Jantung menjadi kuat, tidur lebih nyenyak, dan pikiran terasa segar.”\nIde pokok paragraf itu …', p:['Tidur lebih nyenyak','Olahraga teratur membuat tubuh bugar','Jantung menjadi kuat','Pikiran terasa segar'], j:1, u:'Kalimat pertama adalah ide pokok.'},
+   {t:'“Hutan hujan tropis menyimpan keanekaragaman hayati yang tinggi. Di dalamnya hidup orangutan, bekantan, dan ribuan jenis tumbuhan.”\nIde pokoknya …', p:['Orangutan hidup di hutan','Hutan hujan tropis kaya keanekaragaman hayati','Bekantan adalah hewan langka','Ribuan tumbuhan di hutan'], j:1, u:'Kalimat pertama adalah gagasan utama.'},
+   {t:'“Menabung sejak dini melatih kedisiplinan. Uang yang terkumpul dapat dipakai untuk keperluan penting di kemudian hari.”\nIde pokok paragraf tersebut …', p:['Uang dipakai untuk keperluan penting','Menabung melatih kedisiplinan','Keperluan di kemudian hari','Disiplin itu penting'], j:1, u:'Kalimat pertama adalah ide pokok.'},
+   {t:'“Internet memudahkan siswa belajar. Materi dapat dicari kapan saja, dan diskusi dengan guru bisa dilakukan dari rumah.”\nIde pokoknya adalah …', p:['Diskusi dari rumah','Materi dicari kapan saja','Internet memudahkan siswa belajar','Guru mengajar dari rumah'], j:2, u:'Kalimat pertama menyatakan gagasan utama.'}
+ ]},
+ {id:'kata4', jalur:'kata', ikon:'🔎', judul:'Jembatan Informasi', desc:'Menemukan informasi tersurat dalam teks', soal:[
+   {t:'“Festival Budaya Isen Mulang digelar setiap tahun di Palangka Raya. Festival ini menampilkan tari daerah, lomba perahu, dan pameran kerajinan Dayak.”\nFestival Isen Mulang digelar di …', p:['Kasongan','Palangka Raya','Sampit','Banjarmasin'], j:1, u:'Tertulis jelas: di Palangka Raya.'},
+   {t:'“SMP Tarung Riwut memiliki 67 siswa. Kelas VII berjumlah 16 siswa, kelas VIII 28 siswa, dan kelas IX 23 siswa.”\nJumlah siswa kelas VIII adalah …', p:['16 siswa','23 siswa','28 siswa','67 siswa'], j:2, u:'Kelas VIII berjumlah 28 siswa.'},
+   {t:'“Bekantan adalah hewan endemik Kalimantan. Hidungnya besar dan bulunya berwarna cokelat kemerahan.”\nCiri bekantan menurut teks adalah …', p:['Ekornya panjang','Hidungnya besar','Kakinya pendek','Matanya besar'], j:1, u:'Teks menyebut hidungnya besar.'},
+   {t:'“Perpustakaan sekolah buka pukul 07.00 sampai 15.00. Siswa dapat meminjam maksimal dua buku selama satu minggu.”\nSiswa boleh meminjam buku paling banyak …', p:['Satu buku','Dua buku','Tiga buku','Empat buku'], j:1, u:'Maksimal dua buku.'},
+   {t:'“Rotan tumbuh merambat di hutan Kalimantan. Batangnya yang kuat dipakai untuk membuat kursi, tikar, dan keranjang.”\nRotan dipakai untuk membuat …', p:['Kapal','Kursi dan tikar','Kaca','Besi'], j:1, u:'Teks menyebut kursi, tikar, dan keranjang.'},
+   {t:'“Ujian semester dimulai hari Senin. Mata pelajaran pertama yang diujikan adalah Bahasa Indonesia.”\nUjian dimulai pada hari …', p:['Selasa','Rabu','Senin','Jumat'], j:2, u:'Dimulai hari Senin.'},
+   {t:'“Ikan haruan hidup di rawa dan sungai. Ikan ini kaya protein dan baik untuk penyembuhan luka.”\nIkan haruan hidup di …', p:['Laut dalam','Rawa dan sungai','Kolam renang','Danau buatan'], j:1, u:'Hidup di rawa dan sungai.'},
+   {t:'“Kakek menanam 40 pohon karet di kebunnya. Setiap pagi ia menyadap getahnya untuk dijual ke pengepul.”\nJumlah pohon karet kakek adalah …', p:['14 pohon','40 pohon','44 pohon','400 pohon'], j:1, u:'Sebanyak 40 pohon.'}
+ ]},
+ {id:'kata5', jalur:'kata', ikon:'🏁', judul:'Muara Simpulan', desc:'Menyimpulkan isi teks', soal:[
+   {t:'“Rina selalu membawa bekal dari rumah. Ia juga menabung sisa uang jajannya setiap hari. Dalam tiga bulan, tabungannya cukup untuk membeli buku cerita.”\nSimpulan yang tepat adalah …', p:['Rina suka buku cerita','Hemat dan menabung membuat Rina bisa membeli buku','Bekal dari rumah itu enak','Uang jajan Rina besar'], j:1, u:'Kebiasaan hemat Rina membuahkan hasil.'},
+   {t:'“Hujan turun deras semalaman. Pagi harinya, jalan desa tergenang dan perahu menjadi satu-satunya alat transportasi warga.”\nSimpulannya …', p:['Warga suka naik perahu','Hujan deras menyebabkan jalan tergenang','Perahu alat transportasi tercepat','Jalan desa rusak'], j:1, u:'Genangan disebabkan hujan deras semalaman.'},
+   {t:'“Dedi berlatih berlari setiap sore. Ia juga menjaga pola makan dan tidur cukup. Saat lomba tiba, ia meraih juara pertama.”\nSimpulan teks tersebut …', p:['Dedi suka berlari','Latihan dan pola hidup sehat membawa Dedi juara','Tidur cukup itu penting','Lomba lari diadakan sore hari'], j:1, u:'Kemenangan hasil latihan dan pola hidup sehat.'},
+   {t:'“Sampah plastik dibuang ke sungai. Ikan-ikan mati dan air menjadi kotor. Warga pun kesulitan mendapat air bersih.”\nSimpulannya …', p:['Ikan mati karena penyakit','Membuang sampah ke sungai merusak lingkungan','Air bersih sulit didapat','Plastik tidak bisa terurai'], j:1, u:'Sampah di sungai merusak lingkungan dan air.'},
+   {t:'“Sinta membaca buku cerita rakyat setiap malam. Ia jadi hafal banyak kisah dan pandai bercerita di depan kelas.”\nSimpulan yang tepat …', p:['Sinta suka bercerita','Kebiasaan membaca membuat Sinta pandai bercerita','Cerita rakyat itu menarik','Kelas Sinta menyenangkan'], j:1, u:'Membaca rutin membuat Sinta pandai bercerita.'},
+   {t:'“Petani menanam padi saat musim hujan tiba. Air melimpah membuat sawah subur. Panen pun melimpah ruah.”\nSimpulannya …', p:['Musim hujan selalu datang','Air yang melimpah membuat panen berhasil','Padi ditanam di sawah','Petani bekerja keras'], j:1, u:'Kecukupan air membuat panen melimpah.'},
+   {t:'“Budi selalu datang tepat waktu. Tugasnya selesai sebelum tenggat. Guru pun memercayainya menjadi ketua kelas.”\nSimpulan teks itu …', p:['Budi ketua kelas','Kedisiplinan membuat Budi dipercaya','Tugas Budi banyak','Guru menyayangi Budi'], j:1, u:'Disiplin mendatangkan kepercayaan.'},
+   {t:'“Pohon-pohon di tepi sungai ditebang. Tanah menjadi gundul dan mudah longsor saat hujan. Sungai pun meluap membanjiri rumah warga.”\nSimpulannya …', p:['Hujan menyebabkan banjir','Penebangan pohon di tepi sungai menyebabkan longsor dan banjir','Rumah warga di tepi sungai','Tanah gundul itu jelek'], j:1, u:'Penebangan pohon adalah akar masalahnya.'}
+ ]},
+ // ===== JALUR ANGKA (NUMERASI) =====
+ {id:'angka1', jalur:'angka', ikon:'🧮', judul:'Arus Operasi Bilangan', desc:'Tambah, kurang, kali, bagi', soal:[
+   {t:'Hasil dari 247 + 386 adalah …', p:['623','633','643','613'], j:1, u:'247 + 386 = 633.'},
+   {t:'Hasil dari 915 − 478 adalah …', p:['437','447','427','457'], j:0, u:'915 − 478 = 437.'},
+   {t:'Hasil dari 36 × 25 adalah …', p:['800','850','900','950'], j:2, u:'36 × 25 = 900.'},
+   {t:'Hasil dari 864 : 12 adalah …', p:['62','72','82','68'], j:1, u:'864 : 12 = 72.'},
+   {t:'Hasil dari 15 + 6 × 4 adalah …', p:['84','39','60','45'], j:1, u:'Perkalian didahulukan: 15 + 24 = 39.'},
+   {t:'Hasil dari (48 − 18) : 5 adalah …', p:['6','5','7','8'], j:0, u:'(48 − 18) : 5 = 30 : 5 = 6.'},
+   {t:'Suhu di Kasongan siang hari 34°C, malam hari turun 9°C. Suhu malam hari adalah …', p:['43°C','25°C','27°C','23°C'], j:1, u:'34 − 9 = 25°C.'},
+   {t:'Sebuah perahu mengangkut 8 keranjang durian. Setiap keranjang berisi 15 buah. Jumlah durian seluruhnya …', p:['100 buah','110 buah','120 buah','130 buah'], j:2, u:'8 × 15 = 120 buah.'}
+ ]},
+ {id:'angka2', jalur:'angka', ikon:'🍰', judul:'Teluk Pecahan', desc:'Pecahan, desimal, dan persen', soal:[
+   {t:'Hasil dari 3/4 + 1/2 adalah …', p:['4/6','5/4','4/4','3/8'], j:1, u:'3/4 + 2/4 = 5/4.'},
+   {t:'Bentuk desimal dari 3/5 adalah …', p:['0,3','0,5','0,6','0,35'], j:2, u:'3 : 5 = 0,6.'},
+   {t:'25% dari 200 adalah …', p:['25','40','50','75'], j:2, u:'25/100 × 200 = 50.'},
+   {t:'Hasil dari 5/6 − 1/3 adalah …', p:['4/3','1/2','4/6','2/3'], j:1, u:'5/6 − 2/6 = 3/6 = 1/2.'},
+   {t:'Pecahan yang senilai dengan 2/3 adalah …', p:['4/9','6/9','3/6','8/9'], j:1, u:'2/3 = 6/9.'},
+   {t:'Ibu membagi kue menjadi 8 potong sama besar. Adik makan 3 potong. Bagian kue yang dimakan adik adalah …', p:['3/8','5/8','3/5','8/3'], j:0, u:'3 dari 8 potong = 3/8.'},
+   {t:'Hasil dari 1/2 × 4/5 adalah …', p:['5/10','2/5','4/7','1/5'], j:1, u:'1/2 × 4/5 = 4/10 = 2/5.'},
+   {t:'Harga buku Rp50.000 didiskon 20%. Harga yang dibayar adalah …', p:['Rp40.000','Rp45.000','Rp30.000','Rp48.000'], j:0, u:'Diskon Rp10.000, jadi bayar Rp40.000.'}
+ ]},
+ {id:'angka3', jalur:'angka', ikon:'⚖️', judul:'Jembatan Perbandingan', desc:'Rasio, skala, dan kecepatan', soal:[
+   {t:'Perbandingan kelereng Andi dan Budi 3 : 5. Jika kelereng Andi 12, kelereng Budi adalah …', p:['15','18','20','24'], j:2, u:'12 : 3 = 4, maka Budi = 5 × 4 = 20.'},
+   {t:'Skala peta 1 : 100.000. Jarak dua desa pada peta 4 cm. Jarak sebenarnya adalah …', p:['400 m','4 km','40 km','400 km'], j:1, u:'4 × 100.000 cm = 400.000 cm = 4 km.'},
+   {t:'Sebuah mobil menempuh 180 km dalam 3 jam. Kecepatan rata-ratanya …', p:['50 km/jam','60 km/jam','70 km/jam','90 km/jam'], j:1, u:'180 : 3 = 60 km/jam.'},
+   {t:'Untuk membuat 4 gelas es teh perlu 8 sendok gula. Untuk 10 gelas perlu gula …', p:['16 sendok','18 sendok','20 sendok','24 sendok'], j:2, u:'1 gelas = 2 sendok, 10 gelas = 20 sendok.'},
+   {t:'Perbandingan uang Sari dan Tono 2 : 3. Jumlah uang mereka Rp50.000. Uang Tono adalah …', p:['Rp20.000','Rp25.000','Rp30.000','Rp35.000'], j:2, u:'Tono = 3/5 × 50.000 = Rp30.000.'},
+   {t:'Jarak Kasongan–Palangka Raya sekitar 90 km. Jika ditempuh dengan kecepatan 45 km/jam, waktu tempuhnya …', p:['1 jam','2 jam','3 jam','4 jam'], j:1, u:'90 : 45 = 2 jam.'},
+   {t:'Campuran sirup dan air 1 : 4. Jika sirup 250 ml, air yang dibutuhkan …', p:['500 ml','750 ml','1.000 ml','1.250 ml'], j:2, u:'4 × 250 = 1.000 ml.'},
+   {t:'Tinggi pohon pada gambar 6 cm dengan skala 1 : 200. Tinggi pohon sebenarnya …', p:['6 m','10 m','12 m','20 m'], j:2, u:'6 × 200 cm = 1.200 cm = 12 m.'}
+ ]},
+ {id:'angka4', jalur:'angka', ikon:'📐', judul:'Tanjung Geometri', desc:'Keliling, luas, dan volume', soal:[
+   {t:'Keliling persegi dengan sisi 9 cm adalah …', p:['18 cm','27 cm','36 cm','81 cm'], j:2, u:'4 × 9 = 36 cm.'},
+   {t:'Luas persegi panjang 12 cm × 7 cm adalah …', p:['38 cm²','84 cm²','72 cm²','96 cm²'], j:1, u:'12 × 7 = 84 cm².'},
+   {t:'Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah …', p:['60 cm²','30 cm²','16 cm²','36 cm²'], j:1, u:'(10 × 6) : 2 = 30 cm².'},
+   {t:'Volume kubus dengan rusuk 5 cm adalah …', p:['25 cm³','75 cm³','125 cm³','150 cm³'], j:2, u:'5 × 5 × 5 = 125 cm³.'},
+   {t:'Keliling lingkaran dengan diameter 14 cm (π = 22/7) adalah …', p:['22 cm','44 cm','88 cm','154 cm'], j:1, u:'22/7 × 14 = 44 cm.'},
+   {t:'Sebuah taman berbentuk persegi panjang 20 m × 15 m. Luas taman itu …', p:['35 m²','70 m²','300 m²','150 m²'], j:2, u:'20 × 15 = 300 m².'},
+   {t:'Volume balok 8 cm × 5 cm × 4 cm adalah …', p:['80 cm³','120 cm³','160 cm³','200 cm³'], j:2, u:'8 × 5 × 4 = 160 cm³.'},
+   {t:'Sudut siku-siku besarnya …', p:['45°','90°','120°','180°'], j:1, u:'Sudut siku-siku = 90°.'}
+ ]},
+ {id:'angka5', jalur:'angka', ikon:'📊', judul:'Muara Data', desc:'Rata-rata, median, modus', soal:[
+   {t:'Nilai ulangan Dina: 70, 80, 90. Rata-ratanya adalah …', p:['75','80','85','90'], j:1, u:'(70+80+90) : 3 = 80.'},
+   {t:'Data: 5, 7, 7, 9, 10. Modusnya adalah …', p:['5','7','9','10'], j:1, u:'Angka 7 muncul paling sering.'},
+   {t:'Data terurut: 3, 5, 8, 10, 12. Mediannya adalah …', p:['5','8','10','7'], j:1, u:'Nilai tengahnya 8.'},
+   {t:'Rata-rata dari 12, 15, 18, 15 adalah …', p:['14','15','16','17'], j:1, u:'(12+15+18+15) : 4 = 60 : 4 = 15.'},
+   {t:'Selisih nilai tertinggi dan terendah dari data 45, 60, 52, 78, 66 adalah …', p:['23','33','28','18'], j:1, u:'78 − 45 = 33.'},
+   {t:'Tinggi 4 siswa: 140, 145, 150, 145 cm. Rata-rata tinggi mereka …', p:['143 cm','145 cm','147 cm','150 cm'], j:1, u:'580 : 4 = 145 cm.'},
+   {t:'Data penjualan ikan (kg): Senin 20, Selasa 25, Rabu 20, Kamis 30. Hari penjualan terbanyak adalah …', p:['Senin','Selasa','Rabu','Kamis'], j:3, u:'Kamis 30 kg, terbanyak.'},
+   {t:'Median dari data 4, 6, 6, 8 adalah …', p:['5','6','7','8'], j:1, u:'(6 + 6) : 2 = 6.'}
+ ]}
+];
+
+var simpan = JSON.parse(localStorage.getItem('arungKataAngka') || '{}');
+if(!simpan.selesai) simpan.selesai = {};
+function simpanData(){ localStorage.setItem('arungKataAngka', JSON.stringify(simpan)); }
+function $(id){ return document.getElementById(id); }
+function tampil(id){
+  ['layar-masuk','layar-peta','layar-kuis','layar-hasil'].forEach(function(x){
+    $(x).classList.toggle('sembunyi', x !== id);
+  });
+  window.scrollTo(0,0);
+}
+function totalPoin(){
+  var t = 0;
+  for(var k in simpan.selesai) t += simpan.selesai[k].poin;
+  return t;
+}
+function bintangDari(benar, total){
+  var r = benar/total;
+  if(r >= 0.875) return 3;
+  if(r >= 0.625) return 2;
+  if(r >= 0.375) return 1;
+  return 0;
+}
+function gambarBintang(n){
+  var s = '';
+  for(var i=0;i<3;i++) s += (i < n ? '⭐' : '☆');
+  return s;
+}
+
+function gambarPeta(){
+  $('profil-nama').textContent = 'Halo, ' + simpan.nama + '! 👋';
+  $('profil-kelas').textContent = 'Kelas ' + simpan.kelas + ' · SMP Tarung Riwut';
+  $('profil-poin').textContent = totalPoin();
+  var html = '';
+  [['kata','📖 Jalur Kata — Literasi','Arungi dermaga kata: kata baku, sinonim, ide pokok, informasi, dan simpulan.'],
+   ['angka','🔢 Jalur Angka — Numerasi','Arungi arus angka: operasi bilangan, pecahan, perbandingan, geometri, dan data.']].forEach(function(jalur){
+    html += '<h2 class="jalur">' + jalur[1] + '</h2><p class="ket">' + jalur[2] + '</p>';
+    MISI.filter(function(m){ return m.jalur === jalur[0]; }).forEach(function(m){
+      var s = simpan.selesai[m.id];
+      html += '<div class="misi' + (m.jalur==='angka' ? ' angka' : '') + '">'
+        + '<div class="ikon">' + m.ikon + '</div>'
+        + '<div class="isi"><div class="judul">' + m.judul + '</div>'
+        + '<div class="desc">' + m.desc + ' · ' + m.soal.length + ' soal</div>'
+        + '<div class="bintang">' + (s ? gambarBintang(s.bintang) + ' <span class="kecil">skor terbaik ' + s.benar + '/' + m.soal.length + '</span>' : '<span class="kecil">Belum diarungi</span>') + '</div></div>'
+        + '<button class="mulai" data-misi="' + m.id + '">' + (s ? 'Main Lagi' : 'Mulai ▶') + '</button></div>';
+    });
+  });
+  $('daftar-misi').innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-misi]'), function(b){
+    b.addEventListener('click', function(){ mulaiMisi(b.getAttribute('data-misi')); });
+  });
+  tampil('layar-peta');
+}
+
+var sesi = null;
+function mulaiMisi(id){
+  var m = MISI.filter(function(x){ return x.id === id; })[0];
+  sesi = { misi:m, nomor:0, benar:0, poin:0, dijawab:false };
+  tampil('layar-kuis');
+  gambarSoal();
+}
+function gambarSoal(){
+  var m = sesi.misi, s = m.soal[sesi.nomor];
+  sesi.dijawab = false;
+  $('kuis-judul').textContent = m.ikon + ' ' + m.judul;
+  $('kuis-poin').textContent = '⭐ ' + sesi.poin + ' poin';
+  $('kuis-bar').style.width = (sesi.nomor / m.soal.length * 100) + '%';
+  $('kuis-nomor').textContent = 'Soal ' + (sesi.nomor+1) + ' dari ' + m.soal.length;
+  $('kuis-skor').textContent = 'Benar: ' + sesi.benar;
+  $('kuis-soal').textContent = s.t;
+  $('kuis-umpan').className = 'umpan';
+  $('kuis-umpan').textContent = '';
+  $('btn-lanjut').classList.add('sembunyi');
+  var huruf = ['A','B','C','D'];
+  $('kuis-pilihan').innerHTML = s.p.map(function(p,i){
+    return '<button class="pilihan" data-i="' + i + '">' + huruf[i] + '. ' + p + '</button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.pilihan'), function(b){
+    b.addEventListener('click', function(){ jawab(parseInt(b.getAttribute('data-i'),10)); });
+  });
+}
+function jawab(i){
+  if(sesi.dijawab) return;
+  sesi.dijawab = true;
+  var s = sesi.misi.soal[sesi.nomor];
+  var tombol = document.querySelectorAll('.pilihan');
+  Array.prototype.forEach.call(tombol, function(b){ b.disabled = true; });
+  tombol[s.j].classList.add('benar');
+  var umpan = $('kuis-umpan');
+  if(i === s.j){
+    sesi.benar++; sesi.poin += 10;
+    umpan.innerHTML = '✅ <b>Tepat sekali!</b> ' + s.u + ' <b>+10 poin</b>';
+  } else {
+    tombol[i].classList.add('dipilih');
+    umpan.innerHTML = '🌊 <b>Belum tepat</b> (jawabanmu ditandai kuning). Jawaban yang benar ditandai hijau. ' + s.u;
+  }
+  umpan.classList.add('tampil');
+  $('kuis-poin').textContent = '⭐ ' + sesi.poin + ' poin';
+  $('kuis-skor').textContent = 'Benar: ' + sesi.benar;
+  $('kuis-bar').style.width = ((sesi.nomor+1) / sesi.misi.soal.length * 100) + '%';
+  $('btn-lanjut').textContent = (sesi.nomor+1 >= sesi.misi.soal.length) ? 'Lihat Hasil 🏁' : 'Lanjut ➜';
+  $('btn-lanjut').classList.remove('sembunyi');
+}
+function selesaiMisi(){
+  var m = sesi.misi;
+  var bintang = bintangDari(sesi.benar, m.soal.length);
+  var lama = simpan.selesai[m.id];
+  if(!lama || sesi.poin > lama.poin){
+    simpan.selesai[m.id] = { benar:sesi.benar, poin:sesi.poin, bintang:bintang };
+    simpanData();
+  }
+  $('hasil-lencana').textContent = bintang===3 ? '🏆' : bintang===2 ? '🏅' : bintang===1 ? '🎖️' : '🛶';
+  $('hasil-judul').textContent = m.judul + ' Selesai!';
+  $('hasil-skor').textContent = sesi.benar + '/' + m.soal.length;
+  $('hasil-teks').innerHTML = 'Kamu menjawab benar <b>' + sesi.benar + ' dari ' + m.soal.length + ' soal</b> dan mengumpulkan <b>' + sesi.poin + ' poin</b>.' +
+    (bintang===3 ? ' Luar biasa, Penjelajah Sungai sejati!' : bintang===2 ? ' Hebat! Sedikit lagi bintang penuh.' : bintang===1 ? ' Bagus, terus berlatih ya!' : ' Tetap semangat, coba arungi lagi misinya!');
+  $('hasil-bintang').textContent = gambarBintang(bintang);
+  tampil('layar-hasil');
+}
+
+$('btn-masuk').addEventListener('click', function(){
+  var nama = $('nama').value.trim();
+  if(!nama){ alert('Tulis namamu dulu ya, Penjelajah!'); $('nama').focus(); return; }
+  simpan.nama = nama;
+  simpan.kelas = $('kelas').value;
+  simpanData();
+  gambarPeta();
+});
+$('btn-lanjut').addEventListener('click', function(){
+  sesi.nomor++;
+  if(sesi.nomor >= sesi.misi.soal.length) selesaiMisi();
+  else gambarSoal();
+});
+$('btn-keluar').addEventListener('click', gambarPeta);
+$('btn-peta').addEventListener('click', gambarPeta);
+$('btn-ulang').addEventListener('click', function(){ mulaiMisi(sesi.misi.id); });
+$('btn-ganti').addEventListener('click', function(){
+  $('nama').value = simpan.nama || '';
+  $('kelas').value = simpan.kelas || 'VII';
+  tampil('layar-masuk');
+});
+$('btn-reset').addEventListener('click', function(){
+  if(confirm('Atur ulang semua kemajuan dan poin?')){
+    simpan.selesai = {};
+    simpanData();
+    gambarPeta();
+  }
+});
+
+if(simpan.nama){
+  $('nama').value = simpan.nama;
+  $('kelas').value = simpan.kelas || 'VII';
+  gambarPeta();
+}
+</script>
+<!-- gaya-portal-tarung-riwut -->
+<div id="bar-portal-tr"><a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="logo">🛶</span>Tarung Riwut Berbagi</a><span class="judul">Arung Kata & Angka</span></div>
+<nav id="nav-portal-tr">
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="ic">🏠</span>Beranda</a>
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/" class="aktif"><span class="ic">🎮</span>Aplikasi</a>
+<a href="https://herrysalsabila12-ship-it.github.io/daftar-rangkuman/"><span class="ic">📚</span>Rangkuman</a>
+<a href="https://wa.me/?text=%F0%9F%9B%B6%20TARUNG%20RIWUT%20BERBAGI%0Ahttps%3A%2F%2Fherrysalsabila12-ship-it.github.io%2Ftarung-riwut-berbagi%2F" target="_blank" rel="noopener"><span class="ic">💬</span>Bagikan</a>
+</nav>
+</body>
+</html>

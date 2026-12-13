@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuruPintar AI — Belajar • Berkarya • Berbagi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ungu:#7c3aed; --ungu2:#6366f1; --ungu-muda:#a78bfa; --lav:#f1efff; --lav2:#e7e3ff;
+  --bg:#f5f4fb; --teks:#1e1b3a; --teks2:#6d6a8a; --putih:#fff;
+  --pink:#ec4899; --oren:#f59e0b; --hijau:#10b981; --biru:#3b82f6; --merah-soft:#fb7185;
+  --radius:22px; --shadow:0 10px 30px rgba(99,80,220,.10); --shadow2:0 4px 14px rgba(99,80,220,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--teks);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Nunito',sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--teks)}
+a{color:var(--ungu);font-weight:800;text-decoration:none}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#cfc9f5;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+.hidden{display:none!important}
+
+/* ---------- TOMBOL & FORM ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:12px 22px;border-radius:14px;transition:.18s;justify-content:center}
+.btn-ungu{background:linear-gradient(90deg,var(--ungu),var(--ungu2));color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.35)}
+.btn-ungu:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(124,58,237,.4)}
+.btn-putih{background:#fff;color:var(--ungu);border:2px solid var(--lav2)}
+.btn-putih:hover{border-color:var(--ungu-muda)}
+.btn-pink{background:linear-gradient(90deg,#f43f5e,#ec4899);color:#fff;box-shadow:0 8px 20px rgba(244,63,94,.3)}
+.btn-kecil{padding:8px 14px;font-size:13.5px;border-radius:11px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px;color:var(--teks)}
+.field .hint{font-weight:600;font-size:12px;color:var(--teks2);margin-top:4px}
+.inp{width:100%;padding:12px 15px;border:2px solid #e6e3f7;border-radius:13px;background:#fbfaff;outline:none;transition:.15s}
+.inp:focus{border-color:var(--ungu-muda);background:#fff;box-shadow:0 0 0 4px rgba(167,139,250,.15)}
+textarea.inp{resize:vertical;min-height:84px;line-height:1.5}
+select.inp{appearance:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--teks);color:#fff;padding:13px 22px;border-radius:14px;font-weight:700;font-size:14.5px;z-index:300;opacity:0;transition:.3s;box-shadow:0 14px 34px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ---------- LOGIN ---------- */
+#loginView{min-height:100vh;display:flex;position:relative;overflow:hidden;background:linear-gradient(120deg,#dbeafe 0%,#ede9fe 45%,#fce7f3 100%)}
+#loginView .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none}
+.login-kiri{flex:1.15;padding:44px 40px 0;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
+.login-kiri .judul{font-size:52px;font-weight:800;color:#1e1b4b;line-height:1.05}
+.login-kiri .judul span{color:var(--ungu)}
+.login-kiri .sub{font-size:19px;font-weight:700;color:#3730a3;margin-top:10px;max-width:430px;line-height:1.45}
+.tagline{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.75);padding:9px 16px;border-radius:99px;font-weight:800;color:#4c1d95;margin-top:16px;font-size:14.5px;width:max-content;max-width:100%}
+.maskot-besar{width:min(330px,70%);margin:8px auto -6px;display:block;animation:melayang 4.5s ease-in-out infinite}
+@keyframes melayang{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.pita-ikon{position:absolute;font-size:30px;filter:drop-shadow(0 8px 14px rgba(80,60,180,.25));animation:melayang 5s ease-in-out infinite}
+.login-kanan{flex:1;display:flex;align-items:center;justify-content:center;padding:34px 30px;position:relative;z-index:2}
+.kartu-login{background:#fff;border-radius:30px;box-shadow:0 30px 60px rgba(76,60,190,.18);padding:38px 40px;width:100%;max-width:450px}
+.kartu-login .logo-ikon{width:74px;height:74px;margin:0 auto 8px;display:block}
+.kartu-login h1{text-align:center;font-size:31px;color:#1e1b4b}
+.kartu-login h1 span{color:var(--ungu)}
+.kartu-login h2{text-align:center;font-size:19px;margin-top:12px}
+.kartu-login .desc{text-align:center;color:var(--teks2);font-weight:600;font-size:14.5px;margin:6px 0 22px;line-height:1.5}
+.input-ikon{position:relative}
+.input-ikon .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;opacity:.55}
+.input-ikon .inp{padding-left:44px}
+.input-ikon .mata{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:17px;padding:6px;opacity:.6}
+.baris-ingat{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin:2px 0 16px}
+.baris-ingat label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.pemisah{display:flex;align-items:center;gap:12px;color:var(--teks2);font-weight:700;font-size:13.5px;margin:18px 0}
+.pemisah::before,.pemisah::after{content:'';flex:1;height:1.5px;background:#e9e6f8}
+.btn-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid #e6e3f7;background:#fff;padding:12px;border-radius:14px;font-weight:800;font-size:15px;transition:.15s}
+.btn-google:hover{border-color:#c9c2f2;background:#fbfaff}
+.g-logo{width:20px;height:20px}
+.error-box{background:#fff1f2;border:1.5px solid #fecdd3;color:#be123c;font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+@media(max-width:900px){.login-kiri{display:none}.login-kanan{padding:22px 16px}.kartu-login{padding:30px 24px}}
+
+/* ---------- APP SHELL ---------- */
+#appView{display:flex;min-height:100vh}
+.sidebar{width:262px;flex-shrink:0;background:linear-gradient(180deg,#f4f2ff,#efeaff);padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 14px}
+.logo .maskot{width:86px}
+.logo h1{font-size:23px;color:#1e1b4b;line-height:1.1}
+.logo h1 span{color:var(--ungu)}
+.logo p{font-size:11.5px;font-weight:800;color:var(--teks2);letter-spacing:.4px}
+.menu-judul{font-size:12.5px;font-weight:900;color:#37335c;margin:14px 8px 5px}
+.menu-item{display:flex;align-items:center;gap:11px;padding:9.5px 12px;border-radius:13px;font-weight:700;font-size:14.5px;color:#3d3a5e;width:100%;text-align:left;transition:.14s}
+.menu-item:hover{background:#e6e1ff}
+.menu-item.aktif{background:linear-gradient(90deg,var(--ungu),var(--ungu2));color:#fff;box-shadow:0 8px 18px rgba(124,58,237,.3)}
+.menu-item .ic{font-size:17px;width:22px;text-align:center;flex-shrink:0}
+.kartu-sekolah{margin-top:auto;background:linear-gradient(135deg,#ddd3ff,#e9e4ff);border-radius:16px;padding:13px 14px;display:flex;gap:10px;align-items:center;font-size:12.5px;font-weight:800;color:#3b2f7a;line-height:1.4}
+.btn-keluar{margin-top:12px;background:linear-gradient(90deg,#f43f5e,#ec4899);color:#fff;font-weight:800;padding:12px;border-radius:14px;font-size:15px;box-shadow:0 8px 18px rgba(244,63,94,.3)}
+.main{flex:1;min-width:0;padding:20px 26px 40px}
+.topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.cari{flex:1;min-width:200px;position:relative}
+.cari .inp{border-radius:99px;padding-left:44px;background:#fff;border-color:#e9e6f8}
+.cari .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.5;font-size:17px}
+.mode-pill{display:flex;background:#fff;border:2px solid #e9e6f8;border-radius:99px;padding:4px;gap:4px}
+.mode-pill button{padding:7px 14px;border-radius:99px;font-weight:800;font-size:13.5px;color:var(--teks2);display:flex;gap:7px;align-items:center}
+.mode-pill button.aktif{background:linear-gradient(90deg,var(--ungu),var(--ungu2));color:#fff}
+.mode-pill button.aktif-api{background:linear-gradient(90deg,#0ea5e9,#22c55e);color:#fff}
+.lonceng{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #e9e6f8;font-size:19px;display:flex;align-items:center;justify-content:center}
+.lonceng .bdg{position:absolute;top:-4px;right:-4px;background:#f43f5e;color:#fff;font-size:11px;font-weight:900;min-width:19px;height:19px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.profil{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e9e6f8;border-radius:99px;padding:5px 16px 5px 6px}
+.profil .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ungu),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.profil .nm{font-weight:900;font-size:14px;line-height:1.15}
+.profil .rl{font-size:11.5px;color:var(--teks2);font-weight:700}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid #e9e6f8;font-size:19px;align-items:center;justify-content:center}
+@media(max-width:980px){
+  .sidebar{position:fixed;left:0;top:0;z-index:120;transform:translateX(-105%);transition:.25s;box-shadow:20px 0 50px rgba(60,40,160,.2)}
+  .sidebar.buka{transform:none}
+  .burger{display:flex}
+  .main{padding:16px 14px 40px}
+}
+
+/* ---------- BERANDA ---------- */
+.hero{background:linear-gradient(100deg,#e6e0ff 0%,#f3e8ff 45%,#dbeafe 100%);border-radius:28px;padding:30px 34px;display:flex;gap:20px;overflow:hidden;position:relative;box-shadow:var(--shadow2)}
+.hero .kiri{flex:1.4;min-width:260px;position:relative;z-index:2}
+.hero h2{font-size:40px;color:#1e1b4b;line-height:1.08}
+.hero h3{font-size:21px;color:#312e81;font-weight:700;font-family:'Nunito';margin-top:8px;line-height:1.4;max-width:480px}
+.hero .motto{font-size:16.5px;color:#4c1d95;font-weight:700;margin:10px 0 20px}
+.hero .maskot{width:190px;flex-shrink:0;align-self:flex-end;margin-bottom:-28px;animation:melayang 5s ease-in-out infinite}
+@media(max-width:760px){.hero{padding:24px 20px}.hero h2{font-size:30px}.hero .maskot{display:none}}
+.grid-atas{display:grid;grid-template-columns:1fr 300px;gap:20px;margin-top:20px}
+@media(max-width:1080px){.grid-atas{grid-template-columns:1fr}}
+.kartu{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow2);padding:22px}
+.kartu-token{background:linear-gradient(160deg,#fff,#fbf9ff);text-align:center}
+.kartu-token .angka{font-family:'Baloo 2';font-size:46px;font-weight:800;color:var(--teks);line-height:1}
+.kartu-token .angka small{font-size:21px;color:var(--teks2)}
+.status-token{margin-top:14px;background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:14px;padding:11px 13px;text-align:left;display:flex;gap:10px;font-size:13px;font-weight:700;color:#065f46;line-height:1.45}
+.status-token.api{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1080px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stat-grid{grid-template-columns:1fr}}
+.stat{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow2)}
+.stat .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.stat .lbl{font-weight:800;font-size:14px;color:var(--teks2)}
+.stat .val{font-family:'Baloo 2';font-size:29px;font-weight:800;line-height:1.1}
+.stat .naik{font-size:12px;font-weight:900;color:var(--hijau)}
+.seksi-judul{display:flex;justify-content:space-between;align-items:flex-end;margin:26px 0 14px}
+.seksi-judul h3{font-size:21px}
+.seksi-judul p{color:var(--teks2);font-weight:700;font-size:13.5px}
+.akses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1080px){.akses-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.akses-grid{grid-template-columns:1fr}}
+.akses{border-radius:var(--radius);padding:22px 18px;text-align:center;box-shadow:var(--shadow2);transition:.16s}
+.akses:hover{transform:translateY(-3px)}
+.akses .ic{font-size:42px;display:block;margin-bottom:8px}
+.akses h4{font-size:16.5px;margin-bottom:14px;line-height:1.3}
+.akses .btn{width:100%}
+.grid-bawah{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:1080px){.grid-bawah{grid-template-columns:1fr}}
+table.tabel{width:100%;border-collapse:collapse;font-size:14px}
+table.tabel th{text-align:left;color:var(--teks2);font-size:12.5px;padding:8px 8px;border-bottom:2px solid #f0edfb}
+table.tabel td{padding:10px 8px;border-bottom:1.5px solid #f5f3fd;font-weight:700;vertical-align:middle}
+table.tabel tr:last-child td{border-bottom:none}
+.pengumuman-item{display:flex;gap:12px;padding:12px 0;border-bottom:1.5px solid #f5f3fd}
+.pengumuman-item:last-child{border-bottom:none}
+.pengumuman-item .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pengumuman-item h5{font-size:14.5px}
+.pengumuman-item p{font-size:13px;color:var(--teks2);font-weight:600;line-height:1.45}
+.pengumuman-item .tgl{margin-left:auto;font-size:12px;color:var(--teks2);font-weight:800;white-space:nowrap}
+.semangat{background:linear-gradient(150deg,#312e81,#6d28d9);color:#fff;border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+.semangat h3{font-size:24px;line-height:1.25}
+.semangat p{font-weight:600;opacity:.92;line-height:1.55;margin:8px 0 16px;font-size:14.5px}
+.semangat .maskot{position:absolute;right:6px;bottom:-8px;width:104px;opacity:.95}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px}
+.chart .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.chart .bars{display:flex;gap:3.5px;align-items:flex-end;height:130px}
+.chart .bar{width:11px;border-radius:5px 5px 2px 2px;min-height:3px}
+.chart .hari{font-size:12px;font-weight:800;color:var(--teks2)}
+.legenda{display:flex;gap:16px;font-size:12.5px;font-weight:800;color:var(--teks2)}
+.legenda i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+
+/* ---------- HALAMAN ALAT ---------- */
+.page-head{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-head .ic-besar{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:31px;flex-shrink:0}
+.page-head h2{font-size:27px;line-height:1.15}
+.page-head p{color:var(--teks2);font-weight:700;font-size:14px}
+.kartu-form{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow2);padding:26px;max-width:860px}
+.doc-view{background:#fff;border-radius:14px;box-shadow:var(--shadow2);padding:34px 38px;max-width:820px;margin:0 auto;color:#222;line-height:1.65;font-size:14.5px}
+.doc-view h1{font-size:21px;text-align:center;margin-bottom:4px;font-family:'Nunito';font-weight:900}
+.doc-view h2{font-size:16.5px;margin:18px 0 6px;font-family:'Nunito';font-weight:900}
+.doc-view h3{font-size:15px;margin:14px 0 4px;font-family:'Nunito';font-weight:800}
+.doc-view p{margin:5px 0}
+.doc-view ul,.doc-view ol{margin:5px 0 8px 22px}
+.doc-view table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+.doc-view table th,.doc-view table td{border:1px solid #bbb;padding:6px 9px;text-align:left;vertical-align:top}
+.doc-view .tengah{text-align:center}
+.doc-view .kop{text-align:center;border-bottom:3px double #333;padding-bottom:8px;margin-bottom:14px}
+.doc-view .kop .skl{font-size:17px;font-weight:900}
+@media(max-width:640px){.doc-view{padding:22px 18px}}
+.doc-toolbar{display:flex;gap:10px;flex-wrap:wrap;max-width:820px;margin:0 auto 16px}
+.bank-item{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;box-shadow:var(--shadow2);padding:16px 18px;margin-bottom:12px}
+.bank-item .ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.bank-item h4{font-size:16px}
+.bank-item p{font-size:12.5px;color:var(--teks2);font-weight:700}
+.bank-item .aksi{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+.kartu-ujian-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.kartu-ujian{border:2px dashed #8b85c9;border-radius:12px;padding:16px;background:#fff;text-align:center}
+.kartu-ujian h4{font-size:15px;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:8px}
+.kartu-ujian table{width:100%;font-size:12.5px;text-align:left;border-collapse:collapse}
+.kartu-ujian table td{padding:3.5px 2px;border-bottom:1px dotted #bbb;font-weight:700}
+.opsi-jawaban{display:block;width:100%;text-align:left;padding:13px 16px;border:2px solid #e6e3f7;border-radius:14px;font-weight:700;font-size:15px;margin-bottom:10px;background:#fbfaff;transition:.13s}
+.opsi-jawaban:hover{border-color:var(--ungu-muda)}
+.opsi-jawaban.benar{border-color:var(--hijau);background:#ecfdf5}
+.opsi-jawaban.dipilih{border-color:var(--ungu);background:var(--lav)}
+.slide-box{background:linear-gradient(140deg,#312e81,#7c3aed);color:#fff;border-radius:20px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px;box-shadow:var(--shadow)}
+.slide-box h2{font-size:30px;margin-bottom:12px}
+.slide-box p,.slide-box li{font-size:17px;font-weight:600;line-height:1.6}
+.slide-box ul{text-align:left}
+.modal-bg{position:fixed;inset:0;background:rgba(25,18,60,.55);z-index:200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:26px 14px;backdrop-filter:blur(3px)}
+.modal-card{background:transparent;width:100%;max-width:860px}
+.kosong{text-align:center;padding:44px 20px;color:var(--teks2);font-weight:700}
+.kosong .ic{font-size:46px;display:block;margin-bottom:10px}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;left:0;top:0;width:100%;padding:10px}
+  .sidebar,.topbar,.doc-toolbar,.no-print{display:none!important}
+}
+</style>
+<style id="gaya-portal-tr">
+#bar-portal-tr{position:fixed;top:0;left:0;right:0;z-index:99998;display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(95deg,#075985,#0284c7);color:#fff;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;box-shadow:0 8px 22px rgba(3,60,100,.35)}
+#bar-portal-tr a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
+#bar-portal-tr .judul{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
+#bar-portal-tr .logo{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+#nav-portal-tr{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99998;background:#fff;border-radius:22px;box-shadow:0 16px 36px rgba(3,60,100,.3);display:flex;padding:7px;gap:4px;width:min(520px,94vw);font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif}
+#nav-portal-tr a{flex:1;text-align:center;text-decoration:none;color:#7d99ad;font-weight:700;font-size:12px;padding:8px 2px;border-radius:16px;line-height:1.3}
+#nav-portal-tr a .ic{display:block;font-size:20px}
+#nav-portal-tr a.aktif{background:linear-gradient(150deg,#075985,#0284c7);color:#fff}
+body{padding-top:52px!important;padding-bottom:92px!important}
+</style></head>
+<body>
+
+<!-- ============ IKON SVG MASKOT ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="maskotRobot">
+      <ellipse cx="100" cy="176" rx="52" ry="26" fill="#818cf8"/>
+      <rect x="52" y="112" width="96" height="66" rx="24" fill="#eef2ff"/>
+      <rect x="52" y="112" width="96" height="66" rx="24" fill="none" stroke="#c7d2fe" stroke-width="3"/>
+      <rect x="78" y="130" width="44" height="30" rx="8" fill="#fbbf24"/>
+      <circle cx="34" cy="86" r="15" fill="#f59e0b"/><circle cx="166" cy="86" r="15" fill="#f59e0b"/>
+      <rect x="30" y="80" width="10" height="34" rx="5" fill="#6366f1"/><rect x="160" y="80" width="10" height="34" rx="5" fill="#6366f1"/>
+      <rect x="42" y="34" width="116" height="92" rx="42" fill="#fff" stroke="#e0e7ff" stroke-width="3"/>
+      <rect x="56" y="48" width="88" height="64" rx="30" fill="#38bdf8"/>
+      <circle cx="84" cy="76" r="7.5" fill="#0c4a6e"/><circle cx="116" cy="76" r="7.5" fill="#0c4a6e"/>
+      <path d="M86 94 Q100 105 114 94" stroke="#0c4a6e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="68" cy="90" r="6" fill="#fda4af" opacity=".8"/><circle cx="132" cy="90" r="6" fill="#fda4af" opacity=".8"/>
+      <path d="M52 44 L100 16 L148 44 L100 62 Z" fill="#1e3a8a"/>
+      <rect x="88" y="56" width="24" height="8" rx="4" fill="#1e3a8a"/>
+      <line x1="148" y1="44" x2="148" y2="72" stroke="#f59e0b" stroke-width="4"/>
+      <circle cx="148" cy="78" r="6" fill="#f59e0b"/>
+      <path d="M150 128 q26 6 22 30" stroke="#818cf8" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <circle cx="171" cy="160" r="9" fill="#fbbf24"/>
+    </g>
+    <g id="ikonBuku">
+      <rect x="18" y="14" width="64" height="72" rx="12" fill="#ede9fe"/>
+      <path d="M50 30 C40 22 28 22 20 26 V74 C28 70 40 70 50 78 C60 70 72 70 80 74 V26 C72 22 60 22 50 30 Z" fill="#7c3aed"/>
+      <path d="M50 30 V78" stroke="#c4b5fd" stroke-width="3"/>
+      <path d="M27 38 C33 35 41 35 45 38 M27 50 C33 47 41 47 45 50 M55 38 C59 35 67 35 73 38 M55 50 C59 47 67 47 73 50" stroke="#ddd6fe" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M34 6 l4 7 8 1 -6 6 2 8 -8 -4 -8 4 2 -8 -6 -6 8 -1 Z" fill="#f59e0b"/>
+      <path d="M72 4 l2.6 5 5.4.8 -3.9 3.8 1 5.4 -5.1 -2.6 -5 2.6 1 -5.4 -4 -3.8 5.5 -.8 Z" fill="#fbbf24"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginView">
+  <div class="blob" style="width:340px;height:340px;background:#c4b5fd;top:-120px;right:6%"></div>
+  <div class="blob" style="width:220px;height:220px;background:#f9a8d4;bottom:-80px;left:34%"></div>
+  <div class="login-kiri">
+    <span class="pita-ikon" style="top:9%;left:12%">▶️</span>
+    <span class="pita-ikon" style="top:16%;right:16%;animation-delay:.8s">⭐</span>
+    <span class="pita-ikon" style="top:34%;left:5%;animation-delay:1.4s">📋</span>
+    <span class="pita-ikon" style="top:30%;right:6%;animation-delay:2s">📖</span>
+    <svg class="maskot-besar" viewBox="0 0 200 200"><use href="#maskotRobot"/></svg>
+    <div class="judul">GuruPintar <span>AI</span></div>
+    <div class="sub">Solusi Lengkap untuk Perencanaan, Media, dan Asesmen Pembelajaran</div>
+    <div class="tagline">⭐ "Mengajar lebih mudah, belajar lebih bermakna"</div>
+    <div style="height:38px"></div>
+  </div>
+  <div class="login-kanan">
+    <div class="kartu-login">
+      <svg class="logo-ikon" viewBox="0 0 100 100"><use href="#ikonBuku"/></svg>
+      <h1>GuruPintar <span>AI</span></h1>
+
+      <div id="formMasuk">
+        <h2>Masuk ke akun Anda</h2>
+        <p class="desc">Akses dashboard dan fitur lengkap untuk mendukung proses pembelajaran.</p>
+        <div id="errMasuk" class="error-box hidden"></div>
+        <div class="field"><div class="input-ikon"><span class="ic">👤</span><input class="inp" id="liUser" placeholder="Username atau Email" autocomplete="username"></div></div>
+        <div class="field"><div class="input-ikon"><span class="ic">🔒</span><input class="inp" id="liPass" type="password" placeholder="Kata Sandi" autocomplete="current-password"><button class="mata" id="liMata" type="button" title="Tampilkan kata sandi">👁️</button></div></div>
+        <div class="baris-ingat">
+          <label><input type="checkbox" id="liIngat" checked style="width:17px;height:17px;accent-color:#7c3aed"> Ingat saya</label>
+          <a href="#" id="lupaLink">Lupa kata sandi?</a>
+        </div>
+        <button class="btn btn-ungu" id="btnMasuk" style="width:100%;font-size:16.5px;padding:14px">➜ Masuk</button>
+        <div class="pemisah">atau</div>
+        <button class="btn-google" id="btnGoogle" type="button">
+          <svg class="g-logo" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.2-6.9-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.3c-.24-.7-.38-1.5-.38-2.3s.14-1.6.38-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.8-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.8 2.9c1-2.9 3.7-5 6.9-5z"/></svg>
+          Masuk dengan Google
+        </button>
+        <p style="text-align:center;margin-top:20px;font-weight:700;font-size:14.5px;color:var(--teks2)">Belum punya akun? <a href="#" id="keDaftar">Daftar di sini</a></p>
+      </div>
+
+      <div id="formDaftar" class="hidden">
+        <h2>Buat akun baru</h2>
+        <p class="desc">Gratis — akun tersimpan aman di perangkat ini. Anda langsung mendapat <b>150 Token AI</b>.</p>
+        <div id="errDaftar" class="error-box hidden"></div>
+        <div class="field"><div class="input-ikon"><span class="ic">👤</span><input class="inp" id="rgNama" placeholder="Nama lengkap (mis. Herry Gunawan, S.Pd.)"></div></div>
+        <div class="field"><div class="input-ikon"><span class="ic">✉️</span><input class="inp" id="rgEmail" placeholder="Email / username" autocomplete="username"></div></div>
+        <div class="field"><div class="input-ikon"><span class="ic">📚</span><input class="inp" id="rgMapel" placeholder="Mata pelajaran (mis. Informatika)"></div></div>
+        <div class="field"><div class="input-ikon"><span class="ic">🏫</span><input class="inp" id="rgSekolah" placeholder="Nama sekolah (mis. SMP Tarung Riwut)"></div></div>
+        <div class="field"><div class="input-ikon"><span class="ic">🔒</span><input class="inp" id="rgPass" type="password" placeholder="Buat kata sandi (min. 6 karakter)" autocomplete="new-password"><button class="mata" id="rgMata" type="button" title="Tampilkan kata sandi">👁️</button></div></div>
+        <button class="btn btn-ungu" id="btnDaftar" style="width:100%;font-size:16.5px;padding:14px">✨ Daftar &amp; Masuk</button>
+        <p style="text-align:center;margin-top:18px;font-weight:700;font-size:14.5px;color:var(--teks2)">Sudah punya akun? <a href="#" id="keMasuk">Masuk di sini</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APLIKASI ============ -->
+<div id="appView" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <svg class="maskot" viewBox="0 0 200 200"><use href="#maskotRobot"/></svg>
+      <h1>GuruPintar <span>AI</span></h1>
+      <p>Belajar • Berkarya • Berbagi</p>
+    </div>
+    <div id="menuWadah"></div>
+    <div class="kartu-sekolah"><span style="font-size:21px">🏫</span><span id="infoSekolah">Sekolah Anda<br>Tahun Ajaran 2025/2026</span></div>
+    <button class="btn-keluar" id="btnKeluar">↩ Keluar</button>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="burger" id="btnBurger">☰</button>
+      <div class="cari"><span class="ic">🔍</span><input class="inp" id="kotakCari" placeholder="Cari fitur, dokumen, atau topik pembelajaran... (Ctrl + K)"></div>
+      <div class="mode-pill" id="modePill">
+        <button data-mode="token" class="aktif">🪙 Mode Token</button>
+        <button data-mode="api">🔑 Mode API Key</button>
+      </div>
+      <button class="lonceng" id="btnLonceng">🔔<span class="bdg">3</span></button>
+      <div class="profil">
+        <div class="ava" id="avaUser">G</div>
+        <div><div class="nm" id="namaUser">Guru</div><div class="rl" id="mapelUser">Guru</div></div>
+      </div>
+    </div>
+    <div id="konten"></div>
+  </div>
+</div>
+
+<div id="modalWadah"></div>
+<div id="printArea" class="hidden"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nl2br = s => esc(s).replace(/\n/g, '<br>');
+const garis = s => esc(s).split('\n').map(x => x.trim()).filter(Boolean);
+const tglID = ts => new Date(ts).toLocaleDateString('id-ID', {day: '2-digit', month: 'short', year: 'numeric'});
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function toast(msg, lama = 3200) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), lama); }
+function hashPw(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return 'h' + h.toString(36); }
+
+/* ---------- PENYIMPANAN ---------- */
+const DB = {
+  read(k, def) { try { const v = localStorage.getItem('gp_' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+  write(k, v) { localStorage.setItem('gp_' + k, JSON.stringify(v)); }
+};
+let users = DB.read('users', []);
+let session = DB.read('session', null);
+let docs = DB.read('docs', []);
+let settings = DB.read('settings', {}); // per email: {mode, apiKey, token}
+let jurnal = DB.read('jurnal', []);
+let me = null; // user aktif
+
+function mySettings() {
+  if (!settings[me.email]) settings[me.email] = { mode: 'token', apiKey: '', token: 150 };
+  return settings[me.email];
+}
+function saveAll() { DB.write('users', users); DB.write('docs', docs); DB.write('settings', settings); DB.write('jurnal', jurnal); if (session) DB.write('session', session); }
+
+/* ---------- MENU ---------- */
+const MENU = [
+  { judul: null, items: [ { id: 'beranda', nama: 'Beranda', ic: '🏠' } ] },
+  { judul: 'Perencanaan Pembelajaran', items: [
+    { id: 'analisis-cp', nama: 'Analisis CP', ic: '📋' },
+    { id: 'rpe', nama: 'RPE', ic: '🗓️' },
+    { id: 'jurnal', nama: 'Jurnal Harian', ic: '📓' },
+    { id: 'rpm', nama: 'RPM Kemendikdasmen', ic: '📘' },
+    { id: 'rpp-cinta', nama: 'RPP Cinta Kemenag', ic: '💚' },
+    { id: 'modul-ajar', nama: 'Modul Ajar', ic: '📗' },
+  ]},
+  { judul: 'Media & Lembar Kerja', items: [
+    { id: 'lkpd', nama: 'LKPD Praktis', ic: '📝' },
+    { id: 'presentasi', nama: 'Presentasi Materi (PPT)', ic: '🖼️' },
+    { id: 'game', nama: 'Game Edukasi', ic: '🎮' },
+  ]},
+  { judul: 'Evaluasi & Asesmen', items: [
+    { id: 'paket-asesmen', nama: 'Paket Asesmen', ic: '🧾' },
+    { id: 'asesmen-akm', nama: 'Asesmen PISA & AKM', ic: '🎯' },
+    { id: 'koreksi-ljk', nama: 'Koreksi LJK', ic: '✅' },
+    { id: 'kartu-ujian', nama: 'Kartu Ujian', ic: '🎫' },
+  ]},
+  { judul: 'Bank Dokumen', items: [
+    { id: 'bank', nama: 'Bank Dokumen Guru', ic: '🗂️' },
+    { id: 'pengaturan', nama: 'Pengaturan AI', ic: '⚙️' },
+  ]},
+];
+const MENU_FLAT = MENU.flatMap(g => g.items);
+const menuById = id => MENU_FLAT.find(m => m.id === id);
+let halaman = 'beranda';
+let docBuka = null;    // dokumen yang sedang ditampilkan
+let gameState = null;  // status game berjalan
+let slideState = null; // status presentasi
+
+function renderMenu() {
+  $('#menuWadah').innerHTML = MENU.map(g =>
+    (g.judul ? `<div class="menu-judul">${g.judul}</div>` : '') +
+    g.items.map(m => `<button class="menu-item ${halaman === m.id ? 'aktif' : ''}" data-menu="${m.id}"><span class="ic">${m.ic}</span>${m.nama}</button>`).join('')
+  ).join('');
+  document.querySelectorAll('[data-menu]').forEach(b => b.onclick = () => { navigasi(b.dataset.menu); $('#sidebar').classList.remove('buka'); });
+}
+function navigasi(id, param) { halaman = id; docBuka = null; gameState = null; slideState = null; renderMenu(); renderKonten(param); window.scrollTo(0, 0); }
+
+/* ---------- AUTH ---------- */
+function tampilLogin() { $('#loginView').classList.remove('hidden'); $('#appView').classList.add('hidden'); }
+function tampilApp() {
+  $('#loginView').classList.add('hidden'); $('#appView').classList.remove('hidden');
+  $('#namaUser').textContent = me.nama.split(',')[0];
+  $('#mapelUser').textContent = 'Guru ' + (me.mapel || '—');
+  $('#avaUser').textContent = (me.nama || 'G').trim().charAt(0).toUpperCase();
+  $('#infoSekolah').innerHTML = esc(me.sekolah || 'Sekolah Anda') + '<br>Tahun Ajaran 2025/2026 - 2026/2027';
+  renderModePill(); renderMenu(); renderKonten();
+}
+function masuk(email, pass, ingat) {
+  const u = users.find(x => x.email.toLowerCase() === email.toLowerCase());
+  if (!u) return 'Akun tidak ditemukan. Silakan daftar dulu, ya.';
+  if (u.pass !== hashPw(pass)) return 'Kata sandi salah. Coba periksa lagi.';
+  me = u; session = { email: u.email, at: Date.now() };
+  if (ingat) DB.write('session', session); else localStorage.removeItem('gp_session');
+  return null;
+}
+function daftar(nama, email, mapel, sekolah, pass) {
+  if (users.some(x => x.email.toLowerCase() === email.toLowerCase())) return 'Email/username ini sudah terdaftar. Silakan masuk.';
+  const u = { nama, email, mapel, sekolah, pass: hashPw(pass), dibuat: Date.now() };
+  users.push(u); me = u; session = { email, at: Date.now() };
+  DB.write('session', session); saveAll();
+  return null;
+}
+$('#btnMasuk').onclick = () => {
+  const em = $('#liUser').value.trim(), pw = $('#liPass').value;
+  const err = $('#errMasuk');
+  if (!em || !pw) { err.textContent = 'Isi username/email dan kata sandi dulu, ya.'; err.classList.remove('hidden'); return; }
+  const gagal = masuk(em, pw, $('#liIngat').checked);
+  if (gagal) { err.textContent = gagal; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden'); toast('Selamat datang kembali, ' + me.nama.split(',')[0] + '! 👋'); tampilApp();
+};
+$('#liPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnMasuk').click(); });
+$('#btnDaftar').onclick = () => {
+  const nama = $('#rgNama').value.trim(), em = $('#rgEmail').value.trim(), mp = $('#rgMapel').value.trim(), sk = $('#rgSekolah').value.trim(), pw = $('#rgPass').value;
+  const err = $('#errDaftar');
+  const gagalkan = m => { err.textContent = m; err.classList.remove('hidden'); };
+  if (nama.length < 3) return gagalkan('Nama lengkapnya isi dulu, ya (min. 3 huruf).');
+  if (em.length < 4 || /\s/.test(em)) return gagalkan('Email/username tidak valid (min. 4 karakter, tanpa spasi).');
+  if (pw.length < 6) return gagalkan('Kata sandi minimal 6 karakter.');
+  const gagal = daftar(nama, em, mp, sk, pw);
+  if (gagal) return gagalkan(gagal);
+  toast('Akun berhasil dibuat — 150 Token AI sudah masuk! 🎉'); tampilApp();
+};
+$('#keDaftar').onclick = e => { e.preventDefault(); $('#formMasuk').classList.add('hidden'); $('#formDaftar').classList.remove('hidden'); };
+$('#keMasuk').onclick = e => { e.preventDefault(); $('#formDaftar').classList.add('hidden'); $('#formMasuk').classList.remove('hidden'); };
+$('#lupaLink').onclick = e => { e.preventDefault(); toast('Di versi perangkat ini, kata sandi tersimpan lokal. Jika lupa, buat akun baru dengan email lain atau hubungi admin sekolah.', 5200); };
+$('#btnGoogle').onclick = () => toast('Masuk dengan Google belum terhubung di versi perangkat ini — silakan daftar/masuk dengan email lokal dulu, ya.', 4600);
+const mataToggle = (inp, btn) => btn.onclick = () => { const el = $(inp); el.type = el.type === 'password' ? 'text' : 'password'; };
+mataToggle('#liPass', $('#liMata')); mataToggle('#rgPass', $('#rgMata'));
+$('#btnKeluar').onclick = () => { me = null; session = null; localStorage.removeItem('gp_session'); tampilLogin(); toast('Sampai jumpa! 👋'); };
+$('#btnBurger').onclick = () => $('#sidebar').classList.toggle('buka');
+$('#btnLonceng').onclick = () => toast('🔔 3 pengumuman ada di Beranda, bagian Pengumuman.');
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#kotakCari').focus(); } });
+$('#kotakCari').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const q = e.target.value.trim().toLowerCase(); if (!q) return;
+  const hit = MENU_FLAT.find(m => m.nama.toLowerCase().includes(q));
+  if (hit) { navigasi(hit.id); toast('Membuka ' + hit.nama); }
+  else { navigasi('bank'); setTimeout(() => { const c = $('#cariBank'); if (c) { c.value = e.target.value; c.dispatchEvent(new Event('input')); } }, 50); }
+});
+
+/* ---------- MODE & TOKEN ---------- */
+const BIAYA = 10; // token per generate
+function renderModePill() {
+  const s = mySettings();
+  document.querySelectorAll('#modePill button').forEach(b => {
+    b.classList.toggle('aktif', s.mode === 'token' && b.dataset.mode === 'token');
+    b.classList.toggle('aktif-api', s.mode === 'api' && b.dataset.mode === 'api');
+  });
+}
+document.querySelectorAll('#modePill button').forEach(b => b.onclick = () => {
+  const s = mySettings(); s.mode = b.dataset.mode; saveAll(); renderModePill();
+  toast(s.mode === 'token' ? '🪙 Mode Token aktif — tiap generate memakai ' + BIAYA + ' token.' : '🔑 Mode API Key aktif — generate tanpa memotong token.');
+  if (halaman === 'beranda' || halaman === 'pengaturan') renderKonten();
+});
+function pakaiToken() {
+  const s = mySettings();
+  if (s.mode === 'api') return true;
+  if (s.token < BIAYA) { toast('Token tidak cukup (sisa ' + s.token + '). Isi ulang di Pengaturan AI atau beralih ke Mode API Key.', 4800); return false; }
+  s.token -= BIAYA; saveAll(); return true;
+}
+
+/* ---------- DOKUMEN ---------- */
+function simpanDokumen(jenis, judul, html, ekstra = {}) {
+  const d = { id: uid(), email: me.email, jenis, judul, html, at: Date.now(), ...ekstra };
+  docs.unshift(d); saveAll(); return d;
+}
+function dokSaya() { return docs.filter(d => d.email === me.email); }
+function bukaDokumen(id) {
+  docBuka = dokSaya().find(d => d.id === id);
+  if (!docBuka) return;
+  renderKonten('lihat-dok');
+}
+function hapusDokumen(id) {
+  docs = docs.filter(d => d.id !== id); saveAll();
+  toast('Dokumen dihapus.'); navigasi('bank');
+}
+function cetakDokumen(html) {
+  const pa = $('#printArea');
+  pa.innerHTML = html; pa.classList.remove('hidden');
+  setTimeout(() => { window.print(); pa.classList.add('hidden'); }, 60);
+}
+
+/* ---------- ROUTER ---------- */
+function renderKonten(param) {
+  const k = $('#konten');
+  if (param === 'lihat-dok' && docBuka) { k.innerHTML = viewDokumen(docBuka); ikatViewDokumen(); return; }
+  switch (halaman) {
+    case 'beranda': k.innerHTML = viewBeranda(); ikatBeranda(); break;
+    case 'bank': k.innerHTML = viewBank(); ikatBank(); break;
+    case 'pengaturan': k.innerHTML = viewPengaturan(); ikatPengaturan(); break;
+    case 'jurnal': k.innerHTML = viewJurnal(); ikatJurnal(); break;
+    case 'koreksi-ljk': k.innerHTML = viewKoreksi(); ikatKoreksi(); break;
+    case 'kartu-ujian': k.innerHTML = viewKartu(); ikatKartu(); break;
+    case 'paket-asesmen': k.innerHTML = viewPaket('PG'); ikatPaket('PG'); break;
+    case 'asesmen-akm': k.innerHTML = viewPaket('AKM'); ikatPaket('AKM'); break;
+    case 'game': k.innerHTML = viewGame(); ikatGame(); break;
+    case 'presentasi': k.innerHTML = viewPresentasi(); ikatPresentasi(); break;
+    default: { const tool = TOOLS[halaman]; if (tool) { k.innerHTML = viewTool(tool); ikatTool(tool); } }
+  }
+}
+</script>
+
+<script>
+/* ================= BERANDA ================= */
+const IKON_JENIS = {
+  'Modul Ajar': ['📗', '#dcfce7'], 'RPP': ['📄', '#dbeafe'], 'LKPD': ['📝', '#fef3c7'],
+  'Asesmen': ['🧾', '#ffe4e6'], 'AKM': ['🎯', '#ede9fe'], 'Kartu Ujian': ['🎫', '#e0f2fe'],
+  'Analisis CP': ['📋', '#e0e7ff'], 'RPE': ['🗓️', '#ffedd5'], 'RPM': ['📘', '#dbeafe'],
+  'RPP Cinta': ['💚', '#dcfce7'], 'Jurnal': ['📓', '#fef9c3'], 'Presentasi': ['🖼️', '#fae8ff'],
+  'Koreksi': ['✅', '#dcfce7'], 'Game': ['🎮', '#ede9fe']
+};
+const ikonJenis = j => IKON_JENIS[j] || ['📄', '#ede9fe'];
+
+function viewBeranda() {
+  const s = mySettings();
+  const saya = dokSaya();
+  const nAsesmen = saya.filter(d => ['Asesmen', 'AKM', 'Koreksi'].includes(d.jenis)).length;
+  const skor = saya.filter(d => d.jenis === 'Koreksi' && typeof d.rata === 'number');
+  const rata = skor.length ? (skor.reduce((a, d) => a + d.rata, 0) / skor.length).toFixed(1) : '—';
+  const siswaUnik = new Set();
+  saya.filter(d => d.jenis === 'Koreksi' && Array.isArray(d.siswa)).forEach(d => d.siswa.forEach(n => siswaUnik.add(n)));
+  const tokenApi = s.mode === 'api';
+  const hari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  const bars = [];
+  for (let i = 6; i >= 0; i--) {
+    const dt = new Date(); dt.setHours(0, 0, 0, 0); dt.setDate(dt.getDate() - i);
+    const n = saya.filter(d => { const x = new Date(d.at); x.setHours(0, 0, 0, 0); return x.getTime() === dt.getTime(); }).length;
+    const nA = saya.filter(d => { const x = new Date(d.at); x.setHours(0, 0, 0, 0); return x.getTime() === dt.getTime() && ['Asesmen', 'AKM'].includes(d.jenis); }).length;
+    bars.push({ h: hari[dt.getDay()], n, nA });
+  }
+  const maks = Math.max(4, ...bars.map(b => b.n));
+  const terbaru = saya.slice(0, 4);
+  return `
+  <div class="hero">
+    <div class="kiri">
+      <h2>GuruPintar AI</h2>
+      <h3>Solusi Lengkap untuk Perencanaan, Media, dan Asesmen Pembelajaran</h3>
+      <p class="motto">"Mengajar lebih mudah, belajar lebih bermakna"</p>
+      <button class="btn btn-ungu" data-go="modul-ajar" style="font-size:16px;padding:13px 26px">Mulai Berkarya →</button>
+    </div>
+    <svg class="maskot" viewBox="0 0 200 200"><use href="#maskotRobot"/></svg>
+  </div>
+
+  <div class="grid-atas">
+    <div>
+      <div class="stat-grid">
+        <div class="stat"><div class="ic" style="background:#dbeafe">📄</div><div><div class="lbl">Dokumen Dibuat</div><div class="val">${saya.length}</div><div class="naik">▲ dari perangkat ini</div></div></div>
+        <div class="stat"><div class="ic" style="background:#ffe4e6">⭐</div><div><div class="lbl">Ujian &amp; Asesmen</div><div class="val">${nAsesmen}</div><div class="naik">▲ paket tersimpan</div></div></div>
+        <div class="stat"><div class="ic" style="background:#dcfce7">👥</div><div><div class="lbl">Siswa Terlayani</div><div class="val">${siswaUnik.size}</div><div class="naik">▲ dari hasil koreksi</div></div></div>
+        <div class="stat"><div class="ic" style="background:#ffedd5">📊</div><div><div class="lbl">Rata-rata Nilai</div><div class="val">${rata}</div><div class="naik">${skor.length ? '▲ dari ' + skor.length + ' koreksi' : 'belum ada koreksi'}</div></div></div>
+      </div>
+
+      <div class="seksi-judul"><div><h3>⚡ Akses Cepat</h3><p>Pilih fitur yang Anda butuhkan</p></div></div>
+      <div class="akses-grid">
+        <div class="akses" style="background:#e0f2fe"><span class="ic">📋</span><h4>Perencanaan Pembelajaran</h4><button class="btn" style="background:#0284c7;color:#fff" data-go="analisis-cp">Mulai →</button></div>
+        <div class="akses" style="background:#dcfce7"><span class="ic">🖼️</span><h4>Media &amp; Lembar Kerja</h4><button class="btn" style="background:#059669;color:#fff" data-go="lkpd">Mulai →</button></div>
+        <div class="akses" style="background:#fef3c7"><span class="ic">✅</span><h4>Evaluasi &amp; Asesmen</h4><button class="btn" style="background:#d97706;color:#fff" data-go="paket-asesmen">Mulai →</button></div>
+        <div class="akses" style="background:#ede9fe"><span class="ic">🗂️</span><h4>Bank Dokumen</h4><button class="btn btn-ungu" data-go="bank">Lihat Bank →</button></div>
+      </div>
+
+      <div class="grid-bawah" style="margin-top:20px">
+        <div class="kartu">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="font-size:18px">📄 Dokumen Terbaru Saya</h3><a href="#" data-go="bank">Lihat Semua →</a></div>
+          ${terbaru.length ? `<div style="overflow-x:auto"><table class="tabel"><tr><th>No</th><th>Nama Dokumen</th><th>Jenis</th><th>Tanggal</th><th>Aksi</th></tr>
+            ${terbaru.map((d, i) => { const [ic, bg] = ikonJenis(d.jenis); return `<tr><td>${i + 1}</td><td>${esc(d.judul)}</td><td><span class="chip" style="background:${bg}">${d.jenis}</span></td><td>${tglID(d.at)}</td><td><button data-lihat="${d.id}" title="Lihat" style="font-size:17px">👁️</button></td></tr>`; }).join('')}
+          </table></div>` : '<div class="kosong"><span class="ic">🗂️</span>Belum ada dokumen. Yuk, buat dokumen pertama lewat menu di kiri!</div>'}
+        </div>
+        <div class="kartu">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:18px">📊 Statistik Pembelajaran</h3><span class="chip" style="background:var(--lav)">7 Hari Terakhir</span></div>
+          <div class="legenda" style="margin-top:8px"><span><i style="background:#3b82f6"></i>Dokumen</span><span><i style="background:#10b981"></i>Asesmen</span></div>
+          <div class="chart">${bars.map(b => `<div class="bar-wrap"><div class="bars"><div class="bar" style="background:#3b82f6;height:${Math.round(b.n / maks * 128)}px" title="${b.n} dokumen"></div><div class="bar" style="background:#10b981;height:${Math.round(b.nA / maks * 128)}px" title="${b.nA} asesmen"></div></div><div class="hari">${b.h}</div></div>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kartu kartu-token">
+        <div style="font-size:34px">🪙</div>
+        <div style="font-weight:900;font-size:16.5px;margin-top:2px">Sisa Token AI</div>
+        <div class="angka">${tokenApi ? '∞' : s.token} <small>${tokenApi ? '' : 'Token'}</small></div>
+        <button class="btn btn-putih btn-kecil" data-go="pengaturan" style="margin-top:8px">Lihat Detail →</button>
+        <div class="status-token ${tokenApi ? 'api' : ''}"><span style="font-size:19px">${tokenApi ? '🔑' : '✔️'}</span><span><b>${tokenApi ? 'Mode API Key Aktif' : 'Mode Token Aktif'}</b><br>${tokenApi ? 'Generate memakai API key Anda sendiri, token tidak berkurang.' : 'Pengurangan token otomatis saat generate dokumen (' + BIAYA + ' token/dokumen).'}</span></div>
+      </div>
+
+      <div class="kartu" style="margin-top:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:18px">📣 Pengumuman</h3></div>
+        <div class="pengumuman-item"><div class="ic" style="background:#ffe4e6">🚀</div><div><h5>Fitur Baru: Game Edukasi Interaktif <span class="chip" style="background:#fef3c7;color:#b45309">BARU</span></h5><p>Kini buat game kuis untuk siswa dari Paket Asesmen Anda.</p></div><span class="tgl">Hari ini</span></div>
+        <div class="pengumuman-item"><div class="ic" style="background:#dbeafe">ℹ️</div><div><h5>Bank Soal AKM &amp; PISA</h5><p>Buat soal literasi dan numerasi dengan stimulus di menu Asesmen PISA &amp; AKM.</p></div><span class="tgl">Kemarin</span></div>
+        <div class="pengumuman-item"><div class="ic" style="background:#ede9fe">🔧</div><div><h5>Data Aman di Perangkat</h5><p>Semua dokumen tersimpan lokal di perangkat ini — jangan lupa ekspor dari Bank Dokumen.</p></div><span class="tgl">Minggu ini</span></div>
+      </div>
+
+      <div class="semangat" style="margin-top:20px">
+        <h3>⭐ Semangat Mengajar!</h3>
+        <p>Anda telah memberikan ilmu yang luar biasa hari ini. Terima kasih sudah berjuang untuk anak-anak bangsa.</p>
+        <button class="btn" style="background:#fff;color:#5b21b6" data-go="pengaturan">Lihat Panduan Lengkap →</button>
+        <svg class="maskot" viewBox="0 0 200 200"><use href="#maskotRobot"/></svg>
+      </div>
+    </div>
+  </div>`;
+}
+function ikatBeranda() {
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.preventDefault(); navigasi(b.dataset.go); });
+  document.querySelectorAll('[data-lihat]').forEach(b => b.onclick = () => bukaDokumen(b.dataset.lihat));
+}
+
+/* ================= LIHAT DOKUMEN ================= */
+function viewDokumen(d) {
+  return `<div class="doc-toolbar no-print">
+    <button class="btn btn-putih btn-kecil" id="btnKembali">← Kembali</button>
+    <button class="btn btn-ungu btn-kecil" id="btnCetak">🖨️ Cetak / Simpan PDF</button>
+    <button class="btn btn-putih btn-kecil" id="btnUnduh">⬇️ Unduh HTML</button>
+    <button class="btn btn-kecil" id="btnHapusDok" style="background:#fff1f2;color:#be123c">🗑️ Hapus</button>
+    <span class="chip" style="background:var(--lav);align-self:center">${esc(d.jenis)} • ${tglID(d.at)}</span>
+  </div>
+  <div class="doc-view">${d.html}</div>`;
+}
+function ikatViewDokumen() {
+  $('#btnKembali').onclick = () => navigasi('bank');
+  $('#btnCetak').onclick = () => cetakDokumen(docBuka.html);
+  $('#btnUnduh').onclick = () => {
+    const blob = new Blob(['<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>' + esc(docBuka.judul) + '</title><style>body{font-family:Georgia,serif;line-height:1.65;padding:28px;max-width:800px;margin:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px 9px;text-align:left}h1{text-align:center;font-size:21px}.tengah{text-align:center}.kop{text-align:center;border-bottom:3px double #333;padding-bottom:8px}</style></head><body>' + docBuka.html + '<!-- gaya-portal-tarung-riwut -->
+<div id="bar-portal-tr"><a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="logo">🛶</span>Tarung Riwut Berbagi</a><span class="judul">GuruPintar AI</span></div>
+<nav id="nav-portal-tr">
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="ic">🏠</span>Beranda</a>
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/" class="aktif"><span class="ic">🎮</span>Aplikasi</a>
+<a href="https://herrysalsabila12-ship-it.github.io/daftar-rangkuman/"><span class="ic">📚</span>Rangkuman</a>
+<a href="https://wa.me/?text=%F0%9F%9B%B6%20TARUNG%20RIWUT%20BERBAGI%0Ahttps%3A%2F%2Fherrysalsabila12-ship-it.github.io%2Ftarung-riwut-berbagi%2F" target="_blank" rel="noopener"><span class="ic">💬</span>Bagikan</a>
+</nav>
+</body></html>'], { type: 'text/html' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = docBuka.judul.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.html'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $('#btnHapusDok').onclick = () => { if (confirm('Hapus dokumen "' + docBuka.judul + '"?')) hapusDokumen(docBuka.id); };
+}
+
+/* ================= BANK DOKUMEN ================= */
+function viewBank() {
+  const saya = dokSaya();
+  return `<div class="page-head"><div class="ic-besar" style="background:#ede9fe">🗂️</div><div><h2>Bank Dokumen Guru</h2><p>Semua dokumen yang Anda buat tersimpan di sini (di perangkat ini).</p></div></div>
+  <div class="field" style="max-width:480px"><div class="input-ikon"><span class="ic">🔍</span><input class="inp" id="cariBank" placeholder="Cari dokumen..."></div></div>
+  <div id="daftarBank">
+  ${saya.length ? saya.map(d => { const [ic, bg] = ikonJenis(d.jenis); return `<div class="bank-item" data-judul="${esc(d.judul.toLowerCase())}"><div class="ic" style="background:${bg}">${ic}</div><div><h4>${esc(d.judul)}</h4><p>${esc(d.jenis)} • ${tglID(d.at)}</p></div><div class="aksi"><button class="btn btn-ungu btn-kecil" data-lihat="${d.id}">👁️ Lihat</button><button class="btn btn-kecil" style="background:#fff1f2;color:#be123c" data-hapus="${d.id}">🗑️</button></div></div>`; }).join('')
+  : '<div class="kartu kosong"><span class="ic">🗂️</span>Bank dokumen masih kosong. Buat dokumen pertama lewat menu di kiri, ya!</div>'}
+  </div>`;
+}
+function ikatBank() {
+  document.querySelectorAll('[data-lihat]').forEach(b => b.onclick = () => bukaDokumen(b.dataset.lihat));
+  document.querySelectorAll('[data-hapus]').forEach(b => b.onclick = () => { if (confirm('Hapus dokumen ini?')) { hapusDokumen(b.dataset.hapus); } });
+  const c = $('#cariBank');
+  if (c) c.oninput = () => { const q = c.value.toLowerCase(); document.querySelectorAll('.bank-item').forEach(el => el.style.display = el.dataset.judul.includes(q) ? '' : 'none'); };
+}
+
+/* ================= PENGATURAN ================= */
+function viewPengaturan() {
+  const s = mySettings();
+  return `<div class="page-head"><div class="ic-besar" style="background:#e0e7ff">⚙️</div><div><h2>Pengaturan AI</h2><p>Atur mode generate, token, API key, dan profil guru Anda.</p></div></div>
+  <div class="kartu-form">
+    <h3 style="margin-bottom:6px">👤 Profil Guru</h3>
+    <div class="grid2">
+      <div class="field"><label>Nama lengkap</label><input class="inp" id="pfNama" value="${esc(me.nama)}"></div>
+      <div class="field"><label>Mata pelajaran</label><input class="inp" id="pfMapel" value="${esc(me.mapel || '')}"></div>
+    </div>
+    <div class="field"><label>Nama sekolah</label><input class="inp" id="pfSekolah" value="${esc(me.sekolah || '')}"></div>
+    <button class="btn btn-putih" id="btnSimpanProfil">💾 Simpan Profil</button>
+
+    <h3 style="margin:28px 0 6px">🪙 Mode Token</h3>
+    <p style="font-weight:700;color:var(--teks2);font-size:14px;line-height:1.55">Sisa token Anda: <b style="color:var(--teks);font-size:17px">${s.token} Token</b>. Setiap generate dokumen memakai ${BIAYA} token pada Mode Token.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn btn-ungu" id="btnIsiToken">+ Isi Ulang 150 Token (Demo)</button>
+      <button class="btn ${s.mode === 'token' ? 'btn-ungu' : 'btn-putih'}" data-setmode="token">🪙 Pakai Mode Token</button>
+    </div>
+
+    <h3 style="margin:28px 0 6px">🔑 Mode API Key</h3>
+    <p style="font-weight:700;color:var(--teks2);font-size:14px;line-height:1.55">Dengan API key Anda sendiri, generate tidak memotong token. Kunci tersimpan hanya di perangkat ini.</p>
+    <div class="field" style="margin-top:10px"><label>API Key (Gemini / OpenAI-compatible)</label><input class="inp" id="pfApiKey" type="password" placeholder="Tempel API key Anda di sini" value="${esc(s.apiKey || '')}"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-putih" id="btnSimpanApi">💾 Simpan API Key</button>
+      <button class="btn ${s.mode === 'api' ? 'btn-ungu' : 'btn-putih'}" data-setmode="api">🔑 Pakai Mode API Key</button>
+    </div>
+
+    <h3 style="margin:28px 0 6px">📖 Panduan Singkat</h3>
+    <ol style="margin-left:20px;font-weight:600;color:var(--teks2);line-height:1.8;font-size:14.5px">
+      <li>Pilih fitur di menu kiri (Perencanaan, Media, Evaluasi).</li>
+      <li>Isi formulir lalu klik <b>Generate</b> — dokumen tersimpan otomatis di Bank Dokumen.</li>
+      <li>Buka Bank Dokumen untuk melihat, mencetak, atau mengunduh dokumen (HTML/PDF lewat Cetak).</li>
+      <li>Paket Asesmen bisa dimainkan sebagai Game Edukasi dan dipakai untuk Kartu Ujian &amp; Koreksi LJK.</li>
+      <li>Semua data tersimpan lokal di perangkat ini. Ekspor berkala dari Bank Dokumen agar aman.</li>
+    </ol>
+  </div>`;
+}
+function ikatPengaturan() {
+  $('#btnSimpanProfil').onclick = () => {
+    me.nama = $('#pfNama').value.trim() || me.nama;
+    me.mapel = $('#pfMapel').value.trim(); me.sekolah = $('#pfSekolah').value.trim();
+    saveAll(); tampilApp(); toast('Profil tersimpan ✅');
+  };
+  $('#btnIsiToken').onclick = () => { const s = mySettings(); s.token += 150; saveAll(); renderKonten(); toast('150 token ditambahkan. Sisa: ' + s.token + ' 🪙'); };
+  $('#btnSimpanApi').onclick = () => { const s = mySettings(); s.apiKey = $('#pfApiKey').value.trim(); saveAll(); toast(s.apiKey ? 'API key tersimpan di perangkat ini ✅' : 'API key dikosongkan.'); };
+  document.querySelectorAll('[data-setmode]').forEach(b => b.onclick = () => {
+    const s = mySettings();
+    if (b.dataset.setmode === 'api' && !s.apiKey && !$('#pfApiKey').value.trim()) { toast('Isi API key dulu, ya, sebelum memakai Mode API Key.'); return; }
+    if (b.dataset.setmode === 'api') s.apiKey = $('#pfApiKey').value.trim() || s.apiKey;
+    s.mode = b.dataset.setmode; saveAll(); renderModePill(); renderKonten();
+    toast(s.mode === 'token' ? '🪙 Mode Token aktif.' : '🔑 Mode API Key aktif.');
+  });
+}
+</script>
+
+<script>
+/* ================= ALAT GENERATOR DOKUMEN ================= */
+function kopSekolah() {
+  return `<div class="kop"><div class="skl">${esc(me.sekolah || 'SEKOLAH ANDA')}</div><div>Dokumen Pembelajaran — Tahun Ajaran 2025/2026</div></div>`;
+}
+function judulDok(judul, sub) {
+  return `${kopSekolah()}<h1>${esc(judul)}</h1>${sub ? `<p class="tengah">${esc(sub)}</p>` : ''}`;
+}
+const F = {
+  teks: (key, label, ph = '', hint = '') => ({ key, label, type: 'text', ph, hint }),
+  area: (key, label, ph = '', hint = '') => ({ key, label, type: 'area', ph, hint }),
+  pilih: (key, label, opsi) => ({ key, label, type: 'select', opsi }),
+  angka: (key, label, ph = '') => ({ key, label, type: 'number', ph })
+};
+const KLS = ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5', 'Kelas 6', 'Kelas 7', 'Kelas 8', 'Kelas 9', 'Kelas 10', 'Kelas 11', 'Kelas 12'];
+const FASE = ['Fase A (Kelas 1–2)', 'Fase B (Kelas 3–4)', 'Fase C (Kelas 5–6)', 'Fase D (Kelas 7–9)', 'Fase E (Kelas 10)', 'Fase F (Kelas 11–12)'];
+
+const TOOLS = {
+  'modul-ajar': {
+    nama: 'Modul Ajar', ic: '📗', bg: '#dcfce7', jenis: 'Modul Ajar', biaya: true,
+    desc: 'Susun modul ajar Kurikulum Merdeka lengkap: identitas, tujuan, langkah pembelajaran, asesmen, dan refleksi.',
+    fields: [
+      F.teks('mapel', 'Mata Pelajaran', 'cth: Informatika'), F.pilih('kelas', 'Kelas', KLS),
+      F.teks('topik', 'Topik / Materi Pokok', 'cth: Berpikir Komputasional'), F.teks('alokasi', 'Alokasi Waktu', 'cth: 2 × 40 menit'),
+      F.area('tujuan', 'Tujuan Pembelajaran', 'Tulis satu tujuan per baris…', 'Satu tujuan per baris'),
+      F.area('materi', 'Ringkasan Materi', 'Tulis ringkasan materi pokok…'),
+      F.area('langkah', 'Langkah Pembelajaran', 'Satu langkah per baris (pendahuluan, inti, penutup)…', 'Satu langkah per baris'),
+      F.area('asesmen', 'Asesmen', 'Jelaskan asesmen diagnostik, formatif, dan sumatif…'),
+      F.area('media', 'Media & Sumber Belajar', 'cth: laptop, proyektor, LKPD, buku paket…')
+    ],
+    judul: v => 'Modul Ajar ' + (v.mapel || '') + ' — ' + (v.topik || 'Tanpa Topik'),
+    build: v => `${judulDok('MODUL AJAR', (v.mapel || '') + ' • ' + (v.kelas || ''))}
+      <table><tr><th style="width:28%">Nama Guru</th><td>${esc(me.nama)}</td></tr>
+      <tr><th>Sekolah</th><td>${esc(me.sekolah || '-')}</td></tr>
+      <tr><th>Mata Pelajaran</th><td>${esc(v.mapel || '-')}</td></tr>
+      <tr><th>Kelas</th><td>${esc(v.kelas || '-')}</td></tr>
+      <tr><th>Topik</th><td>${esc(v.topik || '-')}</td></tr>
+      <tr><th>Alokasi Waktu</th><td>${esc(v.alokasi || '-')}</td></tr></table>
+      <h2>Tujuan Pembelajaran</h2><ol>${garis(v.tujuan).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Ringkasan Materi</h2><p>${nl2br(v.materi || '—')}</p>
+      <h2>Langkah Pembelajaran</h2><ol>${garis(v.langkah).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Asesmen</h2><p>${nl2br(v.asesmen || '—')}</p>
+      <h2>Media &amp; Sumber Belajar</h2><p>${nl2br(v.media || '—')}</p>
+      <h2>Refleksi Guru</h2><p>………………………………………………………………………………………………</p>
+      <p style="margin-top:26px">Guru Mata Pelajaran,<br><br><br><b>${esc(me.nama)}</b></p>`
+  },
+  'analisis-cp': {
+    nama: 'Analisis CP', ic: '📋', bg: '#e0e7ff', jenis: 'Analisis CP', biaya: true,
+    desc: 'Urai Capaian Pembelajaran menjadi Tujuan Pembelajaran (TP) dan Alur Tujuan Pembelajaran (ATP).',
+    fields: [
+      F.teks('mapel', 'Mata Pelajaran', 'cth: Matematika'), F.pilih('fase', 'Fase', FASE),
+      F.teks('elemen', 'Elemen', 'cth: Bilangan'), F.area('cp', 'Teks Capaian Pembelajaran (CP)', 'Tempel teks CP di sini…'),
+      F.area('kataKerja', 'Kata Kerja Operasional yang Diperhatikan', 'cth: menghitung, menganalisis, menyimpulkan…', 'Opsional')
+    ],
+    judul: v => 'Analisis CP ' + (v.mapel || '') + ' — ' + (v.elemen || ''),
+    build: v => {
+      const kalimat = (v.cp || '').split(/[.;\n]+/).map(x => x.trim()).filter(x => x.length > 8);
+      const tps = kalimat.length ? kalimat : ['(Isi teks CP untuk menurunkan TP secara otomatis)'];
+      return `${judulDok('ANALISIS CAPAIAN PEMBELAJARAN', (v.mapel || '') + ' • ' + (v.fase || ''))}
+      <table><tr><th style="width:28%">Mata Pelajaran</th><td>${esc(v.mapel || '-')}</td></tr>
+      <tr><th>Fase</th><td>${esc(v.fase || '-')}</td></tr><tr><th>Elemen</th><td>${esc(v.elemen || '-')}</td></tr></table>
+      <h2>Capaian Pembelajaran</h2><p>${nl2br(v.cp || '—')}</p>
+      <h2>Tujuan Pembelajaran (TP) Turunan</h2>
+      <table><tr><th style="width:7%">No</th><th>Tujuan Pembelajaran</th><th style="width:26%">Kata Kerja</th></tr>
+      ${tps.map((t, i) => `<tr><td>${i + 1}</td><td>Peserta didik mampu ${esc(t.charAt(0).toLowerCase() + t.slice(1))}.</td><td>${esc((v.kataKerja || '—').split(',')[0] || '—')}</td></tr>`).join('')}</table>
+      <h2>Alur Tujuan Pembelajaran (ATP)</h2><p>TP di atas diurutkan dari yang paling dasar menuju yang paling kompleks sesuai urutan nomor. Guru dapat menyesuaikan urutan dan redaksi sebelum digunakan.</p>
+      <p style="margin-top:26px">Guru Mata Pelajaran,<br><br><br><b>${esc(me.nama)}</b></p>`;
+    }
+  },
+  'rpe': {
+    nama: 'RPE — Rencana Pekan Efektif', ic: '🗓️', bg: '#ffedd5', jenis: 'RPE', biaya: true,
+    desc: 'Hitung jumlah pekan efektif dan tidak efektif dalam satu semester untuk perencanaan pembelajaran.',
+    fields: [
+      F.teks('mapel', 'Mata Pelajaran', 'cth: IPA'), F.pilih('kelas', 'Kelas', KLS),
+      F.pilih('semester', 'Semester', ['Ganjil', 'Genap']),
+      F.angka('totalPekan', 'Total Pekan dalam Semester', 'cth: 26'),
+      F.angka('pekanLibur', 'Pekan Libur Semester / Libur Umum', 'cth: 3'),
+      F.angka('pekanUjian', 'Pekan Ujian (SAS/PAS, STS/PTS, dll.)', 'cth: 3'),
+      F.angka('pekanKegiatan', 'Pekan Kegiatan Sekolah / Class Meeting', 'cth: 2'),
+      F.angka('jpPerPekan', 'Jam Pelajaran per Pekan', 'cth: 4')
+    ],
+    judul: v => 'RPE ' + (v.mapel || '') + ' Semester ' + (v.semester || ''),
+    build: v => {
+      const total = +v.totalPekan || 0, tidak = (+v.pekanLibur || 0) + (+v.pekanUjian || 0) + (+v.pekanKegiatan || 0);
+      const efektif = Math.max(0, total - tidak), jp = efektif * (+v.jpPerPekan || 0);
+      return `${judulDok('RENCANA PEKAN EFEKTIF (RPE)', (v.mapel || '') + ' • ' + (v.kelas || '') + ' • Semester ' + (v.semester || ''))}
+      <table><tr><th style="width:60%">Uraian</th><th>Jumlah Pekan</th></tr>
+      <tr><td>Total pekan dalam satu semester</td><td>${total}</td></tr>
+      <tr><td>Pekan libur semester / libur umum</td><td>${+v.pekanLibur || 0}</td></tr>
+      <tr><td>Pekan ujian / asesmen sekolah</td><td>${+v.pekanUjian || 0}</td></tr>
+      <tr><td>Pekan kegiatan sekolah lainnya</td><td>${+v.pekanKegiatan || 0}</td></tr>
+      <tr><th>Jumlah pekan tidak efektif</th><th>${tidak}</th></tr>
+      <tr><th>Jumlah pekan efektif</th><th>${efektif}</th></tr></table>
+      <p>Dengan alokasi <b>${esc(v.jpPerPekan || 0)} JP per pekan</b>, total jam pelajaran efektif semester ini adalah <b>${jp} JP</b>. Jumlah ini menjadi dasar pembagian materi pada program semester dan modul ajar.</p>
+      <p style="margin-top:26px">Guru Mata Pelajaran,<br><br><br><b>${esc(me.nama)}</b></p>`;
+    }
+  },
+  'rpm': {
+    nama: 'RPM Kemendikdasmen', ic: '📘', bg: '#dbeafe', jenis: 'RPM', biaya: true,
+    desc: 'Rencana Pembelajaran Mendalam: pembelajaran berkesadaran, bermakna, dan menggembirakan sesuai arah Kemendikdasmen.',
+    fields: [
+      F.teks('mapel', 'Mata Pelajaran', 'cth: Bahasa Indonesia'), F.pilih('kelas', 'Kelas', KLS),
+      F.teks('topik', 'Topik Pembelajaran', 'cth: Teks Eksposisi'), F.teks('alokasi', 'Alokasi Waktu', 'cth: 3 × 40 menit'),
+      F.area('dimensi', 'Dimensi Profil Lulusan yang Dituju', 'cth: bernalar kritis, kreatif, kolaborasi, mandiri…', 'Satu dimensi per baris atau pisahkan koma'),
+      F.area('tujuan', 'Tujuan Pembelajaran', 'Satu tujuan per baris…'),
+      F.area('pengalaman', 'Pengalaman Belajar (Memahami – Mengaplikasi – Merefleksi)', 'Uraikan pengalaman belajar siswa…'),
+      F.area('asesmen', 'Asesmen & Refleksi', 'Asesmen awal, proses, akhir, dan refleksi…')
+    ],
+    judul: v => 'RPM ' + (v.mapel || '') + ' — ' + (v.topik || ''),
+    build: v => `${judulDok('RENCANA PEMBELAJARAN MENDALAM (RPM)', (v.mapel || '') + ' • ' + (v.kelas || ''))}
+      <table><tr><th style="width:28%">Topik</th><td>${esc(v.topik || '-')}</td></tr><tr><th>Alokasi Waktu</th><td>${esc(v.alokasi || '-')}</td></tr>
+      <tr><th>Prinsip</th><td>Berkesadaran, Bermakna, Menggembirakan</td></tr></table>
+      <h2>Dimensi Profil Lulusan</h2><ul>${garis((v.dimensi || '').replace(/,/g, '\n')).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ul>
+      <h2>Tujuan Pembelajaran</h2><ol>${garis(v.tujuan).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Pengalaman Belajar</h2><p>${nl2br(v.pengalaman || '—')}</p>
+      <h2>Asesmen &amp; Refleksi</h2><p>${nl2br(v.asesmen || '—')}</p>
+      <p style="margin-top:26px">Guru Mata Pelajaran,<br><br><br><b>${esc(me.nama)}</b></p>`
+  },
+  'rpp-cinta': {
+    nama: 'RPP Cinta Kemenag', ic: '💚', bg: '#dcfce7', jenis: 'RPP Cinta', biaya: true,
+    desc: 'RPP berbasis Kurikulum Cinta Kemenag: menumbuhkan cinta kepada Allah, Rasul, ilmu, lingkungan, diri, sesama, dan bangsa.',
+    fields: [
+      F.teks('mapel', 'Mata Pelajaran', 'cth: Pendidikan Agama Islam'), F.pilih('kelas', 'Kelas', KLS),
+      F.teks('topik', 'Topik / Materi', 'cth: Akhlak Terpuji'), F.teks('alokasi', 'Alokasi Waktu', 'cth: 2 × 40 menit'),
+      F.area('tujuan', 'Tujuan Pembelajaran', 'Satu tujuan per baris…'),
+      F.pilih('cinta', 'Fokus Kurikulum Cinta', ['Cinta Allah & Rasul', 'Cinta Ilmu', 'Cinta Lingkungan', 'Cinta Diri', 'Cinta Sesama', 'Cinta Bangsa & Tanah Air']),
+      F.area('langkah', 'Langkah Pembelajaran', 'Satu langkah per baris…'),
+      F.area('refleksi', 'Refleksi Nilai Cinta', 'Bagaimana nilai cinta ditanamkan & direfleksikan…')
+    ],
+    judul: v => 'RPP Cinta ' + (v.mapel || '') + ' — ' + (v.topik || ''),
+    build: v => `${judulDok('RENCANA PELAKSANAAN PEMBELAJARAN (RPP)', 'Kurikulum Berbasis Cinta — Kemenag')}
+      <table><tr><th style="width:28%">Mata Pelajaran</th><td>${esc(v.mapel || '-')}</td></tr>
+      <tr><th>Kelas</th><td>${esc(v.kelas || '-')}</td></tr><tr><th>Topik</th><td>${esc(v.topik || '-')}</td></tr>
+      <tr><th>Alokasi Waktu</th><td>${esc(v.alokasi || '-')}</td></tr><tr><th>Fokus Cinta</th><td><b>${esc(v.cinta || '-')}</b></td></tr></table>
+      <h2>Tujuan Pembelajaran</h2><ol>${garis(v.tujuan).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Langkah Pembelajaran</h2><ol>${garis(v.langkah).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Refleksi Nilai Cinta</h2><p>${nl2br(v.refleksi || '—')}</p>
+      <p style="margin-top:26px">Guru Mata Pelajaran,<br><br><br><b>${esc(me.nama)}</b></p>`
+  },
+  'lkpd': {
+    nama: 'LKPD Praktis', ic: '📝', bg: '#fef3c7', jenis: 'LKPD', biaya: true,
+    desc: 'Buat Lembar Kerja Peserta Didik siap cetak: petunjuk, alat bahan, langkah kerja, dan pertanyaan.',
+    fields: [
+      F.teks('judulLkpd', 'Judul LKPD', 'cth: Mengamati Struktur Daun'), F.teks('mapel', 'Mata Pelajaran', 'cth: IPA'),
+      F.pilih('kelas', 'Kelas', KLS), F.area('tujuan', 'Tujuan Kegiatan', 'Satu tujuan per baris…'),
+      F.area('alat', 'Alat & Bahan', 'Satu alat/bahan per baris…'),
+      F.area('langkah', 'Langkah Kerja', 'Satu langkah per baris…'),
+      F.area('soal', 'Pertanyaan / Tugas', 'Satu pertanyaan per baris…')
+    ],
+    judul: v => 'LKPD — ' + (v.judulLkpd || 'Tanpa Judul'),
+    build: v => `${judulDok('LEMBAR KERJA PESERTA DIDIK (LKPD)', v.judulLkpd || '')}
+      <table><tr><th style="width:22%">Nama</th><td>………………………</td><th style="width:18%">Kelas</th><td>${esc(v.kelas || '………')}</td></tr>
+      <tr><th>Mata Pelajaran</th><td colspan="3">${esc(v.mapel || '-')}</td></tr></table>
+      <h2>Tujuan Kegiatan</h2><ol>${garis(v.tujuan).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Alat &amp; Bahan</h2><ul>${garis(v.alat).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ul>
+      <h2>Langkah Kerja</h2><ol>${garis(v.langkah).map(x => `<li>${esc(x)}</li>`).join('') || '<li>—</li>'}</ol>
+      <h2>Pertanyaan</h2>${garis(v.soal).map((x, i) => `<p>${i + 1}. ${esc(x)}</p><p style="border-bottom:1px dotted #999;height:20px"></p>`).join('') || '<p>—</p>'}
+      <h2>Kesimpulan</h2><p style="border-bottom:1px dotted #999;height:22px"></p><p style="border-bottom:1px dotted #999;height:22px"></p>`
+  }
+};
+
+function fieldHTML(f) {
+  if (f.type === 'select') return `<div class="field"><label>${f.label}</label><select class="inp" id="tf_${f.key}">${f.opsi.map(o => `<option>${o}</option>`).join('')}</select></div>`;
+  if (f.type === 'area') return `<div class="field"><label>${f.label}</label><textarea class="inp" id="tf_${f.key}" placeholder="${esc(f.ph)}"></textarea>${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ''}</div>`;
+  return `<div class="field"><label>${f.label}</label><input class="inp" id="tf_${f.key}" type="${f.type === 'number' ? 'number' : 'text'}" placeholder="${esc(f.ph)}">${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ''}</div>`;
+}
+function viewTool(tool) {
+  const s = mySettings();
+  return `<div class="page-head"><div class="ic-besar" style="background:${tool.bg}">${tool.ic}</div><div><h2>${tool.nama}</h2><p>${tool.desc}</p></div></div>
+  <div class="kartu-form">
+    ${tool.fields.map(fieldHTML).join('')}
+    <button class="btn btn-ungu" id="btnGenerate" style="font-size:16px;padding:13px 28px">✨ Generate Dokumen</button>
+    <span style="font-weight:800;color:var(--teks2);font-size:13.5px;margin-left:10px">${s.mode === 'token' ? 'Biaya: ' + BIAYA + ' token (sisa ' + s.token + ')' : 'Mode API Key: tanpa biaya token'}</span>
+  </div>`;
+}
+function ikatTool(tool) {
+  $('#btnGenerate').onclick = () => {
+    const v = {};
+    tool.fields.forEach(f => v[f.key] = $('#tf_' + f.key).value.trim());
+    if (!pakaiToken()) return;
+    const d = simpanDokumen(tool.jenis, tool.judul(v), tool.build(v));
+    toast('Dokumen "' + d.judul + '" berhasil dibuat & disimpan 🎉');
+    bukaDokumen(d.id);
+  };
+}
+</script>
+
+<script>
+/* ================= JURNAL HARIAN ================= */
+function viewJurnal() {
+  const saya = jurnal.filter(j => j.email === me.email);
+  return `<div class="page-head"><div class="ic-besar" style="background:#fef9c3">📓</div><div><h2>Jurnal Harian</h2><p>Catat kegiatan pembelajaran harian Anda — tersimpan dan bisa dicetak sebagai dokumen jurnal.</p></div></div>
+  <div class="kartu-form">
+    <div class="grid2">
+      <div class="field"><label>Tanggal</label><input class="inp" id="jrTgl" type="date" value="${new Date().toISOString().slice(0, 10)}"></div>
+      <div class="field"><label>Kelas</label><select class="inp" id="jrKelas">${KLS.map(k => `<option>${k}</option>`).join('')}</select></div>
+    </div>
+    <div class="field"><label>Materi / Topik</label><input class="inp" id="jrMateri" placeholder="cth: Sistem Persamaan Linear"></div>
+    <div class="field"><label>Kegiatan Pembelajaran</label><textarea class="inp" id="jrKegiatan" placeholder="Uraikan kegiatan hari ini…"></textarea></div>
+    <div class="field"><label>Catatan / Kejadian Khusus</label><textarea class="inp" id="jrCatatan" placeholder="cth: 2 siswa izin, 1 siswa sakit…" style="min-height:56px"></textarea></div>
+    <button class="btn btn-ungu" id="btnSimpanJurnal">💾 Simpan Entri Jurnal</button>
+    ${saya.length ? '<button class="btn btn-putih" id="btnCetakJurnal" style="margin-left:8px">🖨️ Cetak Semua sebagai Dokumen</button>' : ''}
+  </div>
+  <div style="max-width:860px;margin-top:18px">
+  ${saya.length ? saya.map(j => `<div class="bank-item"><div class="ic" style="background:#fef9c3">📓</div><div><h4>${esc(j.materi || 'Tanpa materi')} — ${esc(j.kelas)}</h4><p>${tglID(j.tgl)} • ${esc((j.kegiatan || '').slice(0, 80))}${(j.kegiatan || '').length > 80 ? '…' : ''}</p></div><div class="aksi"><button class="btn btn-kecil" style="background:#fff1f2;color:#be123c" data-hapusjurnal="${j.id}">🗑️</button></div></div>`).join('') : '<div class="kartu kosong"><span class="ic">📓</span>Belum ada entri jurnal.</div>'}
+  </div>`;
+}
+function ikatJurnal() {
+  $('#btnSimpanJurnal').onclick = () => {
+    const materi = $('#jrMateri').value.trim();
+    if (!materi) { toast('Isi materi/topik dulu, ya.'); return; }
+    jurnal.unshift({ id: uid(), email: me.email, tgl: new Date($('#jrTgl').value || Date.now()).getTime(), kelas: $('#jrKelas').value, materi, kegiatan: $('#jrKegiatan').value.trim(), catatan: $('#jrCatatan').value.trim() });
+    saveAll(); toast('Entri jurnal tersimpan 📓'); renderKonten();
+  };
+  document.querySelectorAll('[data-hapusjurnal]').forEach(b => b.onclick = () => { jurnal = jurnal.filter(j => j.id !== b.dataset.hapusjurnal); saveAll(); renderKonten(); });
+  const c = $('#btnCetakJurnal');
+  if (c) c.onclick = () => {
+    const saya = jurnal.filter(j => j.email === me.email);
+    const html = `${judulDok('JURNAL HARIAN GURU', me.nama + ' — ' + (me.sekolah || ''))}
+      <table><tr><th style="width:13%">Tanggal</th><th style="width:11%">Kelas</th><th style="width:24%">Materi</th><th>Kegiatan</th><th style="width:20%">Catatan</th></tr>
+      ${saya.map(j => `<tr><td>${tglID(j.tgl)}</td><td>${esc(j.kelas)}</td><td>${esc(j.materi)}</td><td>${nl2br(j.kegiatan)}</td><td>${nl2br(j.catatan)}</td></tr>`).join('')}</table>
+      <p style="margin-top:26px">Guru Mata Pelajaran,<br><br><br><b>${esc(me.nama)}</b></p>`;
+    const d = simpanDokumen('Jurnal', 'Jurnal Harian — ' + tglID(Date.now()), html);
+    bukaDokumen(d.id);
+  };
+}
+
+/* ================= PAKET ASESMEN & AKM ================= */
+let paketSoal = []; // {soal, opsi:[..], kunci:0-4, stimulus}
+function soalFormHTML(i, tipe) {
+  return `<div class="kartu" style="padding:18px;margin-bottom:14px" data-soal="${i}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Soal ${i + 1}</b><button class="btn btn-kecil" style="background:#fff1f2;color:#be123c" data-hapussoal="${i}">🗑️ Hapus</button></div>
+    ${tipe === 'AKM' ? `<div class="field"><label>Stimulus / Wacana (untuk soal ini)</label><textarea class="inp sq-stimulus" placeholder="Teks bacaan, tabel, atau konteks soal…" style="min-height:56px"></textarea></div>` : ''}
+    <div class="field"><label>Pertanyaan</label><textarea class="inp sq-teks" placeholder="Tulis pertanyaan…" style="min-height:56px"></textarea></div>
+    ${['A', 'B', 'C', 'D', 'E'].map((L, j) => `<div class="field" style="margin-bottom:8px"><div class="input-ikon"><span class="ic" style="font-weight:900">${L}</span><input class="inp sq-opsi" data-j="${j}" placeholder="Pilihan ${L}"></div></div>`).join('')}
+    <div class="field"><label>Kunci Jawaban</label><select class="inp sq-kunci" style="max-width:200px">${['A', 'B', 'C', 'D', 'E'].map(L => `<option>${L}</option>`).join('')}</select></div>
+  </div>`;
+}
+function viewPaket(tipe) {
+  paketSoal = [0];
+  const s = mySettings();
+  return `<div class="page-head"><div class="ic-besar" style="background:${tipe === 'AKM' ? '#ede9fe' : '#ffe4e6'}">${tipe === 'AKM' ? '🎯' : '🧾'}</div><div><h2>${tipe === 'AKM' ? 'Asesmen PISA & AKM' : 'Paket Asesmen'}</h2><p>${tipe === 'AKM' ? 'Soal literasi & numerasi berbasis stimulus ala AKM/PISA.' : 'Buat paket soal pilihan ganda — bisa dimainkan sebagai Game Edukasi dan dipakai untuk Koreksi LJK.'}</p></div></div>
+  <div style="max-width:860px">
+    <div class="kartu-form" style="max-width:none;margin-bottom:16px">
+      <div class="grid2">
+        <div class="field"><label>Nama Paket / Ujian</label><input class="inp" id="pkNama" placeholder="cth: Ulangan Harian Bab 1"></div>
+        <div class="field"><label>Mata Pelajaran</label><input class="inp" id="pkMapel" placeholder="cth: ${esc(me.mapel || 'Matematika')}"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Kelas</label><select class="inp" id="pkKelas">${KLS.map(k => `<option>${k}</option>`).join('')}</select></div>
+        ${tipe === 'AKM' ? '<div class="field"><label>Kompetensi</label><select class="inp" id="pkKomp"><option>Literasi Membaca</option><option>Numerasi</option><option>Literasi Sains</option></select></div>' : '<div class="field"><label>Jenis</label><select class="inp" id="pkKomp"><option>Ulangan Harian</option><option>STS / PTS</option><option>SAS / PAS</option><option>Latihan</option><option>Try Out</option></select></div>'}
+      </div>
+    </div>
+    <div id="wadahSoal">${soalFormHTML(0, tipe)}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 40px">
+      <button class="btn btn-putih" id="btnTambahSoal">➕ Tambah Soal</button>
+      <button class="btn btn-ungu" id="btnSimpanPaket">✨ Simpan Paket (${s.mode === 'token' ? BIAYA + ' token' : 'API'})</button>
+    </div>
+  </div>`;
+}
+function kumpulSoal() {
+  const hasil = [];
+  document.querySelectorAll('[data-soal]').forEach(box => {
+    const teks = box.querySelector('.sq-teks').value.trim();
+    const opsi = [...box.querySelectorAll('.sq-opsi')].map(i => i.value.trim());
+    const stim = box.querySelector('.sq-stimulus');
+    if (teks && opsi.every(o => o)) hasil.push({ soal: teks, opsi, kunci: 'ABCDE'.indexOf(box.querySelector('.sq-kunci').value), stimulus: stim ? stim.value.trim() : '' });
+  });
+  return hasil;
+}
+function ikatPaket(tipe) {
+  const wadah = $('#wadahSoal');
+  const ikatHapus = () => document.querySelectorAll('[data-hapussoal]').forEach(b => b.onclick = () => {
+    b.closest('[data-soal]').remove();
+    document.querySelectorAll('[data-soal]').forEach((box, i) => box.querySelector('b').textContent = 'Soal ' + (i + 1));
+  });
+  ikatHapus();
+  $('#btnTambahSoal').onclick = () => {
+    const i = document.querySelectorAll('[data-soal]').length;
+    wadah.insertAdjacentHTML('beforeend', soalFormHTML(i, tipe)); ikatHapus();
+    if (wadah.lastElementChild.scrollIntoView) wadah.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  $('#btnSimpanPaket').onclick = () => {
+    const nama = $('#pkNama').value.trim();
+    const soal = kumpulSoal();
+    if (!nama) { toast('Isi nama paket dulu, ya.'); return; }
+    if (!soal.length) { toast('Belum ada soal yang lengkap (pertanyaan + 5 pilihan harus terisi).'); return; }
+    if (!pakaiToken()) return;
+    const mapel = $('#pkMapel').value.trim() || me.mapel || '-', kelas = $('#pkKelas').value, komp = $('#pkKomp').value;
+    const html = `${judulDok(nama.toUpperCase(), mapel + ' • ' + kelas + ' • ' + komp)}
+      ${soal.map((q, i) => `${q.stimulus ? `<p style="background:#f6f4ff;border:1px solid #ddd6fe;border-radius:8px;padding:10px 12px"><i>${nl2br(q.stimulus)}</i></p>` : ''}<p><b>${i + 1}.</b> ${nl2br(q.soal)}</p><ol type="A" style="margin-left:24px">${q.opsi.map(o => `<li>${esc(o)}</li>`).join('')}</ol>`).join('')}
+      <h2>Kunci Jawaban</h2><p>${soal.map((q, i) => `${i + 1}. ${'ABCDE'[q.kunci]}`).join(' &nbsp; ')}</p>`;
+    const d = simpanDokumen(tipe === 'AKM' ? 'AKM' : 'Asesmen', nama + ' (' + soal.length + ' soal)', html, { soal, mapel, kelas, komp });
+    toast('Paket "' + nama + '" tersimpan dengan ' + soal.length + ' soal 🎉');
+    bukaDokumen(d.id);
+  };
+}
+
+/* ================= GAME EDUKASI ================= */
+function viewGame() {
+  if (gameState) return viewGameMain();
+  const paket = dokSaya().filter(d => Array.isArray(d.soal) && d.soal.length);
+  return `<div class="page-head"><div class="ic-besar" style="background:#ede9fe">🎮</div><div><h2>Game Edukasi</h2><p>Mainkan Paket Asesmen Anda sebagai game kuis interaktif untuk siswa.</p></div></div>
+  ${paket.length ? `<div style="max-width:860px">${paket.map(d => `<div class="bank-item"><div class="ic" style="background:#ede9fe">🎮</div><div><h4>${esc(d.judul)}</h4><p>${esc(d.jenis)} • ${d.soal.length} soal • ${tglID(d.at)}</p></div><div class="aksi"><button class="btn btn-ungu btn-kecil" data-main="${d.id}">▶️ Mainkan</button></div></div>`).join('')}</div>`
+  : '<div class="kartu kosong" style="max-width:860px"><span class="ic">🎮</span>Belum ada paket soal. Buat dulu lewat menu <b>Paket Asesmen</b>, lalu mainkan di sini!</div>'}`;
+}
+function viewGameMain() {
+  const g = gameState, q = g.soal[g.idx];
+  if (g.selesai) return `<div style="max-width:640px;margin:20px auto;text-align:center" class="kartu">
+    <div style="font-size:56px">🏆</div><h2 style="font-size:27px">Game Selesai!</h2>
+    <p style="font-weight:800;font-size:19px;margin:10px 0">Skor: ${g.skor} / ${g.soal.length * 10}</p>
+    <p style="font-weight:700;color:var(--teks2)">Jawaban tepat: ${g.benar} dari ${g.soal.length} soal. Hebat — terus berlatih, ya!</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap"><button class="btn btn-ungu" id="btnGameUlang">🔁 Main Lagi</button><button class="btn btn-putih" id="btnGameKeluar">Kembali</button></div></div>`;
+  return `<div style="max-width:720px;margin:6px auto">
+    <div style="display:flex;justify-content:space-between;font-weight:900;color:var(--teks2);margin-bottom:10px"><span>Soal ${g.idx + 1} / ${g.soal.length}</span><span>⭐ Skor: ${g.skor}</span></div>
+    <div style="height:10px;background:#e9e6f8;border-radius:99px;overflow:hidden;margin-bottom:18px"><div style="height:100%;width:${(g.idx / g.soal.length) * 100}%;background:linear-gradient(90deg,var(--ungu),var(--pink));border-radius:99px;transition:.3s"></div></div>
+    <div class="kartu">
+      ${q.stimulus ? `<p style="background:#f6f4ff;border-radius:10px;padding:11px 13px;font-weight:600;margin-bottom:12px"><i>${nl2br(q.stimulus)}</i></p>` : ''}
+      <h3 style="font-size:19px;margin-bottom:16px">${nl2br(q.soal)}</h3>
+      <div id="opsiGame">${q.opsi.map((o, j) => `<button class="opsi-jawaban" data-opsi="${j}"><b>${'ABCDE'[j]}.</b> ${esc(o)}</button>`).join('')}</div>
+      <div id="umpanBalik"></div>
+    </div></div>`;
+}
+function ikatGame() {
+  document.querySelectorAll('[data-main]').forEach(b => b.onclick = () => {
+    const d = dokSaya().find(x => x.id === b.dataset.main);
+    gameState = { soal: d.soal, idx: 0, skor: 0, benar: 0, selesai: false, paketId: d.id };
+    renderKonten();
+  });
+  if (!gameState) return;
+  if (gameState.selesai) {
+    $('#btnGameUlang').onclick = () => { gameState.idx = 0; gameState.skor = 0; gameState.benar = 0; gameState.selesai = false; renderKonten(); };
+    $('#btnGameKeluar').onclick = () => { gameState = null; renderKonten(); };
+    return;
+  }
+  document.querySelectorAll('[data-opsi]').forEach(b => b.onclick = () => {
+    const g = gameState, q = g.soal[g.idx], pilih = +b.dataset.opsi;
+    document.querySelectorAll('[data-opsi]').forEach(x => x.disabled = true);
+    const benar = pilih === q.kunci;
+    if (benar) { g.skor += 10; g.benar++; }
+    b.classList.add(benar ? 'benar' : 'dipilih');
+    document.querySelector(`[data-opsi="${q.kunci}"]`).classList.add('benar');
+    $('#umpanBalik').innerHTML = `<div style="margin-top:8px;padding:13px 15px;border-radius:13px;font-weight:800;background:${benar ? '#ecfdf5' : '#f5f3ff'};color:${benar ? '#065f46' : '#4c1d95'}">
+      ${benar ? '🎉 Tepat sekali! +10 poin' : '💪 Belum tepat — jawaban yang benar adalah ' + 'ABCDE'[q.kunci] + '. Tetap semangat!'}
+      <div style="margin-top:11px"><button class="btn btn-ungu btn-kecil" id="btnLanjut">${g.idx + 1 >= g.soal.length ? 'Lihat Hasil 🏁' : 'Soal Berikutnya →'}</button></div></div>`;
+    $('#btnLanjut').onclick = () => { g.idx++; if (g.idx >= g.soal.length) g.selesai = true; renderKonten(); };
+  });
+}
+
+/* ================= PRESENTASI ================= */
+function viewPresentasi() {
+  if (slideState) {
+    const s = slideState, sl = s.slides[s.idx];
+    return `<div style="max-width:820px;margin:6px auto">
+      <div class="slide-box"><div style="font-size:13px;font-weight:900;letter-spacing:2px;opacity:.75;margin-bottom:8px">SLIDE ${s.idx + 1} / ${s.slides.length}</div>
+      <h2>${esc(sl.judul)}</h2>${sl.poin.length ? `<ul>${sl.poin.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+        <button class="btn btn-putih" id="btnSlidePrev" ${s.idx === 0 ? 'disabled style="opacity:.45"' : ''}>← Sebelumnya</button>
+        <button class="btn btn-ungu" id="btnSlideNext">${s.idx + 1 >= s.slides.length ? 'Selesai ✓' : 'Berikutnya →'}</button>
+        <button class="btn btn-putih" id="btnSlideKeluar">✕ Tutup</button>
+      </div></div>`;
+  }
+  return `<div class="page-head"><div class="ic-besar" style="background:#fae8ff">🖼️</div><div><h2>Presentasi Materi (PPT)</h2><p>Susun slide presentasi sederhana — tampilkan langsung atau simpan sebagai dokumen.</p></div></div>
+  <div class="kartu-form">
+    <div class="field"><label>Judul Presentasi</label><input class="inp" id="prJudul" placeholder="cth: Mengenal Ekosistem"></div>
+    <div class="field"><label>Isi Slide</label><textarea class="inp" id="prIsi" style="min-height:180px" placeholder="Satu slide diawali baris '# Judul Slide', baris berikutnya poin-poinnya. Pisahkan slide dengan baris kosong.&#10;&#10;# Pembuka&#10;Selamat datang di pelajaran hari ini&#10;&#10;# Materi Inti&#10;Poin pertama&#10;Poin kedua"></textarea>
+    <div class="hint">Format: baris diawali <b>#</b> = judul slide; baris lain = poin. Baris kosong = slide baru.</div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ungu" id="btnTampilSlide">▶️ Tampilkan Presentasi</button><button class="btn btn-putih" id="btnSimpanSlide">💾 Simpan sebagai Dokumen</button></div>
+  </div>`;
+}
+function parseSlides(teks, judul) {
+  const slides = []; let cur = null;
+  (teks || '').split('\n').forEach(l => {
+    l = l.trim();
+    if (l.startsWith('#')) { if (cur) slides.push(cur); cur = { judul: l.replace(/^#+\s*/, ''), poin: [] }; }
+    else if (l) { if (!cur) cur = { judul: judul || 'Presentasi', poin: [] }; cur.poin.push(l.replace(/^[-•]\s*/, '')); }
+  });
+  if (cur) slides.push(cur);
+  return slides.length ? slides : [{ judul: judul || 'Presentasi', poin: [] }];
+}
+function ikatPresentasi() {
+  if (slideState) {
+    $('#btnSlideKeluar').onclick = () => { slideState = null; renderKonten(); };
+    const prev = $('#btnSlidePrev'); if (prev) prev.onclick = () => { slideState.idx--; renderKonten(); };
+    $('#btnSlideNext').onclick = () => { if (slideState.idx + 1 >= slideState.slides.length) { slideState = null; toast('Presentasi selesai 🎉'); } else slideState.idx++; renderKonten(); };
+    return;
+  }
+  $('#btnTampilSlide').onclick = () => { slideState = { slides: parseSlides($('#prIsi').value, $('#prJudul').value.trim()), idx: 0 }; renderKonten(); };
+  $('#btnSimpanSlide').onclick = () => {
+    const judul = $('#prJudul').value.trim(); if (!judul) { toast('Isi judul presentasi dulu, ya.'); return; }
+    if (!pakaiToken()) return;
+    const slides = parseSlides($('#prIsi').value, judul);
+    const html = `${judulDok(judul.toUpperCase(), 'Bahan Presentasi — ' + me.nama)}${slides.map((s, i) => `<h2>Slide ${i + 1}: ${esc(s.judul)}</h2><ul>${s.poin.map(p => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')}`;
+    const d = simpanDokumen('Presentasi', judul + ' (' + slides.length + ' slide)', html);
+    toast('Presentasi tersimpan 🎉'); bukaDokumen(d.id);
+  };
+}
+
+/* ================= KOREKSI LJK ================= */
+function viewKoreksi() {
+  const paket = dokSaya().filter(d => Array.isArray(d.soal) && d.soal.length);
+  return `<div class="page-head"><div class="ic-besar" style="background:#dcfce7">✅</div><div><h2>Koreksi LJK</h2><p>Koreksi lembar jawaban siswa secara otomatis dari kunci paket soal Anda.</p></div></div>
+  <div class="kartu-form">
+    <div class="field"><label>Pilih Paket Soal (kunci diambil dari paket)</label>
+      <select class="inp" id="kjPaket">${paket.length ? paket.map(d => `<option value="${d.id}">${esc(d.judul)} — ${d.soal.length} soal</option>`).join('') : '<option value="">— Belum ada paket soal —</option>'}</select></div>
+    <div class="field"><label>Jawaban Siswa</label><textarea class="inp" id="kjJawaban" style="min-height:150px" placeholder="Satu siswa per baris, format: Nama : jawaban&#10;cth:&#10;Salsa : ABCDEBACDE&#10;Al : ABDEEBACDE"></textarea>
+    <div class="hint">Jawaban ditulis berurutan tanpa spasi (A–E). Jumlah huruf boleh kurang dari jumlah soal — sisanya dianggap kosong.</div></div>
+    <button class="btn btn-ungu" id="btnKoreksi" ${paket.length ? '' : 'disabled style="opacity:.5"'}>✅ Koreksi Sekarang</button>
+    <div id="hasilKoreksi" style="margin-top:20px"></div>
+  </div>`;
+}
+function ikatKoreksi() {
+  const btn = $('#btnKoreksi'); if (!btn || btn.disabled) return;
+  btn.onclick = () => {
+    const d = dokSaya().find(x => x.id === $('#kjPaket').value);
+    if (!d) return;
+    const baris = garis($('#kjJawaban').value);
+    if (!baris.length) { toast('Isi jawaban siswa dulu, ya.'); return; }
+    const hasil = baris.map(b => {
+      const [nama, jaw] = b.split(/[:;]/).map(x => (x || '').trim());
+      const jawaban = (jaw || '').toUpperCase().replace(/[^A-E]/g, '');
+      let benar = 0;
+      d.soal.forEach((q, i) => { if (jawaban[i] && 'ABCDE'.indexOf(jawaban[i]) === q.kunci) benar++; });
+      return { nama: nama || 'Tanpa Nama', benar, nilai: Math.round(benar / d.soal.length * 100) };
+    });
+    const rata = hasil.reduce((a, h) => a + h.nilai, 0) / hasil.length;
+    const html = `${judulDok('HASIL KOREKSI — ' + d.judul.toUpperCase(), (d.mapel || '') + ' • ' + (d.kelas || ''))}
+      <table><tr><th style="width:7%">No</th><th>Nama Siswa</th><th style="width:16%">Benar</th><th style="width:16%">Nilai</th></tr>
+      ${hasil.map((h, i) => `<tr><td>${i + 1}</td><td>${esc(h.nama)}</td><td>${h.benar}/${d.soal.length}</td><td><b>${h.nilai}</b></td></tr>`).join('')}</table>
+      <p>Rata-rata kelas: <b>${rata.toFixed(1)}</b> • Nilai tertinggi: <b>${Math.max(...hasil.map(h => h.nilai))}</b> • Terendah: <b>${Math.min(...hasil.map(h => h.nilai))}</b> • Jumlah siswa: <b>${hasil.length}</b></p>`;
+    const simp = simpanDokumen('Koreksi', 'Hasil Koreksi — ' + d.judul, html, { rata: +rata.toFixed(1), siswa: hasil.map(h => h.nama) });
+    $('#hasilKoreksi').innerHTML = `<div class="doc-view" style="box-shadow:none;border:2px solid #e9e6f8">${html}</div>
+      <div style="margin-top:14px"><button class="btn btn-putih" onclick="document.querySelector('#btnLihatHasil').click()">👁️ Buka sebagai Dokumen</button><button id="btnLihatHasil" class="hidden"></button></div>`;
+    $('#btnLihatHasil').onclick = () => bukaDokumen(simp.id);
+    toast('Koreksi selesai — rata-rata kelas ' + rata.toFixed(1) + ' ✅');
+  };
+}
+
+/* ================= KARTU UJIAN ================= */
+function viewKartu() {
+  return `<div class="page-head"><div class="ic-besar" style="background:#e0f2fe">🎫</div><div><h2>Kartu Ujian</h2><p>Buat kartu peserta ujian siap cetak dari daftar nama siswa.</p></div></div>
+  <div class="kartu-form">
+    <div class="grid2">
+      <div class="field"><label>Nama Ujian</label><input class="inp" id="kuUjian" placeholder="cth: SAS Ganjil 2026/2027"></div>
+      <div class="field"><label>Ruang / Kelas</label><input class="inp" id="kuRuang" placeholder="cth: Kelas VII — Ruang 1"></div>
+    </div>
+    <div class="field"><label>Daftar Nama Siswa</label><textarea class="inp" id="kuNama" style="min-height:150px" placeholder="Satu nama per baris…"></textarea>
+    <div class="hint">Nomor peserta dibuat otomatis berurutan (001, 002, …).</div></div>
+    <button class="btn btn-ungu" id="btnBuatKartu">🎫 Buat Kartu Ujian</button>
+  </div>`;
+}
+function ikatKartu() {
+  $('#btnBuatKartu').onclick = () => {
+    const ujian = $('#kuUjian').value.trim() || 'Ujian Sekolah';
+    const ruang = $('#kuRuang').value.trim() || '-';
+    const nama = garis($('#kuNama').value);
+    if (!nama.length) { toast('Isi daftar nama siswa dulu, ya.'); return; }
+    if (!pakaiToken()) return;
+    const html = `${judulDok('KARTU PESERTA UJIAN', ujian)}<div class="kartu-ujian-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      ${nama.map((n, i) => `<div class="kartu-ujian" style="border:2px dashed #8b85c9;border-radius:12px;padding:14px"><h4 style="text-align:center;border-bottom:2px solid #333;padding-bottom:5px">${esc(me.sekolah || 'SEKOLAH')}</h4>
+      <p class="tengah" style="font-weight:800">${esc(ujian)}</p>
+      <table style="border:none"><tr><td style="border:none;width:38%">No. Peserta</td><td style="border:none">: <b>${String(i + 1).padStart(3, '0')}</b></td></tr>
+      <tr><td style="border:none">Nama</td><td style="border:none">: <b>${esc(n)}</b></td></tr>
+      <tr><td style="border:none">Ruang/Kelas</td><td style="border:none">: ${esc(ruang)}</td></tr></table>
+      <p style="text-align:right;font-size:12px;margin-top:8px">Tanda tangan<br><br>( ………………… )</p></div>`).join('')}</div>`;
+    const d = simpanDokumen('Kartu Ujian', 'Kartu Ujian — ' + ujian + ' (' + nama.length + ' siswa)', html);
+    toast(nama.length + ' kartu ujian dibuat 🎫'); bukaDokumen(d.id);
+  };
+}
+
+/* ================= MULAI ================= */
+(function mulai() {
+  if (session) {
+    const u = users.find(x => x.email === session.email);
+    if (u) { me = u; tampilApp(); return; }
+  }
+  tampilLogin();
+})();
+</script>
+</body>
+</html>

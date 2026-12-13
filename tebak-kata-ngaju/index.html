@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tebak Kata Dayak Ngaju</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(160deg, #1a2e1a, #2d4a22 55%, #4a2c14); min-height: 100vh; color: #fff8e7; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+  .layar { display: none; } .layar.aktif { display: block; }
+  .kepala { text-align: center; padding: 22px 0 8px; }
+  .kepala .ikon { font-size: 54px; }
+  h1 { font-size: 30px; line-height: 1.15; color: #ffd75e; text-shadow: 0 2px 0 #7a4a00; }
+  .sub { color: #e8dcc0; margin-top: 6px; font-size: 15px; }
+  .garis { height: 6px; border-radius: 3px; margin: 16px 0; background: repeating-linear-gradient(90deg,#c0392b 0 26px,#f1c40f 26px 52px,#1a1a1a 52px 78px,#27ae60 78px 104px); }
+  .kartu { background: rgba(255,248,231,.97); color: #2b2118; border-radius: 18px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  label { font-weight: 700; font-size: 14px; display: block; margin: 14px 0 6px; }
+  input[type=text] { width: 100%; padding: 13px; border: 2px solid #d8c9a3; border-radius: 12px; font-size: 16px; background: #fffdf5; }
+  .pilihan-kat { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid #d8c9a3; background: #fffdf5; border-radius: 999px; padding: 9px 14px; font-size: 15px; cursor: pointer; font-weight: 600; }
+  .chip.dipilih { background: #2d6a2d; color: #fff; border-color: #2d6a2d; }
+  .tombol { display: block; width: 100%; padding: 16px; border: none; border-radius: 14px; font-size: 18px; font-weight: 800; cursor: pointer; margin-top: 18px; }
+  .tombol-utama { background: linear-gradient(180deg,#e8a812,#c47f02); color: #fff; box-shadow: 0 4px 0 #7a4a00; }
+  .tombol-kedua { background: #efe6cf; color: #4a3a1a; }
+  .tombol:active { transform: translateY(2px); box-shadow: none; }
+  .info { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 10px; font-size: 15px; }
+  .batang { height: 10px; background: rgba(255,255,255,.25); border-radius: 5px; overflow: hidden; margin-bottom: 16px; }
+  .batang > div { height: 100%; background: #ffd75e; width: 0; transition: width .3s; }
+  .soal-kat { text-align: center; color: #8a6d2f; font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .soal-kata { text-align: center; font-size: 40px; font-weight: 900; margin: 8px 0 2px; color: #7a2d12; }
+  .soal-tanya { text-align: center; color: #5a4a2a; margin-bottom: 16px; }
+  .opsi { display: block; width: 100%; text-align: left; padding: 15px 16px; margin-top: 10px; border: 2px solid #d8c9a3; border-radius: 14px; background: #fffdf5; font-size: 17px; font-weight: 600; cursor: pointer; }
+  .opsi.benar { background: #dff3df; border-color: #2d8a2d; }
+  .opsi.salahmu { background: #f3ead8; border-color: #b89b5e; }
+  .opsi:disabled { cursor: default; opacity: .95; }
+  .umpan { min-height: 26px; text-align: center; font-weight: 700; margin-top: 14px; font-size: 16px; }
+  .skor-besar { text-align: center; font-size: 56px; font-weight: 900; color: #7a2d12; }
+  .tengah { text-align: center; }
+  .kamus-kat { font-weight: 800; color: #7a2d12; margin: 16px 0 6px; }
+  .kamus-baris { display: flex; justify-content: space-between; padding: 7px 2px; border-bottom: 1px dashed #e0d2ac; font-size: 16px; }
+  .kamus-baris b { color: #2d4a22; }
+  .kaki { text-align: center; color: #d8cbb0; font-size: 13px; margin-top: 22px; }
+</style>
+<style id="gaya-portal-tr">
+#bar-portal-tr{position:fixed;top:0;left:0;right:0;z-index:99998;display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(95deg,#075985,#0284c7);color:#fff;font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;box-shadow:0 8px 22px rgba(3,60,100,.35)}
+#bar-portal-tr a{color:#fff;text-decoration:none;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
+#bar-portal-tr .judul{margin-left:auto;font-weight:800;font-size:14px;text-align:right}
+#bar-portal-tr .logo{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+#nav-portal-tr{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99998;background:#fff;border-radius:22px;box-shadow:0 16px 36px rgba(3,60,100,.3);display:flex;padding:7px;gap:4px;width:min(520px,94vw);font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif}
+#nav-portal-tr a{flex:1;text-align:center;text-decoration:none;color:#7d99ad;font-weight:700;font-size:12px;padding:8px 2px;border-radius:16px;line-height:1.3}
+#nav-portal-tr a .ic{display:block;font-size:20px}
+#nav-portal-tr a.aktif{background:linear-gradient(150deg,#075985,#0284c7);color:#fff}
+body{padding-top:52px!important;padding-bottom:92px!important}
+</style></head>
+<body>
+<div class="wrap">
+
+  <!-- MULAI -->
+  <section id="layar-mulai" class="layar aktif">
+    <div class="kepala">
+      <div class="ikon">🪶</div>
+      <h1>Tebak Kata<br>Dayak Ngaju</h1>
+      <p class="sub">Belajar bahasa leluhur sambil bermain.<br>Menjaga bahasa, menjaga jati diri.</p>
+    </div>
+    <div class="garis"></div>
+    <div class="kartu">
+      <label for="nama">Nama kamu</label>
+      <input type="text" id="nama" placeholder="Tulis namamu..." autocomplete="off">
+      <label>Kategori kata</label>
+      <div class="pilihan-kat" id="pilihan-kat"></div>
+      <label>Arah tebakan</label>
+      <div class="pilihan-kat" id="pilihan-arah">
+        <button class="chip dipilih" data-arah="ngaju">Ngaju → Indonesia</button>
+        <button class="chip" data-arah="indo">Indonesia → Ngaju</button>
+        <button class="chip" data-arah="campur">Campur</button>
+      </div>
+      <button class="tombol tombol-utama" id="btn-mulai">▶ Mulai Bermain</button>
+      <button class="tombol tombol-kedua" id="btn-kamus">📖 Lihat Kamus Mini</button>
+    </div>
+    <p class="kaki">© 2026 Herry Gunawan, S.Pd. — SMP Tarung Riwut<br>Kabupaten Katingan, Kalimantan Tengah</p>
+  </section>
+
+  <!-- MAIN -->
+  <section id="layar-main" class="layar">
+    <div class="info"><span id="info-nama"></span><span id="info-skor">Skor: 0</span></div>
+    <div class="batang"><div id="batang-isi"></div></div>
+    <div class="kartu">
+      <div class="soal-kat" id="soal-kat"></div>
+      <div class="soal-kata" id="soal-kata"></div>
+      <div class="soal-tanya" id="soal-tanya"></div>
+      <div id="daftar-opsi"></div>
+      <div class="umpan" id="umpan"></div>
+      <button class="tombol tombol-utama" id="btn-lanjut" style="display:none">Soal Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <section id="layar-hasil" class="layar">
+    <div class="kepala"><div class="ikon">🏆</div><h1 id="hasil-judul">Selesai!</h1></div>
+    <div class="garis"></div>
+    <div class="kartu tengah">
+      <div class="skor-besar" id="hasil-skor">0</div>
+      <p id="hasil-teks"></p>
+      <div id="hasil-rinci" style="text-align:left;margin-top:14px"></div>
+      <button class="tombol tombol-utama" id="btn-lagi">🔁 Main Lagi</button>
+      <button class="tombol tombol-kedua" id="btn-awal">🏠 Kembali ke Awal</button>
+    </div>
+    <p class="kaki">© 2026 Herry Gunawan, S.Pd. — SMP Tarung Riwut</p>
+  </section>
+
+  <!-- KAMUS -->
+  <section id="layar-kamus" class="layar">
+    <div class="kepala"><div class="ikon">📖</div><h1>Kamus Mini</h1>
+    <p class="sub">Kosakata dasar Dayak Ngaju</p></div>
+    <div class="garis"></div>
+    <div class="kartu" id="isi-kamus"></div>
+    <button class="tombol tombol-utama" id="btn-kamus-kembali">← Kembali</button>
+    <p class="kaki">© 2026 Herry Gunawan, S.Pd. — SMP Tarung Riwut</p>
+  </section>
+
+</div>
+<script>
+var KATA = [
+  // Alam
+  ['Alam','danum','air'],['Alam','apui','api'],['Alam','petak','tanah'],['Alam','riwut','angin'],
+  ['Alam','ujan','hujan'],['Alam','andau','hari / siang'],['Alam','hamalem','malam'],['Alam','bulan','bulan'],
+  ['Alam','metu','bintang'],['Alam','kayu','kayu / pohon'],['Alam','dawen','daun'],['Alam','danau','danau'],
+  ['Alam','asep','asap'],['Alam','ambun','embun'],['Alam','kilat','kilat / petir'],
+  // Hewan
+  ['Hewan','asu','anjing'],['Hewan','pusa','kucing'],['Hewan','bawui','babi'],['Hewan','hadangan','kerbau'],
+  ['Hewan','balawau','tikus'],['Hewan','antang','burung elang'],['Hewan','burung','burung'],['Hewan','bakei','kera'],
+  // Keluarga & Orang
+  ['Keluarga','bawi','perempuan'],['Keluarga','hatue','laki-laki'],['Keluarga','indu','ibu'],['Keluarga','bapa','ayah'],
+  ['Keluarga','andi','adik'],['Keluarga','aka','kakak'],['Keluarga','esu','cucu'],['Keluarga','uluh','orang'],
+  ['Keluarga','bue','kakek'],['Keluarga','aken','keponakan'],
+  // Tubuh
+  ['Tubuh','takulu','kepala'],['Tubuh','mata','mata'],['Tubuh','irung','hidung'],['Tubuh','nyama','mulut'],
+  ['Tubuh','pinding','telinga'],['Tubuh','lenge','tangan'],['Tubuh','uyat','leher'],['Tubuh','atei','hati'],
+  ['Tubuh','daha','darah'],['Tubuh','balau','rambut'],['Tubuh','jela','lidah'],
+  // Kegiatan
+  ['Kegiatan','kuman','makan'],['Kegiatan','mihup','minum'],['Kegiatan','tiruh','tidur'],['Kegiatan','mananjung','berjalan'],
+  ['Kegiatan','dumah','datang'],['Kegiatan','bagawi','bekerja'],['Kegiatan','hanangui','berenang'],['Kegiatan','tatawe','tertawa'],
+  ['Kegiatan','manangis','menangis'],['Kegiatan','munduk','duduk'],
+  // Angka
+  ['Angka','ije','satu'],['Angka','due','dua'],['Angka','telu','tiga'],['Angka','epat','empat'],
+  ['Angka','lime','lima'],['Angka','jahawen','enam'],['Angka','uju','tujuh'],['Angka','hanya','delapan'],
+  ['Angka','tien','sembilan'],['Angka','sapuluh','sepuluh'],
+  // Warna & Sifat
+  ['Warna & Sifat','bahandang','merah'],['Warna & Sifat','baputi','putih'],['Warna & Sifat','babilem','hitam'],
+  ['Warna & Sifat','bahijau','hijau'],['Warna & Sifat','bahenda','kuning'],['Warna & Sifat','hai','besar'],
+  ['Warna & Sifat','bahalap','baik / bagus'],['Warna & Sifat','capat','cepat'],['Warna & Sifat','kejau','jauh'],
+  // Benda & Tempat
+  ['Benda & Tempat','huma','rumah'],['Benda & Tempat','lewu','kampung / desa'],['Benda & Tempat','duit','uang'],
+  ['Benda & Tempat','batu','batu'],['Benda & Tempat','pisi','pancing'],['Benda & Tempat','amak','tikar'],
+  ['Benda & Tempat','humbang','bambu'],['Benda & Tempat','tana','ladang / sawah'],['Benda & Tempat','eka','tempat'],
+  ['Benda & Tempat','dahiyan','durian'],['Benda & Tempat','enyuh','kelapa']
+];
+var JUMLAH_SOAL = 10;
+var kategoriDipilih = 'Semua', arahDipilih = 'ngaju';
+var soal = [], indeks = 0, skor = 0, namaPemain = '', riwayat = [];
+
+function acak(arr){ var a = arr.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function tampil(id){ var ls=document.querySelectorAll('.layar'); for(var i=0;i<ls.length;i++) ls[i].classList.remove('aktif'); document.getElementById(id).classList.add('aktif'); window.scrollTo(0,0); }
+
+// Chip kategori
+(function(){
+  var kats = ['Semua']; KATA.forEach(function(k){ if(kats.indexOf(k[0])<0) kats.push(k[0]); });
+  var wadah = document.getElementById('pilihan-kat');
+  kats.forEach(function(kat){
+    var b = document.createElement('button'); b.className = 'chip' + (kat==='Semua' ? ' dipilih' : ''); b.textContent = kat;
+    b.onclick = function(){ kategoriDipilih = kat; var cs = wadah.querySelectorAll('.chip'); for(var i=0;i<cs.length;i++) cs[i].classList.remove('dipilih'); b.classList.add('dipilih'); };
+    wadah.appendChild(b);
+  });
+  var arahWadah = document.getElementById('pilihan-arah');
+  arahWadah.querySelectorAll('.chip').forEach(function(b){
+    b.onclick = function(){ arahDipilih = b.getAttribute('data-arah'); arahWadah.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('dipilih'); }); b.classList.add('dipilih'); };
+  });
+})();
+
+function mulai(){
+  namaPemain = document.getElementById('nama').value.trim() || 'Pemain';
+  var kolam = KATA.filter(function(k){ return kategoriDipilih==='Semua' || k[0]===kategoriDipilih; });
+  soal = acak(kolam).slice(0, Math.min(JUMLAH_SOAL, kolam.length));
+  indeks = 0; skor = 0; riwayat = [];
+  document.getElementById('info-nama').textContent = '👤 ' + namaPemain;
+  tampil('layar-main');
+  tampilSoal();
+}
+
+function tampilSoal(){
+  var k = soal[indeks];
+  var arah = arahDipilih === 'campur' ? (Math.random() < .5 ? 'ngaju' : 'indo') : arahDipilih;
+  var tanya = arah === 'ngaju' ? k[1] : k[2];
+  var jawab = arah === 'ngaju' ? k[2] : k[1];
+  document.getElementById('info-skor').textContent = 'Skor: ' + skor;
+  document.getElementById('batang-isi').style.width = (indeks / soal.length * 100) + '%';
+  document.getElementById('soal-kat').textContent = 'Soal ' + (indeks+1) + ' dari ' + soal.length + ' • ' + k[0];
+  document.getElementById('soal-kata').textContent = tanya;
+  document.getElementById('soal-tanya').textContent = arah === 'ngaju' ? 'Apa artinya dalam bahasa Indonesia?' : 'Apa bahasa Dayak Ngajunya?';
+  document.getElementById('umpan').textContent = '';
+  document.getElementById('btn-lanjut').style.display = 'none';
+  var pengecoh = acak(KATA.filter(function(x){ return x !== k; })).slice(0,3).map(function(x){ return arah==='ngaju' ? x[2] : x[1]; });
+  var opsi = acak([jawab].concat(pengecoh));
+  var wadah = document.getElementById('daftar-opsi'); wadah.innerHTML = '';
+  opsi.forEach(function(o){
+    var b = document.createElement('button'); b.className = 'opsi'; b.textContent = o;
+    b.onclick = function(){
+      var semua = wadah.querySelectorAll('.opsi');
+      semua.forEach(function(x){ x.disabled = true; if (x.textContent === jawab) x.classList.add('benar'); });
+      var benar = o === jawab;
+      if (benar){ skor += 10; document.getElementById('umpan').textContent = '✓ Benar! Hebat, ' + namaPemain + '!'; }
+      else { b.classList.add('salahmu'); b.textContent = o + '  (jawabanmu)'; document.getElementById('umpan').textContent = 'Belum tepat. Yang benar: ' + k[1] + ' = ' + k[2]; }
+      riwayat.push({ ngaju: k[1], indo: k[2], benar: benar });
+      document.getElementById('info-skor').textContent = 'Skor: ' + skor;
+      var lanjut = document.getElementById('btn-lanjut');
+      lanjut.textContent = indeks + 1 >= soal.length ? 'Lihat Hasil 🏆' : 'Soal Berikutnya →';
+      lanjut.style.display = 'block';
+    };
+    wadah.appendChild(b);
+  });
+}
+
+function selesai(){
+  var benar = riwayat.filter(function(r){ return r.benar; }).length;
+  document.getElementById('hasil-skor').textContent = skor;
+  document.getElementById('hasil-judul').textContent = benar === soal.length ? 'Sempurna! 🎉' : (benar >= soal.length * .7 ? 'Hebat! 🌟' : 'Terus Berlatih! 💪');
+  document.getElementById('hasil-teks').textContent = namaPemain + ' menjawab benar ' + benar + ' dari ' + soal.length + ' soal. ' +
+    (benar >= soal.length * .7 ? 'Bahasa leluhur terjaga di tanganmu.' : 'Buka Kamus Mini lalu coba lagi, ya!');
+  var rinci = document.getElementById('hasil-rinci'); rinci.innerHTML = '<div class="kamus-kat">Kata yang dipelajari</div>';
+  riwayat.forEach(function(r){
+    var d = document.createElement('div'); d.className = 'kamus-baris';
+    d.innerHTML = '<span><b>' + r.ngaju + '</b> = ' + r.indo + '</span><span>' + (r.benar ? '✓' : '•') + '</span>';
+    rinci.appendChild(d);
+  });
+  tampil('layar-hasil');
+}
+
+function tampilKamus(){
+  var wadah = document.getElementById('isi-kamus'); wadah.innerHTML = '';
+  var katTerakhir = '';
+  KATA.forEach(function(k){
+    if (k[0] !== katTerakhir){ katTerakhir = k[0]; var h = document.createElement('div'); h.className='kamus-kat'; h.textContent = katTerakhir; wadah.appendChild(h); }
+    var d = document.createElement('div'); d.className = 'kamus-baris';
+    d.innerHTML = '<b>' + k[1] + '</b><span>' + k[2] + '</span>';
+    wadah.appendChild(d);
+  });
+  tampil('layar-kamus');
+}
+
+document.getElementById('btn-mulai').onclick = mulai;
+document.getElementById('btn-kamus').onclick = tampilKamus;
+document.getElementById('btn-kamus-kembali').onclick = function(){ tampil('layar-mulai'); };
+document.getElementById('btn-lanjut').onclick = function(){ indeks++; if (indeks >= soal.length) selesai(); else tampilSoal(); };
+document.getElementById('btn-lagi').onclick = mulai;
+document.getElementById('btn-awal').onclick = function(){ tampil('layar-mulai'); };
+</script>
+<!-- gaya-portal-tarung-riwut -->
+<div id="bar-portal-tr"><a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="logo">🛶</span>Tarung Riwut Berbagi</a><span class="judul">Tebak Kata Dayak Ngaju</span></div>
+<nav id="nav-portal-tr">
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/"><span class="ic">🏠</span>Beranda</a>
+<a href="https://herrysalsabila12-ship-it.github.io/tarung-riwut-berbagi/" class="aktif"><span class="ic">🎮</span>Aplikasi</a>
+<a href="https://herrysalsabila12-ship-it.github.io/daftar-rangkuman/"><span class="ic">📚</span>Rangkuman</a>
+<a href="https://wa.me/?text=%F0%9F%9B%B6%20TARUNG%20RIWUT%20BERBAGI%0Ahttps%3A%2F%2Fherrysalsabila12-ship-it.github.io%2Ftarung-riwut-berbagi%2F" target="_blank" rel="noopener"><span class="ic">💬</span>Bagikan</a>
+</nav>
+</body>
+</html>
