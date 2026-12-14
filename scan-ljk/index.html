@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scan LJK Ujian</title>
+<title>Scan LJK Herry — Ujian | SMP Tarung Riwut</title>
 </head>
 <body>
 <!-- ============================================================
@@ -178,6 +178,52 @@ position:fixed;inset:0;z-index:2147483000;background:var(--outer);font-family:'P
 @media(max-width:1100px){#ljkApp .g4{grid-template-columns:repeat(2,1fr)}#ljkApp .scangrid,#ljkApp .row2,#ljkApp .row3{grid-template-columns:1fr}}
 @media(max-width:900px){#ljkApp .shell{inset:0;border-radius:0}#ljkApp .side{display:none}#ljkApp .bnav{display:flex}#ljkApp .main{padding:16px 14px 112px}#ljkApp .user b,#ljkApp .user small{display:none}#ljkApp .user{padding:4px}#ljkApp .fg{grid-template-columns:1fr}#ljkApp .hero h2{font-size:21px}#ljkApp .deco{display:none}#ljkApp .navs{justify-content:center}}
 @media(max-width:520px){#ljkApp .g4{gap:12px}#ljkApp .card{padding:16px;border-radius:22px}#ljkApp .qk{grid-template-columns:1fr}#ljkApp .hero svg{display:none}}
+
+/* ===== Tema Pink-Biru Herry (redesign 2026-12-14) ===== */
+#ljkApp{--outer:linear-gradient(135deg,#ffd6ec 0%,#f3e8ff 45%,#cfeaff 100%);--bg:linear-gradient(135deg,#fff5fa 0%,#f4f0ff 50%,#eef7ff 100%);--pri:#d6336c;--pri2:#2563eb;--ink:#2b1b4d;--muted:#6f6791;--amber:#f59e0b;--rose:#e11d48;--cyan:#38bdf8;--violet:#ec4899;--hero:linear-gradient(120deg,#ec4899 0%,#a855f7 55%,#3b82f6 100%);--line:#f2d7ea}
+#ljkApp .deco{filter:blur(2px)}
+#ljkApp .d1{background:#ffb7dc;opacity:.55}
+#ljkApp .d2{background:#a5d8ff;opacity:.55}
+#ljkApp .shell{box-shadow:0 24px 70px rgba(214,51,108,.20)}
+#ljkApp .side{background:linear-gradient(180deg,#ec4899 0%,#9333ea 55%,#2563eb 100%)}
+#ljkApp .logo{background:linear-gradient(135deg,#ec4899,#3b82f6);color:#fff;box-shadow:0 8px 20px rgba(236,72,153,.35)}
+#ljkApp .side .logo{background:#fff;color:#d6336c}
+#ljkApp .hlogo{font-size:27px;font-weight:800;letter-spacing:-.02em}
+#ljkApp .logot{letter-spacing:.14em}
+#ljkApp .nav{color:#ffe0f0}
+#ljkApp .nav.on{color:#d6336c}
+#ljkApp .av{background:linear-gradient(135deg,#ec4899,#3b82f6)}
+#ljkApp .hero{background:var(--hero);color:#fff;box-shadow:0 16px 36px rgba(168,85,247,.28)}
+#ljkApp .hero p{color:rgba(255,255,255,.92)}
+#ljkApp .hchip{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+#ljkApp .card{border:1px solid rgba(242,215,234,.8);box-shadow:0 10px 30px rgba(214,51,108,.07)}
+#ljkApp .btn{background:linear-gradient(90deg,#ec4899,#3b82f6);box-shadow:0 8px 20px rgba(59,130,246,.25)}
+#ljkApp .btn:hover{background:linear-gradient(90deg,#db2777,#2563eb)}
+#ljkApp .btn.ghost{background:#fff;color:#c2187a;box-shadow:0 3px 12px rgba(214,51,108,.12)}
+#ljkApp .btn.amber{background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#fff}
+#ljkApp .btn.danger{background:linear-gradient(90deg,#e11d48,#ec4899)}
+#ljkApp .tabs2{background:#fde7f3}
+#ljkApp .tabs2 button{color:#9d4a7a}
+#ljkApp .tabs2 button.on{background:linear-gradient(90deg,#ec4899,#3b82f6);color:#fff}
+#ljkApp .chip{background:#fde7f3;color:#9d2c68}
+#ljkApp .chip.on{background:linear-gradient(90deg,#ec4899,#3b82f6);color:#fff}
+#ljkApp .inp:focus{border-color:#ec4899;box-shadow:0 0 0 4px rgba(236,72,153,.14)}
+#ljkApp .navy{background:linear-gradient(120deg,#be185d,#7c3aed 60%,#1d4ed8)}
+#ljkApp .bdg{background:#fde7f3;color:#c2187a}
+#ljkApp .bdg.p{background:linear-gradient(90deg,#ec4899,#3b82f6);color:#fff}
+#ljkApp .bub.on{background:linear-gradient(135deg,#ec4899,#3b82f6);border-color:transparent}
+#ljkApp .lcard{background:rgba(255,255,255,.78);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(168,85,247,.28)}
+#ljkApp .lcard h1 .grad{background:linear-gradient(90deg,#ec4899,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ljkApp .lcard p b{color:#c2187a}
+#ljkApp .hfoot{margin-top:16px;padding-top:12px;border-top:1px dashed #f2c4de;font-size:11px;font-weight:600;color:#9d4a7a}
+#ljkApp .toast{background:linear-gradient(90deg,#ec4899,#3b82f6)}
+#ljkApp .spin{border-color:#fbcfe8;border-top-color:#ec4899}
+#ljkApp .bnav{background:linear-gradient(90deg,rgba(219,39,119,.96),rgba(37,99,235,.96))}
+#ljkApp .bnav button{color:#ffe0f0}
+#ljkApp .bnav button.on{background:#fff;color:#d6336c}
+#ljkApp .bnav button.cen{background:#fff;color:#d6336c;box-shadow:0 8px 20px rgba(236,72,153,.45)}
+#ljkApp .sec a,#ljkApp .link{color:#c2187a}
+#ljkApp tbody tr:hover{background:#fdf2f8}
 </style>
 
 <div id="ljkApp"><div class="deco d1"></div><div class="deco d2"></div><div id="root"></div></div>
@@ -549,7 +595,7 @@ function pgDashboard() {
   const belum = ljk.length - hs.length;
   return `
   <div class="row2">
-    <div class="hero"><div><h2>Selamat ${greet()}, ${esc(S.user.nama.split(' ')[0])}!</h2><p>Atur jadwal, cetak LJK, lalu scan lembar jawaban siswa dengan kamera. Nilai langsung dihitung otomatis.</p></div>
+    <div class="hero"><div><span class="hchip">💗💙 Scan LJK Herry • SMP Tarung Riwut</span><h2>Selamat ${greet()}, ${esc(S.user.nama.split(' ')[0])}!</h2><p>Atur jadwal, cetak LJK, lalu scan lembar jawaban siswa dengan kamera. Nilai langsung dihitung otomatis.</p></div>
       <svg width="170" height="130" viewBox="0 0 200 150"><rect x="30" y="14" width="100" height="126" rx="12" fill="#fff"/><rect x="42" y="26" width="40" height="6" rx="3" fill="#2E2576"/>${[0, 1, 2, 3, 4].map(r => [0, 1, 2, 3].map(c => `<circle cx="${52 + c * 17}" cy="${50 + r * 17}" r="5" fill="${(r * 3 + c) % 4 === 1 ? '#2E2576' : 'none'}" stroke="#2E2576" stroke-width="1.5"/>`).join('')).join('')}<rect x="112" y="60" width="64" height="84" rx="12" fill="#6C5CE7"/><rect x="118" y="70" width="52" height="62" rx="6" fill="#F5F5FF"/><rect x="118" y="96" width="52" height="3" fill="#E8505B"/><circle cx="156" cy="40" r="16" fill="#22C55E"/><path d="M148 40l6 6 11-12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
     <div class="card"><div class="sec" style="margin-bottom:8px"><h3 style="margin:0">Ujian Terdekat</h3><button class="link" data-act="go" data-p="jadwal">Lihat semua</button></div>
       ${up.length ? up.map(j => `<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #F0F0FA"><div class="ico" style="width:42px;height:42px;background:#FFF1D3;color:#B97C00">${ic('calendar-clock', 18)}</div><div style="flex:1;min-width:0"><b style="font-size:13px">${esc(j.nama_ujian)}</b><small style="display:block;color:var(--muted)">${fmtDate(j.tanggal)} • ${esc(j.kelas)} • ${j.jumlah_soal} soal</small></div><span class="bdg a">${esc(j.jenis || '')}</span></div>`).join('') : `<p style="color:var(--muted);padding:14px 0">Belum ada ujian mendatang. Buat jadwal baru di menu Jadwal.</p>`}
@@ -1005,15 +1051,15 @@ function notif() {
 const PAGES = { dashboard: pgDashboard, guru: pgGuru, kelas: pgKelas, siswa: pgSiswa, jadwal: pgJadwal, scan: pgScan, rekap: pgRekap, pengaturan: pgPengaturan };
 function loginView() {
   const r = S.ui.lrole;
-  return `<div class="login"><div class="lcard"><div class="logo">${ic('scan-line', 28)}</div><h1>Scan LJK Ujian</h1><p>Koreksi lembar jawaban otomatis untuk sekolah</p>
+  return `<div class="login"><div class="lcard"><div class="logo hlogo">H</div><h1>Scan LJK <span class="grad">Herry</span></h1><p>Koreksi lembar jawaban otomatis untuk sekolah<br><b>by Herry Gunawan, S.Pd — SMP Tarung Riwut</b></p>
   <div class="tabs2"><button class="${r === 'admin' ? 'on' : ''}" data-act="lrole" data-r="admin">Admin</button><button class="${r === 'guru' ? 'on' : ''}" data-act="lrole" data-r="guru">Guru</button></div>
   <form data-form="login"><label class="f"><span>${r === 'admin' ? 'Email admin' : 'Username guru'}</span><input class="inp" name="u" required autocomplete="username" ${r === 'admin' ? 'type="email"' : ''}></label><label class="f"><span>Password</span><input class="inp" name="p" type="password" required autocomplete="current-password"></label><button class="btn">Masuk</button></form>
   ${S.setupError ? `<div class="hint" style="background:#FFE1E4;color:#9b1c28">${esc(S.setupError)}</div>` : ''}
-  ${IS_PREVIEW ? `<div class="hint"><b>Mode Preview</b> — data dummy.<br>Admin: <code>admin@sekolah.id</code> / <code>admin123</code><br>Guru: <code>guru</code> / <code>guru123</code></div>` : ''}</div></div>`;
+  ${IS_PREVIEW ? `<div class="hint"><b>Mode Preview</b> — data dummy.<br>Admin: <code>admin@sekolah.id</code> / <code>admin123</code><br>Guru: <code>guru</code> / <code>guru123</code></div>` : ''}<div class="hfoot">💗💙 Scan LJK Herry — dibuat oleh Herry Gunawan, S.Pd<br>SMP Tarung Riwut, Desa Luwuk Kanan</div></div></div>`;
 }
 function shellView() {
   const m = myMenu(), u = S.user, mob = [m.find(x => x.id === 'dashboard'), m.find(x => x.id === 'jadwal'), m.find(x => x.id === 'scan'), m.find(x => x.id === 'rekap')];
-  return `<div class="shell"><aside class="side"><div class="logo">${ic('scan-line', 20)}</div><div class="logot">LJK</div>${m.map(x => `<button class="nav ${S.page === x.id ? 'on' : ''}" title="${x.label}" data-act="go" data-p="${x.id}">${ic(x.icon, 21)}</button>`).join('')}<div class="grow"></div><button class="nav" title="Keluar" data-act="logout">${ic('log-out', 21)}</button></aside>
+  return `<div class="shell"><aside class="side"><div class="logo hlogo" style="font-size:19px">H</div><div class="logot">HERRY</div>${m.map(x => `<button class="nav ${S.page === x.id ? 'on' : ''}" title="${x.label}" data-act="go" data-p="${x.id}">${ic(x.icon, 21)}</button>`).join('')}<div class="grow"></div><button class="nav" title="Keluar" data-act="logout">${ic('log-out', 21)}</button></aside>
   <main class="main" id="mainScroll"><div class="top"><div class="search">${ic('search', 18).replace('<svg ', '<svg class="s" ')}<input id="gSearch" placeholder="Cari data / menu…" value="${esc(S.q)}" autocomplete="off"></div>
   <div class="tr"><button class="ib" title="Pemberitahuan" data-act="notif">${ic('bell', 18)}<span class="dot"></span></button><div class="user" data-act="umenu"><div class="av">${esc(initials(u.nama))}</div><div><b>${esc(u.nama)}</b><small>${u.role === 'admin' ? 'Administrator' : 'Guru'}</small></div>${ic('chevron-down', 16)}</div>
   ${S.ui.menu ? `<div class="menu"><button data-act="notif">${ic('bell', 16)}Pemberitahuan</button><button data-act="logout">${ic('log-out', 16)}Keluar</button></div>` : ''}</div></div>
