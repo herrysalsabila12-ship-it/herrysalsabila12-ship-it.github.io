@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balap Hitung Durian — SMP Tarung Riwut</title>
+<style>*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:linear-gradient(180deg,#bae6fd,#dcfce7);min-height:100vh;text-align:center;color:#14532d}
+h1{margin:18px 8px 4px;color:#166534}.sub{margin:0 8px 14px;font-weight:600}
+.track{max-width:900px;margin:14px auto;background:#fff;border:4px solid #166534;border-radius:22px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.lane{position:relative;height:64px;background:repeating-linear-gradient(90deg,#fef9c3 0 60px,#fef08a 60px 120px);border:3px dashed #a16207;border-radius:16px;margin:12px 0;overflow:hidden}
+.finish{position:absolute;right:8px;top:6px;font-size:38px}
+.racer{position:absolute;left:2%;top:8px;font-size:42px;transition:left .5s}
+.name{position:absolute;left:10px;bottom:2px;font-size:12px;font-weight:800}
+#soal{font-size:44px;font-weight:900;margin:14px}
+.opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{font-size:26px;font-weight:900;padding:14px 28px;border:3px solid #166534;border-radius:16px;background:#22c55e;color:#fff;cursor:pointer;box-shadow:0 5px 0 #166534}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #166534}
+#msg{font-size:20px;font-weight:800;min-height:28px;margin:12px}
+footer{padding:16px;font-weight:700;color:#166534}</style></head><body>
+<h1>🏁 Balap Hitung Durian 🍈</h1><p class="sub">Jawab soal hitung dengan cepat — durianmu melaju ke garis finis!<br>SMP Tarung Riwut • Herry Gunawan, S.Pd</p>
+<div class="track">
+<div class="lane"><div class="racer" id="r1">🍈🏃</div><div class="finish">🏁</div><div class="name">KAMU</div></div>
+<div class="lane"><div class="racer" id="r2">🍈🤖</div><div class="finish">🏁</div><div class="name">LAWAN</div></div>
+<div id="soal">Siap?</div><div class="opts" id="opts"></div><div id="msg"></div>
+<button onclick="mulai()">▶ Mulai Balapan</button>
+</div><footer>by Herry Gunawan, S.Pd — SMP Tarung Riwut, Desa Luwuk Kanan</footer>
+<script>
+let pos1=2,pos2=2,jawaban=0,timer=null,main=false;
+function soalBaru(){const a=2+Math.floor(Math.random()*20),b=2+Math.floor(Math.random()*20);
+const op=['+','-','×'][Math.floor(Math.random()*3)];
+jawaban=op=='+'?a+b:op=='-'?a-b:a*b;
+document.getElementById('soal').textContent=a+' '+op+' '+b+' = ?';
+let pil=new Set([jawaban]);while(pil.size<4)pil.add(jawaban+[-10,-5,-2,-1,1,2,5,10][Math.floor(Math.random()*8)]);
+document.getElementById('opts').innerHTML=[...pil].sort(()=>Math.random()-.5).map(x=>`<button onclick="jawab(${x})">${x}</button>`).join('')}
+function gerak(){r1.style.left=pos1+'%';r2.style.left=pos2+'%';
+if(pos1>=88||pos2>=88){main=false;clearInterval(timer);
+msg.textContent=pos1>=88?'🎉 KAMU MENANG! Durianmu sampai finis duluan!':'🤖 Lawan menang kali ini. Ayo coba lagi!';
+opts.innerHTML='';soal.textContent='🏁 Selesai!'}}
+function jawab(x){if(!main)return;
+if(x===jawaban){pos1=Math.min(88,pos1+9);msg.textContent='✅ Benar! Durianmu melaju!';soalBaru()}
+else{pos2=Math.min(88,pos2+5);msg.textContent='❌ Kurang tepat, lawan maju!'}gerak()}
+function mulai(){pos1=2;pos2=2;main=true;msg.textContent='Ayo jawab secepatnya!';gerak();soalBaru();
+clearInterval(timer);timer=setInterval(()=>{if(main){pos2=Math.min(88,pos2+2);gerak()}},1800)}
+</script></body></html>
