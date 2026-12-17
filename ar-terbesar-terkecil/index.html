@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>AR: Terbesar ke Terkecil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MediaPipe Hand Tracking -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #111827; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            touch-action: none;
+            user-select: none;
+        }
+
+        #input_video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            transform: scaleX(-1); /* Efek Cermin */
+        }
+
+        #output_canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border-left-color: #3b82f6;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Layar Loading -->
+    <div id="loading-screen" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-gray-900 bg-opacity-95 text-white transition-opacity duration-500 p-6 text-center">
+        <div class="spinner mb-6" id="spinner"></div>
+        <h2 class="text-3xl font-bold mb-2">AR Balon Angka</h2>
+        <p id="loading-text" class="text-gray-300 max-w-md mb-4">Menyiapkan kamera dan pelacakan tangan...</p>
+        
+        <!-- Notifikasi jika dibuka via file:// -->
+        <div id="file-protocol-warning" class="hidden mb-4 p-3 bg-amber-500/20 border border-amber-400/50 rounded-xl max-w-md text-amber-200 text-xs sm:text-sm text-left">
+            ⚠️ <strong>Catatan File Lokal:</strong> Jika browser memblokir kamera pada file offline, gunakan Live Server / VS Code atau unggah ke hosting HTTPS. Namun jangan khawatir, mode sentuh & mouse tetap aktif!
+        </div>
+
+        <button id="start-btn" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:scale-105 active:scale-95 text-white font-black py-4 px-10 rounded-full shadow-[0_0_20px_rgba(59,130,246,0.6)] transition-all text-xl cursor-pointer">
+            IZINKAN KAMERA & MULAI
+        </button>
+        <button id="fallback-btn" class="mt-3 text-xs sm:text-sm text-gray-400 hover:text-white underline cursor-pointer">
+            Mulai Tanpa Kamera (Mode Layar Sentuh / Mouse)
+        </button>
+    </div>
+
+    <!-- Video Feed Kamera -->
+    <video id="input_video" autoplay playsinline muted style="display: none;"></video>
+    
+    <!-- Canvas Game -->
+    <canvas id="output_canvas"></canvas>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer" class="flex flex-col justify-between p-4 sm:p-6" style="display: none;">
+        <div class="flex justify-between items-start">
+            <div class="glass-panel p-4 rounded-xl text-white">
+                <div class="flex items-center gap-2">
+                    <h1 class="text-lg sm:text-xl font-bold text-yellow-300">Terbesar ke Terkecil</h1>
+                    <span id="control-mode-badge" class="text-[10px] bg-blue-500/40 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded-full font-bold">AR Hand</span>
+                </div>
+                <p id="target-instruction" class="text-sm sm:text-base text-green-400 font-bold mt-1">Siap...</p>
+            </div>
+            <div class="glass-panel p-3 rounded-xl text-white text-center min-w-[70px]">
+                <p class="text-[10px] text-gray-300 uppercase font-bold">Level</p>
+                <p id="level-display" class="text-3xl font-black text-blue-400">1</p>
+            </div>
+        </div>
+
+        <div class="flex justify-center mb-8">
+            <div id="status-message" class="glass-panel px-8 py-3 rounded-full text-white text-xl font-bold transition-all duration-300 opacity-0 transform translate-y-4 scale-90">
+                Pesan
+            </div>
+        </div>
+    </div>
+
+<script>
+    // --- SISTEM AUDIO ---
+    const AudioSys = {
+        ctx: null,
+        init: () => { if (!AudioSys.ctx) AudioSys.ctx = new (window.AudioContext || window.webkitAudioContext)(); },
+        playPop: () => {
+            if (!AudioSys.ctx) return;
+            const osc = AudioSys.ctx.createOscillator();
+            const gain = AudioSys.ctx.createGain();
+            osc.frequency.setValueAtTime(800, AudioSys.ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, AudioSys.ctx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.5, AudioSys.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, AudioSys.ctx.currentTime + 0.1);
+            osc.connect(gain); gain.connect(AudioSys.ctx.destination);
+            osc.start(); osc.stop(AudioSys.ctx.currentTime + 0.1);
+        },
+        playError: () => {
+            if (!AudioSys.ctx) return;
+            const osc = AudioSys.ctx.createOscillator();
+            const gain = AudioSys.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(150, AudioSys.ctx.currentTime);
+            osc.frequency.linearRampToValueAtTime(100, AudioSys.ctx.currentTime + 0.2);
+            gain.gain.setValueAtTime(0.4, AudioSys.ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.01, AudioSys.ctx.currentTime + 0.2);
+            osc.connect(gain); gain.connect(AudioSys.ctx.destination);
+            osc.start(); osc.stop(AudioSys.ctx.currentTime + 0.2);
+        }
+    };
+
+    // --- SETUP VARIABEL ---
+    const videoElement = document.getElementById('input_video');
+    const canvasElement = document.getElementById('output_canvas');
+    const canvasCtx = canvasElement.getContext('2d');
+    
+    const loadingScreen = document.getElementById('loading-screen');
+    const loadingText = document.getElementById('loading-text');
+    const startBtn = document.getElementById('start-btn');
+    const uiLayer = document.getElementById('ui-layer');
+    const levelDisplay = document.getElementById('level-display');
+    const targetInstruction = document.getElementById('target-instruction');
+    const statusMessage = document.getElementById('status-message');
+
+    let bubbles = [];
+    let particles = [];
+    let expectedValue = 0;
+    let level = 1;
+    let isPlaying = false;
+    let isModelLoaded = false;
+    let gameTime = 0;
+    let lastTouchTime = 0;
+    let cameraActive = false;
+
+    // Kursor AR
+    let cursor = { x: -100, y: -100, targetX: -100, targetY: -100, active: false };
+
+    // Peringatan protokol file://
+    if (window.location.protocol === 'file:') {
+        document.getElementById('file-protocol-warning').classList.remove('hidden');
+    }
+
+    // Resize Canvas
+    function resizeCanvas() {
+        canvasElement.width = window.innerWidth;
+        canvasElement.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function showMessage(text, colorClass = 'text-white') {
+        statusMessage.textContent = text;
+        statusMessage.className = `glass-panel px-8 py-3 rounded-full font-black text-2xl transition-all duration-300 transform scale-110 opacity-100 ${colorClass}`;
+        setTimeout(() => {
+            statusMessage.style.opacity = '0';
+            statusMessage.style.transform = 'translateY(1rem) scale(0.9)';
+        }, 1200);
+    }
+
+    // --- SISTEM PARTIKEL ---
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x; this.y = y; this.color = color;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 6 + 2;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed;
+            this.life = 1.0;
+            this.decay = Math.random() * 0.05 + 0.02;
+            this.size = Math.random() * 6 + 3;
+        }
+        update() {
+            this.x += this.vx; this.y += this.vy;
+            this.life -= this.decay; this.vy += 0.1;
+        }
+        draw(ctx) {
+            ctx.globalAlpha = Math.max(0, this.life);
+            ctx.fillStyle = this.color;
+            ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1.0;
+        }
+    }
+
+    // --- GAME LOGIC: SPAWN ANTI-TUMPUK (TAMBAH 3 BALON TIAP LEVEL) ---
+    function startLevel() {
+        bubbles = [];
+        // Level 1: 3 balon, Level 2: 6 balon, Level 3: 9 balon (+3 balon tiap level)
+        const bubbleCount = 3 + (level - 1) * 3; 
+        let values = [];
+        
+        // Ukuran balon mengecil dinamis saat jumlah balon semakin banyak agar muat di layar
+        const baseRadius = Math.max(28, Math.min(48, 52 - bubbleCount * 1.5));
+        const padding = baseRadius + 25;
+
+        for(let i = 0; i < bubbleCount; i++) {
+            let val;
+            do { val = Math.floor(Math.random() * 99) + 1; } while (values.includes(val));
+            values.push(val);
+
+            let safePosition = false;
+            let attempts = 0;
+            let spawnX, spawnY;
+
+            // ALGORITMA ANTI-TUMPUK (Cari lokasi kosong)
+            while (!safePosition && attempts < 150) {
+                spawnX = padding + Math.random() * (canvasElement.width - padding * 2);
+                spawnY = padding + Math.random() * (canvasElement.height - padding * 2);
+                safePosition = true;
+
+                for (let j = 0; j < bubbles.length; j++) {
+                    const dist = Math.hypot(spawnX - bubbles[j].x, spawnY - bubbles[j].y);
+                    if (dist < (baseRadius + bubbles[j].r) * 1.15) { 
+                        safePosition = false;
+                        break;
+                    }
+                }
+                attempts++;
+            }
+
+            // Memberikan kecepatan gerak acak yang pelan
+            const speed = Math.min(1.6, 0.45 + (level * 0.08));
+            const vx = (Math.random() - 0.5) * 2 * speed;
+            const vy = (Math.random() - 0.5) * 2 * speed;
+
+            bubbles.push({
+                x: spawnX,
+                y: spawnY,
+                vx: Math.abs(vx) < 0.2 ? (Math.random() > 0.5 ? 0.4 : -0.4) : vx,
+                vy: Math.abs(vy) < 0.2 ? (Math.random() > 0.5 ? 0.4 : -0.4) : vy,
+                r: baseRadius, 
+                value: val, 
+                active: true,
+                color: `hsl(${(i * 360 / bubbleCount) % 360}, 85%, 55%)`,
+                vibration: 0
+            });
+        }
+
+        updateExpectedValue();
+        levelDisplay.textContent = level;
+    }
+
+    function updateExpectedValue() {
+        const activeBubbles = bubbles.filter(b => b.active);
+        if (activeBubbles.length > 0) {
+            const values = activeBubbles.map(b => b.value).sort((a, b) => b - a);
+            expectedValue = values[0];
+            targetInstruction.innerHTML = `Sentuh: <span class="text-white font-black text-lg">${expectedValue}</span> (Terbesar)`;
+        } else {
+            targetInstruction.textContent = "Level Selesai! 🎉";
+            level++;
+            showMessage(`Lanjut ke Level ${level}! (+3 Balon)`, "text-yellow-300");
+            setTimeout(startLevel, 1000);
+        }
+    }
+
+    // Pop bubble handler umum (bisa dipanggil AR atau Mouse/Touch)
+    function checkHitBubble(touchX, touchY) {
+        const now = Date.now();
+        if (now - lastTouchTime < 300) return;
+
+        for (let i = 0; i < bubbles.length; i++) {
+            const b = bubbles[i];
+            if (b.active) {
+                const dist = Math.hypot(touchX - b.x, touchY - b.y);
+                if (dist < b.r + 15) {
+                    lastTouchTime = now;
+                    if (b.value === expectedValue) {
+                        b.active = false;
+                        AudioSys.playPop();
+                        for (let p = 0; p < 16; p++) particles.push(new Particle(b.x, b.y, b.color));
+                        showMessage("Benar! ⭐", "text-green-400");
+                        updateExpectedValue();
+                    } else {
+                        AudioSys.playError();
+                        b.vibration = 25; // Getaran tanda salah
+                        showMessage("Pilih yang Terbesar!", "text-red-400");
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    // --- SUPPORT INPUT SENTUH / KLIK SEBAGAI CADANGAN ---
+    function handlePointerHit(e) {
+        if (!isPlaying) return;
+        const rect = canvasElement.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        checkHitBubble(x, y);
+    }
+    canvasElement.addEventListener('pointerdown', handlePointerHit);
+
+    // --- GAME LOOP & PHYSICS ---
+    function gameLoop() {
+        if (!isPlaying) return;
+        gameTime += 0.05;
+        
+        canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+
+        // 1. UPDATE POSISI & FISIKA GELEMBUNG
+        for (let i = 0; i < bubbles.length; i++) {
+            let b1 = bubbles[i];
+            if (!b1.active) continue;
+
+            // Gerakkan Gelembung
+            b1.x += b1.vx;
+            b1.y += b1.vy;
+
+            // Pantulan Dinding (Screen Bounds)
+            if (b1.x - b1.r < 0) { b1.x = b1.r; b1.vx *= -1; }
+            if (b1.x + b1.r > canvasElement.width) { b1.x = canvasElement.width - b1.r; b1.vx *= -1; }
+            if (b1.y - b1.r < 0) { b1.y = b1.r; b1.vy *= -1; }
+            if (b1.y + b1.r > canvasElement.height) { b1.y = canvasElement.height - b1.r; b1.vy *= -1; }
+
+            // PANTULAN ANTAR GELEMBUNG (Anti-Tumpuk saat bergerak)
+            for (let j = i + 1; j < bubbles.length; j++) {
+                let b2 = bubbles[j];
+                if (!b2.active) continue;
+
+                let dx = b2.x - b1.x;
+                let dy = b2.y - b1.y;
+                let dist = Math.hypot(dx, dy);
+                let minDist = b1.r + b2.r + 4; // Margin aman
+
+                if (dist < minDist && dist > 0) {
+                    let angle = Math.atan2(dy, dx);
+                    let overlap = minDist - dist;
+                    
+                    let moveX = Math.cos(angle) * (overlap / 2);
+                    let moveY = Math.sin(angle) * (overlap / 2);
+                    
+                    b1.x -= moveX; b1.y -= moveY;
+                    b2.x += moveX; b2.y += moveY;
+
+                    let tempVx = b1.vx; let tempVy = b1.vy;
+                    b1.vx = b2.vx; b1.vy = b2.vy;
+                    b2.vx = tempVx; b2.vy = tempVy;
+                }
+            }
+
+            // Animasi Getar (jika salah pilih)
+            let drawX = b1.x;
+            let drawY = b1.y;
+            if (b1.vibration > 0) {
+                drawX += (Math.random() - 0.5) * b1.vibration;
+                drawY += (Math.random() - 0.5) * b1.vibration;
+                b1.vibration *= 0.8;
+            }
+
+            // Gambar Gelembung
+            canvasCtx.beginPath();
+            canvasCtx.arc(drawX, drawY, b1.r + 5, 0, 2 * Math.PI); // Aura
+            canvasCtx.fillStyle = b1.color.replace(')', ', 0.25)').replace('hsl', 'hsla');
+            canvasCtx.fill();
+
+            canvasCtx.beginPath();
+            canvasCtx.arc(drawX, drawY, b1.r, 0, 2 * Math.PI);
+            const gradient = canvasCtx.createRadialGradient(drawX - b1.r*0.3, drawY - b1.r*0.3, b1.r*0.2, drawX, drawY, b1.r);
+            gradient.addColorStop(0, '#ffffff'); gradient.addColorStop(0.35, b1.color); gradient.addColorStop(1, 'rgba(0,0,0,0.85)');
+            canvasCtx.fillStyle = gradient; canvasCtx.fill();
+            
+            canvasCtx.lineWidth = Math.max(2, b1.r * 0.06); 
+            canvasCtx.strokeStyle = "rgba(255,255,255,0.9)"; 
+            canvasCtx.stroke();
+
+            // Teks Angka (Ukuran adaptif terhadap radius balon)
+            canvasCtx.fillStyle = 'white';
+            const fontSize = Math.floor(b1.r * 0.72);
+            canvasCtx.font = `900 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+            canvasCtx.textAlign = 'center'; canvasCtx.textBaseline = 'middle';
+            canvasCtx.shadowColor = "rgba(0,0,0,0.8)"; canvasCtx.shadowBlur = 6;
+            canvasCtx.fillText(b1.value, drawX, drawY);
+            canvasCtx.shadowBlur = 0;
+        }
+
+        // 2. UPDATE PARTIKEL
+        for (let i = particles.length - 1; i >= 0; i--) {
+            particles[i].update();
+            particles[i].draw(canvasCtx);
+            if (particles[i].life <= 0) particles.splice(i, 1);
+        }
+
+        // 3. RENDER KURSOR AR & DETEKSI SENTUHAN TANGAN
+        if (cursor.active) {
+            cursor.x += (cursor.targetX - cursor.x) * 0.45;
+            cursor.y += (cursor.targetY - cursor.y) * 0.45;
+
+            // Gambar Cincin Kursor Merah/Neon
+            canvasCtx.beginPath();
+            canvasCtx.arc(cursor.x, cursor.y, 22, 0, 2 * Math.PI);
+            canvasCtx.fillStyle = "rgba(239, 68, 68, 0.35)"; 
+            canvasCtx.fill(); 
+            canvasCtx.lineWidth = 2.5; 
+            canvasCtx.strokeStyle = "#ffffff"; 
+            canvasCtx.stroke();
+
+            // Titik Inti
+            canvasCtx.beginPath(); 
+            canvasCtx.arc(cursor.x, cursor.y, 6, 0, 2 * Math.PI);
+            canvasCtx.fillStyle = "#EF4444"; 
+            canvasCtx.fill();
+
+            // Hit detection
+            checkHitBubble(cursor.x, cursor.y);
+        }
+
+        requestAnimationFrame(gameLoop);
+    }
+
+    // --- INISIALISASI AR DAN KAMERA DENGAN PENANGANAN GAGAL ---
+    async function startCameraAndAR() {
+        loadingText.innerText = "Meminta izin akses webcam...";
+        document.getElementById('spinner').style.display = 'block';
+
+        let hands;
+        try {
+            hands = new Hands({
+                locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+            });
+
+            hands.setOptions({
+                maxNumHands: 1,
+                modelComplexity: 0,
+                minDetectionConfidence: 0.5,
+                minTrackingConfidence: 0.5
+            });
+
+            hands.onResults((results) => {
+                if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+                    const indexFingerTip = results.multiHandLandmarks[0][8];
+                    // Cermin koordinat X karena kamera terbalik
+                    cursor.targetX = (1 - indexFingerTip.x) * canvasElement.width; 
+                    cursor.targetY = indexFingerTip.y * canvasElement.height;
+                    if (!cursor.active) {
+                        cursor.x = cursor.targetX; 
+                        cursor.y = cursor.targetY;
+                        cursor.active = true;
+                    }
+                } else {
+                    cursor.active = false;
+                }
+            });
+        } catch (e) {
+            console.warn("Gagal inisialisasi modul MediaPipe:", e);
+        }
+
+        // Jalankan WebRTC Kamera langsung via getUserMedia
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: 'user',
+                    width: { ideal: 640 },
+                    height: { ideal: 480 }
+                },
+                audio: false
+            });
+
+            videoElement.srcObject = stream;
+            await videoElement.play();
+            cameraActive = true;
+            videoElement.style.display = 'block';
+            document.getElementById('control-mode-badge').innerText = 'AR Kamera Aktif';
+
+            // Loop frame ke MediaPipe Hands jika model siap
+            if (hands) {
+                const processVideoFrame = async () => {
+                    if (videoElement.readyState >= 2 && !videoElement.paused && !videoElement.ended) {
+                        try {
+                            await hands.send({ image: videoElement });
+                        } catch (err) {
+                            // Abaikan error frame sementara
+                        }
+                    }
+                    if (cameraActive) {
+                        requestAnimationFrame(processVideoFrame);
+                    }
+                };
+                processVideoFrame();
+            }
+
+            launchGame();
+        } catch (err) {
+            console.error("Kamera tidak dapat diakses:", err);
+            // Mode Cadangan (Fallback ke Sentuh/Klik)
+            document.getElementById('control-mode-badge').innerText = 'Mode Sentuh/Mouse';
+            document.getElementById('control-mode-badge').className = 'text-[10px] bg-amber-500/40 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full font-bold';
+            launchGame();
+            showMessage("Mode Sentuh Aktif (Kamera Tidak Tersedia)", "text-amber-300");
+        }
+    }
+
+    function launchGame() {
+        AudioSys.init(); 
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+            uiLayer.style.display = 'flex';       
+            isPlaying = true;
+            startLevel();
+            requestAnimationFrame(gameLoop);
+        }, 400);
+    }
+
+    // Tombol Izinkan Kamera & Mulai
+    startBtn.addEventListener('click', () => {
+        startCameraAndAR();
+    });
+
+    // Tombol Fallback (Tanpa Kamera)
+    document.getElementById('fallback-btn').addEventListener('click', () => {
+        document.getElementById('control-mode-badge').innerText = 'Mode Sentuh/Mouse';
+        document.getElementById('control-mode-badge').className = 'text-[10px] bg-amber-500/40 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full font-bold';
+        launchGame();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Si Gigi - Game Merawat Karakter Gigi Lucu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+    body {
+      font-family: 'Fredoka', sans-serif;
+      user-select: none;
+      overflow-x: hidden;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    @keyframes chew {
+      0%, 100% { transform: scale(1, 1); }
+      25% { transform: scale(1.08, 0.92) translateY(4px); }
+      50% { transform: scale(0.95, 1.05) translateY(-2px); }
+      75% { transform: scale(1.06, 0.94) translateY(3px); }
+    }
+    @keyframes iggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-6deg) scale(1.05); }
+      75% { transform: rotate(6deg) scale(1.05); }
+    }
+    @keyframes sparkleSpin {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.25) rotate(90deg); opacity: 1; }
+      100% { transform: scale(0) rotate(180deg); opacity: 0; }
+    }
+    @keyframes brushMove {
+      0%, 100% { transform: translate(-35px, 0px) rotate(-15deg); }
+      50% { transform: translate(35px, -10px) rotate(10deg); }
+    }
+    @keyframes handWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    .tooth-idle {
+      animation: float 3.2s ease-in-out infinite;
+    }
+    .tooth-chew {
+      animation: chew 0.32s ease-in-out 4;
+    }
+    .tooth-laugh {
+      animation: iggle 0.25s ease-in-out 5;
+    }
+    .sparkle-anim {
+      animation: sparkleSpin 1.2s ease-in-out infinite;
+    }
+    .brush-anim {
+      animation: brushMove 0.35s ease-in-out 4;
+    }
+    .hand-left {
+      transform-origin: 32px 120px;
+      animation: handWave 2.5s ease-in-out infinite;
+    }
+    .hand-right {
+      transform-origin: 168px 120px;
+      animation: handWave 2.5s ease-in-out infinite reverse;
+    }
+    .bubble {
+      position: absolute;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(173,216,230,0.65));
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: popUp 0.85s ease-out forwards;
+    }
+    @keyframes popUp {
+      0% { transform: scale(0.3) translateY(0); opacity: 1; }
+      100% { transform: scale(1.4) translateY(-45px); opacity: 0; }
+    }
+    .floating-item {
+      position: absolute;
+      font-size: 28px;
+      pointer-events: none;
+      animation: floatUpFade 1s ease-out forwards;
+      z-index: 40;
+    }
+    @keyframes floatUpFade {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-55px) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+
+  <!-- Header Portal Style (Games.co.id Clone) -->
+  <header class="bg-indigo-950 border-b border-indigo-800 px-4 py-3 shadow-md">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-cyan-400 text-indigo-950 font-bold px-3 py-1.5 rounded-xl text-xl flex items-center gap-1.5 shadow">
+          <span>🦷</span> Games.co.id
+        </div>
+        <span class="text-indigo-300 text-sm hidden sm:inline">Permainan Simulasi / <strong>Si Gigi Bersuara</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="soundToggleBtn" onclick="toggleSound()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1 shadow transition">
+          <span id="soundIcon">🔊</span> <span id="soundLabel">Suara: ON</span>
+        </button>
+        <span class="bg-indigo-900/80 border border-indigo-700 text-cyan-300 text-xs px-3 py-1.5 rounded-full font-semibold hidden md:inline">
+          ⭐ 97% Pemain Menyukai Si Gigi
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Game Container -->
+  <main class="max-w-4xl w-full mx-auto my-4 px-3 flex-grow flex flex-col items-center">
+    
+    <!-- Layar Game -->
+    <div id="gameScreen" class="relative w-full max-w-lg h-[580px] rounded-3xl shadow-2xl border-4 border-indigo-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-500 bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100 text-slate-800">
+      
+      <!-- Overlay Malam / Tidur -->
+      <div id="nightOverlay" class="absolute inset-0 bg-slate-950/75 pointer-events-none opacity-0 transition-opacity duration-500 z-10 flex items-center justify-center">
+        <div class="text-white/80 text-3xl font-bold animate-pulse tracking-widest -mt-48">Zzz... Zzz...</div>
+      </div>
+
+      <!-- Bar Status Atas -->
+      <div class="relative z-20 bg-white/85 backdrop-blur-md p-3 m-3 rounded-2xl shadow-md border border-slate-200/80">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-amber-400 text-amber-950 font-bold px-2.5 py-0.5 rounded-full text-sm shadow-sm flex items-center gap-1">
+              🪙 <span id="coinDisplay">100</span>
+            </span>
+            <span class="bg-cyan-500 text-white font-bold px-2.5 py-0.5 rounded-full text-xs flex items-center gap-1">
+              Lv. <span id="levelDisplay">1</span>
+              <span id="toothTitleBadge" class="bg-white/25 px-1.5 rounded text-[10px]">Gigi Susu</span>
+            </span>
+          </div>
+          <div id="roomTitle" class="font-bold text-sm text-indigo-950 bg-indigo-100 px-3 py-0.5 rounded-full">
+            🏠 Ruang Tamu
+          </div>
+        </div>
+
+        <!-- 4 Indikator Status -->
+        <div class="grid grid-cols-4 gap-2 text-xs font-semibold">
+          <div>
+            <div class="flex justify-between mb-0.5"><span>🍎 Kenyang</span><span id="hungerText">85%</span></div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div id="hungerBar" class="bg-orange-400 h-full transition-all duration-300" style="width: 85%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span>🪥 Bersih</span><span id="cleanText">70%</span></div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div id="cleanBar" class="bg-cyan-400 h-full transition-all duration-300" style="width: 70%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span>⚽ Senang</span><span id="funText">90%</span></div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div id="funBar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 90%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-0.5"><span>⚡ Energi</span><span id="energyText">95%</span></div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div id="energyBar" class="bg-purple-500 h-full transition-all duration-300" style="width: 95%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Tengah: Karakter Gigi / Mini Game -->
+      <div id="interactiveStage" class="relative flex-grow flex flex-col items-center justify-center z-20 overflow-hidden px-4">
+        
+        <!-- Balon Ucapan -->
+        <div id="speechBubble" class="mb-1 bg-white px-4 py-1.5 rounded-2xl shadow-md border border-slate-200 text-sm font-bold text-indigo-900 transition-all duration-300 transform text-center max-w-xs">
+          Halo! Klik aku untuk mendengar suaraku! 🦷🎵
+        </div>
+
+        <!-- Karakter SVG Si Gigi yang Disempurnakan -->
+        <div id="toothCharacter" class="relative w-56 h-60 cursor-pointer tooth-idle flex items-center justify-center" onclick="pokeTooth(event)">
+          
+          <!-- Animasi Sikat Gigi saat Menyikat -->
+          <div id="activeBrushOverlay" class="absolute z-30 pointer-events-none hidden" style="top: 75px;">
+            <svg width="110" height="45" viewBox="0 0 110 45" class="drop-shadow-lg">
+              <!-- Bulu Sikat & Pasta Gigi -->
+              <rect x="8" y="10" width="32" height="16" rx="4" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+              <line x1="14" y1="10" x2="14" y2="26" stroke="#bae6fd" stroke-width="2"/>
+              <line x1="20" y1="10" x2="20" y2="26" stroke="#bae6fd" stroke-width="2"/>
+              <line x1="26" y1="10" x2="26" y2="26" stroke="#bae6fd" stroke-width="2"/>
+              <line x1="32" y1="10" x2="32" y2="26" stroke="#bae6fd" stroke-width="2"/>
+              <path d="M 10 12 Q 24 2 38 12 Q 28 18 10 12 Z" fill="#22D3EE"/>
+              <!-- Gagang Sikat -->
+              <rect x="5" y="24" width="98" height="11" rx="5.5" fill="#EC4899" stroke="#BE185D" stroke-width="2"/>
+              <rect x="65" y="26" width="28" height="6" rx="3" fill="#FBCFE8"/>
+            </svg>
+          </div>
+
+          <!-- Kilauan Bersih -->
+          <svg id="sparkles" class="absolute inset-0 w-full h-full pointer-events-none hidden z-20" viewBox="0 0 200 220">
+            <path class="sparkle-anim" style="transform-origin: 35px 45px;" d="M35 30 L39 41 L50 45 L39 49 L35 60 L31 49 L20 45 L31 41 Z" fill="#FACC15"/>
+            <path class="sparkle-anim" style="transform-origin: 168px 55px; animation-delay: 0.4s;" d="M168 43 L171 52 L180 55 L171 58 L168 67 L165 58 L156 55 L165 52 Z" fill="#38BDF8"/>
+            <path class="sparkle-anim" style="transform-origin: 45px 165px; animation-delay: 0.8s;" d="M45 155 L48 162 L55 165 L48 168 L45 175 L42 168 L35 165 L42 162 Z" fill="#FACC15"/>
+          </svg>
+
+          <svg viewBox="0 0 200 220" class="w-full h-full drop-shadow-2xl">
+            <defs>
+              <linearGradient id="toothGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop id="toothStop1" offset="0%" stop-color="#FFFFFF" />
+                <stop id="toothStop2" offset="65%" stop-color="#F8FAFC" />
+                <stop id="toothStop3" offset="100%" stop-color="#E2E8F0" />
+              </linearGradient>
+              <linearGradient id="gumGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FB7185" />
+                <stop offset="100%" stop-color="#E11D48" />
+              </linearGradient>
+              <filter id="innerGlow">
+                <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#94A3B8" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+
+            <!-- Bantalan Gusi Sehat di Bawah Akar Gigi -->
+            <ellipse cx="100" cy="195" rx="68" ry="16" fill="url(#gumGrad)" stroke="#BE123C" stroke-width="3" opacity="0.9"/>
+            <path d="M 45 192 Q 70 182 100 192 Q 130 182 155 192" stroke="#FDA4AF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+
+            <!-- Tangan Kiri & Kanan Si Gigi -->
+            <g class="hand-left">
+              <path d="M 32 118 C 12 115, 6 100, 16 92 C 22 88, 28 96, 24 104" fill="#FFFFFF" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="hand-right">
+              <path d="M 168 118 C 188 115, 194 100, 184 92 C 178 88, 172 96, 176 104" fill="#FFFFFF" stroke="#64748B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Badan Gigi (Bentuk Geraham 3D Halus) -->
+            <path id="toothBody" d="M 55 28 
+                     C 22 28, 18 72, 27 112 
+                     C 32 138, 35 192, 58 196 
+                     C 76 199, 82 154, 100 154 
+                     C 118 154, 124 199, 142 196 
+                     C 165 192, 168 138, 173 112 
+                     C 182 72, 178 28, 145 28 
+                     C 122 28, 115 44, 100 44 
+                     C 85 44, 78 28, 55 28 Z" 
+                  fill="url(#toothGrad)" stroke="#64748B" stroke-width="4.5" stroke-linejoin="round" filter="url(#innerGlow)"/>
+
+            <!-- Lekukan Mahkota Geraham Atas -->
+            <path d="M 68 38 Q 100 54 132 38" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.75"/>
+            <path d="M 85 43 Q 100 35 115 43" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+
+            <!-- Highlight Mengkilap Enamel -->
+            <path d="M 43 46 C 35 58, 33 78, 37 96" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.9"/>
+            <circle cx="40" cy="110" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+
+            <!-- Noda Kotoran / Plak & Kuman (Muncul saat kurang bersih) -->
+            <g id="plaqueGroup" opacity="0" class="transition-opacity duration-500">
+              <circle cx="55" cy="138" r="15" fill="#CA8A04" opacity="0.55" />
+              <circle cx="145" cy="122" r="18" fill="#A16207" opacity="0.5" />
+              <circle cx="128" cy="158" r="11" fill="#CA8A04" opacity="0.6" />
+              <path d="M 42 64 Q 58 54 68 70 Q 63 85 48 80 Z" fill="#84CC16" opacity="0.55"/>
+              <!-- Kuman Kecil & Lubang Gigi jika sangat kotor -->
+              <g id="cavitySpot" class="hidden">
+                <path d="M 138 62 L 146 58 L 152 66 L 147 74 L 137 71 Z" fill="#334155" stroke="#1E293B" stroke-width="1.5"/>
+                <path d="M 142 66 L 133 60 M 146 69 L 156 75" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- Pipi Merona -->
+            <ellipse id="cheekLeft" cx="50" cy="106" rx="12" ry="6.5" fill="#FB7185" opacity="0.65"/>
+            <ellipse id="cheekRight" cx="150" cy="106" rx="12" ry="6.5" fill="#FB7185" opacity="0.65"/>
+
+            <!-- Mata Terbuka (Dengan Pupil Interaktif) -->
+            <g id="eyesOpen">
+              <!-- Bola Mata Kiri -->
+              <circle cx="70" cy="86" r="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <g id="pupilLeft">
+                <circle cx="70" cy="86" r="8.5" fill="#1E293B"/>
+                <circle cx="67" cy="82" r="3.5" fill="#FFFFFF"/>
+                <circle cx="73" cy="89" r="1.5" fill="#FFFFFF"/>
+              </g>
+              <!-- Bola Mata Kanan -->
+              <circle cx="130" cy="86" r="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <g id="pupilRight">
+                <circle cx="130" cy="86" r="8.5" fill="#1E293B"/>
+                <circle cx="127" cy="82" r="3.5" fill="#FFFFFF"/>
+                <circle cx="133" cy="89" r="1.5" fill="#FFFFFF"/>
+              </g>
+              <!-- Alis Ekspresif -->
+              <path id="browLeft" d="M 58 69 Q 70 64 80 70" stroke="#334155" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path id="browRight" d="M 120 70 Q 130 64 142 69" stroke="#334155" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Mata Tertutup (Tidur / Kedip) -->
+            <g id="eyesClosed" class="hidden">
+              <path d="M 58 86 Q 70 96 82 86" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M 118 86 Q 130 96 142 86" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Mulut & Lidah Lucu -->
+            <g id="mouthGroup">
+              <path id="mouthBg" d="M 84 106 Q 100 128 116 106 Z" fill="#991B1B" class="hidden"/>
+              <path id="tonguePath" d="M 90 114 Q 100 124 110 114 Z" fill="#FB7185" class="hidden"/>
+              <path id="mouthPath" d="M 82 106 Q 100 124 118 106" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Aksesoris 1: Kawat Gigi (Behel Warna-Warni) -->
+            <g id="accBraces" class="hidden">
+              <path d="M 30 124 Q 100 137 170 124" stroke="#64748B" stroke-width="3" fill="none"/>
+              <rect x="48" y="121" width="12" height="10" rx="2" fill="#EC4899" stroke="#475569" stroke-width="1.5"/>
+              <rect x="76" y="124" width="12" height="10" rx="2" fill="#06B6D4" stroke="#475569" stroke-width="1.5"/>
+              <rect x="112" y="124" width="12" height="10" rx="2" fill="#10B981" stroke="#475569" stroke-width="1.5"/>
+              <rect x="140" y="121" width="12" height="10" rx="2" fill="#F59E0B" stroke="#475569" stroke-width="1.5"/>
+            </g>
+
+            <!-- Aksesoris 2: Kacamata Keren -->
+            <g id="accGlasses" class="hidden">
+              <rect x="44" y="73" width="46" height="27" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+              <rect x="110" y="73" width="46" height="27" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+              <line x1="90" y1="83" x2="110" y2="83" stroke="#38BDF8" stroke-width="4"/>
+              <line x1="50" y1="79" x2="63" y2="93" stroke="#FFFFFF" stroke-width="2.5" opacity="0.6"/>
+              <line x1="116" y1="79" x2="129" y2="93" stroke="#FFFFFF" stroke-width="2.5" opacity="0.6"/>
+            </g>
+
+            <!-- Aksesoris 3: Mahkota Raja Gigi -->
+            <g id="accCrown" class="hidden">
+              <polygon points="63,34 73,4 100,24 127,4 137,34" fill="#FACC15" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="100" cy="24" r="4.5" fill="#EF4444"/>
+              <circle cx="76" cy="21" r="3.5" fill="#3B82F6"/>
+              <circle cx="124" cy="21" r="3.5" fill="#3B82F6"/>
+            </g>
+
+            <!-- Aksesoris 4: Dasi Kupu-kupu -->
+            <g id="accBowtie" class="hidden">
+              <polygon points="74,142 100,154 74,166" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+              <polygon points="126,142 100,154 126,166" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+              <circle cx="100" cy="154" r="6" fill="#FCA5A5" stroke="#991B1B" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Kanvas Mini Game (Disembunyikan saat mode normal) -->
+        <div id="miniGameContainer" class="hidden w-full flex-col items-center">
+          <div class="flex justify-between w-full bg-indigo-900 text-white px-4 py-2 rounded-t-2xl text-sm font-bold">
+            <span>🦷 Tangkap Makanan Sehat, Hindari Permen!</span>
+            <span>Skor: <span id="mgScore">0</span></span>
+          </div>
+          <canvas id="mgCanvas" width="380" height="270" class="bg-sky-50 border-x-2 border-b-2 border-indigo-900 rounded-b-2xl shadow-inner cursor-ew-resize w-full max-w-[380px]"></canvas>
+          <button onclick="stopMiniGame()" class="mt-2 bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow">
+            Selesai Bermain
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Panel Aksi Kontekstual Sesuai Ruangan -->
+      <div class="relative z-20 bg-white/95 backdrop-blur-md p-3 mx-3 mb-3 rounded-2xl shadow-lg border border-slate-200">
+        
+        <!-- Konteks Ruang Tamu / Aksesoris -->
+        <div id="panelLiving" class="flex flex-col gap-2">
+          <div class="text-xs font-bold text-slate-500 text-center">PASANG AKSESORIS SI GIGI:</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="toggleAccessory('accBraces')" class="bg-pink-50 hover:bg-pink-100 border border-pink-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold text-pink-900 transition">
+              <span class="text-lg">😬</span> Behel
+            </button>
+            <button onclick="toggleAccessory('accGlasses')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold text-sky-900 transition">
+              <span class="text-lg">🕶️</span> Kacamata
+            </button>
+            <button onclick="toggleAccessory('accCrown')" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold text-amber-900 transition">
+              <span class="text-lg">👑</span> Mahkota
+            </button>
+            <button onclick="toggleAccessory('accBowtie')" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold text-rose-900 transition">
+              <span class="text-lg">🎀</span> Dasi
+            </button>
+          </div>
+        </div>
+
+        <!-- Konteks Dapur (Makan) -->
+        <div id="panelKitchen" class="hidden flex-col gap-2">
+          <div class="text-xs font-bold text-slate-500 text-center">PILIH MAKANAN (Perhatikan Kebersihan Gigi!):</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="feedTooth('milk')" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold">
+              <span class="text-xl">🥛</span> Susu Kalsium
+              <span class="text-[10px] text-emerald-600">+Kenyang +Sehat</span>
+            </button>
+            <button onclick="feedTooth('apple')" class="bg-red-50 hover:bg-red-100 border border-red-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold">
+              <span class="text-xl">🍎</span> Apel Segar
+              <span class="text-[10px] text-emerald-600">+Kenyang</span>
+            </button>
+            <button onclick="feedTooth('broccoli')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold">
+              <span class="text-xl">🥦</span> Brokoli
+              <span class="text-[10px] text-emerald-600">+Bersih</span>
+            </button>
+            <button onclick="feedTooth('candy')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-2 rounded-xl flex flex-col items-center text-xs font-bold">
+              <span class="text-xl">🍭</span> Permen Manis
+              <span class="text-[10px] text-rose-600">+Senang -Kotor!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Konteks Kamar Mandi (Sikat Gigi & Obat Kumur) -->
+        <div id="panelBathroom" class="hidden flex-col gap-2">
+          <div class="text-xs font-bold text-slate-500 text-center">RAWAT KEBERSIHAN SI GIGI (DENGARKAN SUARA SIKATAN!):</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="brushTooth()" class="bg-cyan-500 hover:bg-cyan-600 text-white p-2 rounded-xl flex flex-col items-center justify-center gap-1 font-bold text-xs shadow transition">
+              <span class="text-xl">🪥</span> Sikat Gigi
+            </button>
+            <button onclick="mouthwashTooth()" class="bg-teal-500 hover:bg-teal-600 text-white p-2 rounded-xl flex flex-col items-center justify-center gap-1 font-bold text-xs shadow transition">
+              <span class="text-xl">🫧</span> Obat Kumur
+            </button>
+            <button onclick="flossTooth()" class="bg-sky-500 hover:bg-sky-600 text-white p-2 rounded-xl flex flex-col items-center justify-center gap-1 font-bold text-xs shadow transition">
+              <span class="text-xl">🧵</span> Benang Gigi
+            </button>
+          </div>
+        </div>
+
+        <!-- Konteks Ruang Bermain -->
+        <div id="panelPlayroom" class="hidden flex-col gap-2">
+          <div class="text-xs font-bold text-slate-500 text-center">BERMAIN BERSAMA SI GIGI (+KOIN & +SENANG):</div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="startMiniGame()" class="bg-emerald-500 hover:bg-emerald-600 text-white p-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-sm shadow transition">
+              <span class="text-xl">🎮</span> Main Tangkap Kalsium
+            </button>
+            <button onclick="tickleTooth()" class="bg-amber-400 hover:bg-amber-500 text-amber-950 p-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-sm shadow transition">
+              <span class="text-xl">🤣</span> Gelitiki Si Gigi
+            </button>
+          </div>
+        </div>
+
+        <!-- Konteks Kamar Tidur -->
+        <div id="panelBedroom" class="hidden flex-col gap-2">
+          <div class="text-xs font-bold text-slate-500 text-center">ISTIRAHATKAN SI GIGI AGAR KUAT KEMBALI:</div>
+          <button id="sleepToggleBtn" onclick="toggleSleep()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white p-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-sm shadow transition">
+            <span class="text-xl">🌙</span> Matikan Lampu & Tidur
+          </button>
+        </div>
+
+        <!-- Navigasi Antar Ruangan (Tab Bawah) -->
+        <div class="grid grid-cols-5 gap-1.5 mt-3 pt-2.5 border-t border-slate-200">
+          <button onclick="switchRoom('living')" id="tab-living" class="room-tab bg-indigo-600 text-white p-2 rounded-xl flex flex-col items-center text-xs font-bold transition">
+            <span>🏠</span> Tamu
+          </button>
+          <button onclick="switchRoom('kitchen')" id="tab-kitchen" class="room-tab bg-slate-100 hover:bg-slate-200 text-slate-700 p-2 rounded-xl flex flex-col items-center text-xs font-bold transition">
+            <span>🍎</span> Dapur
+          </button>
+          <button onclick="switchRoom('bathroom')" id="tab-bathroom" class="room-tab bg-slate-100 hover:bg-slate-200 text-slate-700 p-2 rounded-xl flex flex-col items-center text-xs font-bold transition">
+            <span>🪥</span> Sikat
+          </button>
+          <button onclick="switchRoom('playroom')" id="tab-playroom" class="room-tab bg-slate-100 hover:bg-slate-200 text-slate-700 p-2 rounded-xl flex flex-col items-center text-xs font-bold transition">
+            <span>🎮</span> Main
+          </button>
+          <button onclick="switchRoom('bedroom')" id="tab-bedroom" class="room-tab bg-slate-100 hover:bg-slate-200 text-slate-700 p-2 rounded-xl flex flex-col items-center text-xs font-bold transition">
+            <span>🛌</span> Tidur
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Deskripsi Permainan (Menggantikan Pou dengan Si Gigi) -->
+    <section class="max-w-lg w-full mt-6 bg-slate-800/90 border border-slate-700 rounded-2xl p-5 text-slate-200 shadow-lg">
+      <h1 class="text-2xl font-bold text-cyan-400 mb-2">Si Gigi - Game Merawat Gigi Virtual</h1>
+      <p class="text-sm text-slate-300 leading-relaxed mb-3">
+        Ada banyak sekali hal seru yang bisa dilakukan di <strong>Si Gigi</strong>! Bisakah kamu membantu karakter gigi geraham yang menggemaskan ini tetap putih bersih, sehat, dan bebas dari plak kuman?
+      </p>
+      <h3 class="font-bold text-white text-base mb-1">Cara Bermain Si Gigi:</h3>
+      <ul class="text-sm text-slate-300 list-disc list-inside space-y-1">
+        <li><strong>Dapur:</strong> Beri Si Gigi susu berkalsium, apel, atau brokoli. Hati-hati, permen manis memang menyenangkan tapi membuat Si Gigi cepat kuning dan berplak!</li>
+        <li><strong>Kamar Mandi:</strong> Gunakan sikat gigi dan obat kumur supaya Si Gigi kembali putih berkilau.</li>
+        <li><strong>Ruang Tamu:</strong> Pasangkan aksesoris lucu seperti behel warna-warni, mahkota, atau kacamata keren.</li>
+        <li><strong>Mini-Game:</strong> Mainkan mini-game menangkap makanan sehat untuk mengumpulkan koin!</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-950 text-slate-500 text-center text-xs py-4 border-t border-slate-800">
+    Copyright © 2026 Games.co.id - Edisi Spesial Karakter Si Gigi
+  </footer>
+
+  <script>
+    // Sistem Suara Synthesizer Web Audio API (Tanpa File Eksternal)
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').innerText = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').innerText = soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+      const btn = document.getElementById('soundToggleBtn');
+      btn.className = soundEnabled
+        ? 'bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1 shadow transition'
+        : 'bg-slate-700 hover:bg-slate-600 text-slate-300 text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1 shadow transition';
+      if (soundEnabled) playSound('poke');
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        if (type === 'poke') {
+          // Suara "Boing / Ting" imut saat Si Gigi disentuh
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (type === 'sparkle') {
+          // Suara "Ting!" kilau email gigi bersih
+          [1046.5, 1318.5, 1567.98, 2093].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.15, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 0.25);
+          });
+        } else if (type === 'chew') {
+          // Suara "Krauk.. nyam.. nyam.." mengunyah makanan
+          for (let i = 0; i < 3; i++) {
+            const start = now + i * 0.18;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220 + i * 30, start);
+            osc.frequency.exponentialRampToValueAtTime(90, start + 0.12);
+            gain.gain.setValueAtTime(0.3, start);
+            gain.gain.exponentialRampToValueAtTime(0.01, start + 0.13);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.13);
+          }
+        } else if (type === 'brush') {
+          // Suara "Srek.. srek.. srek.." sikat gigi menggunakan White Noise terfilter
+          for (let i = 0; i < 4; i++) {
+            const start = now + i * 0.16;
+            const bufferSize = audioCtx.sampleRate * 0.12;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let j = 0; j < bufferSize; j++) {
+              data[j] = Math.random() * 2 - 1;
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1800 + (i % 2) * 600, start);
+            filter.Q.setValueAtTime(3.0, start);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.25, start);
+            gain.gain.exponentialRampToValueAtTime(0.01, start + 0.12);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(start);
+          }
+          setTimeout(() => playSound('sparkle'), 650);
+        } else if (type === 'gargle') {
+          // Suara gelembung kumur-kumur "Glek-glek-blub-blub"
+          for (let i = 0; i < 8; i++) {
+            const start = now + i * 0.08;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            const baseFreq = 350 + Math.random() * 450;
+            osc.frequency.setValueAtTime(baseFreq, start);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq + 280, start + 0.06);
+            gain.gain.setValueAtTime(0.18, start);
+            gain.gain.exponentialRampToValueAtTime(0.01, start + 0.07);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.07);
+          }
+        } else if (type === 'laugh') {
+          // Suara tawa cekikikan Si Gigi "Hehehehe!"
+          const notes = [650, 850, 700, 920, 750, 1050];
+          notes.forEach((f, i) => {
+            const start = now + i * 0.09;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, start);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.15, start + 0.07);
+            gain.gain.setValueAtTime(0.22, start);
+            gain.gain.exponentialRampToValueAtTime(0.01, start + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.08);
+          });
+        } else if (type === 'ew') {
+          // Suara saat makan permen/kuman "Uhh kotor.."
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.35);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'coin') {
+          // Suara koin "Cling!"
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(987.77, now); // B5
+          osc.frequency.setValueAtTime(1318.51, now + 0.07); // E6
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'levelup') {
+          // Fanfare naik level
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const start = now + i * 0.1;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.25, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + 0.35);
+          });
+        } else if (type === 'snore') {
+          // Suara dengkuran halus "Zzz..."
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(130, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.35);
+          osc.frequency.linearRampToValueAtTime(110, now + 0.7);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.75);
+        } else if (type === 'tab') {
+          // Suara klik pindah ruangan
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.05);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (err) {
+        console.warn('Web Audio API error:', err);
+      }
+    }
+
+    // State Permainan Si Gigi
+    const state = {
+      hunger: 85,
+      clean: 75,
+      fun: 90,
+      energy: 95,
+      coins: 100,
+      level: 1,
+      xp: 0,
+      isSleeping: false,
+      currentRoom: 'living',
+      miniGameActive: false
+    };
+
+    // Gelar evolusi Si Gigi berdasarkan level
+    function getToothTitle(lv) {
+      if (lv === 1) return 'Gigi Susu';
+      if (lv === 2) return 'Gigi Seri';
+      if (lv === 3) return 'Gigi Taring';
+      if (lv === 4) return 'Geraham Kuat';
+      return 'Raja Enamel 👑';
+    }
+
+    // Efek ikon melayang saat aksi dilakukan
+    function spawnFloatingEffect(emoji) {
+      const stage = document.getElementById('interactiveStage');
+      const el = document.createElement('div');
+      el.className = 'floating-item';
+      el.innerText = emoji;
+      el.style.left = `${Math.random() * 120 + 130}px`;
+      el.style.top = '140px';
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    // Update Tampilan Visual Karakter & Bar Status
+    function updateUI() {
+      document.getElementById('hungerBar').style.width = `${state.hunger}%`;
+      document.getElementById('cleanBar').style.width = `${state.clean}%`;
+      document.getElementById('funBar').style.width = `${state.fun}%`;
+      document.getElementById('energyBar').style.width = `${state.energy}%`;
+
+      document.getElementById('hungerText').innerText = `${Math.round(state.hunger)}%`;
+      document.getElementById('cleanText').innerText = `${Math.round(state.clean)}%`;
+      document.getElementById('funText').innerText = `${Math.round(state.fun)}%`;
+      document.getElementById('energyText').innerText = `${Math.round(state.energy)}%`;
+
+      document.getElementById('coinDisplay').innerText = state.coins;
+      document.getElementById('levelDisplay').innerText = state.level;
+      document.getElementById('toothTitleBadge').innerText = getToothTitle(state.level);
+
+      // Perubahan warna gigi & plak sesuai tingkat kebersihan
+      const plaqueGroup = document.getElementById('plaqueGroup');
+      const cavitySpot = document.getElementById('cavitySpot');
+      const stop1 = document.getElementById('toothStop1');
+      const stop2 = document.getElementById('toothStop2');
+      const stop3 = document.getElementById('toothStop3');
+      const sparkles = document.getElementById('sparkles');
+
+      if (state.clean >= 85) {
+        stop1.setAttribute('stop-color', '#FFFFFF');
+        stop2.setAttribute('stop-color', '#F8FAFC');
+        stop3.setAttribute('stop-color', '#E0F2FE');
+        plaqueGroup.setAttribute('opacity', '0');
+        cavitySpot.classList.add('hidden');
+        sparkles.classList.remove('hidden');
+      } else if (state.clean >= 50) {
+        stop1.setAttribute('stop-color', '#FEFCE8');
+        stop2.setAttribute('stop-color', '#FEF9C3');
+        stop3.setAttribute('stop-color', '#FEF08A');
+        plaqueGroup.setAttribute('opacity', '0.45');
+        cavitySpot.classList.add('hidden');
+        sparkles.classList.add('hidden');
+      } else {
+        stop1.setAttribute('stop-color', '#FEF08A');
+        stop2.setAttribute('stop-color', '#FDE047');
+        stop3.setAttribute('stop-color', '#EAB308');
+        plaqueGroup.setAttribute('opacity', '0.95');
+        cavitySpot.classList.remove('hidden');
+        sparkles.classList.add('hidden');
+      }
+
+      // Ekspresi Mulut, Lidah & Alis berdasarkan rata-rata status
+      const mouthPath = document.getElementById('mouthPath');
+      const mouthBg = document.getElementById('mouthBg');
+      const tonguePath = document.getElementById('tonguePath');
+      const browLeft = document.getElementById('browLeft');
+      const browRight = document.getElementById('browRight');
+
+      const avg = (state.hunger + state.clean + state.fun + state.energy) / 4;
+      if (state.isSleeping) {
+        mouthPath.setAttribute('d', 'M 93 112 Q 100 116 107 112');
+        mouthBg.classList.add('hidden');
+        tonguePath.classList.add('hidden');
+      } else if (avg >= 80) {
+        // Sangat bahagia (mulut terbuka lebar dengan lidah)
+        mouthPath.setAttribute('d', 'M 82 106 Q 100 128 118 106 Z');
+        mouthBg.classList.remove('hidden');
+        tonguePath.classList.remove('hidden');
+        browLeft.setAttribute('d', 'M 58 67 Q 70 61 80 68');
+        browRight.setAttribute('d', 'M 120 68 Q 130 61 142 67');
+      } else if (avg >= 55) {
+        // Senyum normal
+        mouthPath.setAttribute('d', 'M 82 106 Q 100 122 118 106');
+        mouthBg.classList.add('hidden');
+        tonguePath.classList.add('hidden');
+        browLeft.setAttribute('d', 'M 58 69 Q 70 64 80 70');
+        browRight.setAttribute('d', 'M 120 70 Q 130 64 142 69');
+      } else {
+        // Sedih / Sakit gigi
+        mouthPath.setAttribute('d', 'M 84 118 Q 100 104 116 118');
+        mouthBg.classList.add('hidden');
+        tonguePath.classList.add('hidden');
+        browLeft.setAttribute('d', 'M 58 72 Q 70 66 80 65');
+        browRight.setAttribute('d', 'M 120 65 Q 130 66 142 72');
+      }
+    }
+
+    function say(text) {
+      const bubble = document.getElementById('speechBubble');
+      bubble.innerText = text;
+      bubble.classList.add('scale-105');
+      setTimeout(() => bubble.classList.remove('scale-105'), 200);
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      if (state.xp >= 100) {
+        state.xp -= 100;
+        state.level++;
+        state.coins += 25;
+        playSound('levelup');
+        spawnFloatingEffect('🎉');
+        say(`Hore! Si Gigi naik ke Level ${state.level} (${getToothTitle(state.level)})! +25 Koin!`);
+      }
+    }
+
+    // Gerakan Pupil Mata Mengikuti Kursor / Sentuhan
+    document.addEventListener('mousemove', (e) => {
+      if (state.isSleeping || state.miniGameActive) return;
+      const char = document.getElementById('toothCharacter');
+      if (!char) return;
+      const rect = char.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dx = Math.max(-4, Math.min(4, (e.clientX - centerX) / 35));
+      const dy = Math.max(-3, Math.min(3, (e.clientY - centerY) / 35));
+
+      const pL = document.getElementById('pupilLeft');
+      const pR = document.getElementById('pupilRight');
+      if (pL && pR) {
+        pL.setAttribute('transform', `translate(${dx}, ${dy})`);
+        pR.setAttribute('transform', `translate(${dx}, ${dy})`);
+      }
+    });
+
+    // Kedipan Mata Otomatis agar Si Gigi tampak hidup
+    setInterval(() => {
+      if (state.isSleeping || state.miniGameActive) return;
+      const eyesOpen = document.getElementById('eyesOpen');
+      const eyesClosed = document.getElementById('eyesClosed');
+      eyesOpen.classList.add('hidden');
+      eyesClosed.classList.remove('hidden');
+      setTimeout(() => {
+        if (!state.isSleeping) {
+          eyesOpen.classList.remove('hidden');
+          eyesClosed.classList.add('hidden');
+        }
+      }, 160);
+    }, 4200);
+
+    function createBubbles(count = 6) {
+      const container = document.getElementById('toothCharacter');
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const size = Math.random() * 24 + 12;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${Math.random() * 140 + 20}px`;
+        b.style.top = `${Math.random() * 140 + 30}px`;
+        container.appendChild(b);
+        setTimeout(() => b.remove(), 850);
+      }
+    }
+
+    // Interaksi Klik Si Gigi
+    function pokeTooth(e) {
+      if (state.isSleeping) {
+        playSound('snore');
+        say('Zzz... Jangan bangunkan aku...');
+        return;
+      }
+      playSound('poke');
+      spawnFloatingEffect('🦷');
+      const char = document.getElementById('toothCharacter');
+      char.classList.remove('tooth-chew');
+      void char.offsetWidth;
+      char.classList.add('tooth-chew');
+
+      const responses = [
+        'Ting! Email gigiku kuat dan berkilau! ✨',
+        'Sikat aku 2 kali sehari ya, pagi dan malam!',
+        'Aku suka minum susu kalsium! 🥛',
+        'Jangan kebanyakan makan permen lengket ya! 🍭',
+        'Hehehe, gusiku ikut senang kalau bersih! 😊'
+      ];
+      say(responses[Math.floor(Math.random() * responses.length)]);
+      state.fun = Math.min(100, state.fun + 3);
+      updateUI();
+    }
+
+    // Pindah Ruangan
+    function switchRoom(room) {
+      playSound('tab');
+      if (state.miniGameActive) stopMiniGame();
+      if (state.isSleeping && room !== 'bedroom') {
+        toggleSleep();
+      }
+
+      state.currentRoom = room;
+      const screen = document.getElementById('gameScreen');
+      const roomTitle = document.getElementById('roomTitle');
+
+      // Sembunyikan semua panel aksi kontekstual terlebih dahulu
+      const panels = {
+        living: document.getElementById('panelLiving'),
+        kitchen: document.getElementById('panelKitchen'),
+        bathroom: document.getElementById('panelBathroom'),
+        playroom: document.getElementById('panelPlayroom'),
+        bedroom: document.getElementById('panelBedroom')
+      };
+
+      Object.values(panels).forEach(p => {
+        if (p) {
+          p.classList.add('hidden');
+          p.classList.remove('flex');
+        }
+      });
+
+      // Tampilkan panel yang sesuai dengan ruangan aktif
+      if (panels[room]) {
+        panels[room].classList.remove('hidden');
+        panels[room].classList.add('flex');
+      }
+
+      // Perbarui tampilan tombol tab navigasi bawah
+      const tabs = ['living', 'kitchen', 'bathroom', 'playroom', 'bedroom'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (!btn) return;
+        if (t === room) {
+          btn.className = 'room-tab bg-indigo-600 text-white p-2 rounded-xl flex flex-col items-center text-xs font-bold transition shadow-md scale-105';
+        } else {
+          btn.className = 'room-tab bg-slate-100 hover:bg-slate-200 text-slate-700 p-2 rounded-xl flex flex-col items-center text-xs font-bold transition';
+        }
+      });
+
+      // Ubah warna latar belakang dan judul sesuai ruangan
+      const baseScreenClass = 'relative w-full max-w-lg h-[580px] rounded-3xl shadow-2xl border-4 border-indigo-500/40 overflow-hidden flex flex-col justify-between transition-colors duration-500 text-slate-800 ';
+      if (room === 'living') {
+        screen.className = baseScreenClass + 'bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100';
+        roomTitle.innerText = '🏠 Ruang Tamu';
+        say('Ayo dandanin aku dengan aksesoris keren! 😎🦷');
+      } else if (room === 'kitchen') {
+        screen.className = baseScreenClass + 'bg-gradient-to-b from-amber-200 via-orange-100 to-yellow-100';
+        roomTitle.innerText = '🍎 Dapur Sehat';
+        say('Hmm lapar! Pilih makanan yang menyehatkan gigiku ya! 🥛🍎');
+      } else if (room === 'bathroom') {
+        screen.className = baseScreenClass + 'bg-gradient-to-b from-cyan-200 via-sky-100 to-blue-100';
+        roomTitle.innerText = '🪥 Kamar Mandi';
+        say('Waktunya sikat gigi dan kumur agar bebas plak kuman! 🪥🫧');
+      } else if (room === 'playroom') {
+        screen.className = baseScreenClass + 'bg-gradient-to-b from-emerald-200 via-teal-100 to-green-100';
+        roomTitle.innerText = '🎮 Ruang Bermain';
+        say('Ayo bermain tangkap kalsium atau gelitiki aku! 🎮🤣');
+      } else if (room === 'bedroom') {
+        screen.className = baseScreenClass + 'bg-gradient-to-b from-indigo-300 via-purple-200 to-slate-200';
+        roomTitle.innerText = '🛌 Kamar Tidur';
+        say('Matikan lampu kalau energiku sudah mulai habis ya! 🌙😴');
+      }
+      updateUI();
+    }
+
+    // Fungsi Makan dengan Suara Mengunyah
+    function feedTooth(food) {
+      const char = document.getElementById('toothCharacter');
+      char.classList.remove('tooth-chew');
+      void char.offsetWidth;
+      char.classList.add('tooth-chew');
+
+      if (food === 'milk') {
+        playSound('gargle');
+        spawnFloatingEffect('🥛');
+        state.hunger = Math.min(100, state.hunger + 20);
+        state.clean = Math.min(100, state.clean + 5);
+        say('Glek.. glek.. Susu Kalsium membuat email gigiku super kuat! 🥛💪');
+      } else if (food === 'apple') {
+        playSound('chew');
+        spawnFloatingEffect('🍎');
+        state.hunger = Math.min(100, state.hunger + 15);
+        state.clean = Math.max(0, state.clean - 3);
+        say('Krauk.. nyam! Apel segar yang manis dan menyehatkan! 🍎');
+      } else if (food === 'broccoli') {
+        playSound('chew');
+        spawnFloatingEffect('🥦');
+        state.hunger = Math.min(100, state.hunger + 15);
+        state.clean = Math.min(100, state.clean + 8);
+        say('Nyam.. nyam! Serat brokoli membantu membersihkan sela gigiku! 🥦');
+      } else if (food === 'candy') {
+        playSound('ew');
+        spawnFloatingEffect('🦠');
+        state.hunger = Math.min(100, state.hunger + 10);
+        state.fun = Math.min(100, state.fun + 20);
+        state.clean = Math.max(0, state.clean - 35);
+        say('Aduh! Permennya enak sih, tapi gigiku langsung kuning & berlubang! 🍭😖');
+      }
+      addXP(10);
+      updateUI();
+    }
+
+    // Fungsi Sikat Gigi, Mouthwash & Benang Gigi dengan Efek Suara
+    function brushTooth() {
+      playSound('brush');
+      createBubbles(14);
+      spawnFloatingEffect('✨');
+
+      const brushOverlay = document.getElementById('activeBrushOverlay');
+      brushOverlay.classList.remove('hidden', 'brush-anim');
+      void brushOverlay.offsetWidth;
+      brushOverlay.classList.add('brush-anim');
+      setTimeout(() => brushOverlay.classList.add('hidden'), 1350);
+
+      state.clean = Math.min(100, state.clean + 35);
+      state.coins += 5;
+      addXP(15);
+      say('Srek.. srek.. Segar sekali! Plak dan kumannya hilang semua! (+5 Koin) 🪥✨');
+      updateUI();
+    }
+
+    function mouthwashTooth() {
+      playSound('gargle');
+      createBubbles(18);
+      spawnFloatingEffect('🫧');
+      state.clean = 100;
+      state.fun = Math.min(100, state.fun + 10);
+      addXP(20);
+      say('Glek.. glek.. Semriwing! Napas segar dan kilau maksimal! 🫧💎');
+      updateUI();
+    }
+
+    function flossTooth() {
+      playSound('sparkle');
+      createBubbles(8);
+      spawnFloatingEffect('🦷');
+      state.clean = Math.min(100, state.clean + 25);
+      state.coins += 5;
+      addXP(15);
+      say('Sela-sela akar dan gusiku bersih tuntas dengan benang gigi! (+5 Koin) 🧵✨');
+      updateUI();
+    }
+
+    // Fungsi Aksesoris
+    function toggleAccessory(accId) {
+      playSound('poke');
+      const el = document.getElementById(accId);
+      el.classList.toggle('hidden');
+      spawnFloatingEffect('😎');
+      say('Wah, bagaimana penampilanku sekarang? Keren kan! ✨');
+    }
+
+    // Fungsi Gelitik
+    function tickleTooth() {
+      playSound('laugh');
+      spawnFloatingEffect('🤣');
+      const char = document.getElementById('toothCharacter');
+      char.classList.remove('tooth-laugh');
+      void char.offsetWidth;
+      char.classList.add('tooth-laugh');
+
+      state.fun = Math.min(100, state.fun + 15);
+      state.energy = Math.max(0, state.energy - 5);
+      say('Hahahaha! Geli banget perut akar dan gusiku! 🤣🦷');
+      updateUI();
+    }
+
+    // Fungsi Tidur
+    function toggleSleep() {
+      state.isSleeping = !state.isSleeping;
+      const overlay = document.getElementById('nightOverlay');
+      const eyesOpen = document.getElementById('eyesOpen');
+      const eyesClosed = document.getElementById('eyesClosed');
+      const btn = document.getElementById('sleepToggleBtn');
+
+      if (state.isSleeping) {
+        playSound('snore');
+        overlay.classList.replace('opacity-0', 'opacity-100');
+        eyesOpen.classList.add('hidden');
+        eyesClosed.classList.remove('hidden');
+        btn.innerHTML = '<span class="text-xl">☀️</span> Nyalakan Lampu & Bangun';
+        say('Selamat malam... Zzz...');
+      } else {
+        playSound('sparkle');
+        overlay.classList.replace('opacity-100', 'opacity-0');
+        eyesOpen.classList.remove('hidden');
+        eyesClosed.classList.add('hidden');
+        btn.innerHTML = '<span class="text-xl">🌙</span> Matikan Lampu & Tidur';
+        say('Selamat pagi! Email gigiku sudah segar kembali! ☀️');
+      }
+      updateUI();
+    }
+
+    // Mini Game: Tangkap Kalsium & Hindari Permen Kuman
+    let mgAnimId = null;
+    const canvas = document.getElementById('mgCanvas');
+    const ctx = canvas.getContext('2d');
+    let playerX = 160;
+    let items = [];
+    let score = 0;
+
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      playerX = ((e.clientX - rect.left) / rect.width) * canvas.width - 25;
+      playerX = Math.max(10, Math.min(canvas.width - 60, playerX));
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      playerX = ((e.touches[0].clientX - rect.left) / rect.width) * canvas.width - 25;
+      playerX = Math.max(10, Math.min(canvas.width - 60, playerX));
+    });
+
+    function startMiniGame() {
+      if (state.energy < 15) {
+        say('Aku terlalu lelah untuk main... Tidur dulu yuk! 😴');
+        return;
+      }
+      state.miniGameActive = true;
+      score = 0;
+      items = [];
+      document.getElementById('mgScore').innerText = score;
+      document.getElementById('toothCharacter').classList.add('hidden');
+      document.getElementById('speechBubble').classList.add('hidden');
+      document.getElementById('miniGameContainer').classList.replace('hidden', 'flex');
+      mgLoop();
+    }
+
+    function stopMiniGame() {
+      state.miniGameActive = false;
+      cancelAnimationFrame(mgAnimId);
+      document.getElementById('miniGameContainer').classList.replace('flex', 'hidden');
+      document.getElementById('toothCharacter').classList.remove('hidden');
+      document.getElementById('speechBubble').classList.remove('hidden');
+      say(`Seru sekali! Kamu dapat +${score} Koin dari bermain! 🎉`);
+      updateUI();
+    }
+
+    function mgLoop() {
+      if (!state.miniGameActive) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Spawn item
+      if (Math.random() < 0.04) {
+        const goodItems = ['🥛', '🍎', '🥦', '🪥'];
+        const badItems = ['🍭', '🦠', '🍬'];
+        const isGood = Math.random() > 0.35;
+        items.push({
+          x: Math.random() * (canvas.width - 40) + 10,
+          y: -20,
+          speed: Math.random() * 2 + 2,
+          emoji: isGood 
+            ? goodItems[Math.floor(Math.random() * goodItems.length)] 
+            : badItems[Math.floor(Math.random() * badItems.length)],
+          isGood
+        });
+      }
+
+      // Gambar karakter Si Gigi di bawah kanvas
+      ctx.font = '38px sans-serif';
+      ctx.fillText('🦷', playerX, 245);
+
+      // Update & gambar item jatuh
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed;
+        ctx.font = '26px sans-serif';
+        ctx.fillText(it.emoji, it.x, it.y);
+
+        // Deteksi tabrakan
+        if (it.y > 205 && it.y < 255 && Math.abs(it.x - playerX) < 36) {
+          if (it.isGood) {
+            playSound('coin');
+            score += 5;
+            state.coins += 5;
+            state.fun = Math.min(100, state.fun + 2);
+          } else {
+            playSound('ew');
+            score = Math.max(0, score - 5);
+            state.clean = Math.max(0, state.clean - 8);
+          }
+          document.getElementById('mgScore').innerText = score;
+          updateUI();
+          items.splice(i, 1);
+          continue;
+        }
+
+        if (it.y > canvas.height + 20) {
+          items.splice(i, 1);
+        }
+      }
+
+      mgAnimId = requestAnimationFrame(mgLoop);
+    }
+
+    // Loop penurunan status seiring waktu
+    setInterval(() => {
+      if (state.isSleeping) {
+        state.energy = Math.min(100, state.energy + 4);
+        state.hunger = Math.max(0, state.hunger - 0.5);
+      } else {
+        state.hunger = Math.max(0, state.hunger - 1);
+        state.clean = Math.max(0, state.clean - 1);
+        state.fun = Math.max(0, state.fun - 1);
+        state.energy = Math.max(0, state.energy - 0.8);
+      }
+      updateUI();
+    }, 4000);
+
+    // Pastikan semua fungsi terdaftar di window agar onclick selalu berfungsi
+    window.toggleSound = toggleSound;
+    window.pokeTooth = pokeTooth;
+    window.switchRoom = switchRoom;
+    window.feedTooth = feedTooth;
+    window.brushTooth = brushTooth;
+    window.mouthwashTooth = mouthwashTooth;
+    window.flossTooth = flossTooth;
+    window.toggleAccessory = toggleAccessory;
+    window.tickleTooth = tickleTooth;
+    window.toggleSleep = toggleSleep;
+    window.startMiniGame = startMiniGame;
+    window.stopMiniGame = stopMiniGame;
+
+    // Inisialisasi
+    updateUI();
+  </script>
+</body>
+</html>

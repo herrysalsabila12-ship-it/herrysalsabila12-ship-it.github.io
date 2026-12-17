@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Virtual Lab 4D Molaritas Kimia</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Three.js & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar for control panels */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* Pulsing glow animation */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .animate-glow {
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+    /* Glassmorphism panel styling */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col select-none overflow-x-hidden">
+
+  <header class="w-full bg-slate-900/90 border-b border-slate-800 px-4 py-3 sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 shadow-lg backdrop-blur-md">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          Virtual Lab 4D <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 font-semibold border border-cyan-500/30">Molaritas (M)</span>
+        </h1>
+        <p class="text-xs text-slate-400">
+          Prinsip: <strong class="text-cyan-300">Gram per Liter</strong> dalam Ruang 3D & Waktu 4D
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick action buttons in header -->
+    <div class="flex items-center gap-2">
+      <button id="btnAnalogi" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold hover:bg-amber-500/30 transition flex items-center gap-1.5 shadow">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        <span>Analogi Teh/Sirup</span>
+      </button>
+      <button id="btnResetAll" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 text-xs font-medium hover:bg-slate-700 hover:text-white transition flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <span>Reset Lab</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 md:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    
+    <!-- LEFT & CENTER: 3D Lab Viewport & Interactive Overlay (7 Cols) -->
+    <section class="lg:col-span-7 flex flex-col gap-3">
+      
+      <!-- Principle Banner (Key Learning Statement) -->
+      <div class="glass-panel p-3.5 rounded-2xl border-cyan-500/30 flex items-start gap-3 bg-gradient-to-r from-cyan-950/40 via-slate-900/60 to-blue-950/30">
+        <div class="mt-0.5 p-2 rounded-xl bg-cyan-500/20 text-cyan-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="text-xs md:text-sm">
+          <span class="font-bold text-cyan-300 uppercase tracking-wider text-[11px] block">Konsep Inti Molaritas:</span>
+          <p class="text-slate-200 mt-0.5 font-medium leading-relaxed">
+            <span class="text-emerald-400 font-bold underline decoration-emerald-400/50">Semakin banyak zat terlarut (gram)</span> dalam <span class="text-blue-400 font-bold underline decoration-blue-400/50">tiap liter pelarut</span>, maka larutan akan <span class="text-amber-300 font-bold">semakin pekat</span> warnanya dan nilai <span class="text-cyan-300 font-bold">Molaritasnya ($M$) semakin besar</span>!
+          </p>
+        </div>
+      </div>
+
+      <div class="relative w-full h-[380px] sm:h-[440px] md:h-[480px] bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl flex items-center justify-center">
+        <!-- 3D WebGL Canvas -->
+        <canvas id="labCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+
+        <!-- 3D Viewport Controls & Indicators -->
+        <div class="absolute top-3 left-3 flex flex-col gap-2 pointer-events-none">
+          <div class="glass-card pointer-events-auto px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-slate-300 shadow">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Kamera 360° (Geser untuk memutar)</span>
+          </div>
+          <!-- Toggle Es Batu & Efek Realistis -->
+          <div class="glass-card pointer-events-auto px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-slate-300 shadow">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="checkIceCubes" checked class="accent-cyan-400 rounded cursor-pointer">
+              <span class="text-cyan-200 font-semibold">🧊 Es Batu Dingin</span>
+            </label>
+          </div>
+          <!-- 4D Time Indicator Badge -->
+          <div id="badge4D" class="glass-card pointer-events-auto px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs text-amber-300 shadow transition-all duration-300 hidden">
+            <svg class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="font-semibold">Dimensi 4 (Waktu): Air Menguap...</span>
+          </div>
+        </div>
+
+        <!-- Floating Sensor Probe Box inside 3D environment -->
+        <div class="absolute top-3 right-3 glass-panel px-4 py-3 rounded-2xl border-cyan-500/40 shadow-xl pointer-events-auto flex flex-col items-end">
+          <div class="text-[10px] text-cyan-400 font-bold tracking-widest uppercase flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Sensor Molaritas Digital
+          </div>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span id="dispMolaritasBig" class="text-3xl sm:text-4xl font-black font-mono text-cyan-300">0.40</span>
+            <span class="text-sm font-bold text-cyan-400">M</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-0.5">
+            Konsentrasi: <span id="dispKepekatan" class="font-bold text-cyan-200">Sedang</span>
+          </div>
+        </div>
+
+        <!-- Beaker Bottom Scale & Saturation Alert -->
+        <div id="alertSaturated" class="absolute bottom-4 left-1/2 -translate-x-1/2 glass-card px-4 py-2 rounded-full border-red-500/50 text-red-300 text-xs font-bold flex items-center gap-2 shadow-lg hidden">
+          <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <span>Larutan Jenuh! Zat berlebih mengendap di dasar gelas.</span>
+        </div>
+      </div>
+
+      <div class="glass-panel p-3 rounded-2xl">
+        <div class="text-xs font-semibold text-slate-300 mb-2 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>Buktikan Sendiri (Eksperimen 1 Klik):</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="btnDemoAddGram" class="py-2.5 px-2 bg-gradient-to-b from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 active:scale-95 text-white rounded-xl text-xs font-bold shadow-lg transition flex flex-col items-center justify-center text-center">
+            <span>+ Tambah Gram Zat</span>
+            <span class="text-[10px] text-blue-200 font-normal mt-0.5">Warna lebih pekat & M naik</span>
+          </button>
+          <button id="btnDemoAddWater" class="py-2.5 px-2 bg-gradient-to-b from-cyan-600 to-cyan-700 hover:from-cyan-500 hover:to-cyan-600 active:scale-95 text-white rounded-xl text-xs font-bold shadow-lg transition flex flex-col items-center justify-center text-center">
+            <span>+ Tambah Liter Air</span>
+            <span class="text-[10px] text-cyan-200 font-normal mt-0.5">Larutan encer & M turun</span>
+          </button>
+          <button id="btnToggleEvaporate" class="py-2.5 px-2 bg-gradient-to-b from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 active:scale-95 text-white rounded-xl text-xs font-bold shadow-lg transition flex flex-col items-center justify-center text-center">
+            <span id="labelEvaporate">♨ Panaskan (Dimensi 4)</span>
+            <span class="text-[10px] text-amber-200 font-normal mt-0.5">Air menguap seiring waktu</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT: Data Readouts, Interactive Controls & Math Transparency (5 Cols) -->
+    <section class="lg:col-span-5 flex flex-col gap-3">
+      
+      <div class="glass-panel p-4 rounded-2xl flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Data Pengukuran Nyata
+          </h2>
+          <!-- Solute Selection dropdown with Tea & Syrup options -->
+          <select id="selectCompound" class="bg-slate-800 text-xs font-semibold text-amber-300 border border-amber-500/40 rounded-lg px-2.5 py-1.5 outline-none focus:border-amber-400 transition">
+            <option value="TEH" selected>☕ Teh Manis Asli (Gula Sukrosa)</option>
+            <option value="SIRUP_COCOPANDAN">🍷 Sirup Cocopandan (Merah Rubi)</option>
+            <option value="SIRUP_JERUK">🍊 Sirup Jeruk Manis (Oranye)</option>
+            <option value="SIRUP_MELON">🍈 Sirup Melon Segar (Hijau)</option>
+            <option value="CuSO4">🧪 Tembaga(II) Sulfat - CuSO₄ (Kimia Lab)</option>
+          </select>
+        </div>
+
+        <!-- 3-Metrics Grid -->
+        <div class="grid grid-cols-2 gap-2">
+          <!-- Metric 1: Grams of Solute -->
+          <div class="glass-card p-3 rounded-xl border-emerald-500/30">
+            <div class="text-[11px] text-emerald-400 font-semibold flex items-center justify-between">
+              <span>Massa Zat Terlarut</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+            </div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="dispGram" class="text-2xl font-bold font-mono text-emerald-300">32.0</span>
+              <span class="text-xs font-bold text-emerald-400">gram</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-1">
+              Setara: <span id="dispMol" class="text-slate-200 font-mono font-medium">0.20 mol</span>
+            </div>
+          </div>
+
+          <!-- Metric 2: Liters of Solvent -->
+          <div class="glass-card p-3 rounded-xl border-blue-500/30">
+            <div class="text-[11px] text-blue-400 font-semibold flex items-center justify-between">
+              <span>Volume Pelarut (Air)</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="dispVolumeLiter" class="text-2xl font-bold font-mono text-blue-300">0.50</span>
+              <span class="text-xs font-bold text-blue-400">Liter</span>
+            </div>
+            <div class="text-[10px] text-slate-400 mt-1">
+              Sama dengan: <span id="dispVolumeMl" class="text-slate-200 font-mono font-medium">500 mL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Central Definition Highlight: Gram per 1 Liter -->
+        <div class="p-3 rounded-xl bg-gradient-to-r from-cyan-950/70 to-slate-900 border border-cyan-500/40 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-300 font-semibold">Rasio Kepekatan Langsung:</div>
+            <div class="text-xs text-cyan-300 font-medium">Banyaknya zat dalam 1 Liter larutan</div>
+          </div>
+          <div class="text-right">
+            <span id="dispGramPerLiter" class="text-2xl font-black font-mono text-cyan-300">64.0</span>
+            <span class="text-xs font-bold text-cyan-400 ml-0.5">gram / Liter</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 rounded-xl p-3 border border-slate-800 text-xs">
+          <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400 mb-1.5 flex items-center justify-between">
+            <span>Penurunan Rumus Molaritas (M)</span>
+            <span class="text-cyan-400 font-mono font-semibold" id="dispMrBadge">Mr = 159.6 g/mol</span>
+          </div>
+          
+          <div class="flex items-center justify-center gap-2 text-center py-2 bg-slate-950/60 rounded-lg font-mono">
+            <div class="text-right">
+              <span class="text-cyan-400 font-bold">M</span> =
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="border-b border-slate-600 px-2 text-emerald-300 font-bold">
+                <span id="mathGram">32.0</span> gram
+              </div>
+              <div class="px-2 text-blue-300 font-bold">
+                <span id="mathMr">159.6</span> × <span id="mathLiter">0.50</span> L
+              </div>
+            </div>
+            <div class="text-left font-bold text-white">
+              = <span id="mathResult" class="text-cyan-300 font-extrabold text-sm">0.40</span> M
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-4 rounded-2xl flex flex-col gap-4 shadow-xl">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          Kontrol Lab Interaktif
+        </h2>
+
+        <!-- Control 1: Solute Grams -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-200 flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+              Massa Zat (Gram):
+            </span>
+            <span class="text-emerald-400 font-bold font-mono" id="sliderGramVal">32.0 g</span>
+          </div>
+          <input type="range" id="sliderGram" min="5" max="120" step="1" value="32" class="w-full accent-emerald-500 cursor-pointer h-2 bg-slate-800 rounded-lg">
+          <div class="flex justify-between gap-2 mt-1">
+            <button id="btnSubGram" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 rounded-lg text-xs font-semibold transition border border-slate-700">- 10g Zat</button>
+            <button id="btnAddGram" class="flex-1 py-1.5 bg-emerald-700/60 hover:bg-emerald-600 active:scale-95 text-emerald-100 rounded-lg text-xs font-semibold transition border border-emerald-500/40">+ 10g Zat</button>
+          </div>
+        </div>
+
+        <!-- Control 2: Solvent Volume -->
+        <div class="flex flex-col gap-1.5 pt-2 border-t border-slate-800">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-200 flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-400 inline-block"></span>
+              Volume Air (Liter / mL):
+            </span>
+            <span class="text-blue-400 font-bold font-mono" id="sliderVolVal">0.50 L (500 mL)</span>
+          </div>
+          <input type="range" id="sliderVolume" min="100" max="1000" step="25" value="500" class="w-full accent-blue-500 cursor-pointer h-2 bg-slate-800 rounded-lg">
+          <div class="flex justify-between gap-2 mt-1">
+            <button id="btnSubWater" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-300 rounded-lg text-xs font-semibold transition border border-slate-700">- 100 mL Air</button>
+            <button id="btnAddWater" class="flex-1 py-1.5 bg-blue-700/60 hover:bg-blue-600 active:scale-95 text-blue-100 rounded-lg text-xs font-semibold transition border border-blue-500/40">+ 100 mL Air</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Educational Analogy Modal -->
+  <div id="modalAnalogi" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-panel max-w-lg w-full p-6 rounded-3xl border-amber-500/40 shadow-2xl relative">
+      <button id="btnCloseModal" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full bg-slate-800/80 hover:bg-slate-700 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Analogi Sederhana: Teh Manis & Sirup</h3>
+          <p class="text-xs text-amber-300">Cara paling mudah memahami Molaritas (M)</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs md:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-white block mb-1">1. Gula = Zat Terlarut (Gram)</strong>
+          Jika kamu memasukkan <strong>1 sendok gula</strong> ke dalam segelas air, rasanya agak manis. Tapi kalau ditambah jadi <strong>5 sendok gula</strong> dalam gelas yang sama, rasanya jadi <strong>sangat manis (sangat pekat)</strong>. Molaritasnya meningkat!
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-white block mb-1">2. Air = Pelarut (Liter)</strong>
+          Jika sirup yang sangat manis itu kamu tambahkan air satu teko penuh, rasanya akan jadi <strong>hambar (encer)</strong> karena gulanya kini tersebar dalam liter air yang jauh lebih banyak. Molaritasnya menurun!
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+          <strong class="text-white block mb-1">3. Dimensi 4 = Waktu (Penguapan)</strong>
+          Jika segelas air gula dibiarkan di bawah sinar matahari atau dipanaskan di atas kompor hingga airnya berkurang separuh, sirupnya akan kembali <strong>sangat kental</strong>, bahkan terbentuk kristal gula di dasar gelas!
+        </div>
+      </div>
+
+      <button id="btnConfirmModal" class="w-full mt-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl text-xs transition shadow-lg">
+        Saya Mengerti! Kembali ke Lab
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Chemical and beverage database with authentic optical colors and physical absorption
+    const COMPOUNDS = {
+      TEH: {
+        name: 'Teh Manis Melati Asli',
+        formula: 'C₁₂H₂₂O₁₁ (Sukrosa)',
+        soluteName: 'Gula Pasir',
+        mr: 342.3, // Molar mass of sucrose
+        colorHex: 0xc45c0a,        // Rich amber tea core
+        highlightHex: 0xf6ad55,    // Golden translucent edge
+        attenuationColor: 0x4a1802, // Deep caramel tea absorption
+        solubilityLimitGramPerL: 200, // Gula jenuh pada suhu ruang ~200-250g/L
+        densityFactor: 1.0
+      },
+      SIRUP_COCOPANDAN: {
+        name: 'Sirup Cocopandan Merah',
+        formula: 'C₆H₁₂O₆ (Sirup Gula)',
+        soluteName: 'Konsentrat Sirup',
+        mr: 180.16,
+        colorHex: 0xd90429,
+        highlightHex: 0xff4d6d,
+        attenuationColor: 0x590010,
+        solubilityLimitGramPerL: 220,
+        densityFactor: 1.1
+      },
+      SIRUP_JERUK: {
+        name: 'Sirup Jeruk Manis Segar',
+        formula: 'C₆H₁₂O₆ + C₆H₈O₇',
+        soluteName: 'Konsentrat Jeruk',
+        mr: 192.1,
+        colorHex: 0xff8800,
+        highlightHex: 0xffb703,
+        attenuationColor: 0x993d00,
+        solubilityLimitGramPerL: 190,
+        densityFactor: 1.05
+      },
+      SIRUP_MELON: {
+        name: 'Sirup Melon Segar',
+        formula: 'C₆H₁₂O₆ (Melon)',
+        soluteName: 'Konsentrat Melon',
+        mr: 180.16,
+        colorHex: 0x10b981,
+        highlightHex: 0x6ee7b7,
+        attenuationColor: 0x064e3b,
+        solubilityLimitGramPerL: 210,
+        densityFactor: 1.05
+      },
+      CuSO4: {
+        name: 'Tembaga(II) Sulfat',
+        formula: 'CuSO₄',
+        soluteName: 'Kristal Tembaga',
+        mr: 159.6,
+        colorHex: 0x0284c7,
+        highlightHex: 0x38bdf8,
+        attenuationColor: 0x0c4a6e,
+        solubilityLimitGramPerL: 200,
+        densityFactor: 1.0
+      }
+    };
+
+    // State of Virtual Lab
+    const state = {
+      compoundKey: 'TEH',
+      gram: 45.0,           // grams of sugar / solute
+      volumeMl: 500,        // mL of water
+      isEvaporating: false, // 4D time simulation flag
+      evaporationRate: 1.2, // mL per frame
+      showIceCubes: true
+    };
+
+    // WebGL Three.js References
+    let scene, camera, renderer, controls;
+    let liquidMesh, meniscusMesh, precipitateMesh, beakerGlass, ionsGroup;
+    let iceGroup, steamGroup;
+    const ionParticles = [];
+    const steamParticles = [];
+    const iceCubes = [];
+
+    function init3D() {
+      const container = document.getElementById('labCanvas');
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      // 1. Create Scene
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x080d1a);
+
+      // 2. Camera setup
+      camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+      camera.position.set(0, 16, 32);
+
+      // 3. Renderer with antialiasing, physically correct lights and tone mapping
+      renderer = new THREE.WebGLRenderer({ canvas: container, antialias: true, alpha: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      if (renderer.toneMapping !== undefined) {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+      }
+
+      // 4. Orbit Controls (360 viewing)
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.maxPolarAngle = Math.PI / 2 + 0.08;
+      controls.minDistance = 16;
+      controls.maxDistance = 50;
+      controls.target.set(0, 5, 0);
+
+      // 5. Realistic Warm Studio Lighting (simulating warm daylight and counter illumination)
+      const ambientLight = new THREE.AmbientLight(0xfff7ed, 0.85);
+      scene.add(ambientLight);
+
+      // Main overhead sun spotlight
+      const sunLight = new THREE.DirectionalLight(0xffedd5, 1.2);
+      sunLight.position.set(16, 26, 18);
+      sunLight.castShadow = true;
+      scene.add(sunLight);
+
+      // Backlight rim light for glass and liquid transmission highlights
+      const rimLight = new THREE.DirectionalLight(0xfef08a, 0.9);
+      rimLight.position.set(-18, 14, -22);
+      scene.add(rimLight);
+
+      // Soft blue fill from front-left
+      const fillLight = new THREE.DirectionalLight(0x93c5fd, 0.4);
+      fillLight.position.set(-12, 8, 15);
+      scene.add(fillLight);
+
+      // 6. Premium Glass Coaster / Wooden Table Base
+      const tableGeo = new THREE.CylinderGeometry(14.5, 15.2, 1.2, 64);
+      const tableMat = new THREE.MeshStandardMaterial({ 
+        color: 0x182032, 
+        roughness: 0.35, 
+        metalness: 0.25 
+      });
+      const table = new THREE.Mesh(tableGeo, tableMat);
+      table.position.y = -0.6;
+      table.receiveShadow = true;
+      scene.add(table);
+
+      // Glass Coaster ring highlight
+      const ringGeo = new THREE.RingGeometry(14.0, 14.4, 64);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, opacity: 0.8, transparent: true });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.02;
+      scene.add(ring);
+
+      // Caustic glow puddle on the table underneath the tea glass
+      const causticGeo = new THREE.CircleGeometry(5.2, 32);
+      const causticMat = new THREE.MeshBasicMaterial({
+        color: 0xd97706,
+        transparent: true,
+        opacity: 0.28
+      });
+      const causticMesh = new THREE.Mesh(causticGeo, causticMat);
+      causticMesh.rotation.x = -Math.PI / 2;
+      causticMesh.position.y = 0.03;
+      scene.add(causticMesh);
+
+      // 7. Realistic Beaker Glass 3D Object
+      buildBeaker();
+
+      // 8. Hyper-Realistic Liquid Cylinder Object (MeshPhysicalMaterial with high transmission)
+      const liquidGeo = new THREE.CylinderGeometry(4.78, 4.78, 1, 64);
+      const liquidMat = new THREE.MeshPhysicalMaterial({
+        color: 0xc45c0a,
+        transmission: 0.82,
+        roughness: 0.08,
+        metalness: 0.0,
+        ior: 1.333, // Real water and sweet tea refractive index
+        transparent: true,
+        opacity: 0.88,
+        clearcoat: 0.6,
+        clearcoatRoughness: 0.1
+      });
+      // Safely assign attenuation properties if supported in the current Three.js build
+      if ('attenuationColor' in liquidMat) {
+        liquidMat.attenuationColor = new THREE.Color(0x4a1802);
+        liquidMat.attenuationDistance = 4.5;
+      }
+      liquidMesh = new THREE.Mesh(liquidGeo, liquidMat);
+      scene.add(liquidMesh);
+
+      // Meniscus Top Surface with glossy reflection
+      const meniscusGeo = new THREE.CircleGeometry(4.78, 48);
+      const meniscusMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf59e0b,
+        transparent: true,
+        opacity: 0.92,
+        roughness: 0.12,
+        transmission: 0.75,
+        ior: 1.333,
+        side: THREE.DoubleSide
+      });
+      meniscusMesh = new THREE.Mesh(meniscusGeo, meniscusMat);
+      meniscusMesh.rotation.x = -Math.PI / 2;
+      scene.add(meniscusMesh);
+
+      // 9. Realistic Sugar Crystals / Granules at the bottom (Gula pasir mengendap)
+      buildSugarPrecipitate();
+
+      // 10. Submicroscopic particles / tea aroma droplets
+      buildIonParticles();
+
+      // 11. Floating Realistic Ice Cubes
+      buildIceCubes();
+
+      // 12. Steam Particles for 4D Heat Evaporation
+      buildSteamParticles();
+
+      // Resize listener
+      window.addEventListener('resize', onWindowResize);
+    }
+
+    function buildBeaker() {
+      const beakerGroup = new THREE.Group();
+
+      // Outer transparent crystal glass with realistic thickness & refraction
+      const glassGeo = new THREE.CylinderGeometry(5.0, 5.0, 14, 48, 1, true);
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.03,
+        transmission: 0.95,
+        thickness: 0.6,
+        ior: 1.52, // Real borosilicate / crown glass IOR
+        reflectivity: 0.5,
+        side: THREE.DoubleSide
+      });
+      beakerGlass = new THREE.Mesh(glassGeo, glassMat);
+      beakerGlass.position.y = 7;
+      beakerGroup.add(beakerGlass);
+
+      // Heavy solid bottom base of the tumbler glass
+      const bottomGeo = new THREE.CylinderGeometry(5.0, 5.0, 0.45, 48);
+      const bottomMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.35,
+        transmission: 0.9,
+        roughness: 0.06
+      });
+      const glassBottom = new THREE.Mesh(bottomGeo, bottomMat);
+      glassBottom.position.y = 0.22;
+      beakerGroup.add(glassBottom);
+
+      // Glass top smooth rim
+      const rimGeo = new THREE.TorusGeometry(5.0, 0.14, 16, 48);
+      const rimMat = new THREE.MeshStandardMaterial({ 
+        color: 0xffffff, 
+        transparent: true, 
+        opacity: 0.45,
+        roughness: 0.1 
+      });
+      const rim = new THREE.Mesh(rimGeo, rimMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = 14;
+      beakerGroup.add(rim);
+
+      // Graduation Measurement Rings (mL ticks: 200, 400, 600, 800, 1000 mL)
+      for (let ml = 200; ml <= 1000; ml += 200) {
+        const h = (ml / 1000) * 11.5 + 0.5;
+        const tickGeo = new THREE.TorusGeometry(5.02, 0.035, 8, 36, Math.PI * 0.45);
+        const tickMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+        const tick = new THREE.Mesh(tickGeo, tickMat);
+        tick.rotation.x = Math.PI / 2;
+        tick.rotation.z = -Math.PI * 0.22;
+        tick.position.y = h;
+        beakerGroup.add(tick);
+      }
+
+      scene.add(beakerGroup);
+    }
+
+    function buildSugarPrecipitate() {
+      // Create a layered cluster of glittering sugar crystals for the bottom
+      const sugarGroup = new THREE.Group();
+      
+      const baseCakeGeo = new THREE.CylinderGeometry(4.7, 4.74, 0.4, 36);
+      const sugarMat = new THREE.MeshStandardMaterial({
+        color: 0xfef08a,
+        roughness: 0.85,
+        metalness: 0.1
+      });
+      const baseCake = new THREE.Mesh(baseCakeGeo, sugarMat);
+      sugarGroup.add(baseCake);
+
+      // Sparkly granulated sugar bumps
+      const grainGeo = new THREE.DodecahedronGeometry(0.18, 0);
+      const grainMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.4,
+        metalness: 0.2
+      });
+
+      for (let i = 0; i < 40; i++) {
+        const grain = new THREE.Mesh(grainGeo, grainMat);
+        const angle = Math.random() * Math.PI * 2;
+        const rad = Math.random() * 4.3;
+        grain.position.set(Math.cos(angle) * rad, 0.2 + Math.random() * 0.2, Math.sin(angle) * rad);
+        grain.rotation.set(Math.random(), Math.random(), Math.random());
+        sugarGroup.add(grain);
+      }
+
+      precipitateMesh = sugarGroup;
+      precipitateMesh.position.y = 0.2;
+      precipitateMesh.visible = false;
+      scene.add(precipitateMesh);
+    }
+
+    function buildIceCubes() {
+      iceGroup = new THREE.Group();
+      const cubeGeo = new THREE.BoxGeometry(1.6, 1.5, 1.6);
+      const iceMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf0fdfa,
+        transmission: 0.88,
+        opacity: 0.85,
+        transparent: true,
+        roughness: 0.15,
+        ior: 1.31, // Real ice IOR
+        clearcoat: 0.5
+      });
+
+      // 3 realistic floating ice cubes with natural tilts
+      const offsets = [
+        { x: -1.4, z: 0.8, rX: 0.2, rY: 0.4, rZ: 0.1 },
+        { x: 1.5, z: -0.6, rX: -0.3, rY: 0.8, rZ: 0.2 },
+        { x: 0.1, z: -1.5, rX: 0.15, rY: -0.5, rZ: -0.2 }
+      ];
+
+      offsets.forEach((cfg) => {
+        const cube = new THREE.Mesh(cubeGeo, iceMat);
+        cube.rotation.set(cfg.rX, cfg.rY, cfg.rZ);
+        cube.userData = { origX: cfg.x, origZ: cfg.z, bobSpeed: 1.5 + Math.random() * 0.8, bobOffset: Math.random() * 6 };
+        iceGroup.add(cube);
+        iceCubes.push(cube);
+      });
+
+      scene.add(iceGroup);
+    }
+
+    function buildSteamParticles() {
+      steamGroup = new THREE.Group();
+      const steamGeo = new THREE.SphereGeometry(0.2, 8, 8);
+      const steamMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.25
+      });
+
+      for (let i = 0; i < 24; i++) {
+        const steam = new THREE.Mesh(steamGeo, steamMat);
+        steam.position.set((Math.random() - 0.5) * 6, 8 + Math.random() * 8, (Math.random() - 0.5) * 6);
+        steam.userData = {
+          speedY: 0.04 + Math.random() * 0.04,
+          driftX: (Math.random() - 0.5) * 0.02,
+          driftZ: (Math.random() - 0.5) * 0.02
+        };
+        steam.visible = false;
+        steamGroup.add(steam);
+        steamParticles.push(steam);
+      }
+      scene.add(steamGroup);
+    }
+
+    function buildIonParticles() {
+      ionsGroup = new THREE.Group();
+      const ionGeo = new THREE.SphereGeometry(0.12, 10, 10);
+
+      for (let i = 0; i < 60; i++) {
+        const ionMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75 });
+        const mesh = new THREE.Mesh(ionGeo, ionMat);
+        mesh.userData = {
+          baseX: (Math.random() - 0.5) * 7.5,
+          baseZ: (Math.random() - 0.5) * 7.5,
+          velX: (Math.random() - 0.5) * 0.025,
+          velY: (Math.random() - 0.5) * 0.025,
+          velZ: (Math.random() - 0.5) * 0.025
+        };
+        mesh.position.set(mesh.userData.baseX, 3, mesh.userData.baseZ);
+        ionsGroup.add(mesh);
+        ionParticles.push(mesh);
+      }
+      scene.add(ionsGroup);
+    }
+
+    // Handle responsive resize of canvas
+    function onWindowResize() {
+      const container = document.getElementById('labCanvas');
+      if (!container || !renderer || !camera) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    function updateLabSimulation() {
+      const compound = COMPOUNDS[state.compoundKey];
+      const liters = state.volumeMl / 1000; // V in Liter
+      const gram = state.gram;              // Mass in grams
+
+      // 1. Calculate Molar & Gram-per-liter values
+      const mol = gram / compound.mr;
+      const molarity = mol / liters;
+      const gramPerLiter = gram / liters;
+
+      // 2. Saturation Check
+      const maxDissolvableGrams = compound.solubilityLimitGramPerL * liters;
+      const isSaturated = gram > maxDissolvableGrams;
+      const excessGrams = isSaturated ? (gram - maxDissolvableGrams) : 0;
+
+      // 3. Liquid Height in 3D Beaker (1000 mL = 11.5 units)
+      const liquidHeight = Math.max(0.6, (state.volumeMl / 1000) * 11.5);
+      liquidMesh.scale.set(1, liquidHeight, 1);
+      liquidMesh.position.y = liquidHeight / 2 + 0.2;
+      meniscusMesh.position.y = liquidHeight + 0.2;
+
+      // 4. Realistic Beer-Lambert Color Grading (Authentic Tea & Syrup appearance)
+      // When dilute: sparkling, translucent golden amber / soft rosy red.
+      // When concentrated: deep rich caramel / ruby, higher opacity, shorter attenuation distance.
+      const baseColor = new THREE.Color(compound.colorHex);
+      const highlightColor = new THREE.Color(compound.highlightHex);
+      const deepColor = new THREE.Color(compound.attenuationColor);
+
+      // Normalize concentration factor (0.1 to 2.0)
+      const concNorm = Math.min(2.2, Math.max(0.15, gramPerLiter / 80));
+
+      // Interpolate liquid body color smoothly from luminous highlight to deep amber/syrup
+      const activeColor = highlightColor.clone().lerp(baseColor, Math.min(1.0, concNorm * 0.8));
+      if (concNorm > 1.0) {
+        activeColor.lerp(deepColor, Math.min(0.75, (concNorm - 1.0) * 0.6));
+      }
+
+      if (liquidMesh && liquidMesh.material) {
+        liquidMesh.material.color.copy(activeColor);
+        if (liquidMesh.material.attenuationColor && typeof liquidMesh.material.attenuationColor.copy === 'function') {
+          liquidMesh.material.attenuationColor.copy(deepColor);
+        }
+        if ('attenuationDistance' in liquidMesh.material) {
+          liquidMesh.material.attenuationDistance = Math.max(1.2, 6.0 / (concNorm * 1.4));
+        }
+        liquidMesh.material.transmission = Math.max(0.35, 0.88 - concNorm * 0.25);
+        liquidMesh.material.opacity = Math.min(0.96, 0.6 + concNorm * 0.2);
+      }
+
+      // Top meniscus surface reflection
+      if (meniscusMesh && meniscusMesh.material) {
+        meniscusMesh.material.color.copy(activeColor.clone().lerp(new THREE.Color(0xffffff), 0.15));
+        meniscusMesh.material.opacity = Math.min(0.95, 0.75 + concNorm * 0.12);
+      }
+
+      // 5. Update Floating Ice Cubes position to match liquid meniscus height
+      if (iceGroup) {
+        iceGroup.visible = state.showIceCubes;
+        const topY = liquidHeight + 0.2;
+        iceCubes.forEach((cube) => {
+          // Cubes float with ~30% above meniscus surface
+          cube.position.y = topY + 0.2;
+          cube.position.x = cube.userData.origX;
+          cube.position.z = cube.userData.origZ;
+        });
+      }
+
+      // 6. Sugar Granules Precipitate (Endapan Gula Pasir Berkilau di dasar gelas)
+      if (precipitateMesh) {
+        if (isSaturated && excessGrams > 1) {
+          precipitateMesh.visible = true;
+          const scaleY = Math.min(2.0, 0.4 + (excessGrams / 70) * 1.5);
+          precipitateMesh.scale.set(1, scaleY, 1);
+          precipitateMesh.position.y = (scaleY * 0.3) / 2 + 0.15;
+          document.getElementById('alertSaturated').classList.remove('hidden');
+        } else {
+          precipitateMesh.visible = false;
+          document.getElementById('alertSaturated').classList.add('hidden');
+        }
+      }
+
+      // 7. Micro-particles (Aroma & dissolved molecules)
+      const visibleIonCount = Math.min(60, Math.floor(concNorm * 22) + 6);
+      ionParticles.forEach((ion, idx) => {
+        if (idx < visibleIonCount) {
+          ion.visible = true;
+          ion.material.color.copy(highlightColor);
+          if (ion.position.y > liquidHeight + 0.1 || ion.position.y < 0.5) {
+            ion.position.y = 0.5 + Math.random() * (liquidHeight - 0.4);
+          }
+        } else {
+          ion.visible = false;
+        }
+      });
+
+      // 8. Update DOM Text Readouts
+      document.getElementById('dispMolaritasBig').innerText = molarity.toFixed(2);
+      document.getElementById('dispGram').innerText = gram.toFixed(1);
+      document.getElementById('dispMol').innerText = mol.toFixed(2) + ' mol';
+      document.getElementById('dispVolumeLiter').innerText = liters.toFixed(2);
+      document.getElementById('dispVolumeMl').innerText = state.volumeMl + ' mL';
+      document.getElementById('dispGramPerLiter').innerText = gramPerLiter.toFixed(1);
+
+      // Sliders label updates
+      document.getElementById('sliderGramVal').innerText = gram.toFixed(1) + ' g';
+      document.getElementById('sliderVolVal').innerText = liters.toFixed(2) + ' L (' + state.volumeMl + ' mL)';
+      document.getElementById('sliderGram').value = gram;
+      document.getElementById('sliderVolume').value = state.volumeMl;
+
+      // Qualitative concentration label
+      const kepekatanEl = document.getElementById('dispKepekatan');
+      if (molarity < 0.18) {
+        kepekatanEl.innerText = 'Sangat Encer / Bening (Kurang Manis)';
+        kepekatanEl.className = 'font-bold text-sky-400';
+      } else if (molarity < 0.55) {
+        kepekatanEl.innerText = 'Sedang (Manis Pas & Segar)';
+        kepekatanEl.className = 'font-bold text-emerald-400';
+      } else if (molarity < 1.0) {
+        kepekatanEl.innerText = 'Pekat (Sangat Manis & Kental)';
+        kepekatanEl.className = 'font-bold text-amber-400';
+      } else {
+        kepekatanEl.innerText = 'Lewat Jenuh (Gula Pasir Mengendap!)';
+        kepekatanEl.className = 'font-bold text-red-400';
+      }
+
+      // Mathematical derivation formula boxes
+      document.getElementById('dispMrBadge').innerText = `Mr ${compound.formula} = ${compound.mr.toFixed(1)} g/mol`;
+      document.getElementById('mathGram').innerText = gram.toFixed(1);
+      document.getElementById('mathMr').innerText = compound.mr.toFixed(1);
+      document.getElementById('mathLiter').innerText = liters.toFixed(2);
+      document.getElementById('mathResult').innerText = molarity.toFixed(2);
+    }
+
+    function setupEventListeners() {
+      // Sliders
+      const sliderGram = document.getElementById('sliderGram');
+      const sliderVolume = document.getElementById('sliderVolume');
+
+      sliderGram.addEventListener('input', (e) => {
+        state.gram = parseFloat(e.target.value);
+        updateLabSimulation();
+      });
+
+      sliderVolume.addEventListener('input', (e) => {
+        state.volumeMl = parseInt(e.target.value, 10);
+        updateLabSimulation();
+      });
+
+      // Quick stepper buttons
+      document.getElementById('btnAddGram').addEventListener('click', () => {
+        state.gram = Math.min(120, state.gram + 10);
+        updateLabSimulation();
+      });
+      document.getElementById('btnSubGram').addEventListener('click', () => {
+        state.gram = Math.max(5, state.gram - 10);
+        updateLabSimulation();
+      });
+      document.getElementById('btnAddWater').addEventListener('click', () => {
+        state.volumeMl = Math.min(1000, state.volumeMl + 100);
+        updateLabSimulation();
+      });
+      document.getElementById('btnSubWater').addEventListener('click', () => {
+        state.volumeMl = Math.max(100, state.volumeMl - 100);
+        updateLabSimulation();
+      });
+
+      // Compound selection change
+      document.getElementById('selectCompound').addEventListener('change', (e) => {
+        state.compoundKey = e.target.value;
+        updateLabSimulation();
+      });
+
+      // Ice cube checkbox
+      const checkIce = document.getElementById('checkIceCubes');
+      if (checkIce) {
+        checkIce.addEventListener('change', (e) => {
+          state.showIceCubes = e.target.checked;
+          if (iceGroup) iceGroup.visible = state.showIceCubes;
+        });
+      }
+
+      // Quick Demonstration Buttons
+      document.getElementById('btnDemoAddGram').addEventListener('click', () => {
+        state.gram = Math.min(120, state.gram + 25);
+        updateLabSimulation();
+      });
+
+      document.getElementById('btnDemoAddWater').addEventListener('click', () => {
+        state.volumeMl = Math.min(1000, state.volumeMl + 250);
+        updateLabSimulation();
+      });
+
+      // Dimensi 4 Waktu (Evaporation Toggle)
+      const btnEvaporate = document.getElementById('btnToggleEvaporate');
+      const badge4D = document.getElementById('badge4D');
+      const labelEvaporate = document.getElementById('labelEvaporate');
+
+      btnEvaporate.addEventListener('click', () => {
+        state.isEvaporating = !state.isEvaporating;
+        if (state.isEvaporating) {
+          badge4D.classList.remove('hidden');
+          labelEvaporate.innerText = '⏸ Matikan Pemanas';
+          btnEvaporate.classList.add('ring-2', 'ring-amber-400');
+          if (steamGroup) steamParticles.forEach(p => p.visible = true);
+        } else {
+          badge4D.classList.add('hidden');
+          labelEvaporate.innerText = '♨ Panaskan (Dimensi 4)';
+          btnEvaporate.classList.remove('ring-2', 'ring-amber-400');
+          if (steamGroup) steamParticles.forEach(p => p.visible = false);
+        }
+      });
+
+      // Reset Button
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state.compoundKey = 'TEH';
+        state.gram = 45.0;
+        state.volumeMl = 500;
+        state.isEvaporating = false;
+        document.getElementById('selectCompound').value = 'TEH';
+        badge4D.classList.add('hidden');
+        labelEvaporate.innerText = '♨ Panaskan (Dimensi 4)';
+        btnEvaporate.classList.remove('ring-2', 'ring-amber-400');
+        if (steamGroup) steamParticles.forEach(p => p.visible = false);
+        updateLabSimulation();
+      });
+
+      // Analogy Modal controls
+      const modalAnalogi = document.getElementById('modalAnalogi');
+      document.getElementById('btnAnalogi').addEventListener('click', () => {
+        modalAnalogi.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        modalAnalogi.classList.add('hidden');
+      });
+      document.getElementById('btnConfirmModal').addEventListener('click', () => {
+        modalAnalogi.classList.add('hidden');
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // 1. Orbit controls damping update
+      if (controls) controls.update();
+
+      const time = performance.now() * 0.002;
+
+      // 2. Subtle bobbing of floating ice cubes
+      if (state.showIceCubes && iceCubes.length > 0) {
+        iceCubes.forEach((cube) => {
+          cube.position.y += Math.sin(time * cube.userData.bobSpeed + cube.userData.bobOffset) * 0.005;
+          cube.rotation.y += 0.002;
+        });
+      }
+
+      // 3. Steam particle animation when heating in 4D
+      if (state.isEvaporating && steamParticles.length > 0) {
+        const liquidH = Math.max(0.6, (state.volumeMl / 1000) * 11.5);
+        steamParticles.forEach((steam) => {
+          steam.position.y += steam.userData.speedY;
+          steam.position.x += steam.userData.driftX;
+          steam.position.z += steam.userData.driftZ;
+          if (steam.position.y > 18) {
+            steam.position.y = liquidH + 0.5 + Math.random();
+            steam.position.x = (Math.random() - 0.5) * 4.5;
+            steam.position.z = (Math.random() - 0.5) * 4.5;
+          }
+        });
+      }
+
+      // 4. Dimensi ke-4 (Waktu): Kinetika Evaporasi / Pengurangan Pelarut
+      if (state.isEvaporating) {
+        if (state.volumeMl > 120) {
+          state.volumeMl -= 0.6; // reduce water volume over time
+          updateLabSimulation();
+        } else {
+          // Reached minimum volume
+          state.isEvaporating = false;
+          document.getElementById('badge4D').classList.add('hidden');
+          document.getElementById('labelEvaporate').innerText = '♨ Panaskan (Dimensi 4)';
+          document.getElementById('btnToggleEvaporate').classList.remove('ring-2', 'ring-amber-400');
+          if (steamGroup) steamParticles.forEach(p => p.visible = false);
+        }
+      }
+
+      // 5. Gerak Brown partikel aroma/zat
+      const liquidHeight = Math.max(0.6, (state.volumeMl / 1000) * 11.5);
+      ionParticles.forEach((ion) => {
+        if (!ion.visible) return;
+        ion.position.x += ion.userData.velX;
+        ion.position.y += ion.userData.velY;
+        ion.position.z += ion.userData.velZ;
+
+        // Bounding box collision inside cylindrical beaker
+        const radiusDist = Math.sqrt(ion.position.x * ion.position.x + ion.position.z * ion.position.z);
+        if (radiusDist > 4.4) {
+          ion.userData.velX *= -1;
+          ion.userData.velZ *= -1;
+        }
+        if (ion.position.y > liquidHeight || ion.position.y < 0.4) {
+          ion.userData.velY *= -1;
+        }
+      });
+
+      // 6. Render 3D Scene
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
+
+    // Start simulation when DOM is fully loaded
+    window.onload = function() {
+      init3D();
+      setupEventListeners();
+      updateLabSimulation();
+      animate();
+    };
+  </script>
+</body>
+</html>

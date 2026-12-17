@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Math Subway Runner 3D - Game Edukasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1e293b;
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            touch-action: none;
+        }
+        #game-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+        }
+        .hud-pill {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .quiz-panel {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+        .ans-btn {
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .ans-btn:active {
+            transform: scale(0.95);
+        }
+        .ans-btn.selected-lane {
+            outline: 4px solid #ffffff;
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 8px 15px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+        .ans-A {
+            background: linear-gradient(180deg, #ff4b5c 0%, #dc2626 100%);
+            border-bottom: 4px solid #991b1b;
+        }
+        .ans-B {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            border-bottom: 4px solid #1e40af;
+        }
+        .ans-C {
+            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+            border-bottom: 4px solid #065f46;
+        }
+        .ans-D {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+            border-bottom: 4px solid #92400e;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.8); }
+            50% { opacity: 1; transform: translateY(-25px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-50px) scale(1); }
+        }
+        .floating-feedback {
+            animation: floatUp 1s ease-out forwards;
+        }
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+        .heart-beat {
+            animation: pulseHeart 0.8s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Main UI Overlay Container (Centered like Mobile / Portrait Game View) -->
+    <div class="relative z-10 w-full h-full max-w-md mx-auto flex flex-col justify-between p-3 pointer-events-none">
+        
+        <!-- Top Section: Status Pills + Math Quiz Card -->
+        <div class="w-full space-y-2.5 pointer-events-auto">
+            
+            <!-- Top Status Bar (Stars, Coins, Hearts, Pause) -->
+            <div class="flex items-center justify-between gap-1.5 pt-1">
+                <!-- Score / Stars -->
+                <div class="hud-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 text-white font-bold text-sm sm:text-base">
+                    <i class="fa-solid fa-star text-yellow-400 drop-shadow"></i>
+                    <span id="score-display">0</span>
+                </div>
+
+                <!-- Coins / Silver Medals -->
+                <div class="hud-pill rounded-full px-3.5 py-1.5 flex items-center gap-2 text-white font-bold text-sm sm:text-base">
+                    <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-slate-400 to-slate-100 border border-white flex items-center justify-center text-[10px] text-slate-800 font-extrabold shadow-inner">$</div>
+                    <span id="coin-display">0</span>
+                </div>
+
+                <!-- Lives / Hearts -->
+                <div class="hud-pill rounded-full px-3.5 py-1.5 flex items-center gap-1.5 text-base sm:text-lg" id="hearts-container">
+                    <i class="fa-solid fa-heart text-red-500 drop-shadow heart-beat"></i>
+                    <i class="fa-solid fa-heart text-red-500 drop-shadow heart-beat"></i>
+                    <i class="fa-solid fa-heart text-red-500 drop-shadow heart-beat"></i>
+                </div>
+
+                <!-- Sound & Pause Buttons -->
+                <div class="flex items-center gap-1.5">
+                    <button id="btn-sound" class="hud-pill w-10 h-9 rounded-full flex items-center justify-center text-white hover:bg-slate-700 active:scale-90 transition" title="Suara">
+                        <i class="fa-solid fa-volume-high text-sm" id="sound-icon"></i>
+                    </button>
+                    <button id="btn-pause" class="hud-pill w-10 h-9 rounded-full flex items-center justify-center text-white hover:bg-slate-700 active:scale-90 transition" title="Jeda">
+                        <i class="fa-solid fa-pause text-sm" id="pause-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Math Question Box (Exact match to screenshot layout) -->
+            <div class="quiz-panel rounded-2xl p-3 sm:p-4 text-white relative">
+                <!-- Question Counter & Countdown Timer -->
+                <div class="flex justify-between items-center text-xs sm:text-sm text-slate-300 font-semibold mb-1">
+                    <span id="question-number">Soal 1</span>
+                    <span id="timer-text" class="font-mono text-slate-200">8.0 dtk</span>
+                </div>
+
+                <!-- Equation Text -->
+                <div class="text-center my-1.5 sm:my-2">
+                    <h2 id="equation-text" class="text-2xl sm:text-3xl font-extrabold tracking-wider text-white drop-shadow-md">
+                        ? × 7 = 21
+                    </h2>
+                </div>
+
+                <!-- 4 Answer Buttons (A, B, C, D) -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-2.5 my-2.5">
+                    <button onclick="selectLane(0)" id="btn-ans-0" class="ans-btn ans-A rounded-xl py-2.5 px-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-lg">
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/30 text-white text-xs font-bold flex items-center justify-center shrink-0">A</span>
+                        <span id="val-ans-0" class="text-lg sm:text-xl font-extrabold text-white drop-shadow">21</span>
+                    </button>
+
+                    <button onclick="selectLane(1)" id="btn-ans-1" class="ans-btn ans-B rounded-xl py-2.5 px-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-lg">
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/30 text-white text-xs font-bold flex items-center justify-center shrink-0">B</span>
+                        <span id="val-ans-1" class="text-lg sm:text-xl font-extrabold text-white drop-shadow">2</span>
+                    </button>
+
+                    <button onclick="selectLane(2)" id="btn-ans-2" class="ans-btn ans-C rounded-xl py-2.5 px-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-lg selected-lane">
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/30 text-white text-xs font-bold flex items-center justify-center shrink-0">C</span>
+                        <span id="val-ans-2" class="text-lg sm:text-xl font-extrabold text-white drop-shadow">3</span>
+                    </button>
+
+                    <button onclick="selectLane(3)" id="btn-ans-3" class="ans-btn ans-D rounded-xl py-2.5 px-1.5 flex items-center justify-center gap-1 sm:gap-1.5 shadow-lg">
+                        <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-black/30 text-white text-xs font-bold flex items-center justify-center shrink-0">D</span>
+                        <span id="val-ans-3" class="text-lg sm:text-xl font-extrabold text-white drop-shadow">6</span>
+                    </button>
+                </div>
+
+                <!-- Green Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-700/90 rounded-full overflow-hidden mt-2 border border-slate-600/50">
+                    <div id="timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-green-400 rounded-full transition-all duration-75" style="width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Feedback Area (Popups for Correct / Wrong / Coin) -->
+        <div id="feedback-container" class="flex flex-col items-center justify-center pointer-events-none my-auto"></div>
+
+        <!-- Bottom Controls Helper -->
+        <div class="w-full flex flex-col items-center gap-2 pb-2 pointer-events-auto">
+            <!-- Quick Left / Jump / Right Mobile Touch Buttons -->
+            <div class="flex items-center justify-between w-full px-2 sm:hidden">
+                <button onclick="moveLeft()" class="hud-pill w-14 h-14 rounded-2xl flex items-center justify-center text-white active:scale-90 transition shadow-lg">
+                    <i class="fa-solid fa-chevron-left text-xl"></i>
+                </button>
+                <button onclick="jumpCharacter()" class="hud-pill px-5 h-12 rounded-2xl flex items-center justify-center gap-2 text-white font-bold text-sm active:scale-90 transition shadow-lg">
+                    <i class="fa-solid fa-arrow-up"></i> LOMPAT
+                </button>
+                <button onclick="moveRight()" class="hud-pill w-14 h-14 rounded-2xl flex items-center justify-center text-white active:scale-90 transition shadow-lg">
+                    <i class="fa-solid fa-chevron-right text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Subtle Instruction Pill -->
+            <div class="hud-pill rounded-full px-4 py-1 text-[11px] sm:text-xs text-slate-200 flex items-center gap-2 opacity-90">
+                <i class="fa-solid fa-gamepad text-emerald-400"></i>
+                <span>Klik jawaban <b>A/B/C/D</b>, geser layar, atau gunakan tombol <b>Panah / Spasi</b></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start / Pause / Game Over Overlay Modal -->
+    <div id="modal-overlay" class="fixed inset-0 z-30 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+        <div class="quiz-panel w-full max-w-sm rounded-3xl p-6 text-center text-white border-2 border-slate-600/60 shadow-2xl transform transition-all">
+            
+            <!-- Icon Badge -->
+            <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/30 border-2 border-white/30">
+                <i id="modal-icon" class="fa-solid fa-train-subway text-4xl text-white drop-shadow"></i>
+            </div>
+
+            <h1 id="modal-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1 text-white">
+                MATH RUNNER 3D
+            </h1>
+            <p id="modal-subtitle" class="text-slate-300 text-sm mb-5">
+                Lari di jalur rel kereta, pilih jalur jawaban matematika yang benar, dan lompati rintangan!
+            </p>
+
+            <!-- Final Stats Box (Hidden on initial start) -->
+            <div id="stats-box" class="hidden grid-cols-3 gap-2 bg-slate-900/90 p-3 rounded-2xl border border-slate-700 mb-5">
+                <div>
+                    <div class="text-xs text-slate-400">Skor</div>
+                    <div id="final-score" class="text-lg font-extrabold text-yellow-400">0</div>
+                </div>
+                <div class="border-x border-slate-700">
+                    <div class="text-xs text-slate-400">Koin</div>
+                    <div id="final-coins" class="text-lg font-extrabold text-slate-200">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-400">Terjawab</div>
+                    <div id="final-correct" class="text-lg font-extrabold text-emerald-400">0</div>
+                </div>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div id="difficulty-selector" class="mb-5 text-left">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Pilih Tingkat Kesulitan</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setDifficulty('easy')" id="diff-easy" class="py-2 px-2 rounded-xl font-bold text-xs border-2 border-transparent bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Mudah<br><span class="text-[10px] font-normal opacity-75">+ dan -</span>
+                    </button>
+                    <button onclick="setDifficulty('medium')" id="diff-medium" class="py-2 px-2 rounded-xl font-bold text-xs border-2 border-emerald-400 bg-emerald-600/30 text-white shadow transition">
+                        Sedang<br><span class="text-[10px] font-normal opacity-80">× dan ÷</span>
+                    </button>
+                    <button onclick="setDifficulty('hard')" id="diff-hard" class="py-2 px-2 rounded-xl font-bold text-xs border-2 border-transparent bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Sulit<br><span class="text-[10px] font-normal opacity-75">Campuran</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="btn-start-game" onclick="startGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-white font-extrabold text-lg shadow-lg shadow-emerald-600/40 border-b-4 border-emerald-700 active:translate-y-0.5 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i>
+                <span id="btn-start-text">MULAI BERMAIN</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================================
+         * 1. SOUND SYNTHESIZER (Web Audio API - No external audio files needed)
+         * ============================================================================ */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSfx(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'switch') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'jump') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(600, now + 0.18);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                } else if (type === 'coin') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(987.77, now); // B5
+                    osc.frequency.setValueAtTime(1318.51, now + 0.06); // E6
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.24); // C6
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.35);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                }
+            } catch (e) {
+                console.warn('Audio error:', e);
+            }
+        }
+
+        /* ============================================================================
+         * 2. GAME STATE & CONFIGURATION
+         * ============================================================================ */
+        const LANES = [-3.3, -1.1, 1.1, 3.3]; // 4 parallel train tracks (A, B, C, D)
+        const LANE_COLORS = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b]; // Red, Blue, Green, Orange
+        const LANE_HEX = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b'];
+        const LANE_LETTERS = ['A', 'B', 'C', 'D'];
+
+        const PLAYER_Z = 7.5; // Character Z position near bottom of screen
+        const GATE_SPAWN_Z = -105; // Far horizon where answer gates spawn
+
+        let gameState = {
+            status: 'menu', // 'menu', 'playing', 'paused', 'gameover'
+            difficulty: 'medium',
+            score: 0,
+            coins: 0,
+            lives: 3,
+            questionCount: 1,
+            correctCount: 0,
+            currentLane: 2, // Default on Lane C like screenshot
+            targetX: LANES[2],
+            runSpeed: 15.5,
+            timeRemaining: 7.5,
+            maxTime: 7.5,
+            isJumping: false,
+            jumpVelocity: 0,
+            playerY: 0,
+            currentQuestion: null
+        };
+
+        /* ============================================================================
+         * 3. THREE.JS 3D WORLD SETUP
+         * ============================================================================ */
+        const canvas = document.getElementById('game-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xdbeafe); // Bright airy sky blue
+        scene.fog = new THREE.Fog(0xdbeafe, 45, 130);
+
+        // Perspective camera angled down over the 4 railway tracks (matching screenshot)
+        const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 160);
+        camera.position.set(0, 7.2, 16.5);
+        camera.lookAt(0, 0.8, -18);
+
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.9);
+        dirLight.position.set(18, 35, 25);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        dirLight.shadow.camera.near = 1;
+        dirLight.shadow.camera.far = 120;
+        const d = 25;
+        dirLight.shadow.camera.left = -d;
+        dirLight.shadow.camera.right = d;
+        dirLight.shadow.camera.top = d;
+        dirLight.shadow.camera.bottom = -d;
+        scene.add(dirLight);
+
+        /* ============================================================================
+         * 4. 3D ENVIRONMENT BUILDER (4 Tracks, Sleepers, Trains, Overhead Trusses)
+         * ============================================================================ */
+        const worldGroup = new THREE.Group();
+        scene.add(worldGroup);
+
+        // Gravel Ballast Ground
+        const groundGeo = new THREE.PlaneGeometry(36, 220);
+        const groundMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+        const ground = new THREE.Mesh(groundGeo, groundMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.position.z = -60;
+        ground.receiveShadow = true;
+        worldGroup.add(ground);
+
+        // Center Concrete Dividers between tracks
+        const stripGeo = new THREE.PlaneGeometry(0.35, 220);
+        const stripMat = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+        [-4.4, -2.2, 0, 2.2, 4.4].forEach(xPos => {
+            const strip = new THREE.Mesh(stripGeo, stripMat);
+            strip.rotation.x = -Math.PI / 2;
+            strip.position.set(xPos, 0.01, -60);
+            worldGroup.add(strip);
+        });
+
+        // Continuous Steel Rails (2 rails per lane = 8 rails total)
+        const railGeo = new THREE.BoxGeometry(0.1, 0.14, 220);
+        const railMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.3 });
+        LANES.forEach(laneX => {
+            const leftRail = new THREE.Mesh(railGeo, railMat);
+            leftRail.position.set(laneX - 0.42, 0.09, -60);
+            worldGroup.add(leftRail);
+
+            const rightRail = new THREE.Mesh(railGeo, railMat);
+            rightRail.position.set(laneX + 0.42, 0.09, -60);
+            worldGroup.add(rightRail);
+        });
+
+        // Side Station Platforms (Left & Right with Yellow Safety Line)
+        function createPlatform(side) {
+            const group = new THREE.Group();
+            const platGeo = new THREE.BoxGeometry(4.5, 0.9, 220);
+            const platMat = new THREE.MeshLambertMaterial({ color: 0xf1f5f9 });
+            const plat = new THREE.Mesh(platGeo, platMat);
+            plat.position.set(side * 7.2, 0.45, -60);
+            plat.receiveShadow = true;
+            group.add(plat);
+
+            // Yellow safety line along platform edge
+            const yellowGeo = new THREE.PlaneGeometry(0.3, 220);
+            const yellowMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+            const yellowLine = new THREE.Mesh(yellowGeo, yellowMat);
+            yellowLine.rotation.x = -Math.PI / 2;
+            yellowLine.position.set(side * 5.15, 0.91, -60);
+            group.add(yellowLine);
+
+            return group;
+        }
+        worldGroup.add(createPlatform(-1));
+        worldGroup.add(createPlatform(1));
+
+        // Scrolling Environment Segments (Wooden ties, overhead metal trusses, bushes, parked trains, city buildings)
+        const scrollingSegments = [];
+        const NUM_SEGMENTS = 18;
+        const SEGMENT_LENGTH = 9;
+
+        const sleeperGeo = new THREE.BoxGeometry(1.45, 0.07, 0.32);
+        const sleeperMat = new THREE.MeshLambertMaterial({ color: 0x78350f }); // Brown wooden sleepers
+
+        const pillarGeo = new THREE.BoxGeometry(0.3, 8.5, 0.3);
+        const beamGeo = new THREE.BoxGeometry(11.6, 0.28, 0.28);
+        const steelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.5, roughness: 0.5 });
+
+        const bushGeo = new THREE.SphereGeometry(0.55, 8, 8);
+        const bushMat = new THREE.MeshLambertMaterial({ color: 0x16a34a });
+        const potGeo = new THREE.CylinderGeometry(0.35, 0.25, 0.45, 8);
+        const potMat = new THREE.MeshLambertMaterial({ color: 0x7c2d12 });
+
+        function createEnvironmentSegment(index) {
+            const seg = new THREE.Group();
+            seg.position.z = 20 - index * SEGMENT_LENGTH;
+
+            // 5 rows of wooden sleepers per segment across all 4 tracks
+            for (let r = 0; r < 5; r++) {
+                const zOff = (r - 2) * (SEGMENT_LENGTH / 5);
+                LANES.forEach(laneX => {
+                    const sleeper = new THREE.Mesh(sleeperGeo, sleeperMat);
+                    sleeper.position.set(laneX, 0.035, zOff);
+                    sleeper.receiveShadow = true;
+                    seg.add(sleeper);
+                });
+            }
+
+            // Overhead Station Gantry / Truss Frame
+            const leftPillar = new THREE.Mesh(pillarGeo, steelMat);
+            leftPillar.position.set(-5.6, 4.25, 0);
+            seg.add(leftPillar);
+
+            const rightPillar = new THREE.Mesh(pillarGeo, steelMat);
+            rightPillar.position.set(5.6, 4.25, 0);
+            seg.add(rightPillar);
+
+            const topBeam = new THREE.Mesh(beamGeo, steelMat);
+            topBeam.position.set(0, 8.3, 0);
+            seg.add(topBeam);
+
+            // Sub-beam for authentic railway look
+            const lowerBeam = new THREE.Mesh(beamGeo, steelMat);
+            lowerBeam.position.set(0, 7.5, 0);
+            seg.add(lowerBeam);
+
+            // Signal Lights on Gantry Pillars (every 2nd segment)
+            if (index % 2 === 0) {
+                const sigBoxGeo = new THREE.BoxGeometry(0.45, 0.9, 0.3);
+                const sigBoxMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+                const lightGeo = new THREE.SphereGeometry(0.14, 8, 8);
+                const redMat = new THREE.MeshBasicMaterial({ color: 0xff2222 });
+
+                [-5.2, 5.2].forEach(xPos => {
+                    const sigBox = new THREE.Mesh(sigBoxGeo, sigBoxMat);
+                    sigBox.position.set(xPos, 4.8, 0.2);
+                    const redLight = new THREE.Mesh(lightGeo, redMat);
+                    redLight.position.set(0, 0.18, 0.16);
+                    sigBox.add(redLight);
+                    seg.add(sigBox);
+                });
+            }
+
+            // Decorative Green Potted Bushes on Platforms
+            [-5.8, 5.8].forEach(xPos => {
+                const pot = new THREE.Mesh(potGeo, potMat);
+                pot.position.set(xPos, 1.1, 2.2);
+                const bush = new THREE.Mesh(bushGeo, bushMat);
+                bush.position.set(0, 0.5, 0);
+                pot.add(bush);
+                seg.add(pot);
+            });
+
+            // White High-Speed Passenger Trains on Outer Platform Tracks
+            if (index % 2 === 0) {
+                const trainGroup = new THREE.Group();
+                const bodyGeo = new THREE.BoxGeometry(2.2, 2.6, SEGMENT_LENGTH * 1.7);
+                const bodyMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
+                const stripeGeo = new THREE.BoxGeometry(2.24, 0.3, SEGMENT_LENGTH * 1.72);
+                const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe11d48 });
+                const winGeo = new THREE.BoxGeometry(2.26, 0.55, SEGMENT_LENGTH * 1.5);
+                const winMat = new THREE.MeshBasicMaterial({ color: 0x1e293b });
+
+                [-8.2, 8.2].forEach(xPos => {
+                    const car = new THREE.Mesh(bodyGeo, bodyMat);
+                    car.position.set(xPos, 2.2, 0);
+                    const stripe = new THREE.Mesh(stripeGeo, stripeMat);
+                    stripe.position.set(0, -0.35, 0);
+                    const win = new THREE.Mesh(winGeo, winMat);
+                    win.position.set(0, 0.35, 0);
+                    car.add(stripe);
+                    car.add(win);
+                    trainGroup.add(car);
+                });
+                seg.add(trainGroup);
+            }
+
+            // High-rise City Buildings in Background
+            const bHeight = 12 + (index % 4) * 5;
+            const bGeo = new THREE.BoxGeometry(6, bHeight, SEGMENT_LENGTH - 0.8);
+            const bColors = [0x93c5fd, 0xcbd5e1, 0xa5b4fc, 0xe2e8f0];
+            const bMat = new THREE.MeshLambertMaterial({ color: bColors[index % bColors.length] });
+
+            const leftBldg = new THREE.Mesh(bGeo, bMat);
+            leftBldg.position.set(-14, bHeight / 2, 0);
+            seg.add(leftBldg);
+
+            const rightBldg = new THREE.Mesh(bGeo, bMat);
+            rightBldg.position.set(14, bHeight / 2, 0);
+            seg.add(rightBldg);
+
+            worldGroup.add(seg);
+            scrollingSegments.push(seg);
+        }
+
+        for (let i = 0; i < NUM_SEGMENTS; i++) {
+            createEnvironmentSegment(i);
+        }
+
+        /* ============================================================================
+         * 5. 3D RUNNER CHARACTER (Boy with Cap, Backpack, Animated Arms & Legs)
+         * ============================================================================ */
+        const playerGroup = new THREE.Group();
+        playerGroup.position.set(LANES[2], 0, PLAYER_Z);
+        scene.add(playerGroup);
+
+        // Torso (Blue Hoodie)
+        const torsoGeo = new THREE.BoxGeometry(0.62, 0.78, 0.36);
+        const torsoMat = new THREE.MeshLambertMaterial({ color: 0x0284c7 });
+        const torso = new THREE.Mesh(torsoGeo, torsoMat);
+        torso.position.y = 1.05;
+        torso.castShadow = true;
+        playerGroup.add(torso);
+
+        // Backpack (White/Orange)
+        const packGeo = new THREE.BoxGeometry(0.48, 0.58, 0.26);
+        const packMat = new THREE.MeshLambertMaterial({ color: 0xf97316 });
+        const backpack = new THREE.Mesh(packGeo, packMat);
+        backpack.position.set(0, 1.08, 0.25);
+        backpack.castShadow = true;
+        playerGroup.add(backpack);
+
+        // Head & Red Cap
+        const headGeo = new THREE.BoxGeometry(0.46, 0.46, 0.46);
+        const skinMat = new THREE.MeshLambertMaterial({ color: 0xfde047 });
+        const head = new THREE.Mesh(headGeo, skinMat);
+        head.position.y = 1.72;
+        head.castShadow = true;
+        playerGroup.add(head);
+
+        const capGeo = new THREE.BoxGeometry(0.5, 0.18, 0.56);
+        const capMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
+        const cap = new THREE.Mesh(capGeo, capMat);
+        cap.position.set(0, 1.96, -0.04);
+        playerGroup.add(cap);
+
+        // Limbs (Arms & Legs)
+        const limbGeo = new THREE.BoxGeometry(0.22, 0.62, 0.22);
+        const pantsMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+        const shoeMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
+
+        function createLeg(xOffset) {
+            const legPivot = new THREE.Group();
+            legPivot.position.set(xOffset, 0.68, 0);
+            const legMesh = new THREE.Mesh(limbGeo, pantsMat);
+            legMesh.position.y = -0.3;
+            legMesh.castShadow = true;
+
+            const shoeGeo = new THREE.BoxGeometry(0.24, 0.15, 0.32);
+            const shoe = new THREE.Mesh(shoeGeo, shoeMat);
+            shoe.position.set(0, -0.28, -0.04);
+            legMesh.add(shoe);
+
+            legPivot.add(legMesh);
+            playerGroup.add(legPivot);
+            return legPivot;
+        }
+
+        function createArm(xOffset) {
+            const armPivot = new THREE.Group();
+            armPivot.position.set(xOffset, 1.38, 0);
+            const armMesh = new THREE.Mesh(limbGeo, torsoMat);
+            armMesh.position.y = -0.26;
+            armMesh.castShadow = true;
+            armPivot.add(armMesh);
+            playerGroup.add(armPivot);
+            return armPivot;
+        }
+
+        const leftLeg = createLeg(-0.17);
+        const rightLeg = createLeg(0.17);
+        const leftArm = createArm(-0.44);
+        const rightArm = createArm(0.44);
+
+        /* ============================================================================
+         * 6. 3D ANSWER WALL GATES, COINS & TRACK BARRIERS
+         * ============================================================================ */
+        let answerWallGroup = null;
+        let activeItems = []; // Coins and low hurdles along the track
+
+        // Helper to generate dynamic canvas texture for 3D Gate Banner (Letter + Number)
+        function createGateTexture(letter, value, hexColor) {
+            const c = document.createElement('canvas');
+            c.width = 256;
+            c.height = 256;
+            const ctx = c.getContext('2d');
+
+            // Colored Background
+            ctx.fillStyle = hexColor;
+            ctx.fillRect(0, 0, 256, 256);
+
+            // White Border
+            ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(7, 7, 242, 242);
+
+            // Letter Badge Circle
+            ctx.fillStyle = 'rgba(0,0,0,0.3)';
+            ctx.beginPath();
+            ctx.arc(128, 70, 34, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 42px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(letter, 128, 72);
+
+            // Answer Value Number
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 86px Fredoka, sans-serif';
+            ctx.shadowColor = 'rgba(0,0,0,0.4)';
+            ctx.shadowBlur = 8;
+            ctx.fillText(String(value), 128, 175);
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        // Spawn a row of 4 colored answer gates (A, B, C, D) on the horizon
+        function spawnAnswerWall(options) {
+            if (answerWallGroup) {
+                scene.remove(answerWallGroup);
+            }
+            answerWallGroup = new THREE.Group();
+            answerWallGroup.position.z = GATE_SPAWN_Z;
+
+            for (let i = 0; i < 4; i++) {
+                const gateGeo = new THREE.BoxGeometry(2.05, 2.7, 0.45);
+                const tex = createGateTexture(LANE_LETTERS[i], options[i], LANE_HEX[i]);
+                const mat = new THREE.MeshLambertMaterial({
+                    map: tex,
+                    transparent: true,
+                    opacity: 0.94
+                });
+                const gateMesh = new THREE.Mesh(gateGeo, mat);
+                gateMesh.position.set(LANES[i], 1.35, 0);
+                gateMesh.castShadow = true;
+                answerWallGroup.add(gateMesh);
+            }
+
+            scene.add(answerWallGroup);
+            spawnCoinsAndBarriers();
+        }
+
+        // Spawn collectible coins and occasional jumpable yellow barriers between player and gate
+        const coinGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.14, 16);
+        const coinMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8, roughness: 0.2 });
+
+        const barrierGeo = new THREE.BoxGeometry(1.6, 0.75, 0.3);
+        const barrierMat = new THREE.MeshLambertMaterial({ color: 0xf59e0b });
+
+        function spawnCoinsAndBarriers() {
+            // Clear existing items
+            activeItems.forEach(item => scene.remove(item.mesh));
+            activeItems = [];
+
+            // Spawn rows of coins leading up to the gate
+            for (let z = -15; z > GATE_SPAWN_Z + 18; z -= 14) {
+                const randomLane = Math.floor(Math.random() * 4);
+                // Spawn 2 coins in a line
+                for (let c = 0; c < 2; c++) {
+                    const coinMesh = new THREE.Mesh(coinGeo, coinMat);
+                    coinMesh.rotation.z = Math.PI / 2;
+                    coinMesh.position.set(LANES[randomLane], 0.85, z - c * 3.5);
+                    coinMesh.castShadow = true;
+                    scene.add(coinMesh);
+                    activeItems.push({ type: 'coin', lane: randomLane, mesh: coinMesh, collected: false });
+                }
+
+                // Spawn a low yellow track barrier in another lane (can be jumped or avoided)
+                if (Math.random() < 0.55) {
+                    const barrierLane = (randomLane + 1 + Math.floor(Math.random() * 3)) % 4;
+                    const barMesh = new THREE.Mesh(barrierGeo, barrierMat);
+                    barMesh.position.set(LANES[barrierLane], 0.4, z - 2);
+                    barMesh.castShadow = true;
+                    scene.add(barMesh);
+                    activeItems.push({ type: 'barrier', lane: barrierLane, mesh: barMesh, hit: false });
+                }
+            }
+        }
+
+        /* ============================================================================
+         * 7. MATH QUESTION GENERATOR (Matches "? × 7 = 21" style + variations)
+         * ============================================================================ */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateMathQuestion() {
+            const diff = gameState.difficulty;
+            let a, b, result, op, equationStr, correctAnswer;
+
+            // Choose operator based on difficulty
+            const ops = diff === 'easy' ? ['+', '-'] :
+                        diff === 'medium' ? ['×', '÷', '+', '-'] :
+                        ['×', '÷', '+', '-'];
+            op = ops[Math.floor(Math.random() * ops.length)];
+
+            // Missing operand position: 0 => "? op b = c", 1 => "a op ? = c", 2 => "a op b = ?"
+            // Bias towards missing first or second number like "? × 7 = 21" in screenshot
+            const formatRoll = Math.random();
+            const missingPos = formatRoll < 0.45 ? 0 : (formatRoll < 0.8 ? 1 : 2);
+
+            if (op === '×') {
+                const maxFactor = diff === 'hard' ? 12 : 9;
+                a = randInt(2, maxFactor);
+                b = randInt(2, maxFactor);
+                result = a * b;
+            } else if (op === '÷') {
+                const maxFactor = diff === 'hard' ? 12 : 9;
+                b = randInt(2, maxFactor);
+                result = randInt(2, maxFactor);
+                a = b * result;
+            } else if (op === '+') {
+                const maxVal = diff === 'easy' ? 15 : (diff === 'medium' ? 30 : 60);
+                a = randInt(2, maxVal);
+                b = randInt(2, maxVal);
+                result = a + b;
+            } else {
+                const maxVal = diff === 'easy' ? 18 : (diff === 'medium' ? 35 : 75);
+                result = randInt(2, maxVal);
+                b = randInt(2, maxVal);
+                a = result + b;
+            }
+
+            if (missingPos === 0) {
+                equationStr = `? ${op} ${b} = ${result}`;
+                correctAnswer = a;
+            } else if (missingPos === 1) {
+                equationStr = `${a} ${op} ? = ${result}`;
+                correctAnswer = b;
+            } else {
+                equationStr = `${a} ${op} ${b} = ?`;
+                correctAnswer = result;
+            }
+
+            // Generate 3 believable distractors
+            const optionsSet = new Set([correctAnswer]);
+            while (optionsSet.size < 4) {
+                let offset = randInt(-6, 6);
+                if (offset === 0) offset = randInt(1, 5);
+                let candidate = correctAnswer + offset;
+                if (candidate <= 0) candidate = correctAnswer + randInt(1, 9);
+                optionsSet.add(candidate);
+            }
+
+            // Shuffle options
+            const options = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+            const correctLane = options.indexOf(correctAnswer);
+
+            return {
+                equation: equationStr,
+                options,
+                correctLane,
+                correctAnswer
+            };
+        }
+
+        function loadNextQuestion() {
+            const q = generateMathQuestion();
+            gameState.currentQuestion = q;
+
+            // Calculate time based on current speed and distance
+            const distance = PLAYER_Z - GATE_SPAWN_Z; // ~112.5 units
+            gameState.maxTime = distance / gameState.runSpeed;
+            gameState.timeRemaining = gameState.maxTime;
+
+            // Update Top UI Card
+            document.getElementById('question-number').textContent = `Soal ${gameState.questionCount}`;
+            document.getElementById('equation-text').textContent = q.equation;
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`val-ans-${i}`).textContent = q.options[i];
+            }
+
+            // Spawn 3D gates on track
+            spawnAnswerWall(q.options);
+        }
+
+        /* ============================================================================
+         * 8. PLAYER CONTROLS & UI FEEDBACK
+         * ============================================================================ */
+        function selectLane(laneIndex) {
+            if (gameState.status !== 'playing') return;
+            const clamped = Math.max(0, Math.min(3, laneIndex));
+            if (clamped !== gameState.currentLane) {
+                playSfx('switch');
+            }
+            gameState.currentLane = clamped;
+            gameState.targetX = LANES[clamped];
+
+            // Highlight corresponding A/B/C/D answer button with thick white border
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`btn-ans-${i}`);
+                if (i === clamped) {
+                    btn.classList.add('selected-lane');
+                } else {
+                    btn.classList.remove('selected-lane');
+                }
+            }
+        }
+
+        function moveLeft() {
+            selectLane(gameState.currentLane - 1);
+        }
+
+        function moveRight() {
+            selectLane(gameState.currentLane + 1);
+        }
+
+        function jumpCharacter() {
+            if (gameState.status !== 'playing') return;
+            if (!gameState.isJumping) {
+                gameState.isJumping = true;
+                gameState.jumpVelocity = 11.5;
+                playSfx('jump');
+            }
+        }
+
+        function showFloatingFeedback(text, colorClass) {
+            const container = document.getElementById('feedback-container');
+            const badge = document.createElement('div');
+            badge.className = `floating-feedback px-5 py-2 rounded-2xl font-extrabold text-xl sm:text-2xl shadow-xl border-2 border-white/40 ${colorClass}`;
+            badge.innerHTML = text;
+            container.appendChild(badge);
+            setTimeout(() => badge.remove(), 950);
+        }
+
+        function updateHUD() {
+            document.getElementById('score-display').textContent = gameState.score;
+            document.getElementById('coin-display').textContent = gameState.coins;
+
+            const heartsContainer = document.getElementById('hearts-container');
+            heartsContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const heart = document.createElement('i');
+                if (i < gameState.lives) {
+                    heart.className = 'fa-solid fa-heart text-red-500 drop-shadow heart-beat';
+                } else {
+                    heart.className = 'fa-regular fa-heart text-slate-500';
+                }
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Keyboard Controls
+        window.addEventListener('keydown', (e) => {
+            if (gameState.status !== 'playing') return;
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                moveLeft();
+            } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                moveRight();
+            } else if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === ' ') {
+                jumpCharacter();
+            } else if (e.key === '1') {
+                selectLane(0);
+            } else if (e.key === '2') {
+                selectLane(1);
+            } else if (e.key === '3') {
+                selectLane(2);
+            } else if (e.key === '4') {
+                selectLane(3);
+            }
+        });
+
+        // Touch Swipe Controls on Canvas
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', (e) => {
+            if (gameState.status !== 'playing' || e.changedTouches.length === 0) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 28) {
+                if (dx > 0) moveRight();
+                else moveLeft();
+            } else if (dy < -30) {
+                jumpCharacter();
+            }
+        }, { passive: true });
+
+        // Sound & Pause Button Listeners
+        document.getElementById('btn-sound').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high text-sm' : 'fa-solid fa-volume-xmark text-sm text-red-400';
+        });
+
+        document.getElementById('btn-pause').addEventListener('click', () => {
+            if (gameState.status === 'playing') {
+                gameState.status = 'paused';
+                document.getElementById('pause-icon').className = 'fa-solid fa-play text-sm text-emerald-400';
+                showFloatingFeedback('JEDA PERMAINAN', 'bg-slate-800 text-white');
+            } else if (gameState.status === 'paused') {
+                gameState.status = 'playing';
+                document.getElementById('pause-icon').className = 'fa-solid fa-pause text-sm';
+                clock.getDelta(); // Reset delta jump
+            }
+        });
+
+        /* ============================================================================
+         * 9. GAME FLOW (Difficulty Selection, Start, Game Over)
+         * ============================================================================ */
+        function setDifficulty(level) {
+            gameState.difficulty = level;
+            ['easy', 'medium', 'hard'].forEach(d => {
+                const btn = document.getElementById(`diff-${d}`);
+                if (d === level) {
+                    btn.className = 'py-2 px-2 rounded-xl font-bold text-xs border-2 border-emerald-400 bg-emerald-600/30 text-white shadow transition';
+                } else {
+                    btn.className = 'py-2 px-2 rounded-xl font-bold text-xs border-2 border-transparent bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+                }
+            });
+        }
+
+        function startGame() {
+            initAudio();
+            gameState.status = 'playing';
+            gameState.score = 500; // Start with bonus stars like screenshot (547)
+            gameState.coins = 0;
+            gameState.lives = 3;
+            gameState.questionCount = 1;
+            gameState.correctCount = 0;
+            gameState.runSpeed = gameState.difficulty === 'easy' ? 14 : (gameState.difficulty === 'medium' ? 16 : 18.5);
+
+            selectLane(2);
+            updateHUD();
+            loadNextQuestion();
+
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.getElementById('pause-icon').className = 'fa-solid fa-pause text-sm';
+            clock.getDelta();
+        }
+
+        function triggerGameOver() {
+            gameState.status = 'gameover';
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            document.getElementById('modal-icon').className = 'fa-solid fa-trophy text-4xl text-yellow-300 drop-shadow';
+            document.getElementById('modal-title').textContent = 'PERMAINAN SELESAI!';
+            document.getElementById('modal-subtitle').textContent = 'Kerja bagus! Berikut hasil berlari sambil berhitungmu:';
+
+            const statsBox = document.getElementById('stats-box');
+            statsBox.classList.remove('hidden');
+            statsBox.classList.add('grid');
+
+            document.getElementById('final-score').textContent = gameState.score;
+            document.getElementById('final-coins').textContent = gameState.coins;
+            document.getElementById('final-correct').textContent = `${gameState.correctCount} Soal`;
+            document.getElementById('btn-start-text').textContent = 'MAIN LAGI';
+        }
+
+        /* ============================================================================
+         * 10. MAIN 3D ANIMATION & GAMEPLAY LOOP
+         * ============================================================================ */
+        const clock = new THREE.Clock();
+        let runAnimTime = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const dt = Math.min(clock.getDelta(), 0.1);
+
+            if (gameState.status === 'playing') {
+                runAnimTime += dt * gameState.runSpeed * 0.85;
+
+                // 1. Move Scrolling Track & Station Segments towards Camera
+                scrollingSegments.forEach(seg => {
+                    seg.position.z += gameState.runSpeed * dt;
+                    if (seg.position.z > 28) {
+                        seg.position.z -= NUM_SEGMENTS * SEGMENT_LENGTH;
+                    }
+                });
+
+                // 2. Smooth Horizontal Lane Switching for Player
+                playerGroup.position.x = THREE.MathUtils.lerp(playerGroup.position.x, gameState.targetX, dt * 12);
+
+                // Slight tilt when changing lanes
+                const dx = gameState.targetX - playerGroup.position.x;
+                playerGroup.rotation.z = -dx * 0.12;
+
+                // 3. Player Jump Physics & Running Limb Swing
+                if (gameState.isJumping) {
+                    gameState.playerY += gameState.jumpVelocity * dt;
+                    gameState.jumpVelocity -= 28 * dt; // Gravity
+                    if (gameState.playerY <= 0) {
+                        gameState.playerY = 0;
+                        gameState.isJumping = false;
+                        gameState.jumpVelocity = 0;
+                    }
+                    playerGroup.position.y = gameState.playerY;
+                    leftLeg.rotation.x = 0.6;
+                    rightLeg.rotation.x = -0.5;
+                    leftArm.rotation.x = -0.8;
+                    rightArm.rotation.x = 0.8;
+                } else {
+                    // Energetic running cycle
+                    playerGroup.position.y = Math.abs(Math.sin(runAnimTime * 2)) * 0.14;
+                    leftLeg.rotation.x = Math.sin(runAnimTime * 2) * 0.85;
+                    rightLeg.rotation.x = -Math.sin(runAnimTime * 2) * 0.85;
+                    leftArm.rotation.x = -Math.sin(runAnimTime * 2) * 0.75;
+                    rightArm.rotation.x = Math.sin(runAnimTime * 2) * 0.75;
+                }
+
+                // 4. Move Coins & Track Barriers
+                activeItems.forEach(item => {
+                    item.mesh.position.z += gameState.runSpeed * dt;
+
+                    if (item.type === 'coin' && !item.collected) {
+                        item.mesh.rotation.y += dt * 4;
+                        // Check collection
+                        const distZ = Math.abs(item.mesh.position.z - PLAYER_Z);
+                        const distX = Math.abs(item.mesh.position.x - playerGroup.position.x);
+                        if (distZ < 1.1 && distX < 0.85) {
+                            item.collected = true;
+                            item.mesh.visible = false;
+                            gameState.coins += 1;
+                            gameState.score += 15;
+                            playSfx('coin');
+                            updateHUD();
+                        }
+                    } else if (item.type === 'barrier' && !item.hit) {
+                        const distZ = Math.abs(item.mesh.position.z - PLAYER_Z);
+                        const distX = Math.abs(item.mesh.position.x - playerGroup.position.x);
+                        // If player hits barrier without jumping high enough
+                        if (distZ < 0.75 && distX < 0.75 && gameState.playerY < 0.55) {
+                            item.hit = true;
+                            playSfx('wrong');
+                            gameState.score = Math.max(0, gameState.score - 10);
+                            showFloatingFeedback('AWAS RINTANGAN! -10', 'bg-amber-600 text-white');
+                            updateHUD();
+                        }
+                    }
+                });
+
+                // 5. Move 3D Answer Gate Wall & Update Timer Bar
+                if (answerWallGroup) {
+                    answerWallGroup.position.z += gameState.runSpeed * dt;
+
+                    // Calculate real-time countdown until passing through gate
+                    const distRemaining = Math.max(0, PLAYER_Z - answerWallGroup.position.z);
+                    gameState.timeRemaining = distRemaining / gameState.runSpeed;
+
+                    const pct = Math.max(0, Math.min(100, (gameState.timeRemaining / gameState.maxTime) * 100));
+                    document.getElementById('timer-bar').style.width = `${pct}%`;
+                    document.getElementById('timer-text').textContent = `${gameState.timeRemaining.toFixed(1)} dtk`;
+
+                    // Gate Collision Check
+                    if (answerWallGroup.position.z >= PLAYER_Z) {
+                        const chosenLane = gameState.currentLane;
+                        const isCorrect = chosenLane === gameState.currentQuestion.correctLane;
+
+                        if (isCorrect) {
+                            playSfx('correct');
+                            gameState.score += 50;
+                            gameState.coins += 3;
+                            gameState.correctCount += 1;
+                            // Gradually increase speed for excitement
+                            gameState.runSpeed = Math.min(25, gameState.runSpeed + 0.35);
+                            showFloatingFeedback('<i class="fa-solid fa-circle-check mr-1"></i> BENAR! +50', 'bg-emerald-500 text-white');
+                        } else {
+                            playSfx('wrong');
+                            gameState.lives -= 1;
+                            const rightAns = gameState.currentQuestion.correctAnswer;
+                            const rightLetter = LANE_LETTERS[gameState.currentQuestion.correctLane];
+                            showFloatingFeedback(`<i class="fa-solid fa-circle-xmark mr-1"></i> SALAH! (${rightLetter}: ${rightAns})`, 'bg-red-600 text-white');
+                        }
+
+                        updateHUD();
+
+                        if (gameState.lives <= 0) {
+                            triggerGameOver();
+                        } else {
+                            gameState.questionCount += 1;
+                            loadNextQuestion();
+                        }
+                    }
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // Responsive Window Resize Handler
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Start 3D loop after window load
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>
