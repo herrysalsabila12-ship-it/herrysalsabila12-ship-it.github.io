@@ -241,22 +241,25 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function(a
   });
 });
 document.getElementById('tautan-berjalan').innerHTML = ITEM.filter(function(x){return x.u}).map(function(x){return '<a href="' + x.u + '" target="_blank" rel="noopener">🔗 ' + x.j + '</a>'}).join('<span style="color:#fbbf24">✦</span>');
+try{var _db=JSON.parse(localStorage.getItem('portalTR')||'{}'); if(_db.tambah)_db.tambah.forEach(function(x){ITEM.unshift(x)}); if(_db.hapus)ITEM=ITEM.filter(function(x){return _db.hapus.indexOf(x.j)<0}); if(_db.nama)ITEM.forEach(function(x){if(_db.nama[x.j])x.j=_db.nama[x.j]});}catch(e){}
 gambarChips();
 gambarGrid();
 </script>
 <div style="text-align:center;padding:10px 16px 110px">
 <button id="btn-mode-guru" style="background:#075985;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer">🔐 Mode Guru</button>
 <button id="btn-reset-portal" style="display:none;background:#fff;color:#075985;border:2px solid #075985;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;margin-left:8px">↩️ Kembalikan Semua</button>
+<button id="btn-tambah-app" style="display:none;background:#ec4899;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;margin-left:8px">➕ Tambah Aplikasi</button>
+<button id="btn-ekspor" style="display:none;background:#16a34a;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;margin-left:8px">💾 Unduh Database</button>
 </div>
 <script>
 window.modeGuru=false;
 function simpanPortal(s){localStorage.setItem('portalTR',JSON.stringify(s))}
 function ambilPortal(){try{return JSON.parse(localStorage.getItem('portalTR')||'{}')}catch(e){return{}}}
 document.getElementById('btn-mode-guru').addEventListener('click',function(){
-  if(window.modeGuru){window.modeGuru=false;this.textContent='🔐 Mode Guru';document.getElementById('btn-reset-portal').style.display='none';gambarGrid();return}
+  if(window.modeGuru){window.modeGuru=false;this.textContent='🔐 Mode Guru';document.getElementById('btn-reset-portal').style.display='none';document.getElementById('btn-tambah-app').style.display='none';document.getElementById('btn-ekspor').style.display='none';gambarGrid();return}
   var kode=prompt('Masukkan kode guru:');
   if(kode===null)return;
-  if(kode.trim()==='112233'){window.modeGuru=true;this.textContent='🔓 Keluar Mode Guru';document.getElementById('btn-reset-portal').style.display='inline-block';gambarGrid();alert('Mode guru aktif. Tombol Edit Nama dan Hapus tampil di tiap aplikasi.')}
+  if(kode.trim()==='112233'){window.modeGuru=true;this.textContent='🔓 Keluar Mode Guru';document.getElementById('btn-reset-portal').style.display='inline-block';document.getElementById('btn-tambah-app').style.display='inline-block';document.getElementById('btn-ekspor').style.display='inline-block';gambarGrid();alert('Mode guru aktif. Kamu bisa Tambah Aplikasi, Edit Nama, Hapus, dan Unduh Database.')}
   else alert('Kode salah.');
 });
 document.getElementById('btn-reset-portal').addEventListener('click',function(){
@@ -273,6 +276,21 @@ window.hapusApp=function(nama){
   var s=ambilPortal(); s.hapus=s.hapus||[]; s.hapus.push(nama); simpanPortal(s);
   ITEM=ITEM.filter(function(x){return x.j!==nama}); gambarChips(); gambarGrid();
 };
+
+document.getElementById('btn-tambah-app').addEventListener('click',function(){
+ var j=prompt('Nama aplikasi:'); if(!j)return;
+ var u=prompt('Link aplikasi (https://...):'); if(!u)return;
+ var k=prompt('Kategori: Game Edukasi / Perangkat Ajar / Rangkuman / Teknologi AI / Video / Ulangan & Ujian','Game Edukasi')||'Game Edukasi';
+ var d=prompt('Deskripsi singkat:','Aplikasi pendidikan SMP Tarung Riwut.')||'';
+ var p2=prompt('Teks tombol:','Buka Aplikasi')||'Buka Aplikasi';
+ var item={j:j.trim(),k:k.trim(),img:'',d:d,u:u.trim(),p:p2};
+ var st=ambilPortal(); st.tambah=st.tambah||[]; st.tambah.unshift(item); simpanPortal(st);
+ ITEM.unshift(item); gambarChips(); gambarGrid(); alert('Aplikasi "'+j+'" ditambahkan dan tersimpan di database HP/browser ini.');
+});
+document.getElementById('btn-ekspor').addEventListener('click',function(){
+ var blob=new Blob([JSON.stringify({item:ITEM,db:ambilPortal()},null,2)],{type:'application/json'});
+ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='database-tarung-riwut-berbagi.json'; a.click();
+});
 </script>
 </body>
 </html>
