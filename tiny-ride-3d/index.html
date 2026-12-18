@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tiny Ride 3D - Vehicle Upgrades</title>
+    <!-- Tailwind CSS untuk tata letak UI yang responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js untuk grafis 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Tone.js untuk efek suara prosedural tanpa aset eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Arcade modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset dan gaya dasar full-screen bebas scroll */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #1c1a17;
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            touch-action: none;
+        }
+
+        /* Kontainer Canvas 3D penuh */
+        #game-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Gaya tombol arcade 3D glossy */
+        .arcade-btn {
+            position: relative;
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            border-radius: 18px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 10px 20px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            cursor: pointer;
+        }
+
+        .arcade-btn:active {
+            transform: translateY(4px) scale(0.97);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #ff3b7f 0%, #e11d58 100%);
+            color: #ffffff;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
+            color: #ffffff;
+        }
+
+        .btn-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            color: #1f1605;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            color: #ffffff;
+        }
+
+        .btn-dark {
+            background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+            color: #f8fafc;
+        }
+
+        /* Panel kaca buram (glassmorphism) */
+        .hud-pill {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            border-radius: 16px;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, rgba(24, 30, 44, 0.94) 0%, rgba(15, 20, 32, 0.97) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+            border-radius: 26px;
+        }
+
+        /* Animasi efek peringatan sepatu raksasa & teks mengambang */
+        @keyframes pulseDanger {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        .danger-pulse {
+            animation: pulseDanger 0.55s infinite ease-in-out;
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .float-anim {
+            animation: floatTitle 2.8s ease-in-out infinite;
+        }
+
+        /* Animasi toast notifikasi */
+        @keyframes popToast {
+            0% { transform: translate(-50%, 16px) scale(0.9); opacity: 0; }
+            15% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            85% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -12px) scale(0.95); opacity: 0; }
+        }
+
+        .toast-show {
+            animation: popToast 2.1s forwards ease-out;
+        }
+
+        /* Kontrol sentuh kiri/kanan transparan saat bermain */
+        .touch-zone-btn {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.28);
+            transition: background 0.1s ease, transform 0.1s ease;
+        }
+
+        .touch-zone-btn:active, .touch-zone-btn.pressed {
+            background: rgba(56, 189, 248, 0.4);
+            transform: scale(0.93);
+        }
+    </style>
+</head>
+<body>
+    <!-- Kanvas 3D Utama -->
+    <div id="game-container"></div>
+
+    <!-- Efek kilatan layar saat kena tabrakan atau nitro -->
+    <div id="screen-flash" class="pointer-events-none fixed inset-0 z-10 opacity-0 transition-opacity duration-200"></div>
+
+    <!-- Pesan Toast (Pengganti alert) -->
+    <div id="toast-box" class="pointer-events-none fixed top-20 left-1/2 z-50 hidden -translate-x-1/2 px-5 py-2.5 rounded-2xl bg-slate-900/90 border-2 border-amber-400/70 text-amber-300 font-bold text-sm sm:text-base shadow-xl whitespace-nowrap">
+        Notifikasi
+    </div>
+
+    <!-- HUD SAAT BERMAIN -->
+    <div id="hud-layer" class="pointer-events-none fixed inset-0 z-20 hidden flex-col justify-between p-3 sm:p-5">
+        <!-- Baris Atas HUD -->
+        <div class="flex items-start justify-between gap-2 w-full max-w-4xl mx-auto">
+            <!-- Kiri: Skor Jarak & Kecepatan -->
+            <div class="flex flex-col gap-2">
+                <div class="hud-pill px-3.5 py-2 flex items-center gap-3">
+                    <div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-sky-300 font-bold">Jarak</div>
+                        <div id="hud-distance" class="text-xl sm:text-2xl font-extrabold text-white leading-tight">0 m</div>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div>
+                        <div class="text-[10px] sm:text-xs uppercase tracking-wider text-emerald-300 font-bold">Kecepatan</div>
+                        <div class="text-base sm:text-lg font-bold text-white leading-tight"><span id="hud-speed">0</span> <span class="text-xs text-slate-300">km/j</span></div>
+                    </div>
+                </div>
+                <!-- Nyawa / Armor -->
+                <div id="hud-hearts" class="hud-pill px-3 py-1.5 inline-flex items-center gap-1.5 w-fit">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+
+            <!-- Kanan: Koin, Suara, Jeda -->
+            <div class="flex flex-col items-end gap-2">
+                <div class="flex items-center gap-2 pointer-events-auto">
+                    <div class="hud-pill px-3.5 py-2 flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-amber-950 font-black text-xs shadow">₵</span>
+                        <span id="hud-coins" class="text-lg sm:text-xl font-extrabold text-amber-300">0</span>
+                    </div>
+                    <button id="btn-mute" aria-label="Suara" class="hud-pill w-11 h-11 flex items-center justify-center text-white hover:bg-slate-800/80 active:scale-95 transition">
+                        <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+                        <svg id="icon-sound-off" class="w-5 h-5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+                    </button>
+                    <button id="btn-pause" aria-label="Jeda" class="hud-pill w-11 h-11 flex items-center justify-center text-white hover:bg-slate-800/80 active:scale-95 transition">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+                    </button>
+                </div>
+                <!-- Peringatan Sepatu Raksasa -->
+                <div id="shoe-warning" class="hidden danger-pulse px-3 py-1.5 rounded-xl bg-rose-600/90 border-2 border-yellow-300 text-white text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-1.5">
+                    <span>👟</span> AWAS SEPATU RAKSASA!
+                </div>
+            </div>
+        </div>
+
+        <!-- Baris Bawah HUD: Bilah Nitro & Tombol Kontrol Mobile -->
+        <div class="w-full max-w-4xl mx-auto flex flex-col gap-3 pb-1">
+            <!-- Petunjuk Geser (hilang otomatis) -->
+            <div id="steer-hint" class="mx-auto px-4 py-1 rounded-full bg-black/55 text-white/90 text-xs sm:text-sm font-semibold border border-white/15">
+                ⬅️ Geser layar / A-D untuk belok • Spasi / Nitro untuk ngebut! ➡️
+            </div>
+
+            <!-- Baris Tombol Kontrol -->
+            <div class="flex items-end justify-between gap-3 pointer-events-auto">
+                <!-- Tombol Belok Kiri -->
+                <button id="ctrl-left" class="touch-zone-btn w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center text-white" aria-label="Belok Kiri">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <!-- Tengah: Tombol & Meteran Nitro -->
+                <div class="flex-1 max-w-xs flex flex-col items-center gap-1.5">
+                    <button id="ctrl-nitro" class="arcade-btn btn-blue w-full py-2.5 px-4 flex items-center justify-center gap-2 text-sm sm:text-base disabled:opacity-50">
+                        <span>🔥</span>
+                        <span id="nitro-btn-label">NITRO TURBO</span>
+                    </button>
+                    <div class="w-full h-3.5 rounded-full bg-slate-900/80 border border-white/25 overflow-hidden p-0.5">
+                        <div id="hud-nitro-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-400 to-amber-300 transition-all duration-100" style="width: 50%;"></div>
+                    </div>
+                </div>
+
+                <!-- Tombol Belok Kanan -->
+                <button id="ctrl-right" class="touch-zone-btn w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center text-white" aria-label="Belok Kanan">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU UTAMA (OVERLAY AWAL) -->
+    <div id="menu-overlay" class="fixed inset-0 z-30 flex flex-col justify-between items-center p-4 sm:p-6 pointer-events-none">
+        <!-- Header Judul -->
+        <div class="w-full max-w-md flex flex-col items-center mt-2 sm:mt-4 pointer-events-auto">
+            <div class="flex items-center justify-between w-full mb-3">
+                <div class="hud-pill px-3.5 py-1.5 flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-amber-950 font-black text-xs">₵</span>
+                    <span id="menu-coins" class="text-base sm:text-lg font-extrabold text-amber-300">0</span>
+                </div>
+                <div class="hud-pill px-3.5 py-1.5 text-xs sm:text-sm font-bold text-sky-200">
+                    🏆 Rekor: <span id="menu-best" class="text-white">0 m</span>
+                </div>
+            </div>
+
+            <div class="float-anim text-center">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400/90 text-slate-950 text-[11px] sm:text-xs font-extrabold tracking-widest uppercase mb-1 shadow">
+                    Vehicle Upgrades • 3D Arcade
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_6px_0_rgba(15,23,42,0.85)]">
+                    TINY <span class="text-sky-400">RIDE</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-amber-100/90 font-semibold mt-1 drop-shadow">
+                    Putar layar untuk lihat mobilmu • Hindari Sepatu Raksasa!
+                </p>
+            </div>
+        </div>
+
+        <!-- Tombol Aksi Menu Bawah -->
+        <div class="w-full max-w-sm flex flex-col gap-3 mb-2 sm:mb-5 pointer-events-auto">
+            <button id="btn-play" class="arcade-btn btn-pink w-full py-4 text-xl sm:text-2xl flex items-center justify-center gap-2.5">
+                <span>🏁</span> MAINKAN GAME
+            </button>
+            <div class="grid grid-cols-2 gap-3">
+                <button id="btn-open-garage" class="arcade-btn btn-amber py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
+                    <span>🔧</span> UPGRADE
+                </button>
+                <button id="btn-switch-paint" class="arcade-btn btn-blue py-3 px-4 text-sm sm:text-base flex items-center justify-center gap-2">
+                    <span>🎨</span> WARNA MOBIL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GARASI / VEHICLE UPGRADES -->
+    <div id="garage-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-md p-5 sm:p-6 text-white flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-amber-300 flex items-center gap-2">🔧 Garasi Upgrade</h2>
+                    <p class="text-xs text-slate-300">Tingkatkan mobil mini milikmu agar makin kencang & kuat!</p>
+                </div>
+                <div class="hud-pill px-3 py-1.5 flex items-center gap-1.5">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-400 text-amber-950 font-black text-[11px]">₵</span>
+                    <span id="garage-coins" class="font-extrabold text-amber-300">0</span>
+                </div>
+            </div>
+
+            <!-- Daftar 3 Upgrade Utama -->
+            <div class="flex flex-col gap-3">
+                <!-- Upgrade 1: Mesin & Turbo -->
+                <div class="rounded-2xl bg-slate-800/80 border border-white/15 p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🚀</span>
+                            <span class="font-bold text-base">Mesin & Knalpot Turbo</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">Kecepatan maksimal & tenaga Nitro lebih besar.</p>
+                        <div class="flex items-center gap-1.5 mt-2" id="bar-engine"></div>
+                    </div>
+                    <button id="upg-engine" class="arcade-btn btn-emerald px-3.5 py-2.5 text-xs sm:text-sm min-w-[96px] text-center">
+                        <div class="font-extrabold">UPGRADE</div>
+                        <div id="cost-engine" class="text-[11px] text-emerald-100">₵ 50</div>
+                    </button>
+                </div>
+
+                <!-- Upgrade 2: Bodi & Roda (Visual Upgrade!) -->
+                <div class="rounded-2xl bg-slate-800/80 border border-white/15 p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🛡️</span>
+                            <span class="font-bold text-base">Bodi, Roda & Armor</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">Tambah nyawa (+1 ❤️), spoiler, & ban off-road keren.</p>
+                        <div class="flex items-center gap-1.5 mt-2" id="bar-armor"></div>
+                    </div>
+                    <button id="upg-armor" class="arcade-btn btn-emerald px-3.5 py-2.5 text-xs sm:text-sm min-w-[96px] text-center">
+                        <div class="font-extrabold">UPGRADE</div>
+                        <div id="cost-armor" class="text-[11px] text-emerald-100">₵ 75</div>
+                    </button>
+                </div>
+
+                <!-- Upgrade 3: Magnet Koin -->
+                <div class="rounded-2xl bg-slate-800/80 border border-white/15 p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🧲</span>
+                            <span class="font-bold text-base">Magnet Koin & Bonus</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">Sedot koin di sekitar jalan otomatis & bonus nilai koin.</p>
+                        <div class="flex items-center gap-1.5 mt-2" id="bar-magnet"></div>
+                    </div>
+                    <button id="upg-magnet" class="arcade-btn btn-emerald px-3.5 py-2.5 text-xs sm:text-sm min-w-[96px] text-center">
+                        <div class="font-extrabold">UPGRADE</div>
+                        <div id="cost-magnet" class="text-[11px] text-emerald-100">₵ 60</div>
+                    </button>
+                </div>
+            </div>
+
+            <button id="btn-close-garage" class="arcade-btn btn-pink w-full py-3 text-base mt-1">
+                SELESAI & KEMBALI
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL JEDA (PAUSE) -->
+    <div id="pause-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-xs p-6 text-center text-white flex flex-col gap-3">
+            <h2 class="text-2xl font-black text-sky-300">⏸️ GAME DIJEDA</h2>
+            <p class="text-xs text-slate-300 mb-1">Istirahat sejenak sebelum tancap gas lagi!</p>
+            <button id="btn-resume" class="arcade-btn btn-emerald w-full py-3 text-base">▶️ LANJUTKAN</button>
+            <button id="btn-restart-pause" class="arcade-btn btn-amber w-full py-3 text-base">🔄 ULANGI BALAPAN</button>
+            <button id="btn-home-pause" class="arcade-btn btn-dark w-full py-3 text-base">🏠 KE MENU UTAMA</button>
+        </div>
+    </div>
+
+    <!-- MODAL GAME OVER -->
+    <div id="gameover-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="modal-card w-full max-w-sm p-6 text-center text-white flex flex-col gap-4">
+            <div>
+                <div id="gameover-reason" class="inline-block px-3 py-1 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-300 text-xs font-bold mb-2">
+                    💥 MOBIL HANCUR!
+                </div>
+                <h2 class="text-3xl font-black text-white">BALAPAN SELESAI</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-slate-800/80 border border-white/10 p-3">
+                    <div class="text-xs text-sky-300 font-bold uppercase">Jarak Tempuh</div>
+                    <div id="go-distance" class="text-2xl font-black text-white mt-0.5">0 m</div>
+                </div>
+                <div class="rounded-2xl bg-slate-800/80 border border-white/10 p-3">
+                    <div class="text-xs text-amber-300 font-bold uppercase">Koin Didapat</div>
+                    <div id="go-coins" class="text-2xl font-black text-amber-300 mt-0.5">+0</div>
+                </div>
+            </div>
+
+            <div id="go-new-record" class="hidden rounded-xl bg-amber-400/20 border border-amber-400 text-amber-300 py-1.5 text-sm font-extrabold">
+                🏆 REKOR JARAK BARU!
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <button id="btn-retry" class="arcade-btn btn-pink w-full py-3.5 text-lg">🏁 MAIN LAGI</button>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="btn-go-garage" class="arcade-btn btn-amber py-3 text-sm">🔧 UPGRADE</button>
+                    <button id="btn-go-menu" class="arcade-btn btn-dark py-3 text-sm">🏠 MENU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * TINY RIDE 3D — GAME BALAPAN KOTA RUNTUH & UPGRADE KENDARAAN
+         * Dibangun dengan Three.js & Tone.js dalam satu file HTML mandiri.
+         * =========================================================================
+         */
+
+        // =========================================================================
+        // 1. STATUS GLOBAL & PENYIMPANAN DATA (LOCALSTORAGE)
+        // =========================================================================
+        const SAVE_KEY = 'tiny_ride_3d_save_v1';
+
+        const PAINT_PRESETS = [
+            { name: 'Biru RC Klasik', primary: 0x1557d6, stripe: 0xf8fafc, accent: 0xdc2626 },
+            { name: 'Merah Jeep Turbo', primary: 0xdc2626, stripe: 0xfef08a, accent: 0x1e293b },
+            { name: 'Hijau Rimba Neon', primary: 0x10b981, stripe: 0xffffff, accent: 0xf59e0b },
+            { name: 'Oranye Sunset', primary: 0xf97316, stripe: 0x1e293b, accent: 0x38bdf8 },
+            { name: 'Ungu Cyber', primary: 0x7c3aed, stripe: 0x22d3ee, accent: 0xf43f5e }
+        ];
+
+        const MAX_UPGRADE_LEVEL = 5;
+
+        let saveData = {
+            coins: 60, // Bonus awal agar pemain bisa langsung mencoba upgrade!
+            bestDistance: 0,
+            engineLevel: 1,
+            armorLevel: 1,
+            magnetLevel: 1,
+            paintIndex: 0
+        };
+
+        function loadSaveData() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    saveData = Object.assign({}, saveData, parsed);
+                }
+            } catch (e) {
+                console.warn('Tidak dapat memuat penyimpanan lokal:', e);
+            }
+        }
+
+        function persistSaveData() {
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
+            } catch (e) {
+                console.warn('Tidak dapat menyimpan data lokal:', e);
+            }
+        }
+
+        // State permainan berjalan
+        const GameState = {
+            MENU: 'MENU',
+            PLAYING: 'PLAYING',
+            PAUSED: 'PAUSED',
+            GAMEOVER: 'GAMEOVER'
+        };
+
+        let currentState = GameState.MENU;
+        let runDistance = 0;
+        let runCoins = 0;
+        let currentSpeed = 0;
+        let baseSpeed = 30;
+        let maxSpeed = 52;
+        let nitroAmount = 55; // 0 - 100
+        let isNitroActive = false;
+        let health = 2;
+        let maxHealth = 2;
+        let invincibleTimer = 0;
+        let shakeIntensity = 0;
+        let worldScrollZ = 0;
+        let elapsedPlayTime = 0;
+
+        // Fisika mobil pemain
+        const ROAD_HALF_WIDTH = 5.4;
+        const playerPhysics = {
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            targetX: 0,
+            tiltZ: 0,
+            pitchX: 0,
+            antennaWobbleX: 0,
+            antennaWobbleZ: 0,
+            isGrounded: true,
+            squashTimer: 0
+        };
+
+        // Input kontrol
+        const inputState = {
+            left: false,
+            right: false,
+            nitro: false,
+            dragging: false,
+            dragStartX: 0,
+            carStartX: 0,
+            // Orbit kamera saat di Menu Utama
+            camDragging: false,
+            camLastX: 0,
+            camLastY: 0,
+            camOrbitYaw: 0.25,
+            camOrbitPitch: 0.28
+        };
+
+        // =========================================================================
+        // 2. SISTEM AUDIO PROSEDURAL (TONE.JS)
+        // =========================================================================
+        let audioReady = false;
+        let isMuted = false;
+        let sfxCoin, sfxJump, sfxNitro, sfxCrash, sfxStomp, sfxUpgrade, engineOsc, engineFilter, engineGain;
+
+        function initAudio() {
+            if (audioReady) return;
+            try {
+                Tone.start();
+                // Suara koin ceria
+                sfxCoin = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.005, decay: 0.12, sustain: 0.02, release: 0.12 }
+                }).toDestination();
+                sfxCoin.volume.value = -10;
+
+                // Suara lompat / ramp
+                sfxJump = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.2, sustain: 0, release: 0.15 }
+                }).toDestination();
+                sfxJump.volume.value = -8;
+
+                // Suara upgrade
+                sfxUpgrade = new Tone.PolySynth(Tone.Synth).toDestination();
+                sfxUpgrade.volume.value = -10;
+
+                // Suara nitro whoosh
+                sfxNitro = new Tone.NoiseSynth({
+                    noise: { type: 'pink' },
+                    envelope: { attack: 0.08, decay: 0.35, sustain: 0.1, release: 0.3 }
+                }).toDestination();
+                sfxNitro.volume.value = -14;
+
+                // Suara tabrakan
+                sfxCrash = new Tone.MembraneSynth({
+                    pitchDecay: 0.08,
+                    octaves: 4,
+                    envelope: { attack: 0.005, decay: 0.35, sustain: 0, release: 0.2 }
+                }).toDestination();
+                sfxCrash.volume.value = -4;
+
+                // Suara injakan sepatu raksasa
+                sfxStomp = new Tone.MembraneSynth({
+                    pitchDecay: 0.12,
+                    octaves: 5,
+                    envelope: { attack: 0.005, decay: 0.5, sustain: 0, release: 0.3 }
+                }).toDestination();
+                sfxStomp.volume.value = -2;
+
+                // Deru mesin RC mini halus
+                engineGain = new Tone.Gain(0).toDestination();
+                engineFilter = new Tone.Filter(380, 'lowpass').connect(engineGain);
+                engineOsc = new Tone.Oscillator(75, 'sawtooth').connect(engineFilter).start();
+
+                audioReady = true;
+            } catch (err) {
+                console.warn('Audio tidak dapat diinisialisasi:', err);
+            }
+        }
+
+        function playSound(type) {
+            if (!audioReady || isMuted) return;
+            try {
+                const now = Tone.now();
+                if (type === 'coin') {
+                    sfxCoin.triggerAttackRelease('E6', '16n', now);
+                    sfxCoin.triggerAttackRelease('A6', '16n', now + 0.06);
+                } else if (type === 'jump') {
+                    sfxJump.frequency.setValueAtTime(220, now);
+                    sfxJump.frequency.exponentialRampToValueAtTime(580, now + 0.2);
+                    sfxJump.triggerAttackRelease(220, '8n', now);
+                } else if (type === 'nitro') {
+                    sfxNitro.triggerAttackRelease('4n', now);
+                } else if (type === 'crash') {
+                    sfxCrash.triggerAttackRelease('C2', '4n', now);
+                } else if (type === 'stomp') {
+                    sfxStomp.triggerAttackRelease('G1', '2n', now);
+                } else if (type === 'upgrade') {
+                    sfxUpgrade.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n', now);
+                }
+            } catch (e) {
+                // Abaikan error timing singkat Tone.js
+            }
+        }
+
+        function updateEngineAudio() {
+            if (!audioReady) return;
+            try {
+                if (currentState === GameState.PLAYING && !isMuted) {
+                    const targetGain = isNitroActive ? 0.06 : 0.032;
+                    const targetFreq = 68 + currentSpeed * 1.45 + (isNitroActive ? 42 : 0);
+                    engineGain.gain.rampTo(targetGain, 0.1);
+                    engineOsc.frequency.rampTo(targetFreq, 0.08);
+                    engineFilter.frequency.rampTo(isNitroActive ? 900 : 420, 0.1);
+                } else {
+                    engineGain.gain.rampTo(0, 0.15);
+                }
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // 3. TEKSTUR PROSEDURAL (CANVAS 2D -> THREE.CANVASTEXTURE, TANPA URL LUAR)
+        // =========================================================================
+        function createAsphaltTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Dasar aspal kota tua kecokelatan
+            ctx.fillStyle = '#3b3733';
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Bintik-bintik kerikil aspal
+            for (let i = 0; i < 6500; i++) {
+                const x = Math.random() * 512;
+                const y = Math.random() * 512;
+                const shade = 40 + Math.floor(Math.random() * 48);
+                ctx.fillStyle = `rgb(${shade + 5}, ${shade}, ${shade - 4})`;
+                ctx.fillRect(x, y, 2, 2);
+            }
+
+            // Jejak ban redup di tengah jalan (seperti di screenshot)
+            const trackGradL = ctx.createLinearGradient(145, 0, 225, 0);
+            trackGradL.addColorStop(0, 'rgba(20,16,12,0)');
+            trackGradL.addColorStop(0.5, 'rgba(22,18,14,0.45)');
+            trackGradL.addColorStop(1, 'rgba(20,16,12,0)');
+            ctx.fillStyle = trackGradL;
+            ctx.fillRect(145, 0, 80, 512);
+
+            const trackGradR = ctx.createLinearGradient(287, 0, 367, 0);
+            trackGradR.addColorStop(0, 'rgba(20,16,12,0)');
+            trackGradR.addColorStop(0.5, 'rgba(22,18,14,0.45)');
+            trackGradR.addColorStop(1, 'rgba(20,16,12,0)');
+            ctx.fillStyle = trackGradR;
+            ctx.fillRect(287, 0, 80, 512);
+
+            // Pinggiran trotoar berdebu & berlumut
+            const edgeL = ctx.createLinearGradient(0, 0, 62, 0);
+            edgeL.addColorStop(0, '#5a503f');
+            edgeL.addColorStop(0.6, 'rgba(72,78,52,0.55)');
+            edgeL.addColorStop(1, 'rgba(59,55,51,0)');
+            ctx.fillStyle = edgeL;
+            ctx.fillRect(0, 0, 62, 512);
+
+            const edgeR = ctx.createLinearGradient(450, 0, 512, 0);
+            edgeR.addColorStop(0, 'rgba(59,55,51,0)');
+            edgeR.addColorStop(0.4, 'rgba(72,78,52,0.55)');
+            edgeR.addColorStop(1, '#5a503f');
+            ctx.fillStyle = edgeR;
+            ctx.fillRect(450, 0, 62, 512);
+
+            // Retakan halus di jalan
+            ctx.strokeStyle = 'rgba(20, 18, 16, 0.55)';
+            ctx.lineWidth = 2;
+            for (let c = 0; c < 6; c++) {
+                ctx.beginPath();
+                let cx = 60 + Math.random() * 390;
+                let cy = Math.random() * 512;
+                ctx.moveTo(cx, cy);
+                for (let s = 0; s < 5; s++) {
+                    cx += (Math.random() - 0.5) * 35;
+                    cy += 15 + Math.random() * 25;
+                    ctx.lineTo(cx, cy);
+                }
+                ctx.stroke();
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(1, 14);
+            return tex;
+        }
+
+        function createRuinedBuildingTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // Beton tua warna cokelat abu hangat terkena sinar matahari
+            ctx.fillStyle = '#7e7060';
+            ctx.fillRect(0, 0, 256, 512);
+
+            // Variasi kotoran & beton lapuk
+            for (let i = 0; i < 1500; i++) {
+                const v = 90 + Math.floor(Math.random() * 50);
+                ctx.fillStyle = `rgba(${v + 12}, ${v}, ${v - 14}, 0.35)`;
+                ctx.fillRect(Math.random() * 256, Math.random() * 512, 6, 6);
+            }
+
+            // Garis lantai beton
+            ctx.fillStyle = '#5c5246';
+            for (let y = 0; y < 512; y += 64) {
+                ctx.fillRect(0, y, 256, 6);
+            }
+
+            // Jendela gedung terbengkalai gelap
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 4; col++) {
+                    const wx = 16 + col * 60;
+                    const wy = 16 + row * 64;
+                    ctx.fillStyle = '#25211e';
+                    ctx.fillRect(wx, wy, 36, 40);
+                    // Bingkai jendela
+                    ctx.strokeStyle = '#9c8b78';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(wx, wy, 36, 40);
+                    // Kadang ada tanaman merambat di jendela
+                    if (Math.random() > 0.45) {
+                        ctx.fillStyle = '#3b5e2b';
+                        ctx.fillRect(wx - 4, wy + 26, 44, 18);
+                    }
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            return tex;
+        }
+
+        // =========================================================================
+        // 4. INISIALISASI SCENE 3D, PENCAHAYAAN, DAN LINGKUNGAN KOTA RUNTUH
+        // =========================================================================
+        let scene, camera, renderer;
+        let roadMesh, asphaltTexture, buildingTexture;
+        let playerCarGroup, antennaPivot, wheelMeshes = [], flameMeshes = [], shieldMesh;
+        let sceneryChunks = [];
+        let activeEntities = []; // Rintangan, koin, ramp, nitro, sepatu raksasa
+        let particles = [];
+
+        const CHUNK_LENGTH = 26;
+        const NUM_CHUNKS = 10;
+
+        function initThreeScene() {
+            const container = document.getElementById('game-container');
+            scene = new THREE.Scene();
+
+            // Langit senja hangat berembun seperti di screenshot
+            scene.background = new THREE.Color(0xcabca8);
+            scene.fog = new THREE.FogExp2(0xc4b59f, 0.0085);
+
+            // Kamera perspektif dinamis
+            camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 260);
+            camera.position.set(0, 3.6, 7.6);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            // Pencahayaan hangat golden-hour
+            const hemiLight = new THREE.HemisphereLight(0xfff1d6, 0x3b4d33, 0.95);
+            scene.add(hemiLight);
+
+            const sunLight = new THREE.DirectionalLight(0xffe0b2, 1.25);
+            sunLight.position.set(18, 36, 14);
+            sunLight.castShadow = true;
+            sunLight.shadow.mapSize.width = 1024;
+            sunLight.shadow.mapSize.height = 1024;
+            sunLight.shadow.camera.near = 5;
+            sunLight.shadow.camera.far = 110;
+            const d = 24;
+            sunLight.shadow.camera.left = -d;
+            sunLight.shadow.camera.right = d;
+            sunLight.shadow.camera.top = d;
+            sunLight.shadow.camera.bottom = -d;
+            scene.add(sunLight);
+
+            // Tekstur prosedural
+            asphaltTexture = createAsphaltTexture();
+            buildingTexture = createRuinedBuildingTexture();
+
+            // Jalan utama kota runtuh
+            const roadGeo = new THREE.PlaneGeometry(14.5, 280);
+            const roadMat = new THREE.MeshStandardMaterial({
+                map: asphaltTexture,
+                roughness: 0.92,
+                metalness: 0.05
+            });
+            roadMesh = new THREE.Mesh(roadGeo, roadMat);
+            roadMesh.rotation.x = -Math.PI / 2;
+            roadMesh.position.set(0, 0, -110);
+            roadMesh.receiveShadow = true;
+            scene.add(roadMesh);
+
+            // Tanah rerumputan/puing di sisi luar jalan
+            const groundGeo = new THREE.PlaneGeometry(140, 280);
+            const groundMat = new THREE.MeshStandardMaterial({ color: 0x3c432d, roughness: 1 });
+            const groundMesh = new THREE.Mesh(groundGeo, groundMat);
+            groundMesh.rotation.x = -Math.PI / 2;
+            groundMesh.position.set(0, -0.08, -110);
+            scene.add(groundMesh);
+
+            // Bangun blok gedung runtuh & tanaman merambat di kiri-kanan jalan
+            buildSceneryChunks();
+
+            // Bangun mobil RC Tiny Ride (menyesuaikan level upgrade & cat)
+            rebuildPlayerCar();
+
+            // Responsif saat ukuran layar berubah
+            window.addEventListener('resize', handleResize);
+        }
+
+        function handleResize() {
+            const container = document.getElementById('game-container');
+            if (!container || !camera || !renderer) return;
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+
+        // =========================================================================
+        // 5. PEMBANGUNAN KOTA RUNTUH BERLUMUT (SCENERY CHUNKS)
+        // =========================================================================
+        function createRuinedChunk(zPos) {
+            const group = new THREE.Group();
+            group.position.z = zPos;
+
+            const curbMat = new THREE.MeshStandardMaterial({ color: 0x6d655b, roughness: 0.95 });
+            const vineMatDark = new THREE.MeshStandardMaterial({ color: 0x2f5222, roughness: 0.9 });
+            const vineMatLight = new THREE.MeshStandardMaterial({ color: 0x4b7733, roughness: 0.85 });
+
+            // Trotoar / dinding pendek pembatas jalan di kiri & kanan
+            const curbGeo = new THREE.BoxGeometry(1.4, 0.45, CHUNK_LENGTH);
+            const curbL = new THREE.Mesh(curbGeo, curbMat);
+            curbL.position.set(-7.6, 0.22, 0);
+            curbL.receiveShadow = true;
+            group.add(curbL);
+
+            const curbR = new THREE.Mesh(curbGeo, curbMat);
+            curbR.position.set(7.6, 0.22, 0);
+            curbR.receiveShadow = true;
+            group.add(curbR);
+
+            // Gedung runtuh kiri dan kanan
+            [-1, 1].forEach((side) => {
+                const numBuildings = 2;
+                for (let i = 0; i < numBuildings; i++) {
+                    const bWidth = 7 + Math.random() * 4;
+                    const bDepth = CHUNK_LENGTH / numBuildings - 0.8;
+                    const bHeight = 16 + Math.random() * 18;
+
+                    const bMat = new THREE.MeshStandardMaterial({
+                        map: buildingTexture,
+                        color: new THREE.Color().setHSL(0.09, 0.14, 0.56 + Math.random() * 0.14),
+                        roughness: 0.92
+                    });
+
+                    const bMesh = new THREE.Mesh(new THREE.BoxGeometry(bWidth, bHeight, bDepth), bMat);
+                    const xOffset = side * (8.4 + bWidth / 2 + Math.random() * 1.2);
+                    const zOffset = -CHUNK_LENGTH / 2 + (i + 0.5) * (CHUNK_LENGTH / numBuildings);
+                    bMesh.position.set(xOffset, bHeight / 2 - 0.5, zOffset);
+                    bMesh.receiveShadow = true;
+                    group.add(bMesh);
+
+                    // Reruntuhan atas gedung (pecahan beton miring)
+                    const ruinTop = new THREE.Mesh(
+                        new THREE.BoxGeometry(bWidth * 0.65, 2.5, bDepth * 0.55),
+                        curbMat
+                    );
+                    ruinTop.position.set(xOffset - side * 0.8, bHeight + 0.2, zOffset);
+                    ruinTop.rotation.z = side * (0.08 + Math.random() * 0.15);
+                    group.add(ruinTop);
+
+                    // Rimbunan dedaunan & tanaman merambat hijau di sisi menghadap jalan
+                    const bushCount = 4 + Math.floor(Math.random() * 3);
+                    for (let v = 0; v < bushCount; v++) {
+                        const r = 1.1 + Math.random() * 1.6;
+                        const foliage = new THREE.Mesh(
+                            new THREE.DodecahedronGeometry(r, 0),
+                            v % 2 === 0 ? vineMatDark : vineMatLight
+                        );
+                        foliage.position.set(
+                            side * (7.8 + Math.random() * 1.4),
+                            0.9 + Math.random() * (bHeight * 0.72),
+                            zOffset + (Math.random() - 0.5) * (bDepth * 0.85)
+                        );
+                        foliage.scale.set(0.85, 1.15 + Math.random() * 0.6, 1.0);
+                        group.add(foliage);
+                    }
+                }
+
+                // Semak rendah & bongkahan puing di pinggir jalan
+                for (let k = 0; k < 3; k++) {
+                    const shrub = new THREE.Mesh(
+                        new THREE.DodecahedronGeometry(0.65 + Math.random() * 0.65, 0),
+                        vineMatLight
+                    );
+                    shrub.position.set(
+                        side * (6.9 + Math.random() * 0.8),
+                        0.5,
+                        (Math.random() - 0.5) * CHUNK_LENGTH
+                    );
+                    group.add(shrub);
+                }
+            });
+
+            return group;
+        }
+
+        function buildSceneryChunks() {
+            sceneryChunks.forEach(c => scene.remove(c));
+            sceneryChunks = [];
+            for (let i = 0; i < NUM_CHUNKS; i++) {
+                const chunk = createRuinedChunk(20 - i * CHUNK_LENGTH);
+                scene.add(chunk);
+                sceneryChunks.push(chunk);
+            }
+        }
+
+        // =========================================================================
+        // 6. MODEL MOBIL RC TINY RIDE + VISUAL UPGRADE DINAMIS
+        // =========================================================================
+        function rebuildPlayerCar() {
+            if (playerCarGroup) {
+                scene.remove(playerCarGroup);
+            }
+            playerCarGroup = new THREE.Group();
+            wheelMeshes = [];
+            flameMeshes = [];
+
+            const paint = PAINT_PRESETS[saveData.paintIndex % PAINT_PRESETS.length];
+            const armorLv = saveData.armorLevel;
+            const engineLv = saveData.engineLevel;
+
+            const bodyMat = new THREE.MeshStandardMaterial({
+                color: paint.primary,
+                roughness: 0.24,
+                metalness: 0.42
+            });
+            const stripeMat = new THREE.MeshStandardMaterial({
+                color: paint.stripe,
+                roughness: 0.3,
+                metalness: 0.2
+            });
+            const chromeMat = new THREE.MeshStandardMaterial({
+                color: 0xe2e8f0,
+                roughness: 0.18,
+                metalness: 0.85
+            });
+            const darkMat = new THREE.MeshStandardMaterial({
+                color: 0x1e293b,
+                roughness: 0.75
+            });
+            const accentMat = new THREE.MeshStandardMaterial({
+                color: paint.accent,
+                roughness: 0.35
+            });
+
+            // Skala roda membesar sesuai level Armor/Bodi (RC Sport -> Off-Road Monster)
+            const wheelRadius = 0.42 + (armorLv - 1) * 0.045;
+            const wheelWidth = 0.34 + (armorLv - 1) * 0.035;
+            const bodyLift = (armorLv - 1) * 0.05;
+
+            // --- Bodi Utama Mobil RC (Mirip mobil biru sport di screenshot!) ---
+            const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.56, 3.1), bodyMat);
+            chassis.position.set(0, 0.62 + bodyLift, 0);
+            chassis.castShadow = true;
+            playerCarGroup.add(chassis);
+
+            // Hidung mobil melengkung ke depan (-Z)
+            const hood = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.36, 1.15), bodyMat);
+            hood.position.set(0, 0.78 + bodyLift, -0.95);
+            hood.rotation.x = 0.12;
+            hood.castShadow = true;
+            playerCarGroup.add(hood);
+
+            // Fender roda membulat di samping
+            const fenderGeo = new THREE.BoxGeometry(0.28, 0.44, 0.92);
+            [
+                [-0.95, 0.62 + bodyLift, -0.95],
+                [0.95, 0.62 + bodyLift, -0.95],
+                [-0.98, 0.65 + bodyLift, 0.92],
+                [0.98, 0.65 + bodyLift, 0.92]
+            ].forEach(([fx, fy, fz]) => {
+                const f = new THREE.Mesh(fenderGeo, bodyMat);
+                f.position.set(fx, fy, fz);
+                f.castShadow = true;
+                playerCarGroup.add(f);
+            });
+
+            // Dua garis balap putih ikonik membentang dari belakang sampai depan!
+            [-0.24, 0.24].forEach((sx) => {
+                // Garis atas belakang & kap mesin
+                const sTop = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 3.12), stripeMat);
+                sTop.position.set(sx, 0.91 + bodyLift, 0);
+                playerCarGroup.add(sTop);
+
+                // Garis vertikal di bemper belakang (sangat jelas terlihat dari kamera belakang)
+                const sBack = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.56, 0.05), stripeMat);
+                sBack.position.set(sx, 0.62 + bodyLift, 1.55);
+                playerCarGroup.add(sBack);
+            });
+
+            // Kokpit terbuka & jok balap merah
+            const cockpitHole = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.26, 1.25), darkMat);
+            cockpitHole.position.set(0, 0.85 + bodyLift, 0.15);
+            playerCarGroup.add(cockpitHole);
+
+            const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.48, 0.18), accentMat);
+            seatBack.position.set(0, 1.05 + bodyLift, 0.65);
+            seatBack.rotation.x = -0.15;
+            playerCarGroup.add(seatBack);
+
+            // Kaca depan mini transparan
+            const windshield = new THREE.Mesh(
+                new THREE.BoxGeometry(1.36, 0.36, 0.08),
+                new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.65, roughness: 0.1 })
+            );
+            windshield.position.set(0, 1.06 + bodyLift, -0.45);
+            windshield.rotation.x = -0.45;
+            playerCarGroup.add(windshield);
+
+            // --- Pengemudi Mini dengan Topi Baling-Baling Warna-Warni ---
+            const driverGroup = new THREE.Group();
+            driverGroup.position.set(0, 1.02 + bodyLift, 0.2);
+
+            // Badan baju merah
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.46, 10), accentMat);
+            torso.position.y = 0.16;
+            driverGroup.add(torso);
+
+            // Kepala
+            const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4b686, roughness: 0.6 });
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 12), skinMat);
+            head.position.y = 0.56;
+            driverGroup.add(head);
+
+            // Topi beanie warna-warni (biru & hijau seperti di gambar)
+            const capBlue = new THREE.Mesh(
+                new THREE.SphereGeometry(0.275, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55),
+                new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.5 })
+            );
+            capBlue.position.y = 0.6;
+            driverGroup.add(capBlue);
+
+            const capTop = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.05, 0.05, 0.08, 8),
+                new THREE.MeshStandardMaterial({ color: 0x22c55e })
+            );
+            capTop.position.y = 0.88;
+            driverGroup.add(capTop);
+
+            playerCarGroup.add(driverGroup);
+
+            // --- Bemper Belakang Krom & Lampu Rem ---
+            const bumper = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.18), chromeMat);
+            bumper.position.set(0, 0.44 + bodyLift, 1.62);
+            playerCarGroup.add(bumper);
+
+            const tailLightMat = new THREE.MeshStandardMaterial({
+                color: 0xff2222,
+                emissive: 0xcc0000,
+                emissiveIntensity: 0.9
+            });
+            [-0.72, 0.72].forEach((lx) => {
+                const tl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.12, 10), tailLightMat);
+                tl.rotation.x = Math.PI / 2;
+                tl.position.set(lx, 0.72 + bodyLift, 1.56);
+                playerCarGroup.add(tl);
+            });
+
+            // Lampu depan kuning terang
+            const headLightMat = new THREE.MeshStandardMaterial({
+                color: 0xfef08a,
+                emissive: 0xfacc15,
+                emissiveIntensity: 1.0
+            });
+            [-0.65, 0.65].forEach((lx) => {
+                const hl = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 10), headLightMat);
+                hl.rotation.x = Math.PI / 2;
+                hl.position.set(lx, 0.68 + bodyLift, -1.56);
+                playerCarGroup.add(hl);
+            });
+
+            // --- Knalpot Turbo Samping Belakang (Jumlah & ukuran bertambah sesuai Engine Level!) ---
+            const pipeCountPerSide = engineLv >= 3 ? 2 : 1;
+            const flameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+
+            [-1, 1].forEach((side) => {
+                for (let p = 0; p < pipeCountPerSide; p++) {
+                    const pipeY = 0.66 + bodyLift + p * 0.22;
+                    const pipeX = side * (0.98 + p * 0.06);
+                    const pipe = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.09, 0.11, 0.55 + engineLv * 0.05, 10),
+                        chromeMat
+                    );
+                    pipe.rotation.x = Math.PI / 2 - 0.12;
+                    pipe.position.set(pipeX, pipeY, 1.38);
+                    playerCarGroup.add(pipe);
+
+                    // Ujung oranye knalpot
+                    const rim = new THREE.Mesh(
+                        new THREE.TorusGeometry(0.095, 0.025, 8, 12),
+                        new THREE.MeshBasicMaterial({ color: 0xf97316 })
+                    );
+                    rim.position.set(pipeX, pipeY - 0.03, 1.66);
+                    playerCarGroup.add(rim);
+
+                    // Api turbo
+                    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.85, 8), flameMat);
+                    flame.rotation.x = Math.PI / 2;
+                    flame.position.set(pipeX, pipeY - 0.04, 2.08);
+                    flame.visible = false;
+                    playerCarGroup.add(flame);
+                    flameMeshes.push(flame);
+                }
+            });
+
+            // --- Antena RC Lentur dengan Bola Merah di Puncak (Ikonik dari screenshot!) ---
+            antennaPivot = new THREE.Group();
+            antennaPivot.position.set(0.68, 0.92 + bodyLift, 0.95);
+            const antRod = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 1.45, 6), darkMat);
+            antRod.position.y = 0.72;
+            antennaPivot.add(antRod);
+
+            const antBall = new THREE.Mesh(
+                new THREE.SphereGeometry(0.11, 10, 10),
+                new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, roughness: 0.25 })
+            );
+            antBall.position.y = 1.48;
+            antennaPivot.add(antBall);
+            playerCarGroup.add(antennaPivot);
+
+            // --- Visual Upgrade Tambahan sesuai Level Armor/Bodi ---
+            if (armorLv >= 2) {
+                // Spoiler balap belakang
+                const spoilerWing = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 0.42), accentMat);
+                spoilerWing.position.set(0, 1.28 + bodyLift, 1.36);
+                spoilerWing.rotation.x = 0.12;
+                playerCarGroup.add(spoilerWing);
+
+                [-0.65, 0.65].forEach((sx) => {
+                    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.36, 0.24), darkMat);
+                    strut.position.set(sx, 1.08 + bodyLift, 1.32);
+                    playerCarGroup.add(strut);
+                });
+            }
+
+            if (armorLv >= 3) {
+                // Bullbar / bemper baja depan
+                const bullbar = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.32, 0.24), chromeMat);
+                bullbar.position.set(0, 0.56 + bodyLift, -1.68);
+                playerCarGroup.add(bullbar);
+            }
+
+            if (armorLv >= 4) {
+                // Roll cage pelindung pengemudi
+                const rollBar = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.06, 8, 16, Math.PI), chromeMat);
+                rollBar.position.set(0, 1.15 + bodyLift, 0.55);
+                playerCarGroup.add(rollBar);
+            }
+
+            // --- 4 Roda Berputar ---
+            const tireMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.85 });
+            const hubMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.7, roughness: 0.25 });
+
+            const wheelCoords = [
+                [-1.02, wheelRadius, -0.96],
+                [1.02, wheelRadius, -0.96],
+                [-1.06, wheelRadius, 0.94],
+                [1.06, wheelRadius, 0.94]
+            ];
+
+            wheelCoords.forEach(([wx, wy, wz]) => {
+                const wheelGroup = new THREE.Group();
+                wheelGroup.position.set(wx, wy, wz);
+
+                const tire = new THREE.Mesh(
+                    new THREE.CylinderGeometry(wheelRadius, wheelRadius, wheelWidth, 16),
+                    tireMat
+                );
+                tire.rotation.z = Math.PI / 2;
+                tire.castShadow = true;
+                wheelGroup.add(tire);
+
+                const hub = new THREE.Mesh(
+                    new THREE.CylinderGeometry(wheelRadius * 0.56, wheelRadius * 0.56, wheelWidth + 0.03, 8),
+                    hubMat
+                );
+                hub.rotation.z = Math.PI / 2;
+                wheelGroup.add(hub);
+
+                playerCarGroup.add(wheelGroup);
+                wheelMeshes.push(wheelGroup);
+            });
+
+            // Perisai energi transparan (muncul saat invulnerable / setelah kena hit)
+            shieldMesh = new THREE.Mesh(
+                new THREE.SphereGeometry(2.15, 18, 14),
+                new THREE.MeshBasicMaterial({
+                    color: 0x38bdf8,
+                    transparent: true,
+                    opacity: 0.28,
+                    wireframe: true
+                })
+            );
+            shieldMesh.position.set(0, 1.0, 0);
+            shieldMesh.visible = false;
+            playerCarGroup.add(shieldMesh);
+
+            playerCarGroup.position.set(playerPhysics.x, playerPhysics.y, 0);
+            scene.add(playerCarGroup);
+        }
+
+        // =========================================================================
+        // 7. GENERATOR OBJEK JALAN (RAMP, KOIN, NITRO, RINTANGAN, SEPATU RAKSASA)
+        // =========================================================================
+        let nextSpawnDist = 28;
+        let nextShoeDist = 95;
+
+        function clearActiveEntities() {
+            activeEntities.forEach(e => scene.remove(e.mesh));
+            activeEntities = [];
+            particles.forEach(p => scene.remove(p.mesh));
+            particles = [];
+        }
+
+        // Membuat koin emas berputar
+        function spawnCoin(x, y, z) {
+            const coinMat = new THREE.MeshStandardMaterial({
+                color: 0xfacc15,
+                emissive: 0xb45309,
+                emissiveIntensity: 0.45,
+                metalness: 0.75,
+                roughness: 0.2
+            });
+            const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 14), coinMat);
+            mesh.rotation.x = Math.PI / 2;
+            mesh.position.set(x, y, z);
+            scene.add(mesh);
+
+            activeEntities.push({
+                type: 'coin',
+                mesh,
+                x, y, z,
+                radius: 0.85,
+                collected: false
+            });
+        }
+
+        // Membuat tabung Nitro biru menyala
+        function spawnNitroPickup(x, z) {
+            const group = new THREE.Group();
+            const cyl = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.36, 0.36, 1.1, 10),
+                new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0284c7, emissiveIntensity: 0.8, roughness: 0.2 })
+            );
+            const cap = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.18, 0.36, 0.28, 10),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+            );
+            cap.position.y = 0.68;
+            group.add(cyl, cap);
+            group.position.set(x, 0.9, z);
+            scene.add(group);
+
+            activeEntities.push({
+                type: 'nitro',
+                mesh: group,
+                x, y: 0.9, z,
+                radius: 1.0,
+                collected: false
+            });
+        }
+
+        // Membuat tanjakan beton (Ramp) lengkap dengan busur koin di udara
+        function spawnRamp(x, z) {
+            const group = new THREE.Group();
+            const rampMat = new THREE.MeshStandardMaterial({ color: 0x8d8275, roughness: 0.88 });
+            const stripeMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+
+            // Badan tanjakan miring
+            const slope = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.35, 6.2), rampMat);
+            slope.rotation.x = 0.26; // Naik ke arah -Z
+            slope.position.set(0, 0.78, 0);
+            slope.receiveShadow = true;
+            group.add(slope);
+
+            // Penopang belakang tanjakan
+            const support = new THREE.Mesh(new THREE.BoxGeometry(3.3, 1.55, 0.8), rampMat);
+            support.position.set(0, 0.78, -2.7);
+            group.add(support);
+
+            // Panah neon oranye di permukaan tanjakan
+            const arrow = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 2.2), stripeMat);
+            arrow.rotation.x = 0.26;
+            arrow.position.set(0, 0.98, 0.2);
+            group.add(arrow);
+
+            group.position.set(x, 0, z);
+            scene.add(group);
+
+            activeEntities.push({
+                type: 'ramp',
+                mesh: group,
+                x, z,
+                halfW: 1.9,
+                halfL: 3.3,
+                triggered: false
+            });
+
+            // Busur koin di udara setelah lompatan!
+            for (let i = 0; i < 5; i++) {
+                const arcZ = z - 6 - i * 3.2;
+                const arcY = 2.6 + Math.sin((i / 4) * Math.PI) * 2.2;
+                spawnCoin(x, arcY, arcZ);
+            }
+        }
+
+        // Membuat rintangan kota runtuh (puing beton, tong berkarat, barikade)
+        function spawnObstacle(x, z) {
+            const group = new THREE.Group();
+            const variant = Math.floor(Math.random() * 3);
+
+            if (variant === 0) {
+                // Barikade beton jalan rusak
+                const block = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.4, 1.25, 1.1),
+                    new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.95 })
+                );
+                block.position.y = 0.62;
+                block.castShadow = true;
+                group.add(block);
+
+                const warnStripe = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.44, 0.28, 1.14),
+                    new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6 })
+                );
+                warnStripe.position.y = 0.92;
+                group.add(warnStripe);
+            } else if (variant === 1) {
+                // Tumpukan tong merah berkarat
+                const barrelMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.65, metalness: 0.35 });
+                [-0.55, 0.55].forEach((bx) => {
+                    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 1.35, 12), barrelMat);
+                    b.position.set(bx, 0.68, 0);
+                    b.castShadow = true;
+                    group.add(b);
+                });
+            } else {
+                // Bongkahan batu reruntuhan + lumut
+                const rock = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(1.15, 0),
+                    new THREE.MeshStandardMaterial({ color: 0x676158, roughness: 1 })
+                );
+                rock.scale.set(1.2, 0.85, 1.0);
+                rock.position.y = 0.72;
+                rock.castShadow = true;
+                group.add(rock);
+            }
+
+            group.position.set(x, 0, z);
+            scene.add(group);
+
+            activeEntities.push({
+                type: 'obstacle',
+                mesh: group,
+                x, z,
+                halfW: 1.35,
+                halfL: 1.1,
+                hit: false
+            });
+        }
+
+        // Membuat SEPATU RAKSASA BIRU (Ikon khas game Tiny Ride!)
+        function spawnGiantShoe(x, z) {
+            const container = new THREE.Group();
+            container.position.set(x, 0, z);
+
+            // Bayangan peringatan merah berkedip di aspal
+            const shadowRing = new THREE.Mesh(
+                new THREE.RingGeometry(1.8, 2.55, 24),
+                new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+            );
+            shadowRing.rotation.x = -Math.PI / 2;
+            shadowRing.position.y = 0.06;
+            container.add(shadowRing);
+
+            const shadowFill = new THREE.Mesh(
+                new THREE.CircleGeometry(2.2, 24),
+                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.48 })
+            );
+            shadowFill.rotation.x = -Math.PI / 2;
+            shadowFill.position.y = 0.04;
+            container.add(shadowFill);
+
+            // Model 3D Sepatu Sneaker Biru & Sol Putih Raksasa
+            const shoeMesh = new THREE.Group();
+            const blueCloth = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.65 });
+            const whiteRubber = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+            const skinTone = new THREE.MeshStandardMaterial({ color: 0xf1b288, roughness: 0.6 });
+
+            // Sol putih tebal
+            const sole = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.75, 6.2), whiteRubber);
+            sole.position.set(0, 0.38, 0);
+            sole.castShadow = true;
+            shoeMesh.add(sole);
+
+            // Badan sepatu biru
+            const upper = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.85, 5.6), blueCloth);
+            upper.position.set(0, 1.6, 0.1);
+            upper.castShadow = true;
+            shoeMesh.add(upper);
+
+            // Ujung depan sepatu putih
+            const toeCap = new THREE.Mesh(new THREE.SphereGeometry(1.55, 14, 10), whiteRubber);
+            toeCap.scale.set(1.05, 0.62, 1.1);
+            toeCap.position.set(0, 1.15, -2.5);
+            shoeMesh.add(toeCap);
+
+            // Tali sepatu putih
+            for (let l = 0; l < 4; l++) {
+                const lace = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.25), whiteRubber);
+                lace.position.set(0, 2.55, -1.4 + l * 0.75);
+                shoeMesh.add(lace);
+            }
+
+            // Pergelangan kaki raksasa menjulang ke atas
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.05, 12, 12), skinTone);
+            leg.position.set(0, 8.2, 1.2);
+            shoeMesh.add(leg);
+
+            shoeMesh.position.y = 26; // Mulai dari langit!
+            container.add(shoeMesh);
+            scene.add(container);
+
+            activeEntities.push({
+                type: 'shoe',
+                mesh: container,
+                shoeMesh,
+                shadowRing,
+                x, z,
+                halfW: 1.95,
+                halfL: 3.1,
+                shoeY: 26,
+                hasStomped: false,
+                hit: false
+            });
+
+            // Tampilkan peringatan HUD
+            const warnEl = document.getElementById('shoe-warning');
+            warnEl.classList.remove('hidden');
+            setTimeout(() => {
+                warnEl.classList.add('hidden');
+            }, 2400);
+        }
+
+        // Efek partikel pecahan / kilau koin / debu injakan
+        function spawnBurstParticles(x, y, z, colorHex, count = 12, speed = 8) {
+            const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+            const geo = new THREE.BoxGeometry(0.28, 0.28, 0.28);
+            for (let i = 0; i < count; i++) {
+                const m = new THREE.Mesh(geo, mat);
+                m.position.set(x, y, z);
+                scene.add(m);
+                particles.push({
+                    mesh: m,
+                    vx: (Math.random() - 0.5) * speed * 1.4,
+                    vy: 2 + Math.random() * speed,
+                    vz: (Math.random() - 0.5) * speed * 1.4,
+                    life: 0.55 + Math.random() * 0.35
+                });
+            }
+        }
+
+        // Mengatur pola rintangan & koin yang adil dan seru
+        function spawnRoadPattern(zSpawn) {
+            const lanes = [-3.6, 0, 3.6];
+            const pattern = Math.random();
+
+            if (pattern < 0.28) {
+                // Pola Ramp + koin di udara + 1 rintangan di jalur lain
+                const rampLane = lanes[Math.floor(Math.random() * 3)];
+                spawnRamp(rampLane, zSpawn);
+                const otherLanes = lanes.filter(l => l !== rampLane);
+                spawnObstacle(otherLanes[Math.floor(Math.random() * otherLanes.length)], zSpawn - 4);
+            } else if (pattern < 0.72) {
+                // Pola 1 atau 2 rintangan + barisan koin di jalur aman
+                const safeLaneIdx = Math.floor(Math.random() * 3);
+                for (let i = 0; i < 3; i++) {
+                    if (i === safeLaneIdx) {
+                        for (let c = 0; c < 4; c++) {
+                            spawnCoin(lanes[i], 0.85, zSpawn - c * 2.8);
+                        }
+                    } else if (Math.random() < 0.75) {
+                        spawnObstacle(lanes[i], zSpawn + (Math.random() - 0.5) * 3);
+                    }
+                }
+            } else {
+                // Pola Zig-Zag koin + Tabung Nitro
+                const nitroLane = lanes[Math.floor(Math.random() * 3)];
+                spawnNitroPickup(nitroLane, zSpawn);
+                const obsLane = lanes.find(l => l !== nitroLane);
+                spawnObstacle(obsLane, zSpawn - 6);
+                for (let c = 0; c < 5; c++) {
+                    const cx = Math.sin(c * 0.8) * 3.2;
+                    spawnCoin(cx, 0.85, zSpawn - 10 - c * 2.6);
+                }
+            }
+        }
+
+        // =========================================================================
+        // 8. LOGIKA UTAMA PERMAINAN & UPDATE FRAME
+        // =========================================================================
+        function startNewRun() {
+            initAudio();
+            clearActiveEntities();
+
+            // Hitung statistik dari level upgrade
+            baseSpeed = 30 + (saveData.engineLevel - 1) * 3.6;
+            maxSpeed = 50 + (saveData.engineLevel - 1) * 5.5;
+            maxHealth = 1 + saveData.armorLevel; // Lv1 = 2 nyawa, Lv5 = 6 nyawa
+            health = maxHealth;
+
+            runDistance = 0;
+            runCoins = 0;
+            currentSpeed = baseSpeed;
+            nitroAmount = 55;
+            isNitroActive = false;
+            invincibleTimer = 0;
+            shakeIntensity = 0;
+            elapsedPlayTime = 0;
+            nextSpawnDist = 24;
+            nextShoeDist = 75;
+
+            playerPhysics.x = 0;
+            playerPhysics.y = 0;
+            playerPhysics.vx = 0;
+            playerPhysics.vy = 0;
+            playerPhysics.tiltZ = 0;
+            playerPhysics.pitchX = 0;
+            playerPhysics.isGrounded = true;
+            playerPhysics.squashTimer = 0;
+
+            rebuildPlayerCar();
+            currentState = GameState.PLAYING;
+
+            // Atur visibilitas UI
+            document.getElementById('menu-overlay').classList.add('hidden');
+            document.getElementById('garage-modal').classList.add('hidden');
+            document.getElementById('gameover-modal').classList.add('hidden');
+            document.getElementById('pause-modal').classList.add('hidden');
+
+            const hud = document.getElementById('hud-layer');
+            hud.classList.remove('hidden');
+            hud.classList.add('flex');
+
+            document.getElementById('steer-hint').classList.remove('hidden');
+            updateHUD();
+        }
+
+        function triggerDamage(reasonText, isSquash = false) {
+            if (invincibleTimer > 0 || currentState !== GameState.PLAYING) return;
+
+            health -= 1;
+            invincibleTimer = 1.6;
+            shakeIntensity = isSquash ? 1.0 : 0.65;
+            if (isSquash) playerPhysics.squashTimer = 0.65;
+
+            playSound(isSquash ? 'stomp' : 'crash');
+            spawnBurstParticles(playerPhysics.x, playerPhysics.y + 0.8, 0, 0xf97316, 16, 10);
+            flashScreen('rgba(239, 68, 68, 0.42)');
+            updateHUD();
+
+            if (health <= 0) {
+                endGame(reasonText);
+            }
+        }
+
+        function endGame(reasonText) {
+            currentState = GameState.GAMEOVER;
+            isNitroActive = false;
+
+            const finalDist = Math.floor(runDistance);
+            const isRecord = finalDist > saveData.bestDistance;
+            if (isRecord) {
+                saveData.bestDistance = finalDist;
+            }
+            saveData.coins += runCoins;
+            persistSaveData();
+
+            // Tampilkan layar Game Over
+            document.getElementById('hud-layer').classList.add('hidden');
+            document.getElementById('hud-layer').classList.remove('flex');
+            document.getElementById('shoe-warning').classList.add('hidden');
+
+            document.getElementById('gameover-reason').textContent = reasonText;
+            document.getElementById('go-distance').textContent = `${finalDist} m`;
+            document.getElementById('go-coins').textContent = `+${runCoins}`;
+
+            const recBadge = document.getElementById('go-new-record');
+            if (isRecord && finalDist > 10) {
+                recBadge.classList.remove('hidden');
+            } else {
+                recBadge.classList.add('hidden');
+            }
+
+            const goModal = document.getElementById('gameover-modal');
+            goModal.classList.remove('hidden');
+            goModal.classList.add('flex');
+
+            refreshMenuStats();
+        }
+
+        function flashScreen(rgbaColor) {
+            const flash = document.getElementById('screen-flash');
+            flash.style.backgroundColor = rgbaColor;
+            flash.style.opacity = '1';
+            setTimeout(() => {
+                flash.style.opacity = '0';
+            }, 130);
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            box.textContent = msg;
+            box.classList.remove('hidden', 'toast-show');
+            void box.offsetWidth; // Restart animasi CSS
+            box.classList.add('toast-show');
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2150);
+        }
+
+        // Loop pembaruan fisika & logika game
+        function updateGameplay(dt) {
+            elapsedPlayTime += dt;
+            if (elapsedPlayTime > 5.5) {
+                document.getElementById('steer-hint').classList.add('hidden');
+            }
+
+            // 1. Kelola Nitro Boost
+            if (inputState.nitro && nitroAmount > 4) {
+                if (!isNitroActive) {
+                    playSound('nitro');
+                    flashScreen('rgba(56, 189, 248, 0.25)');
+                }
+                isNitroActive = true;
+            }
+            if (isNitroActive) {
+                nitroAmount -= dt * (26 - saveData.engineLevel * 2);
+                if (nitroAmount <= 0) {
+                    nitroAmount = 0;
+                    isNitroActive = false;
+                }
+            } else {
+                // Isi ulang nitro perlahan
+                nitroAmount = Math.min(100, nitroAmount + dt * 3.5);
+            }
+
+            // 2. Kecepatan dinamis
+            const progressionBonus = Math.min(maxSpeed - baseSpeed, runDistance * 0.022);
+            const targetSpeed = (baseSpeed + progressionBonus) * (isNitroActive ? 1.55 : 1.0);
+            currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 4.5);
+
+            const moveDeltaZ = currentSpeed * dt;
+            runDistance += moveDeltaZ * 0.45;
+            worldScrollZ += moveDeltaZ;
+
+            // 3. Gulir tekstur jalan & potongan kota runtuh
+            asphaltTexture.offset.y -= moveDeltaZ * 0.05;
+            sceneryChunks.forEach((chunk) => {
+                chunk.position.z += moveDeltaZ;
+                if (chunk.position.z > 32) {
+                    chunk.position.z -= NUM_CHUNKS * CHUNK_LENGTH;
+                }
+            });
+
+            // 4. Kemudi horizontal mobil (Keyboard / Tombol Sentuh / Geser Layar)
+            const steerSpeed = 14.5 + saveData.engineLevel * 0.6;
+            let steerDir = 0;
+            if (inputState.left) steerDir -= 1;
+            if (inputState.right) steerDir += 1;
+
+            if (steerDir !== 0) {
+                playerPhysics.vx += (steerDir * steerSpeed - playerPhysics.vx) * Math.min(1, dt * 14);
+                playerPhysics.x += playerPhysics.vx * dt;
+            } else if (!inputState.dragging) {
+                playerPhysics.vx *= Math.max(0, 1 - dt * 12);
+                playerPhysics.x += playerPhysics.vx * dt;
+            }
+
+            // Batasi dalam lebar jalan
+            if (playerPhysics.x < -ROAD_HALF_WIDTH) {
+                playerPhysics.x = -ROAD_HALF_WIDTH;
+                playerPhysics.vx = 0;
+            } else if (playerPhysics.x > ROAD_HALF_WIDTH) {
+                playerPhysics.x = ROAD_HALF_WIDTH;
+                playerPhysics.vx = 0;
+            }
+
+            // 5. Fisika Lompat & Gravitasi
+            if (!playerPhysics.isGrounded || playerPhysics.y > 0) {
+                playerPhysics.vy -= 36 * dt; // Gravitasi
+                playerPhysics.y += playerPhysics.vy * dt;
+                if (playerPhysics.y <= 0) {
+                    playerPhysics.y = 0;
+                    playerPhysics.vy = 0;
+                    playerPhysics.isGrounded = true;
+                    spawnBurstParticles(playerPhysics.x, 0.2, 0.6, 0x9ca3af, 6, 4);
+                }
+            }
+
+            // 6. Animasi visual mobil (miring, roda berputar, antena goyang, api turbo)
+            const targetTilt = -playerPhysics.vx * 0.018;
+            playerPhysics.tiltZ += (targetTilt - playerPhysics.tiltZ) * Math.min(1, dt * 10);
+
+            const targetPitch = playerPhysics.isGrounded
+                ? (isNitroActive ? 0.06 : 0)
+                : Math.max(-0.32, Math.min(0.38, playerPhysics.vy * 0.028));
+            playerPhysics.pitchX += (targetPitch - playerPhysics.pitchX) * Math.min(1, dt * 9);
+
+            playerCarGroup.position.set(playerPhysics.x, playerPhysics.y, 0);
+            playerCarGroup.rotation.z = playerPhysics.tiltZ;
+            playerCarGroup.rotation.x = playerPhysics.pitchX;
+            playerCarGroup.rotation.y = -playerPhysics.vx * 0.012;
+
+            // Efek gepeng sebentar jika terinjak sepatu
+            if (playerPhysics.squashTimer > 0) {
+                playerPhysics.squashTimer -= dt;
+                playerCarGroup.scale.set(1.25, 0.45, 1.2);
+            } else {
+                playerCarGroup.scale.lerp(new THREE.Vector3(1, 1, 1), Math.min(1, dt * 10));
+            }
+
+            // Putar 4 roda
+            wheelMeshes.forEach(w => {
+                w.rotation.x -= moveDeltaZ * 1.4;
+            });
+
+            // Antena RC bergoyang lentur
+            if (antennaPivot) {
+                const wobZ = -playerPhysics.vx * 0.035 + Math.sin(elapsedPlayTime * 11) * 0.04;
+                const wobX = 0.14 + (isNitroActive ? 0.28 : 0) + Math.cos(elapsedPlayTime * 9) * 0.03;
+                antennaPivot.rotation.z += (wobZ - antennaPivot.rotation.z) * Math.min(1, dt * 10);
+                antennaPivot.rotation.x += (wobX - antennaPivot.rotation.x) * Math.min(1, dt * 10);
+            }
+
+            // Api knalpot saat Nitro
+            flameMeshes.forEach((f, idx) => {
+                f.visible = isNitroActive;
+                if (isNitroActive) {
+                    const pulse = 0.85 + Math.sin(elapsedPlayTime * 45 + idx) * 0.35;
+                    f.scale.set(1, pulse * 1.25, 1);
+                }
+            });
+
+            // Status kebal sementara (invincible)
+            if (invincibleTimer > 0) {
+                invincibleTimer -= dt;
+                shieldMesh.visible = true;
+                shieldMesh.rotation.y += dt * 3;
+                playerCarGroup.visible = Math.floor(invincibleTimer * 18) % 2 === 0;
+            } else {
+                shieldMesh.visible = false;
+                playerCarGroup.visible = true;
+            }
+
+            // 7. Spawn rintangan & Sepatu Raksasa secara berkala
+            if (runDistance >= nextSpawnDist) {
+                spawnRoadPattern(-145);
+                nextSpawnDist = runDistance + Math.max(15, 24 - runDistance * 0.008);
+            }
+
+            if (runDistance >= nextShoeDist) {
+                const shoeX = Math.max(-3.8, Math.min(3.8, playerPhysics.x + (Math.random() - 0.5) * 3.5));
+                spawnGiantShoe(shoeX, -138);
+                nextShoeDist = runDistance + 65 + Math.random() * 45;
+            }
+
+            // 8. Pembaruan & Deteksi Tabrakan Semua Entitas
+            const magnetRadius = 2.4 + (saveData.magnetLevel - 1) * 1.65;
+            const coinBonusValue = saveData.magnetLevel >= 4 ? 2 : 1;
+
+            for (let i = activeEntities.length - 1; i >= 0; i--) {
+                const ent = activeEntities[i];
+                ent.z += moveDeltaZ;
+                ent.mesh.position.z = ent.z;
+
+                // Hapus jika sudah jauh di belakang kamera
+                if (ent.z > 16) {
+                    scene.remove(ent.mesh);
+                    activeEntities.splice(i, 1);
+                    continue;
+                }
+
+                if (ent.type === 'coin' && !ent.collected) {
+                    ent.mesh.rotation.z += dt * 4.5;
+                    const dx = playerPhysics.x - ent.x;
+                    const dy = (playerPhysics.y + 0.85) - ent.y;
+                    const dz = 0 - ent.z;
+                    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                    // Magnet menarik koin!
+                    if (dist < magnetRadius) {
+                        const pull = Math.min(1, dt * 11);
+                        ent.x += dx * pull;
+                        ent.y += dy * pull;
+                        ent.mesh.position.x = ent.x;
+                        ent.mesh.position.y = ent.y;
+                    }
+
+                    if (dist < 1.55) {
+                        ent.collected = true;
+                        runCoins += coinBonusValue;
+                        playSound('coin');
+                        spawnBurstParticles(ent.x, ent.y, ent.z, 0xfacc15, 6, 5);
+                        scene.remove(ent.mesh);
+                        activeEntities.splice(i, 1);
+                    }
+                } else if (ent.type === 'nitro' && !ent.collected) {
+                    ent.mesh.rotation.y += dt * 3;
+                    ent.mesh.position.y = 0.9 + Math.sin(elapsedPlayTime * 5) * 0.2;
+                    const dx = Math.abs(playerPhysics.x - ent.x);
+                    const dz = Math.abs(ent.z);
+                    if (dx < 1.5 && dz < 1.8 && playerPhysics.y < 2.2) {
+                        ent.collected = true;
+                        nitroAmount = Math.min(100, nitroAmount + 38);
+                        playSound('coin');
+                        spawnBurstParticles(ent.x, 1.0, ent.z, 0x38bdf8, 10, 7);
+                        showToast('⚡ +NITRO TERISI!');
+                        scene.remove(ent.mesh);
+                        activeEntities.splice(i, 1);
+                    }
+                } else if (ent.type === 'ramp') {
+                    const dx = Math.abs(playerPhysics.x - ent.x);
+                    const dz = Math.abs(ent.z);
+                    if (dx < ent.halfW && dz < ent.halfL && playerPhysics.y < 1.8) {
+                        // Mobil meluncur ke atas tanjakan dan melompat!
+                        if (!ent.triggered) {
+                            ent.triggered = true;
+                            playerPhysics.vy = 16.5;
+                            playerPhysics.isGrounded = false;
+                            playSound('jump');
+                            spawnBurstParticles(playerPhysics.x, 0.6, 0, 0xf59e0b, 8, 6);
+                        }
+                    }
+                } else if (ent.type === 'obstacle' && !ent.hit) {
+                    const dx = Math.abs(playerPhysics.x - ent.x);
+                    const dz = Math.abs(ent.z);
+                    // Bisa melompati rintangan jika sedang di udara!
+                    if (dx < ent.halfW + 0.65 && dz < ent.halfL + 1.1 && playerPhysics.y < 1.35) {
+                        ent.hit = true;
+                        if (isNitroActive) {
+                            // Nitro menghancurkan rintangan kecil!
+                            playSound('crash');
+                            shakeIntensity = 0.35;
+                            spawnBurstParticles(ent.x, 0.9, ent.z, 0x78716c, 16, 12);
+                            scene.remove(ent.mesh);
+                            activeEntities.splice(i, 1);
+                        } else {
+                            triggerDamage('💥 MENABRAK RINTANGAN!');
+                        }
+                    }
+                } else if (ent.type === 'shoe') {
+                    // Animasi kedip bayangan peringatan
+                    ent.shadowRing.scale.setScalar(1 + Math.sin(elapsedPlayTime * 14) * 0.12);
+
+                    // Saat sepatu mendekat, injak ke bawah dengan cepat!
+                    if (ent.z > -44 && !ent.hasStomped) {
+                        ent.shoeY -= 85 * dt;
+                        if (ent.shoeY <= 0) {
+                            ent.shoeY = 0;
+                            ent.hasStomped = true;
+                            shakeIntensity = 0.8;
+                            playSound('stomp');
+                            spawnBurstParticles(ent.x, 0.3, ent.z, 0xd6d3d1, 20, 14);
+                        }
+                        ent.shoeMesh.position.y = ent.shoeY;
+                    }
+
+                    // Deteksi tertimpa atau menabrak sepatu raksasa
+                    if (!ent.hit && ent.shoeY < 2.2) {
+                        const dx = Math.abs(playerPhysics.x - ent.x);
+                        const dz = Math.abs(ent.z);
+                        if (dx < ent.halfW + 0.55 && dz < ent.halfL + 1.0 && playerPhysics.y < 3.2) {
+                            ent.hit = true;
+                            triggerDamage('👟 TERINJAK SEPATU RAKSASA!', true);
+                        }
+                    }
+                }
+            }
+
+            // 9. Update kamera dinamis
+            const targetFov = isNitroActive ? 72 : 60;
+            camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 6);
+            camera.updateProjectionMatrix();
+
+            let shakeX = 0, shakeY = 0;
+            if (shakeIntensity > 0.01) {
+                shakeX = (Math.random() - 0.5) * shakeIntensity;
+                shakeY = (Math.random() - 0.5) * shakeIntensity;
+                shakeIntensity *= Math.max(0, 1 - dt * 6);
+            }
+
+            const desiredCamX = playerPhysics.x * 0.55 + shakeX;
+            const desiredCamY = 3.55 + playerPhysics.y * 0.48 + shakeY;
+            const desiredCamZ = isNitroActive ? 8.3 : 7.35;
+
+            camera.position.x += (desiredCamX - camera.position.x) * Math.min(1, dt * 8);
+            camera.position.y += (desiredCamY - camera.position.y) * Math.min(1, dt * 8);
+            camera.position.z += (desiredCamZ - camera.position.z) * Math.min(1, dt * 6);
+            camera.lookAt(playerPhysics.x * 0.32, 1.35 + playerPhysics.y * 0.3, -14);
+
+            updateHUD();
+        }
+
+        // Update partikel 3D
+        function updateParticles(dt) {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.life -= dt;
+                if (p.life <= 0) {
+                    scene.remove(p.mesh);
+                    particles.splice(i, 1);
+                    continue;
+                }
+                p.vy -= 22 * dt;
+                p.mesh.position.x += p.vx * dt;
+                p.mesh.position.y += p.vy * dt;
+                p.mesh.position.z += p.vz * dt;
+                p.mesh.rotation.x += dt * 8;
+                p.mesh.rotation.y += dt * 6;
+                p.mesh.scale.setScalar(Math.max(0.01, p.life));
+            }
+        }
+
+        // Animasi latar belakang & kamera putar (orbit) di Menu Utama
+        function updateMenuShowcase(dt) {
+            const idleScroll = 10 * dt;
+            asphaltTexture.offset.y -= idleScroll * 0.05;
+            sceneryChunks.forEach((chunk) => {
+                chunk.position.z += idleScroll;
+                if (chunk.position.z > 32) {
+                    chunk.position.z -= NUM_CHUNKS * CHUNK_LENGTH;
+                }
+            });
+
+            wheelMeshes.forEach(w => { w.rotation.x -= idleScroll * 1.4; });
+            playerCarGroup.position.set(0, Math.sin(performance.now() * 0.004) * 0.04, 0);
+            playerCarGroup.rotation.set(0, 0, 0);
+            playerCarGroup.scale.set(1, 1, 1);
+            playerCarGroup.visible = true;
+            shieldMesh.visible = false;
+            flameMeshes.forEach(f => { f.visible = false; });
+
+            if (!inputState.camDragging) {
+                inputState.camOrbitYaw += dt * 0.18;
+            }
+            const radius = 6.8;
+            const yaw = inputState.camOrbitYaw;
+            const pitch = Math.max(0.14, Math.min(0.75, inputState.camOrbitPitch));
+            camera.position.set(
+                Math.sin(yaw) * Math.cos(pitch) * radius,
+                1.2 + Math.sin(pitch) * radius,
+                Math.cos(yaw) * Math.cos(pitch) * radius
+            );
+            camera.lookAt(0, 1.0, -0.5);
+        }
+
+        // =========================================================================
+        // 9. PEMBARUAN ANTARMUKA (HUD, MENU, DAN GARASI UPGRADE)
+        // =========================================================================
+        function updateHUD() {
+            document.getElementById('hud-distance').textContent = `${Math.floor(runDistance)} m`;
+            document.getElementById('hud-speed').textContent = Math.floor(currentSpeed * 2.4);
+            document.getElementById('hud-coins').textContent = runCoins;
+
+            const nitroBar = document.getElementById('hud-nitro-bar');
+            nitroBar.style.width = `${Math.max(0, Math.min(100, nitroAmount))}%`;
+
+            const nitroBtn = document.getElementById('ctrl-nitro');
+            const nitroLabel = document.getElementById('nitro-btn-label');
+            if (isNitroActive) {
+                nitroLabel.textContent = 'TURBO AKTIF!!';
+            } else if (nitroAmount < 12) {
+                nitroLabel.textContent = 'MENGISI NITRO...';
+            } else {
+                nitroLabel.textContent = 'NITRO TURBO';
+            }
+            nitroBtn.disabled = !isNitroActive && nitroAmount < 12;
+
+            // Ikon hati nyawa
+            const heartsEl = document.getElementById('hud-hearts');
+            let html = '';
+            for (let i = 0; i < maxHealth; i++) {
+                html += i < health
+                    ? '<span class="text-base sm:text-lg leading-none">❤️</span>'
+                    : '<span class="text-base sm:text-lg leading-none opacity-30 grayscale">🖤</span>';
+            }
+            heartsEl.innerHTML = html;
+        }
+
+        function refreshMenuStats() {
+            document.getElementById('menu-coins').textContent = saveData.coins;
+            document.getElementById('menu-best').textContent = `${saveData.bestDistance} m`;
+            document.getElementById('garage-coins').textContent = saveData.coins;
+        }
+
+        function getUpgradeCost(type, level) {
+            const base = type === 'engine' ? 40 : type === 'armor' ? 60 : 50;
+            return Math.floor(base * Math.pow(1.65, level - 1));
+        }
+
+        function renderUpgradeBars(elementId, level) {
+            const el = document.getElementById(elementId);
+            let html = '';
+            for (let i = 1; i <= MAX_UPGRADE_LEVEL; i++) {
+                const filled = i <= level;
+                html += `<span class="h-2.5 flex-1 rounded-full ${filled ? 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]' : 'bg-slate-700'}"></span>`;
+            }
+            el.innerHTML = html;
+        }
+
+        function refreshGarageUI() {
+            refreshMenuStats();
+            const items = [
+                { key: 'engine', lv: saveData.engineLevel, bar: 'bar-engine', btn: 'upg-engine', costEl: 'cost-engine' },
+                { key: 'armor', lv: saveData.armorLevel, bar: 'bar-armor', btn: 'upg-armor', costEl: 'cost-armor' },
+                { key: 'magnet', lv: saveData.magnetLevel, bar: 'bar-magnet', btn: 'upg-magnet', costEl: 'cost-magnet' }
+            ];
+
+            items.forEach((it) => {
+                renderUpgradeBars(it.bar, it.lv);
+                const btn = document.getElementById(it.btn);
+                const costEl = document.getElementById(it.costEl);
+                if (it.lv >= MAX_UPGRADE_LEVEL) {
+                    costEl.textContent = 'MAKSIMAL';
+                    btn.disabled = true;
+                    btn.classList.add('opacity-60');
+                } else {
+                    const cost = getUpgradeCost(it.key, it.lv);
+                    costEl.textContent = `₵ ${cost}`;
+                    btn.disabled = saveData.coins < cost;
+                    btn.classList.toggle('opacity-50', saveData.coins < cost);
+                }
+            });
+        }
+
+        function purchaseUpgrade(type) {
+            initAudio();
+            const prop = type === 'engine' ? 'engineLevel' : type === 'armor' ? 'armorLevel' : 'magnetLevel';
+            const currentLv = saveData[prop];
+            if (currentLv >= MAX_UPGRADE_LEVEL) return;
+
+            const cost = getUpgradeCost(type, currentLv);
+            if (saveData.coins < cost) {
+                showToast('Koin belum cukup! Main lagi untuk kumpulkan koin.');
+                return;
+            }
+
+            saveData.coins -= cost;
+            saveData[prop] += 1;
+            persistSaveData();
+
+            playSound('upgrade');
+            rebuildPlayerCar();
+            spawnBurstParticles(0, 1.2, 0, 0x34d399, 18, 9);
+            refreshGarageUI();
+            showToast(`✨ Upgrade berhasil ke Level ${saveData[prop]}!`);
+        }
+
+        // =========================================================================
+        // 10. EVENT LISTENER (KEYBOARD, SENTUH, MOUSE, DAN TOMBOL UI)
+        // =========================================================================
+        function bindControlsAndUI() {
+            // Keyboard Desktop
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') inputState.left = true;
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') inputState.right = true;
+                if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+                    inputState.nitro = true;
+                }
+                if (e.code === 'Escape' && currentState === GameState.PLAYING) {
+                    pauseGame();
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                if (e.code === 'ArrowLeft' || e.code === 'KeyA') inputState.left = false;
+                if (e.code === 'ArrowRight' || e.code === 'KeyD') inputState.right = false;
+                if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+                    inputState.nitro = false;
+                }
+            });
+
+            // Tombol sentuh Kiri / Kanan / Nitro
+            const bindHoldBtn = (el, onDown, onUp) => {
+                const start = (e) => { e.preventDefault(); el.classList.add('pressed'); onDown(); };
+                const end = (e) => { e.preventDefault(); el.classList.remove('pressed'); onUp(); };
+                el.addEventListener('pointerdown', start);
+                el.addEventListener('pointerup', end);
+                el.addEventListener('pointerleave', end);
+                el.addEventListener('pointercancel', end);
+            };
+
+            bindHoldBtn(document.getElementById('ctrl-left'), () => { inputState.left = true; }, () => { inputState.left = false; });
+            bindHoldBtn(document.getElementById('ctrl-right'), () => { inputState.right = true; }, () => { inputState.right = false; });
+            bindHoldBtn(document.getElementById('ctrl-nitro'), () => { inputState.nitro = true; }, () => { inputState.nitro = false; });
+
+            // Geser langsung di kanvas:
+            // - Saat PLAYING: mengemudi mobil dengan sangat responsif!
+            // - Saat MENU: memutar sudut kamera 3D mengelilingi mobil!
+            const canvasEl = renderer.domElement;
+
+            const onPointerDown = (clientX, clientY) => {
+                initAudio();
+                if (currentState === GameState.PLAYING) {
+                    inputState.dragging = true;
+                    inputState.dragStartX = clientX;
+                    inputState.carStartX = playerPhysics.x;
+                } else if (currentState === GameState.MENU) {
+                    inputState.camDragging = true;
+                    inputState.camLastX = clientX;
+                    inputState.camLastY = clientY;
+                }
+            };
+
+            const onPointerMove = (clientX, clientY) => {
+                if (currentState === GameState.PLAYING && inputState.dragging) {
+                    const deltaPx = clientX - inputState.dragStartX;
+                    const sensitivity = (ROAD_HALF_WIDTH * 2.2) / Math.max(260, window.innerWidth * 0.72);
+                    const nextX = Math.max(-ROAD_HALF_WIDTH, Math.min(ROAD_HALF_WIDTH, inputState.carStartX + deltaPx * sensitivity));
+                    playerPhysics.vx = (nextX - playerPhysics.x) * 18;
+                    playerPhysics.x = nextX;
+                } else if (currentState === GameState.MENU && inputState.camDragging) {
+                    const dx = clientX - inputState.camLastX;
+                    const dy = clientY - inputState.camLastY;
+                    inputState.camOrbitYaw -= dx * 0.008;
+                    inputState.camOrbitPitch = Math.max(0.14, Math.min(0.75, inputState.camOrbitPitch + dy * 0.005));
+                    inputState.camLastX = clientX;
+                    inputState.camLastY = clientY;
+                }
+            };
+
+            const onPointerUp = () => {
+                inputState.dragging = false;
+                inputState.camDragging = false;
+            };
+
+            canvasEl.addEventListener('mousedown', (e) => onPointerDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            canvasEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            canvasEl.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchend', onPointerUp);
+
+            // Tombol Menu Utama
+            document.getElementById('btn-play').addEventListener('click', startNewRun);
+
+            document.getElementById('btn-open-garage').addEventListener('click', () => {
+                initAudio();
+                refreshGarageUI();
+                const m = document.getElementById('garage-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+
+            document.getElementById('btn-close-garage').addEventListener('click', () => {
+                const m = document.getElementById('garage-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+
+            document.getElementById('btn-switch-paint').addEventListener('click', () => {
+                initAudio();
+                saveData.paintIndex = (saveData.paintIndex + 1) % PAINT_PRESETS.length;
+                persistSaveData();
+                rebuildPlayerCar();
+                playSound('coin');
+                showToast(`🎨 Warna: ${PAINT_PRESETS[saveData.paintIndex].name}`);
+            });
+
+            // Tombol Beli Upgrade
+            document.getElementById('upg-engine').addEventListener('click', () => purchaseUpgrade('engine'));
+            document.getElementById('upg-armor').addEventListener('click', () => purchaseUpgrade('armor'));
+            document.getElementById('upg-magnet').addEventListener('click', () => purchaseUpgrade('magnet'));
+
+            // Tombol Suara & Jeda
+            document.getElementById('btn-mute').addEventListener('click', () => {
+                initAudio();
+                isMuted = !isMuted;
+                document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
+                document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
+            });
+
+            document.getElementById('btn-pause').addEventListener('click', pauseGame);
+            document.getElementById('btn-resume').addEventListener('click', resumeGame);
+            document.getElementById('btn-restart-pause').addEventListener('click', startNewRun);
+            document.getElementById('btn-home-pause').addEventListener('click', goToMenu);
+
+            // Tombol Game Over
+            document.getElementById('btn-retry').addEventListener('click', startNewRun);
+            document.getElementById('btn-go-menu').addEventListener('click', goToMenu);
+            document.getElementById('btn-go-garage').addEventListener('click', () => {
+                goToMenu();
+                refreshGarageUI();
+                const m = document.getElementById('garage-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            });
+        }
+
+        function pauseGame() {
+            if (currentState !== GameState.PLAYING) return;
+            currentState = GameState.PAUSED;
+            const pm = document.getElementById('pause-modal');
+            pm.classList.remove('hidden');
+            pm.classList.add('flex');
+        }
+
+        function resumeGame() {
+            if (currentState !== GameState.PAUSED) return;
+            currentState = GameState.PLAYING;
+            const pm = document.getElementById('pause-modal');
+            pm.classList.add('hidden');
+            pm.classList.remove('flex');
+            lastFrameTime = performance.now();
+        }
+
+        function goToMenu() {
+            currentState = GameState.MENU;
+            clearActiveEntities();
+            document.getElementById('hud-layer').classList.add('hidden');
+            document.getElementById('hud-layer').classList.remove('flex');
+            document.getElementById('pause-modal').classList.add('hidden');
+            document.getElementById('gameover-modal').classList.add('hidden');
+            document.getElementById('menu-overlay').classList.remove('hidden');
+            refreshMenuStats();
+        }
+
+        // =========================================================================
+        // 11. LOOP ANIMASI UTAMA (DIMULAI PADA WINDOW.ONLOAD)
+        // =========================================================================
+        let lastFrameTime = 0;
+
+        function animateLoop(now) {
+            requestAnimationFrame(animateLoop);
+
+            const dt = Math.min(0.05, (now - lastFrameTime) / 1000 || 0.016);
+            lastFrameTime = now;
+
+            if (currentState === GameState.PLAYING) {
+                updateGameplay(dt);
+            } else if (currentState === GameState.MENU) {
+                updateMenuShowcase(dt);
+            }
+
+            updateParticles(dt);
+            updateEngineAudio();
+
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        window.onload = function () {
+            try {
+                loadSaveData();
+                initThreeScene();
+                bindControlsAndUI();
+                refreshMenuStats();
+                lastFrameTime = performance.now();
+                requestAnimationFrame(animateLoop);
+            } catch (err) {
+                console.error('Gagal memulai Tiny Ride 3D:', err);
+                showToast('Browser tidak mendukung WebGL 3D.');
+            }
+        };
+    </script>
+</body>
+</html>
