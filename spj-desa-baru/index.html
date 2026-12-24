@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPJ DESA — Aplikasi Surat Pertanggungjawaban Pemerintah Desa</title>
+<meta name="description" content="SPJ Desa versi statis: data contoh, tersimpan di browser perangkat ini.">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M32%204%208%2014v16c0%2014.5%209.8%2024.8%2024%2030%2014.2-5.2%2024-15.5%2024-30V14L32%204Z%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%208.2%2012%2016.4V30c0%2012.2%208.1%2021%2020%2025.6C43.9%2051%2052%2042.2%2052%2030V16.4L32%208.2Z%22%20fill%3D%22%23137A4B%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2018.5%2020%2028.2V44h8.2v-8.4h7.6V44H44V28.2L32%2018.5Z%22%20fill%3D%22%23F4C430%22/%3E%0A%20%20%3Crect%20x%3D%2229.2%22%20y%3D%2235.6%22%20width%3D%225.6%22%20height%3D%228.4%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2214.5%22%20r%3D%222.2%22%20fill%3D%22%23F4C430%22/%3E%0A%3C/svg%3E%0A">
+<style>
+:root {
+  --green: #0B6B43;
+  --green-2: #137A4B;
+  --green-dark: #084c30;
+  --gold: #e0b423;
+  --ink: #163226;
+  --muted: #5d7167;
+  --bg: #f6faf7;
+  --card: #ffffff;
+  --line: #e3eee7;
+  --shadow: 0 18px 40px rgba(11, 107, 67, 0.12);
+  --radius: 18px;
+  font-family: "Segoe UI", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+button, .btn { font: inherit; cursor: pointer; }
+
+.wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; gap: 18px; min-height: 76px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.brand img { width: 46px; height: 46px; }
+.brand strong { display: block; color: var(--green); font-size: 20px; letter-spacing: .3px; }
+.brand span { display: block; color: var(--muted); font-size: 11px; line-height: 1.3; }
+.nav-links { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.nav-links a, .nav-links summary {
+  padding: 8px 12px; border-radius: 999px; color: #234; font-weight: 600; font-size: 14px;
+}
+.nav-links a.active, .nav-links a:hover { background: #e7f5ee; color: var(--green); }
+.nav-links a.btn-green, .nav-links a.btn-green:hover { background: var(--green); color: #fff; }
+.nav-links details { position: relative; }
+.nav-links details summary { list-style: none; cursor: pointer; }
+.nav-links details div {
+  position: absolute; top: 110%; left: 0; background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; padding: 8px; min-width: 180px; box-shadow: var(--shadow);
+}
+.nav-links details a { display: block; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 700;
+}
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: var(--green-2); }
+.btn-ghost { background: #fff; color: var(--green); border: 1.5px solid #cfe3d7; }
+.btn-gold { background: #f0c43a; color: #1d3a12; }
+.menu-toggle { display: none; margin-left: auto; background: none; border: 0; font-size: 24px; }
+
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(19,122,75,.12), transparent 30%),
+    linear-gradient(180deg, #eef8f2 0%, #f7fbf8 55%, #ffffff 100%);
+  padding: 48px 0 28px;
+}
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: .95; margin: 0 0 12px; letter-spacing: -1px; }
+.hero h1 span { color: var(--green); }
+.hero h2 { margin: 0 0 14px; font-size: clamp(20px, 2.4vw, 28px); }
+.hero p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 540px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.hero-visual { position: relative; min-height: 420px; }
+.hero-photo {
+  position: absolute; inset: 0 0 40px 40px; border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(8,40,24,.05), rgba(8,40,24,.25)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'%3E%3Crect fill='%23cfe8d8' width='800' height='520'/%3E%3Crect fill='%23e8f4ec' y='280' width='800' height='240'/%3E%3Crect fill='%23d7c4a3' x='430' y='150' width='280' height='180'/%3E%3Cpolygon fill='%238b3a2a' points='410,150 570,70 730,150'/%3E%3Crect fill='%23fff' x='470' y='190' width='50' height='70'/%3E%3Crect fill='%23fff' x='560' y='190' width='50' height='70'/%3E%3Crect fill='%230B6B43' x='530' y='250' width='40' height='80'/%3E%3Ctext x='570' y='140' text-anchor='middle' fill='%23fff' font-size='18' font-family='Arial'%3EKANTOR DESA%3C/text%3E%3Crect fill='%23c0392b' x='700' y='40' width='8' height='120'/%3E%3Crect fill='%23fff' x='708' y='40' width='50' height='32'/%3E%3C/svg%3E") center/cover;
+  box-shadow: var(--shadow);
+}
+.device-laptop {
+  position: absolute; left: 0; bottom: 20px; width: 78%;
+  background: #1b1f1d; border-radius: 16px 16px 8px 8px; padding: 10px 10px 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.2);
+}
+.device-laptop .screen { background: #f4f7f5; border-radius: 8px; overflow: hidden; min-height: 210px; }
+.mini-dash { display: grid; grid-template-columns: 70px 1fr; min-height: 210px; }
+.mini-side { background: #0b3d2a; color: #d7efe3; padding: 10px 8px; font-size: 9px; }
+.mini-main { padding: 10px; }
+.mini-kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+.mini-kpis div { background: #fff; border-radius: 8px; padding: 6px; font-size: 9px; }
+.mini-kpis b { display: block; color: var(--green); font-size: 11px; }
+.mini-bars { display: flex; align-items: flex-end; gap: 4px; height: 70px; margin-top: 10px; }
+.mini-bars i { flex: 1; background: linear-gradient(#1aa36a, #0B6B43); border-radius: 4px 4px 0 0; }
+.device-phone {
+  position: absolute; right: 0; bottom: 0; width: 150px; background: #111; border-radius: 24px;
+  padding: 10px; box-shadow: var(--shadow);
+}
+.device-phone .screen { background: #fff; border-radius: 16px; min-height: 230px; padding: 14px 10px; text-align: center; }
+.ok-badge { width: 54px; height: 54px; border-radius: 50%; background: #e5f7ee; color: var(--green); display: grid; place-items: center; margin: 18px auto 8px; font-size: 28px; }
+.script {
+  position: absolute; top: 18px; left: 46%; transform: rotate(-8deg);
+  font-family: "Comic Sans MS", "Segoe Script", cursive; color: #1d4d32; font-size: 22px;
+}
+
+.features { padding: 18px 0 10px; }
+.feature-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.feature-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 12px;
+  box-shadow: 0 8px 20px rgba(11,107,67,.05); min-height: 150px;
+}
+.icon-bubble {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: #e8f6ee; color: var(--green); font-size: 20px; margin-bottom: 10px;
+}
+.feature-card h3 { margin: 0 0 6px; font-size: 14px; }
+.feature-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+.why { padding: 36px 0; }
+.why-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; }
+.why h2 { font-size: 32px; margin: 0 0 10px; }
+.why h2 span { color: var(--green); }
+.why p { color: var(--muted); line-height: 1.6; }
+.why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.why-cards article { background: #fff; border-radius: 16px; padding: 16px; border: 1px solid var(--line); }
+.why-cards h3 { margin: 8px 0 4px; font-size: 16px; }
+.why-cards p { margin: 0; font-size: 13px; }
+
+.section { padding: 28px 0 48px; }
+.section h2 { margin-top: 0; }
+.guide-grid, .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.guide-grid article, .contact-grid article, .about-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+}
+
+.footer-bar {
+  background: linear-gradient(90deg, #0a5a38, #0B6B43 40%, #137A4B);
+  color: #fff; padding: 18px 0 22px;
+}
+.stats { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 12px; align-items: center; }
+.stats div { display: flex; gap: 10px; align-items: center; }
+.stats b { display: block; font-size: 18px; }
+.stats span { font-size: 12px; opacity: .9; }
+
+.site-foot { padding: 18px 0 28px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 980px) {
+  .hero-grid, .why-grid, .feature-grid, .guide-grid, .contact-grid, .stats { grid-template-columns: 1fr 1fr; }
+  .feature-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero-visual { min-height: 360px; }
+  .nav-links { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 76px; left: 0; right: 0; background: #fff; padding: 12px; border-bottom: 1px solid var(--line); z-index: 30; }
+  .menu-toggle { display: block; }
+  .nav-links:not(.open) .btn-green { display: none; }
+  .nav-links.open .btn-green { display: inline-flex; width: 100%; margin-top: 6px; }
+}
+@media (max-width: 640px) {
+  .hero-grid, .why-grid, .feature-grid, .why-cards, .guide-grid, .contact-grid, .stats { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 300px; }
+  .device-phone { width: 120px; }
+  .script { display: none; }
+}
+
+:root {
+  --green: #0B6B43;
+  --green-2: #137A4B;
+  --sidebar: #0b3d2a;
+  --sidebar-2: #0a3324;
+  --ink: #173226;
+  --muted: #61756b;
+  --bg: #f3f6f4;
+  --card: #fff;
+  --line: #e2ebe6;
+  --danger: #c0392b;
+  --warn: #d68910;
+  --ok: #1e8a54;
+  --shadow: 0 10px 24px rgba(16, 48, 32, .08);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+
+.app-shell { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+.sidebar {
+  background: linear-gradient(180deg, var(--sidebar), var(--sidebar-2));
+  color: #e7f5ee; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px;
+  position: sticky; top: 0; height: 100vh;
+}
+.side-brand { display: flex; gap: 10px; align-items: center; padding: 6px 8px 14px; }
+.side-brand img { width: 38px; height: 38px; }
+.side-brand strong { display: block; }
+.side-brand span { font-size: 11px; opacity: .75; }
+.nav-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: transparent; color: #d7eee3; border: 0; border-radius: 10px;
+  padding: 10px 12px; text-align: left;
+}
+.nav-btn.active, .nav-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.online-card {
+  margin-top: auto; background: rgba(255,255,255,.08); border-radius: 12px; padding: 12px;
+  font-size: 12px;
+}
+.online-card b { display: block; }
+
+.main { min-width: 0; }
+.topbar {
+  display: flex; align-items: center; gap: 12px; padding: 14px 20px;
+  background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5;
+}
+.topbar .village { font-weight: 700; }
+.topbar .muted { color: var(--muted); font-size: 13px; }
+.search {
+  margin-left: auto; display: flex; align-items: center; background: #f4f7f5;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; min-width: 220px;
+}
+.search input { border: 0; background: transparent; outline: none; width: 100%; }
+.userchip { display: flex; align-items: center; gap: 8px; background: #f4f7f5; border-radius: 999px; padding: 6px 10px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: #d9efe4; display: grid; place-items: center; font-weight: 700; color: var(--green); }
+.content { padding: 20px; }
+.page-title { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 16px; }
+.page-title h1 { margin: 0; font-size: 24px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi {
+  background: var(--card); border-radius: 16px; padding: 14px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 1fr auto; gap: 8px;
+}
+.kpi .label { color: var(--muted); font-size: 13px; }
+.kpi .value { font-size: 22px; font-weight: 800; margin-top: 4px; }
+.kpi .delta { font-size: 12px; color: var(--ok); }
+.spark { width: 72px; height: 36px; }
+
+.dash-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 12px; margin-top: 12px; }
+.card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 12px; font-size: 16px; }
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 180px; padding-top: 10px; }
+.chart .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.chart .bar { width: 100%; max-width: 22px; background: linear-gradient(#1aa36a, #0B6B43); border-radius: 6px 6px 0 0; }
+.chart span { font-size: 11px; color: var(--muted); }
+.queue-item, .doc-item, .list-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left;
+}
+button.list-row { color: inherit; }
+.list-row > div:last-child { white-space: nowrap; text-align: right; }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; padding: 3px 8px; font-size: 12px; font-weight: 700;
+  white-space: nowrap; flex: 0 0 auto; align-self: center; line-height: 1.2;
+}
+.badge.blue { background: #e8f1ff; color: #1d4ed8; }
+.badge.amber { background: #fff4de; color: #b45309; }
+.badge.red { background: #fdecea; color: #b42318; }
+.badge.green { background: #e5f7ee; color: #0B6B43; }
+.badge.gray { background: #eef2f0; color: #4b5d54; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+th { color: var(--muted); font-weight: 600; }
+.progress { height: 8px; background: #e7eee9; border-radius: 99px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--green); }
+
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-ghost { background: #fff; border: 1px solid var(--line); }
+.btn-danger { background: #fff; color: var(--danger); border: 1px solid #f0c2bd; }
+.btn-gold { background: #f0c43a; color: #1d3a12; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.field input, .field select, .field textarea {
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff;
+}
+.hint { font-size: 12px; color: var(--muted); }
+.alert { padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; }
+.alert.error { background: #fdecea; color: #8f1d14; }
+.alert.ok { background: #e5f7ee; color: #0B6B43; }
+.alert.warn { background: #fff4de; color: #8a5a00; }
+
+.split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 12px; }
+.check-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.check-item span:first-child { min-width: 0; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; margin-bottom: 12px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: #c9d7cf; margin-top: 4px; }
+.dot.on { background: var(--green); }
+.luring {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #eef8f2; border: 1px solid #cfe6d8; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+}
+.switch { width: 46px; height: 26px; border-radius: 99px; background: #c9d7cf; position: relative; border: 0; }
+.switch.on { background: var(--green); }
+.switch i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch.on i { left: 23px; }
+
+.mobile-nav { display: none; }
+.menu-fab { display: none; }
+
+.login-page {
+  min-height: 100vh; display: grid; place-items: center;
+  background: linear-gradient(180deg, #eaf6ef, #f7fbf8);
+  padding: 24px;
+}
+.login-card { width: min(920px, 100%); background: #fff; border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.role-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #f8fbf9; text-align: left; }
+.role-card:hover { border-color: var(--green); }
+
+@media (max-width: 980px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; position: fixed; inset: 0 auto 0 0; width: 250px; z-index: 20; }
+  .sidebar.open { display: flex; }
+  .kpi-grid, .dash-grid, .split, .form-grid, .role-grid { grid-template-columns: 1fr; }
+  .topbar { flex-wrap: wrap; padding: 10px 12px; }
+  .topbar .village { font-size: 14px; }
+  .search { display: none; }
+  .userchip { margin-left: auto; padding: 4px 6px; }
+  .userchip > div:not(.avatar) { display: none; }
+  .userchip .btn { padding: 8px 10px; }
+  .menu-fab { display: inline-flex; }
+  html, body { overflow-x: hidden; }
+  .mobile-nav {
+    display: grid; grid-template-columns: repeat(4, 1fr); position: sticky; bottom: 0;
+    background: #fff; border-top: 1px solid var(--line); padding: 8px;
+  }
+  .mobile-nav button { background: none; border: 0; color: var(--muted); font-size: 12px; }
+  .mobile-nav button.active { color: var(--green); font-weight: 700; }
+  .content { padding: 14px 14px 80px; }
+}
+@media print {
+  .sidebar, .topbar, .mobile-nav, .toolbar, .menu-fab { display: none !important; }
+  .app-shell { display: block; }
+}
+
+#view-landing .btn { border-radius: 999px; }
+table { display: block; overflow-x: auto; }
+</style>
+</head>
+<body>
+<div id="view-landing"><div style="background:#fff4de;color:#7a5200;padding:10px 16px;text-align:center;font-size:14px;font-weight:600">Versi statis baru — data contoh, tersimpan di browser perangkat ini saja. Server/database bersama tidak jalan di GitHub Pages.</div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#beranda">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M32%204%208%2014v16c0%2014.5%209.8%2024.8%2024%2030%2014.2-5.2%2024-15.5%2024-30V14L32%204Z%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%208.2%2012%2016.4V30c0%2012.2%208.1%2021%2020%2025.6C43.9%2051%2052%2042.2%2052%2030V16.4L32%208.2Z%22%20fill%3D%22%23137A4B%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2018.5%2020%2028.2V44h8.2v-8.4h7.6V44H44V28.2L32%2018.5Z%22%20fill%3D%22%23F4C430%22/%3E%0A%20%20%3Crect%20x%3D%2229.2%22%20y%3D%2235.6%22%20width%3D%225.6%22%20height%3D%228.4%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2214.5%22%20r%3D%222.2%22%20fill%3D%22%23F4C430%22/%3E%0A%3C/svg%3E%0A" alt="Logo SPJ DESA">
+        <div>
+          <strong>SPJ DESA</strong>
+          <span>Aplikasi Surat Pertanggungjawaban Pemerintah Desa</span>
+        </div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="#beranda">Beranda</a>
+        <details><summary>Fitur</summary><div><a href="#fitur">Semua fitur</a><a href="#fitur">Mode luring</a></div></details>
+        <details><summary>Manfaat</summary><div><a href="#manfaat">Mengapa SPJ DESA</a></div></details>
+        <details><summary>Panduan</summary><div><a href="#panduan">Cara memakai</a></div></details>
+        <details><summary>Tentang</summary><div><a href="#tentang">Tentang aplikasi</a></div></details>
+        <a href="#kontak">Kontak</a>
+        <a class="btn btn-green" href="#masuk">↪ Masuk Aplikasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="beranda">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>SPJ <span>DESA</span></h1>
+        <h2>Solusi Mudah Menyusun SPJ APBDes Secara Lengkap, Transparan dan Akuntabel</h2>
+        <p>Aplikasi modern untuk membantu pemerintah desa mengelola bukti belanja, menyusun SPJ, dan memantau realisasi anggaran dengan lebih mudah dan cepat.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="#masuk">Mulai Sekarang →</a>
+          <a class="btn btn-ghost" href="#masuk">▶ Lihat Demo</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"></div>
+        <div class="script">Desa Maju'<br>Administrasi Rapi</div>
+        <div class="device-laptop">
+          <div class="screen">
+            <div class="mini-dash">
+              <div class="mini-side">SPJ Desa<br><br>Dashboard<br>Kegiatan<br>Pengajuan<br>Pajak<br>Laporan</div>
+              <div class="mini-main">
+                <div class="mini-kpis">
+                  <div>Anggaran (contoh)<b>Rp 2,45 M</b></div>
+                  <div>Realisasi<b>Rp 1,68 M</b></div>
+                  <div>Sisa<b>Rp 770 Jt</b></div>
+                  <div>SPJ Lengkap<b>87%</b></div>
+                </div>
+                <div class="mini-bars">
+                  <i style="height:35%"></i><i style="height:42%"></i><i style="height:48%"></i><i style="height:55%"></i>
+                  <i style="height:60%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:78%"></i>
+                  <i style="height:84%"></i><i style="height:88%"></i><i style="height:94%"></i><i style="height:100%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device-phone">
+          <div class="screen">
+            <div class="ok-badge">✓</div>
+            <strong>SPJ Berhasil Dicatat!</strong>
+            <p class="muted" style="color:#5d7167;font-size:12px">Bukti tersimpan di perangkat dan siap diverifikasi.</p>
+            <a class="btn btn-green" href="#masuk" style="padding:8px 12px;font-size:12px">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="fitur">
+    <div class="wrap feature-grid">
+      <article class="feature-card"><div class="icon-bubble">▤</div><h3>Pengelolaan Bukti Belanja</h3><p>Kumpulkan bukti sejak transaksi terjadi, lengkap per kegiatan.</p></article>
+      <article class="feature-card"><div class="icon-bubble">✓</div><h3>Verifikasi Berjenjang</h3><p>Pastikan kelengkapan dan kewajaran dokumen sebelum disetujui.</p></article>
+      <article class="feature-card"><div class="icon-bubble">▦</div><h3>SPJ Otomatis</h3><p>Dokumen SPJ dan laporan tersusun otomatis dari data yang sama.</p></article>
+      <article class="feature-card"><div class="icon-bubble">↗</div><h3>Monitoring Realisasi</h3><p>Pantau anggaran dan realisasi dari data yang tercatat.</p></article>
+      <article class="feature-card"><div class="icon-bubble">☰</div><h3>Akses Fleksibel</h3><p>Buka dari HP atau laptop, data tersimpan di browser perangkat ini.</p></article>
+      <article class="feature-card"><div class="icon-bubble">✓</div><h3>Audit Trail Lengkap</h3><p>Setiap perubahan penting dicatat di jejak audit perangkat ini.</p></article>
+    </div>
+  </section>
+
+  <section class="why" id="manfaat">
+    <div class="wrap why-grid">
+      <div>
+        <h2>Mengapa Memilih <span>SPJ DESA?</span></h2>
+        <p>Karena SPJ DESA dirancang khusus untuk kebutuhan desa, dengan fitur lengkap, mudah digunakan, dan mendukung tata kelola pemerintahan yang transparan.</p>
+        <a class="btn btn-green" href="#panduan">Pelajari Lebih Lanjut →</a>
+      </div>
+      <div class="why-cards">
+        <article><div class="icon-bubble">✓</div><h3>Mudah Digunakan</h3><p>Antarmuka sederhana dan intuitif untuk perangkat desa.</p></article>
+        <article><div class="icon-bubble">☰</div><h3>Akses Offline</h3><p>Draf pengajuan bisa disimpan di perangkat saat jaringan putus.</p></article>
+        <article><div class="icon-bubble">▣</div><h3>Aman &amp; Terpercaya</h3><p>Data tidak dikirim ke server; tersimpan di browser perangkat ini.</p></article>
+        <article><div class="icon-bubble">?</div><h3>Panduan Jelas</h3><p>Alur tujuh tahap dengan panduan singkat di halaman ini.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="panduan">
+    <div class="wrap">
+      <h2>Panduan Singkat</h2>
+      <div class="guide-grid">
+        <article><h3>1. Masuk sesuai peran</h3><p>Gunakan akun demo Kaur Keuangan, TPK, Sekdes, Kepala Desa, Operator, atau BPD.</p></article>
+        <article><h3>2. Catat belanja dan bukti</h3><p>Ajukan belanja dari ponsel, unggah nota, kuitansi, dan foto kegiatan. Mode luring menyimpan draf di perangkat.</p></article>
+        <article><h3>3. Verifikasi berjenjang</h3><p>Kaur Keuangan, Sekdes, lalu Kepala Desa memeriksa kelengkapan sebelum SPJ dikunci.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tentang">
+    <div class="wrap about-card">
+      <h2>Tentang SPJ DESA</h2>
+      <p>SPJ DESA membantu pemerintah desa menyusun Surat Pertanggungjawaban belanja APBDes secara tertib. Bukti dikumpulkan sejak kegiatan berjalan, diperiksa berjenjang, lalu dirangkum menjadi buku kas dan laporan. Aplikasi ini melengkapi aplikasi keuangan desa resmi, dengan fokus pada bukti, kelengkapan, pajak, dan jejak audit.</p>
+    </div>
+  </section>
+
+  <section class="section" id="kontak">
+    <div class="wrap">
+      <h2>Kontak</h2>
+      <div class="contact-grid">
+        <article><h3>Desa contoh</h3><p>Pemerintah Desa Sukamaju (contoh)<br>Kab. Sejahtera<br>Tahun Anggaran 2026</p></article>
+        <article><h3>Layanan</h3><p>Versi statis untuk mencoba alur SPJ. Server dan database bersama tidak berjalan di GitHub Pages.</p></article>
+        <article><h3>Jam layanan</h3><p>Senin–Jumat, 08.00–15.30<br>Untuk demo, gunakan tombol Masuk Aplikasi.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <div class="wrap stats">
+      <div><span>▦</span><div><b>10</b><span>Modul Aplikasi</span></div></div>
+      <div><span>☰</span><div><b>6</b><span>Peran Demo</span></div></div>
+      <div><span>✓</span><div><b>100%</b><span>Data Contoh</span></div></div>
+      <div><span>✓</span><div><b>Bersama Membangun</b><span>Desa yang Lebih Baik</span></div></div>
+      <a class="btn btn-gold" href="#masuk">Coba Sekarang →</a>
+    </div>
+  </footer>
+  <div class="wrap site-foot">© 2026 SPJ DESA · Versi statis, data contoh tersimpan di browser perangkat ini · Herry Gunawan, S.Pd — SMP Tarung Riwut</div>
+  
+</div>
+<div id="view-masuk" style="display:none">
+  <div class="login-page">
+    <div class="login-card">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M32%204%208%2014v16c0%2014.5%209.8%2024.8%2024%2030%2014.2-5.2%2024-15.5%2024-30V14L32%204Z%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%208.2%2012%2016.4V30c0%2012.2%208.1%2021%2020%2025.6C43.9%2051%2052%2042.2%2052%2030V16.4L32%208.2Z%22%20fill%3D%22%23137A4B%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2018.5%2020%2028.2V44h8.2v-8.4h7.6V44H44V28.2L32%2018.5Z%22%20fill%3D%22%23F4C430%22/%3E%0A%20%20%3Crect%20x%3D%2229.2%22%20y%3D%2235.6%22%20width%3D%225.6%22%20height%3D%228.4%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2214.5%22%20r%3D%222.2%22%20fill%3D%22%23F4C430%22/%3E%0A%3C/svg%3E%0A" alt="" width="48" height="48">
+        <div>
+          <h1 style="margin:0;color:#0B6B43">Masuk SPJ DESA</h1>
+          <p class="hint" style="margin:4px 0 0">Pilih peran demo untuk mencoba seluruh alur tanpa kata sandi. Data contoh tersimpan di browser perangkat ini.</p>
+        </div>
+      </div>
+      <div class="role-grid" id="roles"></div>
+      <p style="margin-top:16px"><a href="#beranda" style="color:#0B6B43;font-weight:700">← Kembali ke beranda</a></p>
+    </div>
+  </div>
+</div>
+<div id="view-app" style="display:none">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M32%204%208%2014v16c0%2014.5%209.8%2024.8%2024%2030%2014.2-5.2%2024-15.5%2024-30V14L32%204Z%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%208.2%2012%2016.4V30c0%2012.2%208.1%2021%2020%2025.6C43.9%2051%2052%2042.2%2052%2030V16.4L32%208.2Z%22%20fill%3D%22%23137A4B%22/%3E%0A%20%20%3Cpath%20d%3D%22M32%2018.5%2020%2028.2V44h8.2v-8.4h7.6V44H44V28.2L32%2018.5Z%22%20fill%3D%22%23F4C430%22/%3E%0A%20%20%3Crect%20x%3D%2229.2%22%20y%3D%2235.6%22%20width%3D%225.6%22%20height%3D%228.4%22%20fill%3D%22%230B6B43%22/%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2214.5%22%20r%3D%222.2%22%20fill%3D%22%23F4C430%22/%3E%0A%3C/svg%3E%0A" alt="">
+        <div><strong>SPJ DESA</strong><span>Pemerintah Desa</span></div>
+      </div>
+      <nav id="sideNav"></nav>
+      <div class="online-card" id="syncCard">
+        <b id="syncTitle">Versi Statis</b>
+        <span id="syncText">Data contoh di browser perangkat ini</span>
+        <div style="margin-top:10px;display:grid;gap:6px"><button class="btn btn-ghost" onclick="backupJson()">Cadangan JSON</button><button class="btn btn-ghost" onclick="resetContoh()">Atur Ulang Contoh</button></div>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost menu-fab" id="openMenu">☰</button>
+        <div>
+          <div class="village" id="villageName">Pemerintah Desa Sukamaju</div>
+          <div class="muted" id="villageMeta">Kab. Sejahtera · Tahun Anggaran: 2026</div>
+        </div>
+        <label class="search">
+          <span>⌕</span>
+          <input id="globalSearch" placeholder="Cari kegiatan, dokumen...">
+        </label>
+        <div class="userchip">
+          <div class="avatar" id="avatar">K</div>
+          <div>
+            <div id="userName">Memuat...</div>
+            <div class="muted" id="userRole"></div>
+          </div>
+          <button class="btn btn-ghost" id="logoutBtn">Keluar</button>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+      <nav class="mobile-nav" id="mobileNav"></nav>
+    </div>
+  </div>
+  
+  
+</div>
+<script>
+/* SPJ Desa versi statis: pengganti server/database.
+   Data contoh tersimpan di localStorage browser perangkat ini saja. */
+const SPJ_DB_KEY = "spj_desa_baru_db_v1";
+const SPJ_USER_KEY = "spj_desa_baru_user";
+const ROLE_MENUS = {
+  kades: ["dashboard", "pemeriksaan", "buku-kas", "laporan", "arsip"],
+  sekdes: ["dashboard", "pemeriksaan", "bukti", "laporan", "arsip"],
+  kaur_keuangan: ["dashboard", "data-induk", "kegiatan", "pengajuan", "bukti", "pajak", "pemeriksaan", "buku-kas", "laporan", "arsip"],
+  pelaksana: ["dashboard", "kegiatan", "pengajuan", "bukti"],
+  operator: ["dashboard", "data-induk", "kegiatan", "laporan"],
+  pengawas: ["dashboard", "kegiatan", "bukti", "buku-kas", "laporan", "arsip"],
+};
+const DOCS_NEEDED = {
+  barang: ["nota", "kuitansi", "foto_kegiatan"],
+  jasa: ["nota", "kuitansi", "foto_kegiatan", "kontrak"],
+  modal: ["nota", "kuitansi", "foto_kegiatan", "bast"],
+  honor: ["daftar_hadir", "kuitansi"],
+  perjalanan: ["kuitansi", "bukti_perjalanan"],
+  swakelola: ["daftar_hadir", "foto_kegiatan", "kuitansi"],
+};
+const DOC_LABEL = { nota: "Nota belanja", kuitansi: "Kuitansi", foto_kegiatan: "Foto kegiatan", daftar_hadir: "Daftar hadir", kontrak: "Kontrak / SPK", bast: "Berita acara serah terima", bukti_perjalanan: "Bukti perjalanan dinas" };
+
+function hitungPajakLokal({ jenis_belanja, nilai, punya_npwp, pkp }) {
+  const bruto = Math.round(Number(nilai) || 0);
+  const items = [];
+  if (pkp && ["barang", "jasa", "modal"].includes(jenis_belanja)) {
+    const dasar = Math.round(bruto / 1.12);
+    items.push({ jenis: "PPN", dasar, tarif: 12, nilai: bruto - dasar });
+  }
+  if ((jenis_belanja === "barang" || jenis_belanja === "modal") && bruto >= 2000000) {
+    const tarif = punya_npwp ? 1.5 : 3;
+    items.push({ jenis: "PPh 22", dasar: bruto, tarif, nilai: Math.round(bruto * tarif / 100) });
+  }
+  if (jenis_belanja === "jasa" || jenis_belanja === "swakelola") {
+    const tarif = punya_npwp ? 2 : 4;
+    items.push({ jenis: "PPh 23", dasar: bruto, tarif, nilai: Math.round(bruto * tarif / 100) });
+  }
+  if (jenis_belanja === "honor" || jenis_belanja === "perjalanan") {
+    const tarif = punya_npwp ? 5 : 6;
+    items.push({ jenis: "PPh 21", dasar: bruto, tarif, nilai: Math.round(bruto * tarif / 100) });
+  }
+  const totalPajak = items.reduce((s, x) => s + x.nilai, 0);
+  return { bruto, items, totalPajak, netto: bruto - totalPajak, catatan: "Hasil perhitungan adalah usulan. Kaur Keuangan meninjau sebelum pemungutan dan penyetoran." };
+}
+
+function seedDb() {
+  const db = {
+    desa: { id: 1, nama: "Pemerintah Desa Sukamaju", kabupaten: "Kab. Sejahtera", kecamatan: "Kec. Sukamaju", provinsi: "Jawa Tengah", kode_desa: "33.01.01.2001", alamat: "Jl. Raya Sukamaju No. 12", kepala_desa: "H. Slamet Riyadi", sekretaris: "Ahmad Fauzi, S.IP", kaur_keuangan: "Siti Rahmawati" },
+    tahun: [{ tahun: 2026, pagu: 2450000000, status: "aktif" }],
+    users: [
+      { id: 1, nama: "H. Slamet Riyadi", username: "kades", jabatan: "Kepala Desa", peran: "kades" },
+      { id: 2, nama: "Ahmad Fauzi, S.IP", username: "sekdes", jabatan: "Sekretaris Desa", peran: "sekdes" },
+      { id: 3, nama: "Siti Rahmawati", username: "kaur", jabatan: "Kaur Keuangan", peran: "kaur_keuangan" },
+      { id: 4, nama: "Budi Santoso", username: "tpk", jabatan: "Ketua TPK Pembangunan Jalan", peran: "pelaksana" },
+      { id: 5, nama: "Rina Wulandari", username: "kasi", jabatan: "Kasi Kesejahteraan", peran: "pelaksana" },
+      { id: 6, nama: "Dewi Lestari", username: "operator", jabatan: "Operator Desa", peran: "operator" },
+      { id: 7, nama: "H. Mahmud", username: "bpd", jabatan: "Ketua BPD", peran: "pengawas" },
+    ],
+    coa: [
+      ["4.1.1", "Dana Desa", "pendapatan", "Transfer"], ["4.2.1", "Alokasi Dana Desa", "pendapatan", "Transfer"],
+      ["4.3.1", "Bagi Hasil Pajak dan Retribusi", "pendapatan", "Transfer"], ["5.1.1", "Belanja Pegawai", "belanja", "Operasional"],
+      ["5.2.1", "Belanja Barang dan Jasa", "belanja", "Operasional"], ["5.2.2", "Belanja Modal", "belanja", "Modal"],
+      ["5.3.1", "Belanja Tidak Terduga", "belanja", "Darurat"], ["6.1.1", "Penyertaan Modal BUMDes", "pembiayaan", "Pengeluaran"],
+    ].map(([kode, nama, jenis, kelompok], i) => ({ id: i + 1, kode, nama, jenis, kelompok })),
+    bidang: [
+      [1, "01", "Penyelenggaraan Pemerintahan Desa"], [2, "02", "Pelaksanaan Pembangunan Desa"],
+      [3, "03", "Pembinaan Kemasyarakatan"], [4, "04", "Pemberdayaan Masyarakat"],
+      [5, "05", "Penanggulangan Bencana, Darurat dan Mendesak"],
+    ].map(([id, kode, nama]) => ({ id, kode, nama, tahun: 2026 })),
+    kegiatan: [
+      [1,"01.01","Penyediaan Operasional Kantor Desa",1,3,"ADD",180000000,90,"berjalan","2026-01-05"],
+      [2,"01.02","Penghasilan Tetap Perangkat Desa",1,3,"ADD",480000000,92,"berjalan","2026-01-02"],
+      [3,"01.03","Pengadaan ATK dan Barang Cetak",1,6,"ADD",45000000,80,"berjalan","2026-01-10"],
+      [4,"01.04","Pemeliharaan Kendaraan Dinas",1,3,"ADD",35000000,70,"berjalan","2026-02-01"],
+      [5,"02.01","Pembangunan Jalan Desa",2,4,"Dana Desa",350000000,100,"selesai","2026-03-01"],
+      [6,"02.02","Pembangunan Drainase Lingkungan",2,4,"Dana Desa",180000000,85,"berjalan","2026-04-01"],
+      [7,"02.03","Rehab Balai Desa",2,4,"Dana Desa",220000000,78,"berjalan","2026-03-15"],
+      [8,"02.04","Pengadaan Sarana Posyandu",2,5,"Dana Desa",95000000,40,"berjalan","2026-06-01"],
+      [9,"02.05","Pembangunan Sumur Bor",2,4,"Dana Desa",85000000,100,"selesai","2026-02-10"],
+      [10,"02.06","Penerangan Jalan Desa",2,4,"Dana Desa",70000000,100,"selesai","2026-02-20"],
+      [11,"03.01","Pembinaan PKK",3,5,"ADD",40000000,75,"berjalan","2026-01-15"],
+      [12,"03.02","Pembinaan Karang Taruna",3,5,"ADD",35000000,60,"berjalan","2026-02-01"],
+      [13,"03.03","Operasional Posyandu",3,5,"Dana Desa",55000000,80,"berjalan","2026-01-08"],
+      [14,"03.04","Kegiatan Hari Besar dan Keagamaan",3,5,"ADD",30000000,70,"berjalan","2026-03-01"],
+      [15,"04.01","Pelatihan UMKM Desa",4,5,"Dana Desa",75000000,75,"berjalan","2026-04-10"],
+      [16,"04.02","Pelatihan Pertanian Organik",4,5,"Dana Desa",60000000,100,"selesai","2026-03-05"],
+      [17,"04.03","Pengadaan Bibit dan Saprodi",4,5,"Dana Desa",50000000,100,"selesai","2026-02-12"],
+      [18,"04.04","Pelatihan Keterampilan Pemuda",4,5,"Dana Desa",40000000,55,"berjalan","2026-07-01"],
+      [19,"05.01","Kesiapsiagaan Bencana Desa",5,4,"Dana Desa",45000000,50,"berjalan","2026-01-20"],
+      [20,"05.02","Bantuan Langsung Tunai Dana Desa",5,3,"Dana Desa",80000000,100,"selesai","2026-01-10"],
+      [21,"02.07","Pembangunan Gedung PAUD",2,4,"Dana Desa",120000000,65,"berjalan","2026-05-01"],
+      [22,"01.05","Pengadaan Peralatan Pelayanan",1,6,"ADD",40000000,100,"selesai","2026-02-01"],
+      [23,"02.08","Rehab MCK Umum",2,4,"Dana Desa",40000000,100,"selesai","2026-03-08"],
+    ].map(([id,kode,nama,bidang_id,pelaksana_id,sumber_dana,anggaran,progress,status,tanggal_mulai]) =>
+      ({ id,kode,nama,bidang_id,pelaksana_id,sumber_dana,anggaran,progress,status,tanggal_mulai })),
+    penyedia: [
+      { id: 1, nama: "Toko Bangunan Sumber Rejeki (contoh)", punya_npwp: true, pkp: true },
+      { id: 2, nama: "CV Karya Mandiri (contoh)", punya_npwp: true, pkp: true },
+      { id: 3, nama: "UD Tani Makmur (contoh)", punya_npwp: false, pkp: false },
+      { id: 4, nama: "Percetakan Maju Jaya (contoh)", punya_npwp: true, pkp: false },
+      { id: 5, nama: "Koperasi Desa Sejahtera (contoh)", punya_npwp: true, pkp: true },
+    ],
+    pengajuan: [], dokumen: [], pajak: [], riwayat: [], kas: [], audit: [],
+    dokumenPenting: [
+      { nama: "Laporan SPJ Semester I 2026 (contoh)", tanggal: "2026-11-10", ukuran_label: "2,5 MB" },
+      { nama: "Rekap Realisasi Anggaran (contoh)", tanggal: "2026-11-09", ukuran_label: "320 KB" },
+      { nama: "Buku Kas Desa 2026 (contoh)", tanggal: "2026-11-08", ukuran_label: "1,1 MB" },
+    ],
+  };
+  let seq = 0, dokId = 0, pajakId = 0, kasId = 0;
+  const addKas = (tanggal, nomor_bukti, uraian, penerimaan, pengeluaran) =>
+    db.kas.push({ id: ++kasId, tanggal, nomor_bukti, uraian, penerimaan, pengeluaran });
+  [["2026-01-02","BKM-0001","Saldo awal kas desa (contoh)",85000000],["2026-01-15","BKM-0002","Penerimaan Dana Desa Termin I",700000000],
+   ["2026-03-10","BKM-0003","Penerimaan Alokasi Dana Desa Tahap I",280000000],["2026-04-20","BKM-0004","Penerimaan Dana Desa Termin II",650000000],
+   ["2026-07-12","BKM-0005","Penerimaan Alokasi Dana Desa Tahap II",260000000],["2026-08-18","BKM-0006","Penerimaan Dana Desa Termin III",450000000],
+   ["2026-09-05","BKM-0007","Bagi hasil pajak dan retribusi",45000000]].forEach(([t,n,u,v]) => addKas(t,n,u,v,0));
+
+  function addPengajuan(tanggal, kegiatan_id, jenis, uraian, total, penyedia_id, pemohon_id, status, tahap, missing) {
+    seq += 1;
+    const p = { id: seq, nomor: `SPJ-2026-${String(seq).padStart(4,"0")}`, kegiatan_id, pemohon_id,
+      jenis_belanja: jenis, uraian, volume: 1, satuan: "Paket", harga_satuan: total, total,
+      penyedia_id, tanggal, status, tahap, catatan: status === "dikembalikan" ? "Dokumen wajib belum lengkap. Mohon dilengkapi sebelum diajukan ulang." : null };
+    db.pengajuan.push(p);
+    for (const j of (DOCS_NEEDED[jenis] || ["nota","kuitansi"])) {
+      if (missing.includes(j)) continue;
+      dokId += 1;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='560'><rect width='800' height='560' fill='#f4f7f5'/><rect x='40' y='40' width='720' height='480' rx='16' fill='#fff' stroke='#0B6B43' stroke-width='4'/><text x='400' y='240' text-anchor='middle' font-family='Arial' font-size='32' fill='#0B6B43'>${(DOC_LABEL[j]||j).toUpperCase()} (CONTOH)</text><text x='400' y='290' text-anchor='middle' font-family='Arial' font-size='20' fill='#4b5d54'>${uraian}</text><text x='400' y='340' text-anchor='middle' font-family='Arial' font-size='18' fill='#7a8b82'>Nilai Rp ${total.toLocaleString("id-ID")} · Data contoh</text></svg>`;
+      db.dokumen.push({ id: dokId, pengajuan_id: p.id, kegiatan_id, jenis: j, nomor: `${j.toUpperCase()}-${p.id}`,
+        tanggal, nilai: total, nama_file: `contoh-${p.id}-${j}.svg`, path: "contoh",
+        data_url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), status: "terkunci" });
+    }
+    const pen = db.penyedia.find(x => x.id === penyedia_id) || db.penyedia[0];
+    const setor = status === "disetujui" || status === "diperiksa";
+    for (const item of hitungPajakLokal({ jenis_belanja: jenis, nilai: total, punya_npwp: pen.punya_npwp, pkp: pen.pkp }).items) {
+      pajakId += 1;
+      db.pajak.push({ id: pajakId, pengajuan_id: p.id, jenis: item.jenis, dasar: item.dasar, tarif: item.tarif,
+        nilai: item.nilai, ntpn: setor ? `NTPNCONTOH${p.id}` : null, status: setor ? "disetor" : "dipungut", tanggal });
+    }
+    if (status === "disetujui") {
+      db.riwayat.push(
+        { pengajuan_id: p.id, peran: "kaur_keuangan", user_id: 3, keputusan: "setuju", created_at: tanggal },
+        { pengajuan_id: p.id, peran: "sekdes", user_id: 2, keputusan: "setuju", created_at: tanggal },
+        { pengajuan_id: p.id, peran: "kades", user_id: 1, keputusan: "setuju", created_at: tanggal });
+      addKas(tanggal, p.nomor, uraian, 0, total);
+    } else if (status === "diperiksa" || status === "dikembalikan") {
+      db.riwayat.push({ pengajuan_id: p.id, peran: "kaur_keuangan", user_id: 3,
+        keputusan: status === "dikembalikan" ? "kembalikan" : "setuju", created_at: tanggal });
+      if (tahap === "kades") db.riwayat.push({ pengajuan_id: p.id, peran: "sekdes", user_id: 2, keputusan: "setuju", created_at: tanggal });
+    }
+    return p;
+  }
+  const monthly = [
+    ["2026-01-20",2,"honor","Pembayaran siltap perangkat Januari",40000000,3],["2026-01-25",1,"barang","Operasional kantor Januari",12000000,5],
+    ["2026-01-28",20,"honor","Penyaluran BLT Dana Desa Januari",8000000,5],["2026-02-12",2,"honor","Pembayaran siltap perangkat Februari",40000000,3],
+    ["2026-02-18",22,"modal","Pengadaan laptop dan printer pelayanan",40000000,1],["2026-02-22",17,"barang","Pengadaan bibit jagung dan pupuk",30000000,3],
+    ["2026-03-08",2,"honor","Pembayaran siltap perangkat Maret",40000000,3],["2026-03-15",5,"barang","Pembelian material jalan tahap 1",50000000,1],
+    ["2026-03-22",9,"swakelola","Pengeboran sumur bor Dusun Lor",15000000,2],["2026-04-10",2,"honor","Pembayaran siltap perangkat April",40000000,3],
+    ["2026-04-18",5,"swakelola","Upah pekerja jalan desa tahap 1",40000000,2],["2026-04-25",7,"barang","Material rehab balai desa",40000000,1],
+    ["2026-05-09",2,"honor","Pembayaran siltap perangkat Mei",40000000,3],["2026-05-16",6,"barang","Material drainase lingkungan",55000000,1],
+    ["2026-05-24",16,"jasa","Pelatihan pertanian organik tahap 1",45000000,2],["2026-06-11",2,"honor","Pembayaran siltap perangkat Juni",40000000,3],
+    ["2026-06-18",5,"barang","Pembelian material jalan tahap 2",50000000,1],["2026-06-26",10,"modal","Pengadaan lampu penerangan jalan",45000000,1],
+    ["2026-07-08",2,"honor","Pembayaran siltap perangkat Juli",40000000,3],["2026-07-16",9,"swakelola","Instalasi pompa dan bak sumur bor",40000000,2],
+    ["2026-07-22",21,"barang","Material pembangunan PAUD",70000000,1],["2026-08-07",2,"honor","Pembayaran siltap perangkat Agustus",40000000,3],
+    ["2026-08-14",5,"swakelola","Upah pekerja jalan desa tahap 2",40000000,2],["2026-08-21",23,"swakelola","Rehab MCK umum Dusun Kidul",40000000,2],
+    ["2026-08-28",13,"barang","Operasional posyandu semester II",25000000,5],["2026-09-10",2,"honor","Pembayaran siltap perangkat September",40000000,3],
+    ["2026-09-17",7,"jasa","Ongkos tukang rehab balai desa",70000000,2],["2026-09-24",15,"jasa","Pelatihan UMKM tahap 1",50000000,2],
+    ["2026-10-09",2,"honor","Pembayaran siltap perangkat Oktober",40000000,3],["2026-10-15",6,"swakelola","Upah pembangunan drainase",55000000,2],
+    ["2026-10-22",1,"barang","Operasional kantor semester II",40000000,5],["2026-10-28",20,"honor","Penyaluran BLT Dana Desa tahap akhir",35000000,5],
+    ["2026-11-06",2,"honor","Pembayaran siltap perangkat November",40000000,3],["2026-11-08",5,"barang","Material finishing jalan desa",50000000,1],
+    ["2026-11-12",16,"jasa","Pelatihan pertanian organik tahap 2",15000000,2],["2026-11-18",3,"barang","Pengadaan ATK semester II",25000000,4],
+    ["2026-11-25",11,"honor","Kegiatan pembinaan PKK",25000000,5],["2026-12-04",2,"honor","Pembayaran siltap perangkat Desember",40000000,3],
+    ["2026-12-10",4,"jasa","Servis kendaraan dinas",20000000,2],["2026-12-15",12,"honor","Kegiatan karang taruna",20000000,5],
+    ["2026-12-18",14,"barang","Perlengkapan kegiatan hari besar",20000000,5],["2026-12-20",18,"jasa","Pelatihan keterampilan pemuda",20000000,2],
+    ["2026-12-22",19,"barang","Pengadaan perlengkapan kesiapsiagaan",20000000,1],["2026-12-23",17,"barang","Pengadaan saprodi musim tanam kedua",20000000,3],
+    ["2026-11-28",10,"jasa","Pemeliharaan lampu penerangan jalan",20000000,2],["2026-12-21",1,"barang","Operasional kantor akhir tahun",50000000,5],
+  ];
+  const incomplete = new Set([8, 15, 18]);
+  for (const [t,k,j,u,total,pen] of monthly)
+    addPengajuan(t,k,j,u,total,pen,5,"disetujui","selesai", incomplete.has(k) ? ["foto_kegiatan"] : []);
+  const pending = [
+    ["2026-11-10",5,"barang","Pembelian material jalan",15000000,1,4,"menunggu","kaur",["foto_kegiatan"]],
+    ["2026-12-02",8,"modal","Pengadaan meja periksa posyandu",18000000,1,5,"menunggu","kaur",["bast"]],
+    ["2026-12-05",15,"jasa","Honor narasumber pelatihan UMKM tahap 2",12000000,2,5,"menunggu","kaur",[]],
+    ["2026-12-08",21,"swakelola","Upah tukang pembangunan PAUD",15000000,2,4,"menunggu","kaur",[]],
+    ["2026-12-11",1,"barang","Pembelian tinta dan kertas pelayanan",3500000,4,6,"menunggu","kaur",[]],
+    ["2026-12-14",18,"jasa","Sewa tempat pelatihan pemuda",4000000,2,5,"menunggu","kaur",["kontrak"]],
+    ["2026-12-16",19,"barang","Pembelian tenda darurat desa",7500000,1,4,"menunggu","kaur",[]],
+    ["2026-11-12",8,"modal","Pengadaan timbangan bayi posyandu",14000000,1,5,"diperiksa","sekdes",["foto_kegiatan"]],
+    ["2026-11-15",6,"barang","Material tambahan drainase",8000000,1,4,"diperiksa","sekdes",[]],
+    ["2026-11-18",7,"barang","Cat dan keramik balai desa",9000000,1,4,"diperiksa","kades",[]],
+    ["2026-11-20",15,"honor","Uang transport peserta UMKM",6000000,5,5,"diperiksa","sekdes",[]],
+    ["2026-11-22",21,"barang","Material atap gedung PAUD",11000000,1,4,"diperiksa","kades",[]],
+    ["2026-11-25",13,"barang","PMT penyuluhan posyandu",4500000,5,5,"diperiksa","sekdes",[]],
+    ["2026-11-27",11,"honor","Honor kader PKK Desember",3000000,5,5,"diperiksa","kades",[]],
+    ["2026-12-01",3,"barang","Cetak formulir administrasi desa",2500000,4,6,"diperiksa","sekdes",[]],
+    ["2026-12-03",12,"honor","Konsumsi rapat karang taruna",2000000,5,5,"diperiksa","kades",[]],
+    ["2026-12-06",4,"jasa","Penggantian aki kendaraan dinas",1800000,2,3,"diperiksa","sekdes",[]],
+    ["2026-12-09",14,"barang","Konsumsi kegiatan keagamaan",3500000,5,5,"diperiksa","kades",[]],
+    ["2026-12-13",18,"jasa","Honor pelatih keterampilan pemuda",5000000,2,5,"diperiksa","sekdes",[]],
+    ["2026-11-09",8,"modal","Pengadaan lemari obat posyandu",8000000,1,5,"dikembalikan","pemohon",["nota","bast"]],
+    ["2026-11-21",15,"jasa","Dokumentasi pelatihan UMKM",2500000,2,5,"dikembalikan","pemohon",["foto_kegiatan"]],
+  ];
+  for (const [t,k,j,u,total,pen,pem,st,th,miss] of pending) addPengajuan(t,k,j,u,total,pen,pem,st,th,miss);
+  addPengajuan("2026-12-21",8,"barang","Pembelian obat-obatan posyandu",2500000,5,5,"draf","pemohon",["nota","kuitansi","foto_kegiatan"]);
+  db.audit = [
+    [4,"pelaksana","buat_pengajuan","pengajuan",1,"2026-11-10"],[3,"kaur_keuangan","verifikasi","pengajuan",1,"2026-11-11"],
+    [2,"sekdes","verifikasi","pengajuan",1,"2026-11-12"],[1,"kades","setujui","pengajuan",1,"2026-11-13"],
+    [5,"pelaksana","kembalikan","pengajuan",null,"2026-11-14"],[6,"operator","ubah_data_induk","kegiatan",8,"2026-11-15"],
+  ].map(([user_id,peran,aksi,objek,objek_id,t],i) => ({ id: i+1, user_id, peran, aksi, objek, objek_id, created_at: t + "T10:00:00" }));
+  db.seq = { pengajuan: seq, dokumen: dokId, pajak: pajakId, kas: kasId };
+  return db;
+}
+
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(SPJ_DB_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { /* data rusak: mulai dari contoh */ }
+  const db = seedDb();
+  saveDb(db);
+  return db;
+}
+function saveDb(db) {
+  try { localStorage.setItem(SPJ_DB_KEY, JSON.stringify(db)); }
+  catch (e) { throw new Error("Penyimpanan browser penuh. Unduh cadangan JSON lalu atur ulang data contoh."); }
+}
+function currentUser(db) {
+  try {
+    const id = Number(JSON.parse(localStorage.getItem(SPJ_USER_KEY) || "null"));
+    return db.users.find(u => u.id === id) || null;
+  } catch (e) { return null; }
+}
+function audit(db, user, aksi, objek, objek_id) {
+  db.audit.push({ id: db.audit.length + 1, user_id: user ? user.id : null, peran: user ? user.peran : "-",
+    aksi, objek, objek_id: objek_id || null, created_at: new Date().toISOString() });
+}
+function realisasiKegiatan(db, id) {
+  return db.pengajuan.filter(p => p.kegiatan_id === id && p.status === "disetujui").reduce((s,p) => s + p.total, 0);
+}
+function terpakaiKegiatan(db, id, exceptId) {
+  return db.pengajuan.filter(p => p.kegiatan_id === id && ["menunggu","diperiksa","disetujui"].includes(p.status) && p.id !== exceptId)
+    .reduce((s,p) => s + p.total, 0);
+}
+function checklist(db, p) {
+  const docs = db.dokumen.filter(d => d.pengajuan_id === p.id);
+  const items = (DOCS_NEEDED[p.jenis_belanja] || []).map(j => ({
+    kode: j, nama: DOC_LABEL[j] || j, status: docs.some(d => d.jenis === j) ? "lolos" : "kurang" }));
+  const pajak = db.pajak.filter(x => x.pengajuan_id === p.id);
+  if (pajak.length) items.push({ kode: "bukti_setor_pajak", nama: "Bukti setor pajak",
+    status: pajak.some(x => x.status !== "disetor" || !x.ntpn) ? "perlu_ditinjau" : "lolos" });
+  const keg = db.kegiatan.find(k => k.id === p.kegiatan_id);
+  items.push({ kode: "tanggal", nama: "Tanggal belanja dalam masa kegiatan",
+    status: keg && p.tanggal < keg.tanggal_mulai ? "perlu_ditinjau" : "lolos" });
+  const lolos = items.filter(i => i.status === "lolos").length;
+  return { items, persen: items.length ? Math.round(lolos / items.length * 100) : 0,
+    lengkap: items.every(i => i.status === "lolos") };
+}
+function enrichKegiatan(db, k) {
+  const realisasi = realisasiKegiatan(db, k.id);
+  const approved = db.pengajuan.filter(p => p.kegiatan_id === k.id && p.status === "disetujui");
+  const lengkapCount = approved.filter(p => checklist(db, p).lengkap).length;
+  return { ...k,
+    bidang_nama: (db.bidang.find(b => b.id === k.bidang_id) || {}).nama || "-",
+    pelaksana_nama: (db.users.find(u => u.id === k.pelaksana_id) || {}).nama || "-",
+    realisasi, sisa: k.anggaran - terpakaiKegiatan(db, k.id),
+    spj_lengkap: approved.length > 0 && lengkapCount === approved.length,
+    spj_persen: approved.length ? Math.round(lengkapCount / approved.length * 100) : 0 };
+}
+function enrichPengajuan(db, p) {
+  const check = checklist(db, p);
+  return { ...p,
+    kegiatan: enrichKegiatan(db, db.kegiatan.find(k => k.id === p.kegiatan_id)),
+    kegiatan_nama: (db.kegiatan.find(k => k.id === p.kegiatan_id) || {}).nama || "-",
+    pemohon: db.users.find(u => u.id === p.pemohon_id) || null,
+    penyedia: db.penyedia.find(x => x.id === p.penyedia_id) || null,
+    dokumen: db.dokumen.filter(d => d.pengajuan_id === p.id),
+    pajak: db.pajak.filter(x => x.pengajuan_id === p.id),
+    riwayat: db.riwayat.filter(r => r.pengajuan_id === p.id),
+    checklist: check.items, kelengkapan: check.persen };
+}
+
+async function localApi(url, options = {}) {
+  const db = loadDb();
+  const user = currentUser(db);
+  const method = (options.method || "GET").toUpperCase();
+  const [path, queryString] = String(url).split("?");
+  const q = new URLSearchParams(queryString || "");
+  const body = options.body || {};
+  const needUser = () => { if (!user) throw new Error("Silakan masuk terlebih dahulu."); };
+  const needWrite = () => { needUser(); if (user.peran === "pengawas") throw new Error("Akun pengawas hanya dapat melihat data."); };
+  let m;
+
+  if (path === "/api/auth/me") { needUser(); return { user, menus: ROLE_MENUS[user.peran] }; }
+  if (path === "/api/auth/logout") { localStorage.removeItem(SPJ_USER_KEY); return { ok: true }; }
+  if (path === "/api/meta") { needUser(); return {
+    kegiatan: db.kegiatan.map(k => ({ id: k.id, kode: k.kode, nama: k.nama, anggaran: k.anggaran })),
+    penyedia: db.penyedia, bidang: db.bidang, users: db.users }; }
+  if (path === "/api/dashboard") { needUser();
+    const anggaran = db.kegiatan.reduce((s,k) => s + k.anggaran, 0);
+    const realisasi = db.pengajuan.filter(p => p.status === "disetujui").reduce((s,p) => s + p.total, 0);
+    const lengkap = db.kegiatan.filter(k => enrichKegiatan(db,k).spj_lengkap).length;
+    let kum = 0;
+    const chart = Array.from({length:12}, (_,i) => {
+      const bulan = i + 1;
+      const real = db.pengajuan.filter(p => p.status === "disetujui" && Number(p.tanggal.slice(5,7)) === bulan)
+        .reduce((s,p) => s + p.total, 0);
+      kum += real; return { bulan, realisasi: real, kumulatif: kum };
+    });
+    const order = { "Pembangunan Jalan Desa":0, "Pelatihan UMKM Desa":1, "Pengadaan Sarana Posyandu":2 };
+    return { desa: db.desa, tahun: db.tahun[0],
+      kpi: { anggaran, realisasi, sisa: anggaran - realisasi,
+        spj_lengkap: db.kegiatan.length ? Math.round(lengkap / db.kegiatan.length * 100) : 0 },
+      chart,
+      antrean: { diperiksa: db.pengajuan.filter(p=>p.status==="diperiksa").length,
+        menunggu: db.pengajuan.filter(p=>p.status==="menunggu").length,
+        dikembalikan: db.pengajuan.filter(p=>p.status==="dikembalikan").length },
+      kegiatanTerbaru: [...db.kegiatan].sort((a,b) => (order[a.nama]??3)-(order[b.nama]??3) || a.id-b.id)
+        .slice(0,5).map(k => enrichKegiatan(db,k)),
+      dokumen: db.dokumenPenting };
+  }
+  if (path === "/api/data-induk") { needUser(); return { desa: db.desa, tahun: db.tahun, users: db.users, coa: db.coa }; }
+  if (path === "/api/desa" && method === "PUT") { needWrite(); Object.assign(db.desa, body);
+    audit(db,user,"ubah_profil_desa","desa",1); saveDb(db); return { ok: true }; }
+  if (path === "/api/coa" && method === "POST") { needWrite();
+    if (db.coa.some(c => c.kode === body.kode)) throw new Error("Kode rekening sudah ada.");
+    db.coa.push({ id: db.coa.length + 1, kode: body.kode, nama: body.nama, jenis: body.jenis, kelompok: "-" });
+    audit(db,user,"tambah_rekening","coa",null); saveDb(db); return { ok: true }; }
+  if (path === "/api/kegiatan" && method === "GET") { needUser(); return db.kegiatan.map(k => enrichKegiatan(db,k)); }
+  if (path === "/api/kegiatan" && method === "POST") { needWrite();
+    const id = Math.max(0, ...db.kegiatan.map(k=>k.id)) + 1;
+    db.kegiatan.push({ id, kode: body.kode, nama: body.nama, bidang_id: Number(body.bidang_id),
+      pelaksana_id: Number(body.pelaksana_id), sumber_dana: body.sumber_dana || "Dana Desa",
+      anggaran: Number(body.anggaran) || 0, progress: 0, status: "berjalan",
+      tanggal_mulai: new Date().toISOString().slice(0,10) });
+    audit(db,user,"tambah_kegiatan","kegiatan",id); saveDb(db); return { id }; }
+  if ((m = path.match(/^\/api\/kegiatan\/(\d+)$/))) { needUser();
+    const k = db.kegiatan.find(x => x.id === Number(m[1]));
+    if (!k) throw new Error("Kegiatan tidak ditemukan.");
+    return enrichKegiatan(db,k); }
+  if (path === "/api/pengajuan" && method === "GET") { needUser();
+    return [...db.pengajuan].sort((a,b) => b.id - a.id).map(p => enrichPengajuan(db,p)); }
+  if (path === "/api/pengajuan" && method === "POST") { needWrite();
+    const keg = db.kegiatan.find(k => k.id === Number(body.kegiatan_id));
+    if (!keg) throw new Error("Kegiatan tidak ditemukan.");
+    const total = Math.round(Number(body.volume || 1) * Number(body.harga_satuan || 0));
+    if (total <= 0) throw new Error("Total belanja harus lebih dari nol.");
+    if (total > keg.anggaran - terpakaiKegiatan(db, keg.id))
+      throw new Error(`Total melebihi sisa anggaran kegiatan ${keg.nama}.`);
+    db.seq.pengajuan += 1;
+    const p = { id: db.seq.pengajuan, nomor: `SPJ-2026-${String(db.seq.pengajuan).padStart(4,"0")}`,
+      kegiatan_id: keg.id, pemohon_id: user.id, jenis_belanja: body.jenis_belanja, uraian: body.uraian,
+      volume: Number(body.volume || 1), satuan: body.satuan || "Paket",
+      harga_satuan: Number(body.harga_satuan || 0), total, penyedia_id: Number(body.penyedia_id) || null,
+      tanggal: body.tanggal || new Date().toISOString().slice(0,10),
+      status: "draf", tahap: "pemohon", catatan: null };
+    db.pengajuan.push(p);
+    const pen = db.penyedia.find(x => x.id === p.penyedia_id) || { punya_npwp: false, pkp: false };
+    for (const item of hitungPajakLokal({ jenis_belanja: p.jenis_belanja, nilai: total,
+        punya_npwp: pen.punya_npwp, pkp: pen.pkp }).items) {
+      db.seq.pajak += 1;
+      db.pajak.push({ id: db.seq.pajak, pengajuan_id: p.id, jenis: item.jenis, dasar: item.dasar,
+        tarif: item.tarif, nilai: item.nilai, ntpn: null, status: "dipungut", tanggal: p.tanggal });
+    }
+    audit(db,user,"buat_pengajuan","pengajuan",p.id); saveDb(db); return { id: p.id, nomor: p.nomor }; }
+  if ((m = path.match(/^\/api\/pengajuan\/(\d+)\/ajukan$/)) && method === "POST") { needWrite();
+    const p = db.pengajuan.find(x => x.id === Number(m[1]));
+    if (!p) throw new Error("Pengajuan tidak ditemukan.");
+    p.status = "menunggu"; p.tahap = "kaur"; p.catatan = null;
+    audit(db,user,"ajukan_pengajuan","pengajuan",p.id); saveDb(db); return { ok: true }; }
+  if ((m = path.match(/^\/api\/pengajuan\/(\d+)$/))) { needUser();
+    const p = db.pengajuan.find(x => x.id === Number(m[1]));
+    if (!p) throw new Error("Pengajuan tidak ditemukan.");
+    return enrichPengajuan(db,p); }
+  if (path === "/api/dokumen" && method === "GET") { needUser();
+    const query = (q.get("q") || "").toLowerCase(), jenis = q.get("jenis") || "";
+    return db.dokumen.filter(d => (!jenis || d.jenis === jenis) &&
+      (!query || JSON.stringify(d).toLowerCase().includes(query) ||
+        ((db.kegiatan.find(k=>k.id===d.kegiatan_id)||{}).nama||"").toLowerCase().includes(query)))
+      .map(d => ({ ...d, kegiatan_nama: (db.kegiatan.find(k=>k.id===d.kegiatan_id)||{}).nama || "-" }))
+      .sort((a,b) => b.id - a.id); }
+  if (path === "/api/dokumen" && method === "POST") { needWrite();
+    const fd = body;
+    const file = fd && typeof fd.get === "function" ? fd.get("berkas") : null;
+    const pengajuanId = Number(fd && fd.get ? fd.get("pengajuan_id") : body.pengajuan_id);
+    const p = db.pengajuan.find(x => x.id === pengajuanId);
+    if (!p) throw new Error("Pengajuan tidak ditemukan.");
+    let dataUrl = null;
+    if (file && file.size && file.size <= 1500000) {
+      dataUrl = await new Promise((resolve) => {
+        const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => resolve(null);
+        r.readAsDataURL(file);
+      });
+    }
+    db.seq.dokumen += 1;
+    db.dokumen.push({ id: db.seq.dokumen, pengajuan_id: p.id, kegiatan_id: p.kegiatan_id,
+      jenis: (fd.get && fd.get("jenis")) || "nota", nomor: `NOTA-${p.id}`,
+      tanggal: p.tanggal, nilai: p.total, nama_file: file ? file.name : "bukti",
+      path: dataUrl ? "lokal" : null, data_url: dataUrl, status: "terunggah" });
+    audit(db,user,"unggah_bukti","pengajuan",p.id); saveDb(db); return { ok: true }; }
+  if (path === "/api/pajak" && method === "GET") { needUser();
+    const rekapMap = {};
+    for (const r of db.pajak) {
+      rekapMap[r.jenis] = rekapMap[r.jenis] || { jenis: r.jenis, total: 0, disetor: 0 };
+      rekapMap[r.jenis].total += r.nilai;
+      if (r.status === "disetor") rekapMap[r.jenis].disetor += r.nilai;
+    }
+    return { rekap: Object.values(rekapMap),
+      rows: [...db.pajak].sort((a,b)=>b.id-a.id).slice(0,80).map(r => {
+        const p = db.pengajuan.find(x=>x.id===r.pengajuan_id) || {};
+        return { ...r, nomor: p.nomor || "-", uraian: p.uraian || "-", tanggal: r.tanggal || p.tanggal }; }) }; }
+  if (path === "/api/pajak/hitung" && method === "POST") { needUser();
+    let punya = body.punya_npwp, pkp = body.pkp;
+    if (body.penyedia_id) {
+      const pen = db.penyedia.find(x => x.id === Number(body.penyedia_id));
+      if (pen) { punya = pen.punya_npwp; pkp = pen.pkp; }
+    }
+    return hitungPajakLokal({ jenis_belanja: body.jenis_belanja, nilai: body.nilai, punya_npwp: punya, pkp }); }
+  if ((m = path.match(/^\/api\/pajak\/(\d+)\/setor$/)) && method === "POST") { needWrite();
+    const r = db.pajak.find(x => x.id === Number(m[1]));
+    if (!r) throw new Error("Data pajak tidak ditemukan.");
+    r.status = "disetor"; r.ntpn = body.ntpn;
+    audit(db,user,"setor_pajak","pajak",r.id); saveDb(db); return { ok: true }; }
+  if (path === "/api/pemeriksaan") { needUser();
+    return db.pengajuan.filter(p => ["menunggu","diperiksa"].includes(p.status))
+      .sort((a,b)=>b.id-a.id).map(p => enrichPengajuan(db,p)); }
+  if ((m = path.match(/^\/api\/pemeriksaan\/(\d+)\/lanjut$/)) && method === "POST") { needWrite();
+    const p = db.pengajuan.find(x => x.id === Number(m[1]));
+    if (!p) throw new Error("Pengajuan tidak ditemukan.");
+    const tahapRole = { kaur: "kaur_keuangan", sekdes: "sekdes", kades: "kades" }[p.tahap];
+    if (user.peran !== tahapRole)
+      throw new Error(`Tahap ini menunggu ${tahapRole === "kaur_keuangan" ? "Kaur Keuangan" : tahapRole === "sekdes" ? "Sekretaris Desa" : "Kepala Desa"}. Masuk dengan peran itu untuk meneruskan.`);
+    db.riwayat.push({ pengajuan_id: p.id, peran: user.peran, user_id: user.id, keputusan: "setuju",
+      created_at: new Date().toISOString().slice(0,10) });
+    if (p.tahap === "kaur") { p.status = "diperiksa"; p.tahap = "sekdes"; }
+    else if (p.tahap === "sekdes") { p.tahap = "kades"; }
+    else if (p.tahap === "kades") {
+      p.status = "disetujui"; p.tahap = "selesai";
+      db.seq.kas += 1;
+      db.kas.push({ id: db.seq.kas, tanggal: p.tanggal, nomor_bukti: p.nomor, uraian: p.uraian, penerimaan: 0, pengeluaran: p.total });
+    }
+    audit(db,user,"verifikasi","pengajuan",p.id); saveDb(db); return { ok: true }; }
+  if ((m = path.match(/^\/api\/pemeriksaan\/(\d+)\/kembalikan$/)) && method === "POST") { needWrite();
+    const p = db.pengajuan.find(x => x.id === Number(m[1]));
+    if (!p) throw new Error("Pengajuan tidak ditemukan.");
+    if (!body.alasan) throw new Error("Alasan pengembalian wajib diisi.");
+    p.status = "dikembalikan"; p.tahap = "pemohon"; p.catatan = body.alasan;
+    db.riwayat.push({ pengajuan_id: p.id, peran: user.peran, user_id: user.id, keputusan: "kembalikan",
+      created_at: new Date().toISOString().slice(0,10) });
+    audit(db,user,"kembalikan","pengajuan",p.id); saveDb(db); return { ok: true }; }
+  if (path === "/api/buku-kas") { needUser();
+    let saldo = 0;
+    const buku = [...db.kas].sort((a,b) => a.tanggal.localeCompare(b.tanggal) || a.id - b.id)
+      .map(r => { saldo += r.penerimaan - r.pengeluaran; return { ...r, saldo }; });
+    return { buku, total_penerimaan: db.kas.reduce((s,r)=>s+r.penerimaan,0),
+      total_pengeluaran: db.kas.reduce((s,r)=>s+r.pengeluaran,0), saldo_akhir: saldo }; }
+  if (path === "/api/laporan") { needUser();
+    return {
+      bidang: db.bidang.map(b => {
+        const kegs = db.kegiatan.filter(k => k.bidang_id === b.id);
+        const anggaran = kegs.reduce((s,k)=>s+k.anggaran,0);
+        const realisasi = kegs.reduce((s,k)=>s+realisasiKegiatan(db,k.id),0);
+        return { nama: b.nama, anggaran, realisasi, sisa: anggaran - realisasi,
+          persen: anggaran ? Math.round(realisasi/anggaran*100) : 0 };
+      }),
+      kegiatan: db.kegiatan.map(k => { const realisasi = realisasiKegiatan(db,k.id);
+        return { kode: k.kode, nama: k.nama, anggaran: k.anggaran, realisasi, sisa: k.anggaran - realisasi }; }),
+    }; }
+  if (path === "/api/arsip") { needUser();
+    const query = (q.get("q") || "").toLowerCase();
+    return db.dokumen.map(d => { const p = db.pengajuan.find(x=>x.id===d.pengajuan_id) || {};
+      return { ...d, kegiatan_nama: (db.kegiatan.find(k=>k.id===d.kegiatan_id)||{}).nama || "-",
+        nomor_pengajuan: p.nomor || "-", penyedia_nama: (db.penyedia.find(x=>x.id===p.penyedia_id)||{}).nama || "-" }; })
+      .filter(d => !query || JSON.stringify(d).toLowerCase().includes(query))
+      .sort((a,b)=>b.id-a.id); }
+  if (path === "/api/audit") { needUser();
+    const query = (q.get("q") || "").toLowerCase();
+    return [...db.audit].sort((a,b)=>b.id-a.id)
+      .map(a => ({ ...a, nama_user: (db.users.find(u=>u.id===a.user_id)||{}).nama || "-" }))
+      .filter(a => !query || JSON.stringify(a).toLowerCase().includes(query)); }
+  throw new Error("Fitur ini tidak tersedia di versi statis.");
+}
+
+function downloadText(filename, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: type || "text/plain;charset=utf-8" }));
+  a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function exportCsv(jenis) {
+  const db = loadDb();
+  const esc = (v) => `"${String(v ?? "").replaceAll('"','""')}"`;
+  let rows;
+  if (jenis === "buku-kas") {
+    const d = await localApi("/api/buku-kas");
+    rows = [["Tanggal","Bukti","Uraian","Penerimaan","Pengeluaran","Saldo"],
+      ...d.buku.map(r => [r.tanggal, r.nomor_bukti, r.uraian, r.penerimaan, r.pengeluaran, r.saldo])];
+  } else {
+    const d = await localApi("/api/laporan");
+    rows = [["Kode","Kegiatan","Anggaran","Realisasi","Sisa"],
+      ...d.kegiatan.map(k => [k.kode, k.nama, k.anggaran, k.realisasi, k.sisa])];
+  }
+  downloadText(`spj-desa-${jenis}.csv`, rows.map(r => r.map(esc).join(";")).join("\n"), "text/csv;charset=utf-8");
+}
+function printReport(jenis) {
+  const db = loadDb();
+  const rp = (n) => "Rp " + Number(n||0).toLocaleString("id-ID");
+  const rows = db.kegiatan.map(k => { const real = realisasiKegiatan(db,k.id);
+    return `<tr><td>${k.kode}</td><td>${k.nama}</td><td>${rp(k.anggaran)}</td><td>${rp(real)}</td><td>${rp(k.anggaran-real)}</td></tr>`; }).join("");
+  const w = window.open("", "_blank");
+  w.document.write(`<html><head><title>Laporan SPJ Desa</title><style>body{font-family:Arial}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:6px;text-align:left}</style></head><body>
+    <h2>${db.desa.nama}</h2><p>Laporan ${jenis === "semester" ? "Semester I" : "Realisasi"} Tahun Anggaran 2026 (data contoh, versi statis)</p>
+    <table><tr><th>Kode</th><th>Kegiatan</th><th>Anggaran</th><th>Realisasi</th><th>Sisa</th></tr>${rows}</table>
+    <script>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+function backupJson() {
+  downloadText("cadangan-spj-desa-baru.json", localStorage.getItem(SPJ_DB_KEY) || "{}", "application/json");
+}
+function resetContoh() {
+  if (!confirm("Atur ulang ke data contoh awal? Perubahan di browser ini akan hilang.")) return;
+  localStorage.removeItem(SPJ_DB_KEY);
+  loadDb();
+  location.hash = "dashboard";
+  location.reload();
+}
+
+const OfflineStore = {
+  key: "spj_desa_baru_luring",
+  queueKey: "spj_desa_baru_antrean",
+  isLuring() {
+    return localStorage.getItem(this.key) === "1" || !navigator.onLine;
+  },
+  setLuring(on) {
+    localStorage.setItem(this.key, on ? "1" : "0");
+  },
+  drafts() {
+    try { return JSON.parse(localStorage.getItem(this.queueKey) || "[]"); }
+    catch { return []; }
+  },
+  saveDraft(payload) {
+    const items = this.drafts();
+    const id = payload.localId || `luring-${Date.now()}`;
+    const next = items.filter((x) => x.localId !== id);
+    next.push({ ...payload, localId: id, savedAt: new Date().toISOString() });
+    localStorage.setItem(this.queueKey, JSON.stringify(next));
+    return id;
+  },
+  remove(localId) {
+    localStorage.setItem(this.queueKey, JSON.stringify(this.drafts().filter((x) => x.localId !== localId)));
+  },
+  async sync(api) {
+    if (!navigator.onLine || localStorage.getItem(this.key) === "1") {
+      return { synced: 0, pending: this.drafts().length };
+    }
+    let synced = 0;
+    for (const item of this.drafts()) {
+      try {
+        const created = await api("/api/pengajuan", { method: "POST", body: item });
+        if (item.ajukan && created.id) {
+          await api(`/api/pengajuan/${created.id}/ajukan`, { method: "POST", body: {} });
+        }
+        this.remove(item.localId);
+        synced += 1;
+      } catch (err) {
+        item.error = err.message;
+      }
+    }
+    return { synced, pending: this.drafts().length };
+  },
+};
+
+const MENU = [
+  { id: "dashboard", label: "Dashboard", icon: "⌂" },
+  { id: "data-induk", label: "Data Induk", icon: "▣" },
+  { id: "kegiatan", label: "Kegiatan & RAB", icon: "☰" },
+  { id: "pengajuan", label: "Pengajuan Belanja", icon: "✈" },
+  { id: "bukti", label: "Bukti & Dokumen", icon: "🗀" },
+  { id: "pajak", label: "Pajak", icon: "%" },
+  { id: "pemeriksaan", label: "Pemeriksaan SPJ", icon: "☑" },
+  { id: "buku-kas", label: "Buku Kas", icon: "▤" },
+  { id: "laporan", label: "Laporan", icon: "▥" },
+  { id: "arsip", label: "Arsip & Audit", icon: "▦" },
+];
+
+const state = {
+  user: null,
+  menus: [],
+  meta: null,
+  page: "dashboard",
+  flash: null,
+};
+
+const $ = (sel) => document.querySelector(sel);
+const content = $("#content");
+
+function rp(n) {
+  return "Rp " + Number(n || 0).toLocaleString("id-ID");
+}
+function rpShort(n) {
+  const v = Number(n || 0);
+  if (v >= 1_000_000_000) return `Rp ${(v / 1_000_000_000).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M`;
+  if (v >= 1_000_000) return `Rp ${(v / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 0 })} Jt`;
+  return rp(v);
+}
+function tgl(s) {
+  if (!s) return "-";
+  return new Date(s).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+}
+function statusBadge(status) {
+  const map = {
+    draf: ["gray", "Draf"],
+    menunggu: ["amber", "Menunggu"],
+    diperiksa: ["blue", "Diperiksa"],
+    dikembalikan: ["red", "Dikembalikan"],
+    disetujui: ["green", "Disetujui"],
+    berjalan: ["blue", "Berjalan"],
+    selesai: ["green", "Selesai"],
+    lolos: ["green", "Lolos"],
+    kurang: ["amber", "Kurang"],
+    perlu_ditinjau: ["red", "Perlu ditinjau"],
+    proses: ["amber", "Dalam Proses"],
+  };
+  const [cls, label] = map[status] || ["gray", status];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+async function api(url, options = {}) { return localApi(url, options); }
+
+function flash(message, kind = "ok") {
+  state.flash = { message, kind };
+}
+function flashHtml() {
+  if (!state.flash) return "";
+  const html = `<div class="alert ${state.flash.kind}">${state.flash.message}</div>`;
+  state.flash = null;
+  return html;
+}
+
+function can(menu) {
+  return state.menus.includes(menu);
+}
+
+function renderNav() {
+  const items = MENU.filter((m) => can(m.id));
+  $("#sideNav").innerHTML = items.map((m) => `<button class="nav-btn ${state.page === m.id ? "active" : ""}" data-page="${m.id}">${m.icon} ${m.label}</button>`).join("");
+  const mobile = items.slice(0, 4);
+  $("#mobileNav").innerHTML = mobile.map((m) => `<button class="${state.page === m.id ? "active" : ""}" data-page="${m.id}">${m.label.split(" ")[0]}</button>`).join("");
+  document.querySelectorAll("[data-page]").forEach((btn) => {
+    btn.addEventListener("click", () => go(btn.dataset.page));
+  });
+}
+
+function go(page) {
+  state.page = page;
+  location.hash = page;
+  $("#sidebar").classList.remove("open");
+  renderNav();
+  renderPage();
+}
+
+async function renderPage() {
+  content.innerHTML = `<div class="card">Memuat...</div>`;
+  try {
+    const renderers = {
+      dashboard: renderDashboard,
+      "data-induk": renderDataInduk,
+      kegiatan: renderKegiatan,
+      pengajuan: renderPengajuan,
+      bukti: renderBukti,
+      pajak: renderPajak,
+      pemeriksaan: renderPemeriksaan,
+      "buku-kas": renderBukuKas,
+      laporan: renderLaporan,
+      arsip: renderArsip,
+    };
+    await (renderers[state.page] || renderDashboard)();
+  } catch (err) {
+    content.innerHTML = `<div class="alert error">${err.message}</div>`;
+  }
+}
+
+async function renderDashboard() {
+  const d = await api("/api/dashboard");
+  $("#villageName").textContent = d.desa.nama;
+  $("#villageMeta").textContent = `${d.desa.kabupaten} · Tahun Anggaran: ${d.tahun.tahun}`;
+  const max = Math.max(...d.chart.map((c) => c.kumulatif), 1);
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Dashboard SPJ Desa</h1></div>
+    <div class="kpi-grid">
+      <article class="kpi"><div><div class="label">Anggaran Desa</div><div class="value">${rpShort(d.kpi.anggaran)}</div><div class="delta">↑ 8%</div></div><svg class="spark" viewBox="0 0 72 36"><polyline fill="none" stroke="#0B6B43" stroke-width="2" points="0,28 12,24 24,22 36,18 48,16 60,12 72,10"/></svg></article>
+      <article class="kpi"><div><div class="label">Realisasi</div><div class="value">${rpShort(d.kpi.realisasi)}</div><div class="delta">↑ 6%</div></div><svg class="spark" viewBox="0 0 72 36"><polyline fill="none" stroke="#2563eb" stroke-width="2" points="0,26 12,22 24,20 36,16 48,14 60,10 72,8"/></svg></article>
+      <article class="kpi"><div><div class="label">Sisa Anggaran</div><div class="value">${rpShort(d.kpi.sisa)}</div><div class="delta" style="color:#d68910">↓ 3%</div></div><svg class="spark" viewBox="0 0 72 36"><polyline fill="none" stroke="#d68910" stroke-width="2" points="0,10 12,12 24,14 36,16 48,18 60,22 72,24"/></svg></article>
+      <article class="kpi"><div><div class="label">SPJ Lengkap</div><div class="value">${d.kpi.spj_lengkap}%</div><div class="delta">↑ 4%</div></div><svg class="spark" viewBox="0 0 72 36"><polyline fill="none" stroke="#0B6B43" stroke-width="2" points="0,24 12,22 24,20 36,16 48,14 60,12 72,8"/></svg></article>
+    </div>
+    <div class="dash-grid">
+      <section class="card">
+        <h2>Realisasi Anggaran Bulanan</h2>
+        <div class="chart">
+          ${d.chart.map((c) => `<div class="bar-wrap"><div class="bar" style="height:${Math.max(8, (c.kumulatif / max) * 100)}%" title="${rp(c.kumulatif)}"></div><span>${["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][c.bulan-1]}</span></div>`).join("")}
+        </div>
+      </section>
+      <section class="card">
+        <h2>Antrean Verifikasi SPJ</h2>
+        <div class="queue-item"><span>Diperiksa</span><span class="badge blue">${d.antrean.diperiksa}</span></div>
+        <div class="queue-item"><span>Menunggu</span><span class="badge amber">${d.antrean.menunggu}</span></div>
+        <div class="queue-item"><span>Dikembalikan</span><span class="badge red">${d.antrean.dikembalikan}</span></div>
+        ${can("pemeriksaan") ? `<p><a href="#pemeriksaan" id="lihatAntrean">Lihat semua antrean</a></p>` : ""}
+      </section>
+    </div>
+    <div class="dash-grid">
+      <section class="card">
+        <h2>Kegiatan Terbaru</h2>
+        <table>
+          <thead><tr><th>No</th><th>Nama Kegiatan</th><th>Progres</th><th>Status</th></tr></thead>
+          <tbody>
+            ${d.kegiatanTerbaru.slice(0, 5).map((k, i) => `<tr><td>${i + 1}</td><td>${k.nama}</td><td><div class="progress"><i style="width:${k.progress}%"></i></div> ${k.progress}%</td><td>${statusBadge(k.status === "selesai" ? "selesai" : k.progress < 50 ? "proses" : "berjalan")}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </section>
+      <section class="card">
+        <h2>Dokumen Penting</h2>
+        ${d.dokumen.map((doc) => `<div class="doc-item"><div><strong>${doc.nama}</strong><div class="hint">${tgl(doc.tanggal)} · ${doc.ukuran_label}</div></div><a class="btn btn-ghost" href="#laporan">↓</a></div>`).join("")}
+      </section>
+    </div>
+  `;
+  const link = $("#lihatAntrean");
+  if (link) link.addEventListener("click", (e) => { e.preventDefault(); go("pemeriksaan"); });
+}
+
+async function renderDataInduk() {
+  const d = await api("/api/data-induk");
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Data Induk</h1></div>
+    <div class="split">
+      <section class="card">
+        <h2>Profil Desa</h2>
+        <form id="desaForm" class="form-grid">
+          ${["nama","kabupaten","kecamatan","provinsi","kode_desa","alamat","kepala_desa","sekretaris","kaur_keuangan"].map((k) => `
+            <div class="field"><label>${k.replaceAll("_"," ")}</label><input name="${k}" value="${d.desa[k] || ""}"></div>
+          `).join("")}
+          <div class="field full"><button class="btn btn-green" type="submit">Simpan Profil</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Tahun Anggaran</h2>
+        ${d.tahun.map((t) => `<div class="list-row"><div><strong>${t.tahun}</strong><div class="hint">Pagu ${rp(t.pagu)}</div></div>${statusBadge(t.status === "aktif" ? "selesai" : "draf")}</div>`).join("")}
+        <h2>Pengguna & Peran</h2>
+        ${d.users.map((u) => `<div class="list-row"><div><strong>${u.nama}</strong><div class="hint">${u.jabatan}</div></div><span class="badge gray">${u.peran}</span></div>`).join("")}
+      </section>
+    </div>
+    <section class="card" style="margin-top:12px">
+      <h2>Bagan Akun / Rekening</h2>
+      <table><thead><tr><th>Kode</th><th>Nama</th><th>Jenis</th><th>Kelompok</th></tr></thead>
+      <tbody>${d.coa.map((c) => `<tr><td>${c.kode}</td><td>${c.nama}</td><td>${c.jenis}</td><td>${c.kelompok || "-"}</td></tr>`).join("")}</tbody></table>
+      <form id="coaForm" class="toolbar" style="margin-top:12px">
+        <input name="kode" placeholder="Kode" required>
+        <input name="nama" placeholder="Nama rekening" required>
+        <select name="jenis"><option>belanja</option><option>pendapatan</option><option>pembiayaan</option></select>
+        <button class="btn btn-green">Tambah Rekening</button>
+      </form>
+    </section>
+  `;
+  $("#desaForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    try { await api("/api/desa", { method: "PUT", body }); flash("Profil desa disimpan."); renderDataInduk(); }
+    catch (err) { flash(err.message, "error"); renderDataInduk(); }
+  });
+  $("#coaForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    try { await api("/api/coa", { method: "POST", body }); flash("Rekening ditambahkan."); renderDataInduk(); }
+    catch (err) { flash(err.message, "error"); renderDataInduk(); }
+  });
+}
+
+async function renderKegiatan() {
+  const rows = await api("/api/kegiatan");
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Kegiatan & RAB</h1></div>
+    <section class="card">
+      <table>
+        <thead><tr><th>Kode</th><th>Kegiatan</th><th>Bidang</th><th>Anggaran</th><th>Realisasi</th><th>Sisa</th><th>Progres</th><th>SPJ</th></tr></thead>
+        <tbody>
+          ${rows.map((k) => `<tr>
+            <td>${k.kode}</td><td>${k.nama}<div class="hint">${k.sumber_dana} · ${k.pelaksana_nama || "-"}</div></td>
+            <td>${k.bidang_nama}</td><td>${rp(k.anggaran)}</td><td>${rp(k.realisasi)}</td><td>${rp(k.sisa)}</td>
+            <td>${k.progress}%</td><td>${k.spj_lengkap ? statusBadge("selesai") : `<span class="badge amber">${k.spj_persen}% lengkap</span>`}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </section>
+    ${["operator","kaur_keuangan"].includes(state.user.peran) ? `
+    <section class="card" style="margin-top:12px">
+      <h2>Tambah Kegiatan</h2>
+      <form id="kegForm" class="form-grid">
+        <div class="field"><label>Kode</label><input name="kode" required></div>
+        <div class="field"><label>Nama</label><input name="nama" required></div>
+        <div class="field"><label>Bidang</label><select name="bidang_id">${state.meta.bidang.map((b) => `<option value="${b.id}">${b.nama}</option>`).join("")}</select></div>
+        <div class="field"><label>Anggaran</label><input name="anggaran" type="number" required></div>
+        <div class="field"><label>Sumber dana</label><input name="sumber_dana" value="Dana Desa"></div>
+        <div class="field"><label>Pelaksana</label><select name="pelaksana_id">${state.meta.users.map((u) => `<option value="${u.id}">${u.nama}</option>`).join("")}</select></div>
+        <div class="field full"><button class="btn btn-green">Simpan Kegiatan</button></div>
+      </form>
+    </section>` : ""}
+  `;
+  const form = $("#kegForm");
+  if (form) form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(form).entries());
+    body.anggaran = Number(body.anggaran);
+    body.bidang_id = Number(body.bidang_id);
+    body.pelaksana_id = Number(body.pelaksana_id);
+    try { await api("/api/kegiatan", { method: "POST", body }); flash("Kegiatan ditambahkan."); renderKegiatan(); }
+    catch (err) { flash(err.message, "error"); renderKegiatan(); }
+  });
+}
+
+async function renderPengajuan() {
+  const [rows, meta] = await Promise.all([api("/api/pengajuan"), Promise.resolve(state.meta)]);
+  const luring = OfflineStore.isLuring();
+  const drafts = OfflineStore.drafts();
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Pengajuan Belanja</h1></div>
+    <div class="luring">
+      <div><strong>Mode Luring</strong><div class="hint">${luring ? "Data tersimpan di perangkat" : "Tersimpan di browser perangkat ini"} · Antrean lokal: ${drafts.length}</div></div>
+      <button class="switch ${luring ? "on" : ""}" id="luringToggle"><i></i></button>
+    </div>
+    <div class="split">
+      <section class="card">
+        <h2>Form Pengajuan</h2>
+        <form id="ajuForm" class="form-grid">
+          <div class="field full"><label>Pilih Kegiatan</label>
+            <select name="kegiatan_id" id="kegiatanSelect">${meta.kegiatan.map((k) => `<option value="${k.id}">${k.nama}</option>`).join("")}</select>
+          </div>
+          <div class="field full"><label>Uraian Belanja</label><input name="uraian" required placeholder="Pembelian material jalan"></div>
+          <div class="field"><label>Jenis belanja</label>
+            <select name="jenis_belanja"><option value="barang">Barang</option><option value="jasa">Jasa</option><option value="modal">Modal</option><option value="honor">Honor</option><option value="perjalanan">Perjalanan dinas</option><option value="swakelola">Swakelola</option></select>
+          </div>
+          <div class="field"><label>Penyedia</label><select name="penyedia_id">${meta.penyedia.map((p) => `<option value="${p.id}">${p.nama}</option>`).join("")}</select></div>
+          <div class="field"><label>Volume</label><input name="volume" id="volume" type="number" value="1" min="0.01" step="0.01"></div>
+          <div class="field"><label>Satuan</label><input name="satuan" value="Paket"></div>
+          <div class="field"><label>Harga Satuan</label><input name="harga_satuan" id="harga" type="number" value="15000000"></div>
+          <div class="field"><label>Tanggal</label><input name="tanggal" type="date" value="2026-12-24"></div>
+          <div class="field full"><div class="hint">Total Belanja: <strong id="totalLabel">Rp 15.000.000</strong></div>
+            <div class="hint">Sisa Anggaran Kegiatan: <strong id="sisaLabel">-</strong></div>
+            <div class="hint" id="pajakHint"></div>
+          </div>
+          <div class="field full">
+            <label>Unggah bukti setelah draf tersimpan</label>
+            <input type="file" id="buktiFile" accept="image/*,.pdf">
+          </div>
+          <div class="field full toolbar">
+            <button class="btn btn-ghost" type="button" id="simpanDraf">Simpan Draf</button>
+            <button class="btn btn-green" type="submit">Ajukan</button>
+          </div>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Daftar Pengajuan</h2>
+        ${drafts.map((d) => `<div class="list-row"><div><strong>Draf luring</strong><div class="hint">${d.uraian || "Tanpa uraian"}</div></div><span class="badge amber">Lokal</span></div>`).join("")}
+        ${rows.map((r) => `<div class="list-row"><div><strong>${r.nomor}</strong><div class="hint">${r.kegiatan_nama} · ${r.uraian}</div></div><div>${rp(r.total)} ${statusBadge(r.status)}</div></div>`).join("") || (drafts.length ? "" : "<p class='hint'>Belum ada pengajuan.</p>")}
+      </section>
+    </div>
+  `;
+  const kegiatanSelect = $("#kegiatanSelect");
+  const preferred = meta.kegiatan.find((k) => k.nama === "Pembangunan Jalan Desa");
+  if (preferred) kegiatanSelect.value = String(preferred.id);
+
+  async function refreshCalc() {
+    const volume = Number($("#volume").value || 0);
+    const harga = Number($("#harga").value || 0);
+    $("#totalLabel").textContent = rp(Math.round(volume * harga));
+    const keg = await api(`/api/kegiatan/${kegiatanSelect.value}`);
+    $("#sisaLabel").textContent = rp(keg.sisa);
+    const pajak = await api("/api/pajak/hitung", { method: "POST", body: { jenis_belanja: $("[name=jenis_belanja]").value, nilai: Math.round(volume * harga), penyedia_id: Number($("[name=penyedia_id]").value), tanggal: $("[name=tanggal]").value } });
+    $("#pajakHint").textContent = pajak.items.length ? `Perkiraan pajak: ${pajak.items.map((i) => `${i.jenis} ${rp(i.nilai)}`).join(" · ")}` : "Tidak ada pajak terutang pada nilai ini.";
+  }
+  ["volume", "harga", "kegiatanSelect"].forEach((id) => $(`#${id}`)?.addEventListener("input", refreshCalc));
+  kegiatanSelect.addEventListener("change", refreshCalc);
+  $("[name=jenis_belanja]").addEventListener("change", refreshCalc);
+  $("[name=penyedia_id]").addEventListener("change", refreshCalc);
+  await refreshCalc();
+
+  $("#luringToggle").addEventListener("click", async () => {
+    if (!navigator.onLine) {
+      OfflineStore.setLuring(true);
+      flash("Perangkat sedang tanpa jaringan. Mode luring tetap aktif.", "warn");
+      renderPengajuan();
+      return;
+    }
+    const aktif = localStorage.getItem("spj_desa_baru_luring") === "1";
+    OfflineStore.setLuring(!aktif);
+    if (aktif) {
+      const hasil = await OfflineStore.sync(api);
+      flash(hasil.synced ? `${hasil.synced} draf luring berhasil disimpan ke data browser ini.` : "Mode luring dimatikan.");
+    }
+    updateSyncCard();
+    renderPengajuan();
+  });
+
+  async function save(ajukan) {
+    const form = $("#ajuForm");
+    const body = Object.fromEntries(new FormData(form).entries());
+    body.kegiatan_id = Number(body.kegiatan_id);
+    body.penyedia_id = Number(body.penyedia_id);
+    body.volume = Number(body.volume);
+    body.harga_satuan = Number(body.harga_satuan);
+    body.status = "draf";
+    if (OfflineStore.isLuring()) {
+      OfflineStore.saveDraft({ ...body, ajukan });
+      flash("Draf disimpan di perangkat. Sinkronkan saat kembali daring.");
+      renderPengajuan();
+      return;
+    }
+    const created = await api("/api/pengajuan", { method: "POST", body });
+    const file = $("#buktiFile").files[0];
+    if (file) {
+      const fd = new FormData();
+      fd.append("berkas", file);
+      fd.append("pengajuan_id", created.id);
+      fd.append("jenis", "nota");
+      await api("/api/dokumen", { method: "POST", body: fd });
+    }
+    if (ajukan) {
+      try { await api(`/api/pengajuan/${created.id}/ajukan`, { method: "POST", body: {} }); flash("Pengajuan dikirim ke Kaur Keuangan."); }
+      catch (err) { flash(`Draf tersimpan, tetapi belum dapat diajukan: ${err.message}`, "warn"); }
+    } else flash("Draf pengajuan disimpan.");
+    renderPengajuan();
+  }
+  $("#simpanDraf").addEventListener("click", () => save(false).catch((err) => { flash(err.message, "error"); renderPengajuan(); }));
+  $("#ajuForm").addEventListener("submit", (e) => { e.preventDefault(); save(true).catch((err) => { flash(err.message, "error"); renderPengajuan(); }); });
+}
+
+async function renderBukti() {
+  const q = $("#globalSearch").value || "";
+  const rows = await api(`/api/dokumen?q=${encodeURIComponent(q)}`);
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Bukti & Dokumen</h1></div>
+    <div class="toolbar">
+      <select id="jenisFilter"><option value="">Semua jenis</option><option value="nota">Nota</option><option value="kuitansi">Kuitansi</option><option value="foto_kegiatan">Foto kegiatan</option><option value="daftar_hadir">Daftar hadir</option></select>
+      <input id="buktiSearch" placeholder="Cari nomor atau kegiatan" value="${q}">
+      <button class="btn btn-ghost" id="filterBukti">Saring</button>
+    </div>
+    <section class="card">
+      <table>
+        <thead><tr><th>Jenis</th><th>Nomor</th><th>Kegiatan</th><th>Tanggal</th><th>Nilai</th><th>Berkas</th></tr></thead>
+        <tbody>
+          ${rows.map((d) => `<tr><td>${d.jenis}</td><td>${d.nomor || "-"}</td><td>${d.kegiatan_nama || "-"}</td><td>${tgl(d.tanggal)}</td><td>${d.nilai ? rp(d.nilai) : "-"}</td><td>${d.path ? `<a href="${d.data_url || "#"}" target="_blank">Lihat</a>` : "-"}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </section>
+  `;
+  $("#filterBukti").addEventListener("click", async () => {
+    const jenis = $("#jenisFilter").value;
+    const query = $("#buktiSearch").value;
+    const filtered = await api(`/api/dokumen?jenis=${encodeURIComponent(jenis)}&q=${encodeURIComponent(query)}`);
+    renderBuktiRows(filtered);
+  });
+}
+function renderBuktiRows(rows) {
+  const tbody = content.querySelector("tbody");
+  if (!tbody) return;
+  tbody.innerHTML = rows.map((d) => `<tr><td>${d.jenis}</td><td>${d.nomor || "-"}</td><td>${d.kegiatan_nama || "-"}</td><td>${tgl(d.tanggal)}</td><td>${d.nilai ? rp(d.nilai) : "-"}</td><td>${d.path ? `<a href="${d.data_url || "#"}" target="_blank">Lihat</a>` : "-"}</td></tr>`).join("");
+}
+
+async function renderPajak() {
+  const d = await api("/api/pajak");
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Pajak</h1></div>
+    <div class="kpi-grid">
+      ${d.rekap.map((r) => `<article class="kpi"><div><div class="label">${r.jenis}</div><div class="value">${rpShort(r.total)}</div><div class="delta">Disetor ${rpShort(r.disetor)}</div></div></article>`).join("")}
+    </div>
+    <section class="card" style="margin-top:12px">
+      <h2>Kalkulator PPN / PPh</h2>
+      <form id="hitungForm" class="form-grid">
+        <div class="field"><label>Jenis belanja</label><select name="jenis_belanja"><option value="barang">Barang</option><option value="jasa">Jasa</option><option value="modal">Modal</option><option value="honor">Honor</option></select></div>
+        <div class="field"><label>Nilai belanja</label><input name="nilai" type="number" value="15000000"></div>
+        <div class="field"><label>Penyedia ber-NPWP</label><select name="punya_npwp"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
+        <div class="field"><label>Pengusaha Kena Pajak</label><select name="pkp"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
+        <div class="field full"><button class="btn btn-green">Hitung Pajak</button></div>
+      </form>
+      <div id="hasilPajak" class="hint"></div>
+    </section>
+    <section class="card" style="margin-top:12px">
+      <h2>Bukti pungut dan setor</h2>
+      <table>
+        <thead><tr><th>Tanggal</th><th>Pengajuan</th><th>Jenis</th><th>Nilai</th><th>NTPN</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          ${d.rows.map((r) => `<tr>
+            <td>${tgl(r.tanggal)}</td><td>${r.nomor}<div class="hint">${r.uraian}</div></td><td>${r.jenis}</td><td>${rp(r.nilai)}</td>
+            <td>${r.ntpn || "-"}</td><td>${statusBadge(r.status === "disetor" ? "selesai" : "menunggu")}</td>
+            <td>${r.status !== "disetor" && state.user.peran === "kaur_keuangan" ? `<button class="btn btn-ghost" data-setor="${r.id}">Catat setor</button>` : ""}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </section>
+  `;
+  $("#hitungForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.target).entries());
+    body.nilai = Number(body.nilai);
+    body.punya_npwp = body.punya_npwp === "1";
+    body.pkp = body.pkp === "1";
+    const hasil = await api("/api/pajak/hitung", { method: "POST", body });
+    $("#hasilPajak").innerHTML = hasil.items.map((i) => `<div>${i.jenis}: dasar ${rp(i.dasar)} × ${i.tarif}% = <strong>${rp(i.nilai)}</strong></div>`).join("") + `<p>${hasil.catatan}</p>`;
+  });
+  content.querySelectorAll("[data-setor]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const ntpn = prompt("Masukkan NTPN bukti setor pajak:");
+      if (!ntpn) return;
+      try { await api(`/api/pajak/${btn.dataset.setor}/setor`, { method: "POST", body: { ntpn, kode_billing: `BILL-${Date.now()}` } }); flash("Bukti setor pajak dicatat."); renderPajak(); }
+      catch (err) { flash(err.message, "error"); renderPajak(); }
+    });
+  });
+}
+
+async function renderPemeriksaan() {
+  const rows = await api("/api/pemeriksaan");
+  const selectedId = Number(new URLSearchParams(location.hash.split("?")[1] || "").get("id")) || rows[0]?.id;
+  const detail = selectedId ? await api(`/api/pengajuan/${selectedId}`) : null;
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Pemeriksaan SPJ</h1></div>
+    <div class="split">
+      <section class="card">
+        <h2>Antrean</h2>
+        ${rows.map((r) => `<button class="list-row" data-open="${r.id}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line)">
+          <div><strong>${r.kegiatan_nama}</strong><div class="hint">${r.nomor} · ${r.uraian}</div></div>
+          <div>${rp(r.total)} ${statusBadge(r.status)}</div>
+        </button>`).join("")}
+      </section>
+      <section class="card">
+        ${detail ? `
+          <h2>${detail.kegiatan.nama}</h2>
+          <div class="hint">${rp(detail.total)} · Lengkap ${detail.kelengkapan}%</div>
+          <h3>Checklist Kelengkapan</h3>
+          ${detail.checklist.map((c) => `<div class="check-item"><span>${c.nama}</span>${statusBadge(c.status)}</div>`).join("")}
+          <h3>Alur Persetujuan</h3>
+          <ul class="timeline">
+            <li><span class="dot ${detail.riwayat.some((x) => x.peran === "kaur_keuangan" && x.keputusan === "setuju") ? "on" : ""}"></span><div><strong>Kaur Keuangan</strong><div class="hint">${detail.riwayat.find((x) => x.peran === "kaur_keuangan")?.created_at ? tgl(detail.riwayat.find((x) => x.peran === "kaur_keuangan").created_at) : "Menunggu verifikasi"}</div></div></li>
+            <li><span class="dot ${detail.riwayat.some((x) => x.peran === "sekdes" && x.keputusan === "setuju") ? "on" : ""}"></span><div><strong>Sekdes</strong><div class="hint">${detail.tahap === "sekdes" ? "Menunggu verifikasi" : detail.riwayat.find((x) => x.peran === "sekdes") ? "Selesai" : "Menunggu"}</div></div></li>
+            <li><span class="dot ${detail.status === "disetujui" ? "on" : ""}"></span><div><strong>Kepala Desa</strong><div class="hint">${detail.tahap === "kades" ? "Menunggu persetujuan" : "Menunggu"}</div></div></li>
+          </ul>
+          ${detail.catatan ? `<div class="alert warn">${detail.catatan}</div>` : ""}
+          <div class="toolbar">
+            <button class="btn btn-danger" id="btnKembali">Kembalikan untuk diperbaiki</button>
+            <button class="btn btn-green" id="btnLanjut">${state.user.peran === "kades" ? "Setujui" : "Teruskan verifikasi"}</button>
+          </div>
+        ` : "<p>Tidak ada antrean.</p>"}
+      </section>
+    </div>
+  `;
+  content.querySelectorAll("[data-open]").forEach((btn) => btn.addEventListener("click", () => {
+    location.hash = `pemeriksaan?id=${btn.dataset.open}`;
+    renderPemeriksaan();
+  }));
+  if (detail) {
+    $("#btnLanjut").addEventListener("click", async () => {
+      try { await api(`/api/pemeriksaan/${detail.id}/lanjut`, { method: "POST", body: { catatan: "Diteruskan setelah pemeriksaan kelengkapan." } }); flash("Verifikasi diteruskan."); renderPemeriksaan(); }
+      catch (err) { flash(err.message, "error"); renderPemeriksaan(); }
+    });
+    $("#btnKembali").addEventListener("click", async () => {
+      const alasan = prompt("Tuliskan alasan pengembalian:");
+      if (!alasan) return;
+      try { await api(`/api/pemeriksaan/${detail.id}/kembalikan`, { method: "POST", body: { alasan } }); flash("SPJ dikembalikan untuk diperbaiki."); renderPemeriksaan(); }
+      catch (err) { flash(err.message, "error"); renderPemeriksaan(); }
+    });
+  }
+}
+
+async function renderBukuKas() {
+  const d = await api("/api/buku-kas?jenis=semua");
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Buku Kas Umum</h1>
+      <div class="toolbar"><button class="btn btn-ghost" onclick="exportCsv('buku-kas')">Ekspor CSV</button></div>
+    </div>
+    <div class="kpi-grid">
+      <article class="kpi"><div><div class="label">Penerimaan</div><div class="value">${rpShort(d.total_penerimaan)}</div></div></article>
+      <article class="kpi"><div><div class="label">Pengeluaran</div><div class="value">${rpShort(d.total_pengeluaran)}</div></div></article>
+      <article class="kpi"><div><div class="label">Saldo akhir</div><div class="value">${rpShort(d.saldo_akhir)}</div></div></article>
+    </div>
+    <section class="card" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Bukti</th><th>Uraian</th><th>Penerimaan</th><th>Pengeluaran</th><th>Saldo</th></tr></thead>
+        <tbody>${d.buku.map((r) => `<tr><td>${tgl(r.tanggal)}</td><td>${r.nomor_bukti || "-"}</td><td>${r.uraian}</td><td>${r.penerimaan ? rp(r.penerimaan) : "-"}</td><td>${r.pengeluaran ? rp(r.pengeluaran) : "-"}</td><td>${rp(r.saldo)}</td></tr>`).join("")}</tbody>
+      </table>
+    </section>
+  `;
+}
+
+async function renderLaporan() {
+  const d = await api("/api/laporan");
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Laporan</h1>
+      <div class="toolbar">
+        <button class="btn btn-ghost" onclick="exportCsv('realisasi')">Ekspor CSV</button>
+        <button class="btn btn-green" onclick="printReport('realisasi')">Cetak Realisasi</button>
+        <button class="btn btn-ghost" onclick="printReport('semester')">Cetak Semester I</button>
+      </div>
+    </div>
+    <section class="card">
+      <h2>Realisasi per Bidang</h2>
+      <table>
+        <thead><tr><th>Bidang</th><th>Anggaran</th><th>Realisasi</th><th>Sisa</th><th>%</th></tr></thead>
+        <tbody>${d.bidang.map((b) => `<tr><td>${b.nama}</td><td>${rp(b.anggaran)}</td><td>${rp(b.realisasi)}</td><td>${rp(b.sisa)}</td><td>${b.persen}%</td></tr>`).join("")}</tbody>
+      </table>
+    </section>
+    <section class="card" style="margin-top:12px">
+      <h2>Realisasi per Kegiatan</h2>
+      <table>
+        <thead><tr><th>Kode</th><th>Kegiatan</th><th>Anggaran</th><th>Realisasi</th><th>Sisa</th></tr></thead>
+        <tbody>${d.kegiatan.map((k) => `<tr><td>${k.kode}</td><td>${k.nama}</td><td>${rp(k.anggaran)}</td><td>${rp(k.realisasi)}</td><td>${rp(k.sisa)}</td></tr>`).join("")}</tbody>
+      </table>
+    </section>
+  `;
+}
+
+async function renderArsip() {
+  const q = $("#globalSearch").value || "";
+  const [arsip, audit] = await Promise.all([api(`/api/arsip?q=${encodeURIComponent(q)}`), api(`/api/audit?q=${encodeURIComponent(q)}`)]);
+  content.innerHTML = `
+    ${flashHtml()}
+    <div class="page-title"><h1>Arsip & Audit</h1></div>
+    <section class="card">
+      <h2>Arsip Dokumen</h2>
+      <table>
+        <thead><tr><th>Jenis</th><th>Nomor</th><th>Kegiatan</th><th>Penyedia</th><th>Status</th></tr></thead>
+        <tbody>${arsip.slice(0, 40).map((d) => `<tr><td>${d.jenis}</td><td>${d.nomor || d.nomor_pengajuan || "-"}</td><td>${d.kegiatan_nama || "-"}</td><td>${d.penyedia_nama || "-"}</td><td>${d.status}</td></tr>`).join("")}</tbody>
+      </table>
+    </section>
+    <section class="card" style="margin-top:12px">
+      <h2>Jejak Audit</h2>
+      <table>
+        <thead><tr><th>Waktu</th><th>Pelaku</th><th>Peran</th><th>Aksi</th><th>Objek</th></tr></thead>
+        <tbody>${audit.map((a) => `<tr><td>${new Date(a.created_at).toLocaleString("id-ID")}</td><td>${a.nama_user || "-"}</td><td>${a.peran || "-"}</td><td>${a.aksi}</td><td>${a.objek} ${a.objek_id || ""}</td></tr>`).join("")}</tbody>
+      </table>
+    </section>
+  `;
+}
+
+function updateSyncCard() {
+  const luring = OfflineStore.isLuring();
+  $("#syncTitle").textContent = luring ? "Mode Luring" : "Versi Statis";
+  $("#syncText").textContent = luring ? "Draf tersimpan di perangkat" : "Data contoh di browser perangkat ini";
+}
+
+async function boot() {
+  try {
+    const me = await api("/api/auth/me");
+    state.user = me.user;
+    state.menus = me.menus;
+    state.meta = await api("/api/meta");
+  } catch {
+    showView("masuk"); return;
+    return;
+  }
+  $("#userName").textContent = state.user.nama;
+  $("#userRole").textContent = state.user.jabatan;
+  $("#avatar").textContent = state.user.nama.slice(0, 1);
+  const hash = (location.hash || "#dashboard").slice(1).split("?")[0];
+  state.page = can(hash) ? hash : state.menus[0];
+  renderNav();
+  updateSyncCard();
+  await OfflineStore.sync(api);
+  await renderPage();
+}
+
+$("#openMenu").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+$("#logoutBtn").addEventListener("click", async () => {
+  await api("/api/auth/logout", { method: "POST", body: {} });
+  localStorage.removeItem("spj_desa_baru_user");
+  showView("landing"); location.hash = "beranda";
+});
+$("#globalSearch").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    if (can("bukti")) go("bukti");
+    else if (can("arsip")) go("arsip");
+  }
+});
+window.addEventListener("hashchange", () => {
+  const hash = (location.hash || "#dashboard").slice(1).split("?")[0];
+  if (hash && hash !== state.page && can(hash)) {
+    state.page = hash;
+    renderNav();
+    renderPage();
+  } else if (hash === "pemeriksaan") {
+    renderPemeriksaan();
+  }
+});
+window.addEventListener("online", async () => {
+  updateSyncCard();
+  await OfflineStore.sync(api);
+});
+window.addEventListener("offline", () => {
+  OfflineStore.setLuring(true);
+  updateSyncCard();
+});
+
+
+
+const MENU_IDS = MENU.map(m => m.id);
+function showView(name) {
+  document.getElementById("view-landing").style.display = name === "landing" ? "" : "none";
+  document.getElementById("view-masuk").style.display = name === "masuk" ? "" : "none";
+  document.getElementById("view-app").style.display = name === "app" ? "" : "none";
+  window.scrollTo(0, 0);
+}
+const ROLE_HINT = {
+  kaur_keuangan: "Pengguna utama transaksi, pajak, dan pembukuan.",
+  pelaksana: "Mengajukan belanja dan mengunggah bukti dari lapangan.",
+  sekdes: "Memverifikasi kelengkapan sebelum persetujuan Kepala Desa.",
+  kades: "Menyetujui pembayaran dan memantau realisasi.",
+  operator: "Mengelola data induk, kegiatan, dan akun.",
+  pengawas: "Melihat laporan dan jejak audit tanpa mengubah data."
+};
+function renderRoles() {
+  const db = loadDb();
+  const box = document.getElementById("roles");
+  box.innerHTML = db.users.map(u => `
+    <button class="role-card" data-id="${u.id}">
+      <strong>${u.jabatan}</strong><div>${u.nama}</div>
+      <p class="hint">${ROLE_HINT[u.peran] || ""}</p>
+    </button>`).join("");
+  box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", async () => {
+    localStorage.setItem(SPJ_USER_KEY, JSON.stringify(Number(btn.dataset.id)));
+    location.hash = "dashboard";
+    showView("app");
+    await boot();
+  }));
+}
+async function route() {
+  const hash = (location.hash || "").slice(1).split("?")[0];
+  if (hash === "masuk") { renderRoles(); showView("masuk"); return; }
+  if (MENU_IDS.includes(hash)) {
+    const db = loadDb();
+    if (!currentUser(db)) { renderRoles(); showView("masuk"); return; }
+    showView("app");
+    if (!state.user) await boot();
+    return;
+  }
+  if (["beranda","fitur","manfaat","panduan","tentang","kontak"].includes(hash) || hash === "") {
+    showView("landing");
+    if (hash && hash !== "beranda") {
+      const el = document.getElementById(hash);
+      if (el) el.scrollIntoView();
+    }
+  }
+}
+document.getElementById("menuToggle")?.addEventListener("click", () =>
+  document.getElementById("navLinks").classList.toggle("open"));
+window.addEventListener("hashchange", route);
+route();
+
+</script>
+</body>
+</html>
