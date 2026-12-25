@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#2563eb" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon-192.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.svg" />
+<title>Herry Ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#2563eb; --pink-strong:#1d4ed8; --pink-soft:#eff6ff; --pink-line:#bfdbfe;
+    --sea:#0284c7; --sea-strong:#0c4a6e; --sea-soft:#f0f9ff; --sea-line:#bae6fd;
+    --bg:#f8fafc; --surface:#ffffff; --surface-2:#f1f5f9;
+    --ink:#0f172a; --muted:#52657a; --line:#dbe5ee;
+    --green:#15803d; --green-soft:#f0fdf4;
+    --amber:#b45309; --amber-soft:#fffbeb;
+    --slate:#475569; --slate-soft:#f1f5f9;
+    --danger:#b91c1c; --danger-soft:#fef2f2;
+    --shadow:0 10px 30px rgba(37,99,235,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --pink:#60a5fa; --pink-strong:#93c5fd; --pink-soft:#172554; --pink-line:#1e40af;
+      --sea:#38bdf8; --sea-strong:#7dd3fc; --sea-soft:#082f49; --sea-line:#075985;
+      --bg:#0a1628; --surface:#10233c; --surface-2:#16304f;
+      --ink:#f1f5f9; --muted:#a9bdd1; --line:#26425c;
+      --green:#4ade80; --green-soft:#0d2b1a;
+      --amber:#fbbf24; --amber-soft:#33250a;
+      --slate:#cbd5e1; --slate-soft:#1e293b;
+      --danger:#f87171; --danger-soft:#331414;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--sea)}
+  :focus-visible{outline:3px solid var(--sea-line);outline-offset:2px;border-radius:8px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- Kepala ---------- */
+  header.top{
+    margin:0 -16px 22px;padding:26px 20px 22px;color:#fff;background:var(--sea-strong);
+    border-bottom:6px solid var(--pink);
+  }
+  @media (prefers-color-scheme: dark){ header.top{background:#0c2d57} }
+  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .mark{
+    width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:1.35rem;color:var(--pink-strong);
+    border:3px solid rgba(255,255,255,.85);
+  }
+  header.top h1{margin:0;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+  header.top p{margin:4px 0 0;color:#dbeafe;max-width:56ch}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid transparent;
+    font-weight:700;text-decoration:none;font-size:.95rem;transition:transform .12s ease,background .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:18px;height:18px;flex:0 0 18px}
+  .btn-pink{background:var(--pink);color:#fff}
+  .btn-pink:hover{background:var(--pink-strong)}
+  @media (prefers-color-scheme: dark){ .btn-pink{color:#0a1f44} .btn-pink:hover{background:var(--pink-strong)} }
+  .btn-sea{background:var(--sea);color:#fff}
+  .btn-sea:hover{background:var(--sea-strong)}
+  @media (prefers-color-scheme: dark){ .btn-sea{color:#06283d} }
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--sea-line)}
+  .btn-light{background:#fff;color:var(--sea-strong);border-color:#fff}
+  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+  .btn-danger{background:var(--danger);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-danger{color:#2b0d0d} }
+  .btn-sm{min-height:40px;padding:7px 14px;font-size:.88rem}
+
+  /* ---------- Ringkasan ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.7rem;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.85rem;font-weight:600}
+  .stat.s-pink{border-top:5px solid var(--pink)}
+  .stat.s-sea{border-top:5px solid var(--sea)}
+  .stat.s-green{border-top:5px solid var(--green)}
+  .stat.s-amber{border-top:5px solid var(--amber)}
+  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- Bilah cari & saring ---------- */
+  .toolbar{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);margin-bottom:18px;
+  }
+  .toolbar-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search{position:relative;flex:1 1 240px}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;min-height:48px;padding:11px 14px 11px 42px;border-radius:999px;
+    border:2px solid var(--line);background:var(--surface-2);
+  }
+  .search input:focus{border-color:var(--sea);outline:none;background:var(--surface)}
+  .sort{display:flex;align-items:center;gap:8px}
+  .sort label{font-weight:700;font-size:.88rem;color:var(--muted)}
+  .sort select{min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--surface-2);padding:8px 14px;font-weight:600}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .chip{
+    min-height:40px;padding:7px 15px;border-radius:999px;border:2px solid var(--line);
+    background:var(--surface);font-weight:700;font-size:.88rem;color:var(--muted);
+  }
+  .chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#06283d} }
+  .chip .n{opacity:.75;font-weight:600}
+
+  /* ---------- Kartu akun ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  @media (max-width:420px){ .grid{grid-template-columns:1fr} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+  }
+  .card-head{display:flex;gap:12px;align-items:flex-start}
+  .avatar{
+    width:50px;height:50px;flex:0 0 50px;border-radius:15px;display:grid;place-items:center;
+    font-weight:800;font-size:1.1rem;color:#fff;
+  }
+  .avatar.pink{background:var(--pink)} .avatar.sea{background:var(--sea)}
+  @media (prefers-color-scheme: dark){ .avatar.pink{color:#0a1f44} .avatar.sea{color:#06283d} }
+  .card h3{margin:0;font-size:1.12rem;line-height:1.25;overflow-wrap:anywhere}
+  .email{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere;margin-top:2px}
+  .note{margin:0;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+    font-size:.8rem;font-weight:800;
+  }
+  .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .pill.aktif{background:var(--green-soft);color:var(--green)}
+  .pill.perlu-login{background:var(--amber-soft);color:var(--amber)}
+  .pill.istirahat{background:var(--slate-soft);color:var(--slate)}
+  .last{font-size:.82rem;color:var(--muted);font-weight:600}
+  .status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .status-row label{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .status-row select{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--surface-2);padding:6px 10px;font-weight:600;font-size:.9rem}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+  .card-actions .btn-sea{flex:1 1 140px}
+  .icon-btn{
+    width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);
+    display:grid;place-items:center;color:var(--muted);
+  }
+  .icon-btn:hover{border-color:var(--sea-line);color:var(--sea)}
+  .icon-btn.danger:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-soft)}
+  .icon-btn svg{width:19px;height:19px}
+
+  .empty{
+    text-align:center;background:var(--surface);border:2px dashed var(--sea-line);
+    border-radius:var(--radius);padding:40px 20px;
+  }
+  .empty .big{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:var(--pink-soft);display:grid;place-items:center;color:var(--pink)}
+  .empty .big svg{width:32px;height:32px}
+  .empty h3{margin:0 0 6px;font-size:1.25rem}
+  .empty p{margin:0 auto 18px;color:var(--muted);max-width:44ch}
+  .hidden{display:none !important}
+
+  /* ---------- Bagian bawah ---------- */
+  section.panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:var(--shadow);margin-top:26px;
+  }
+  section.panel h2{margin:0 0 6px;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+  section.panel h2 .h-ico{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;color:#fff}
+  .h-ico.pink{background:var(--pink)} .h-ico.sea{background:var(--sea)}
+  @media (prefers-color-scheme: dark){ .h-ico.pink{color:#0a1f44} .h-ico.sea{color:#06283d} }
+  .h-ico svg{width:20px;height:20px}
+  section.panel .lead{margin:0 0 16px;color:var(--muted);max-width:70ch}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:langkah;display:grid;gap:12px}
+  ol.steps li{
+    counter-increment:langkah;display:flex;gap:14px;align-items:flex-start;
+    background:var(--sea-soft);border:1px solid var(--sea-line);border-radius:14px;padding:14px 16px;
+  }
+  ol.steps li::before{
+    content:counter(langkah);flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+    background:var(--sea);color:#fff;font-weight:800;display:grid;place-items:center;
+  }
+  @media (prefers-color-scheme: dark){ ol.steps li::before{color:#06283d} }
+  ol.steps b{display:block}
+  ol.steps p{margin:2px 0 0;color:var(--muted);font-size:.93rem}
+  .warn{
+    display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:14px;
+    background:var(--pink-soft);border:1px solid var(--pink-line);
+  }
+  .warn svg{width:22px;height:22px;flex:0 0 22px;color:var(--pink);margin-top:2px}
+  .warn p{margin:0;font-size:.93rem}
+  .link-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .tip{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .tip b{display:block;margin-bottom:4px}
+  .tip p{margin:0;color:var(--muted);font-size:.92rem}
+  .backup-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .backup-note{color:var(--muted);font-size:.88rem;margin:12px 0 0;max-width:70ch}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:.88rem}
+
+  /* ---------- Modal ---------- */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(8,25,40,.55);z-index:50;
+    display:grid;place-items:end center;padding:0;
+  }
+  @media (min-width:640px){ .backdrop{place-items:center;padding:20px} }
+  .modal{
+    background:var(--surface);width:100%;max-width:520px;max-height:92dvh;overflow:auto;
+    border-radius:22px 22px 0 0;padding:24px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:var(--shadow);
+  }
+  @media (min-width:640px){ .modal{border-radius:22px;padding-bottom:24px} }
+  .modal h2{margin:0 0 4px;font-size:1.3rem}
+  .modal .sub{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  .field input,.field select,.field textarea{
+    width:100%;min-height:48px;padding:11px 14px;border-radius:12px;
+    border:2px solid var(--line);background:var(--surface-2);
+  }
+  .field textarea{min-height:76px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sea);outline:none;background:var(--surface)}
+  .field .hint{font-size:.82rem;color:var(--muted);margin-top:5px}
+  .swatches{display:flex;gap:10px}
+  .swatch{
+    flex:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;
+    border:2px solid var(--line);border-radius:12px;background:var(--surface);font-weight:700;
+  }
+  .swatch .dot{width:24px;height:24px;border-radius:8px;flex:0 0 24px}
+  .swatch .dot.pink{background:var(--pink)} .swatch .dot.sea{background:var(--sea)}
+  .swatch[aria-pressed="true"]{border-color:var(--ink)}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .modal-actions .btn{flex:1 1 140px}
+  .form-error{display:none;background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-bottom:14px}
+  .form-error.show{display:block}
+
+  .toast{
+    position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:999px;font-weight:700;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    z-index:60;max-width:calc(100vw - 32px);text-align:center;font-size:.93rem;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+
+  /* ---------- Grup seluruh asisten ---------- */
+  .group-modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .group-mode{min-height:44px;padding:9px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;color:var(--muted)}
+  .group-mode[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .group-mode small{display:block;font-size:.72rem;font-weight:600;opacity:.85}
+  .group-members{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:12px 0}
+  .group-member{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .group-member input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--pink)}
+  .group-member b{display:block;overflow-wrap:anywhere}
+  .group-member .gm-email{color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+  .gstatus{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:800;background:var(--slate-soft);color:var(--slate)}
+  .gstatus::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .gstatus.thinking,.gstatus.mengirim{background:var(--amber-soft);color:var(--amber)}
+  .gstatus.typing{background:var(--sea-soft);color:var(--sea)}
+  .gstatus.selesai{background:var(--green-soft);color:var(--green)}
+  .gstatus.gagal,.gstatus.perlu-login,.gstatus.waktu-habis{background:var(--danger-soft);color:var(--danger)}
+  .group-box{width:100%;min-height:96px;padding:13px 15px;border-radius:14px;border:2px solid var(--line);background:var(--surface-2);resize:vertical}
+  .group-box:focus{border-color:var(--sea);outline:none;background:var(--surface)}
+  .group-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .group-progress{font-weight:700;color:var(--muted);font-size:.9rem}
+  .group-log{margin-top:16px;display:grid;gap:10px}
+  .group-log:empty{display:none}
+  .glog{background:var(--sea-soft);border:1px solid var(--sea-line);border-radius:14px;padding:12px 15px;font-size:.92rem}
+  .glog b{display:block;margin-bottom:3px}
+  .glog .glog-time{color:var(--muted);font-size:.78rem;font-weight:700}
+  .glog details{margin-top:8px}
+  .glog summary{cursor:pointer;font-weight:800;color:var(--sea)}
+  .glog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;max-height:300px;overflow:auto;font-family:inherit;font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">H</div>
+      <div>
+        <h1>Herry Ai</h1>
+        <p>Semua akun Muse-mu dalam satu tempat. Tiap akun punya sesi login sendiri, jadi tidak saling menimpa.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-pink" id="btnAddTop" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah akun
+      </button>
+      <a class="btn btn-light" id="btnOpenGeneric" href="https://muse.ai/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        Buka muse.ai
+      </a>
+      <button class="btn btn-outline-light hidden" id="btnInstallPwa" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Instal Aplikasi
+      </button>
+    </div>
+  </header>
+
+  <div class="stats" aria-label="Ringkasan akun">
+    <div class="stat s-pink"><b id="statTotal">0</b><span>Total akun</span></div>
+    <div class="stat s-green"><b id="statAktif">0</b><span>Status aktif</span></div>
+    <div class="stat s-amber"><b id="statLogin">0</b><span>Perlu login</span></div>
+    <div class="stat s-sea"><b id="statIstirahat">0</b><span>Istirahat</span></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Cari nama, email, atau catatan akun…" aria-label="Cari akun">
+      </div>
+      <div class="sort">
+        <label for="sortSelect">Urutkan</label>
+        <select id="sortSelect">
+          <option value="recent">Terakhir dibuka</option>
+          <option value="name">Nama A–Z</option>
+          <option value="newest">Terbaru ditambah</option>
+          <option value="status">Status</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="filterChips" role="group" aria-label="Saring menurut status"></div>
+  </div>
+
+  <main>
+    <div class="grid" id="accountGrid"></div>
+
+    <div class="empty hidden" id="emptyState">
+      <div class="big" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      </div>
+      <h3 id="emptyTitle">Belum ada akun</h3>
+      <p id="emptyText">Tambahkan akun Muse pertamamu. Cukup nama dan emailnya saja — kata sandi tidak perlu dan jangan disimpan di sini.</p>
+      <button class="btn btn-pink" id="btnAddEmpty" type="button">Tambah akun pertama</button>
+    </div>
+  </main>
+
+
+
+  <section class="panel" aria-labelledby="groupTitle" id="groupPanel">
+    <h2 id="groupTitle">
+      <span class="h-ico sea" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      Grup Seluruh Asisten
+    </h2>
+    <p class="lead">Satu pesan dikirim ke banyak akun Muse sekaligus. Tiap akun tetap memakai sesi login profilnya sendiri, jadi tidak saling mengganggu. Pastikan tiap akun sudah pernah login dulu lewat tombol Buka Muse di kartunya.</p>
+
+    <div class="group-modes" role="group" aria-label="Mode grup">
+      <button type="button" class="group-mode" data-gmode="parallel" aria-pressed="true">Parallel<small>Semua menjawab bersamaan</small></button>
+      <button type="button" class="group-mode" data-gmode="review" aria-pressed="false">Review<small>Bergiliran meninjau &amp; memperbaiki</small></button>
+      <button type="button" class="group-mode" data-gmode="commander" aria-pressed="false">Commander<small>Akun pertama memimpin &amp; menyimpulkan</small></button>
+    </div>
+
+    <div class="group-members" id="groupMembers" aria-label="Pilih anggota grup"></div>
+
+    <label for="groupMessage" style="font-weight:800;display:block;margin-bottom:7px">Pesan untuk grup</label>
+    <textarea class="group-box" id="groupMessage" placeholder="Tulis satu pesan, misalnya: Buatkan ide kegiatan Pramuka untuk kelas 7 minggu ini…"></textarea>
+
+    <div class="group-actions">
+      <button type="button" class="btn btn-pink" id="btnGroupSend">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Kirim ke grup
+      </button>
+      <button type="button" class="btn btn-ghost hidden" id="btnGroupStop">Stop</button>
+      <button type="button" class="btn btn-ghost" id="btnGroupClear">Bersihkan hasil</button>
+      <span class="group-progress" id="groupProgress" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="group-log" id="groupLog" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="tipsTitle">
+    <h2 id="tipsTitle">
+      <span class="h-ico pink" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      </span>
+      Biar akun tidak tercampur
+    </h2>
+    <p class="lead">Di aplikasi Android Herry Ai, tiap akun dibuka di profil WebView terpisah. Login sekali di tiap akun, sesinya tersimpan sendiri-sendiri.</p>
+    <div class="tips">
+      <div class="tip"><b>Login per akun</b><p>Tambahkan akunmu, ketuk Buka Muse pada kartunya, lalu masuk dengan email dan kode OTP akun itu. Ulangi untuk akun berikutnya.</p></div>
+      <div class="tip"><b>Tidak tercampur</b><p>Setelah login, membuka kartu yang sama akan kembali ke akun itu, bukan akun yang terakhir dipakai.</p></div>
+      <div class="tip"><b>Ganti atau keluar</b><p>Di dalam akun ada tombol Hapus sesi untuk mengeluarkan akun itu saja, tanpa mengganggu akun lain.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">
+      <span class="h-ico sea" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+      </span>
+      Cadangan daftar akun
+    </h2>
+    <p class="lead">Daftar akunmu tersimpan otomatis di browser perangkat ini. Unduh cadangan sesekali supaya bisa dipindah ke HP atau komputer lain.</p>
+    <div class="backup-row">
+      <button class="btn btn-sea" id="btnExport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Unduh cadangan
+      </button>
+      <button class="btn btn-ghost" id="btnImport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+        Muat dari cadangan
+      </button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden" aria-label="Pilih file cadangan Herry Ai">
+      <button class="btn btn-ghost" id="btnClear" type="button">Hapus semua akun</button>
+    </div>
+    <p class="backup-note">File cadangan hanya berisi nama, email, catatan, warna, dan status akun — tidak ada kata sandi. Menyimpan di browser ini berarti daftar tidak ikut pindah sendiri ke perangkat lain; untuk itu pakai file cadangan.</p>
+  </section>
+
+  <footer>Herry Ai 4.0 — Grup Seluruh Asisten. Dibuat untuk Herry, SMP Tarung Riwut.</footer>
+</div>
+
+<!-- Modal tambah / ubah akun -->
+<div class="backdrop hidden" id="formBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <h2 id="formTitle">Tambah akun</h2>
+    <p class="sub">Nama dan email saja cukup. Kata sandi jangan ditulis di sini.</p>
+    <div class="form-error" id="formError" role="alert"></div>
+    <form id="accountForm" novalidate>
+      <div class="field">
+        <label for="fName">Nama akun *</label>
+        <input id="fName" type="text" placeholder="Misal: Akun utama, Akun sekolah, Akun cadangan" autocomplete="off" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="fEmail">Email / nama pengguna</label>
+        <input id="fEmail" type="text" placeholder="Misal: nama@email.com" autocomplete="off" maxlength="120">
+        <div class="hint">Dipakai untuk mengingat akun mana yang harus masuk, dan bisa disalin sekali ketuk.</div>
+      </div>
+      <div class="field">
+        <label for="fNote">Catatan</label>
+        <textarea id="fNote" placeholder="Misal: profil Chrome “Sekolah”, khusus buat rapor" maxlength="240"></textarea>
+      </div>
+      <div class="field">
+        <label>Warna kartu</label>
+        <div class="swatches">
+          <button type="button" class="swatch" id="swPink" aria-pressed="true"><span class="dot pink"></span>Biru</button>
+          <button type="button" class="swatch" id="swSea" aria-pressed="false"><span class="dot sea"></span>Biru muda</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fStatus">Status</label>
+        <select id="fStatus">
+          <option value="aktif">Aktif — siap dipakai</option>
+          <option value="perlu-login">Perlu login — sesi habis</option>
+          <option value="istirahat">Istirahat — tidak dipakai dulu</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnCancelForm">Batal</button>
+        <button type="submit" class="btn btn-pink" id="btnSaveForm">Simpan akun</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal konfirmasi -->
+<div class="backdrop hidden" id="confirmBackdrop">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle">Hapus akun ini?</h2>
+    <p class="sub" id="confirmText"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="btnCancelConfirm">Batal</button>
+      <button type="button" class="btn btn-danger" id="btnDoConfirm">Ya, hapus</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var STORAGE_KEY = "herry-ai-accounts-v1";
+  var MUSE_URL = "https://muse.ai/";
+  var STATUS = {
+    "aktif":       { label: "Aktif",          order: 0 },
+    "perlu-login": { label: "Perlu login",    order: 1 },
+    "istirahat":   { label: "Istirahat",      order: 2 }
+  };
+
+  var SEED_ACCOUNTS = [];
+
+  var MAX_PROFILES = 12;
+  var accounts = load();
+  assignProfiles();
+  var filter = "semua";
+  var editingId = null;
+  var formColor = "pink";
+  var confirmAction = null;
+
+  var grid = document.getElementById("accountGrid");
+  var emptyState = document.getElementById("emptyState");
+  var searchInput = document.getElementById("searchInput");
+  var sortSelect = document.getElementById("sortSelect");
+  var chipsBox = document.getElementById("filterChips");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return SEED_ACCOUNTS.map(normalize);
+      var data = JSON.parse(raw);
+      if(!Array.isArray(data)) return [];
+      return data.filter(isValidAccount).map(normalize);
+    }catch(e){ return []; }
+  }
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts)); }
+    catch(e){ toast("Gagal menyimpan di browser ini. Unduh cadangan supaya daftar tidak hilang."); }
+  }
+  function isValidAccount(a){
+    return a && typeof a === "object" && typeof a.name === "string" && a.name.trim() !== "";
+  }
+  function normalize(a){
+    return {
+      id: typeof a.id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(a.id) ? a.id : makeId(),
+      name: String(a.name).trim().slice(0,60),
+      email: typeof a.email === "string" ? a.email.trim().slice(0,120) : "",
+      note: typeof a.note === "string" ? a.note.trim().slice(0,240) : "",
+      color: a.color === "sea" ? "sea" : "pink",
+      status: STATUS[a.status] ? a.status : "aktif",
+      profile: (typeof a.profile === "number" && a.profile >= 1 && a.profile <= MAX_PROFILES) ? Math.floor(a.profile) : 0,
+      lastOpened: typeof a.lastOpened === "number" ? a.lastOpened : null,
+      createdAt: typeof a.createdAt === "number" ? a.createdAt : Date.now()
+    };
+  }
+  function assignProfiles(){
+    var used = {};
+    accounts.forEach(function(a){
+      if(a.profile && !used[a.profile]) used[a.profile] = true;
+      else a.profile = 0;
+    });
+    accounts.forEach(function(a){
+      if(a.profile) return;
+      for(var i=1;i<=MAX_PROFILES;i++){
+        if(!used[i]){ a.profile = i; used[i] = true; break; }
+      }
+    });
+  }
+  function makeId(){
+    return "akun-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function initials(name){
+    var parts = name.trim().split(/\s+/).filter(Boolean);
+    if(!parts.length) return "H";
+    if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  function lastOpenedText(ts){
+    if(!ts) return "Belum pernah dibuka dari sini";
+    var diff = Date.now() - ts;
+    var menit = Math.floor(diff/60000);
+    if(menit < 1) return "Baru saja dibuka";
+    if(menit < 60) return "Dibuka " + menit + " menit lalu";
+    var jam = Math.floor(menit/60);
+    if(jam < 24) return "Dibuka " + jam + " jam lalu";
+    var hari = Math.floor(jam/24);
+    if(hari < 30) return "Dibuka " + hari + " hari lalu";
+    var d = new Date(ts);
+    return "Terakhir dibuka " + d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  }
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+
+  function visibleAccounts(){
+    var q = searchInput.value.trim().toLowerCase();
+    var list = accounts.filter(function(a){
+      if(filter !== "semua" && a.status !== filter) return false;
+      if(!q) return true;
+      return (a.name + " " + a.email + " " + a.note).toLowerCase().indexOf(q) !== -1;
+    });
+    var mode = sortSelect.value;
+    list.sort(function(x,y){
+      if(mode === "name") return x.name.localeCompare(y.name,"id");
+      if(mode === "newest") return y.createdAt - x.createdAt;
+      if(mode === "status"){
+        var d = STATUS[x.status].order - STATUS[y.status].order;
+        return d !== 0 ? d : x.name.localeCompare(y.name,"id");
+      }
+      return (y.lastOpened || 0) - (x.lastOpened || 0) || y.createdAt - x.createdAt;
+    });
+    return list;
+  }
+
+  function renderStats(){
+    document.getElementById("statTotal").textContent = accounts.length;
+    document.getElementById("statAktif").textContent = accounts.filter(function(a){return a.status==="aktif";}).length;
+    document.getElementById("statLogin").textContent = accounts.filter(function(a){return a.status==="perlu-login";}).length;
+    document.getElementById("statIstirahat").textContent = accounts.filter(function(a){return a.status==="istirahat";}).length;
+  }
+
+  function renderChips(){
+    var defs = [{key:"semua",label:"Semua"}];
+    Object.keys(STATUS).sort(function(a,b){return STATUS[a].order-STATUS[b].order;})
+      .forEach(function(k){ defs.push({key:k,label:STATUS[k].label}); });
+    chipsBox.innerHTML = defs.map(function(d){
+      var n = d.key === "semua" ? accounts.length
+        : accounts.filter(function(a){return a.status===d.key;}).length;
+      return '<button type="button" class="chip" data-filter="'+d.key+'" aria-pressed="'+(filter===d.key)+'">'
+        + esc(d.label) + ' <span class="n">('+n+')</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(chipsBox.querySelectorAll(".chip"), function(chip){
+      chip.addEventListener("click", function(){
+        filter = chip.getAttribute("data-filter");
+        render();
+      });
+    });
+  }
+
+  function statusOptions(current){
+    return Object.keys(STATUS)
+      .sort(function(a,b){return STATUS[a].order-STATUS[b].order;})
+      .map(function(k){
+        return '<option value="'+k+'"'+(k===current?" selected":"")+'>'+esc(STATUS[k].label)+'</option>';
+      }).join("");
+  }
+
+  function cardHtml(a){
+    var email = a.email ? '<div class="email">'+esc(a.email)+'</div>' : "";
+    var note = a.note ? '<p class="note">'+esc(a.note)+'</p>' : "";
+    var copyBtn = a.email
+      ? '<button type="button" class="icon-btn" data-act="copy" data-id="'+esc(a.id)+'" title="Salin email" aria-label="Salin email '+esc(a.name)+'">'
+        + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
+      : "";
+    return '<article class="card">'
+      + '<div class="card-head">'
+      +   '<div class="avatar '+a.color+'" aria-hidden="true">'+esc(initials(a.name))+'</div>'
+      +   '<div><h3>'+esc(a.name)+'</h3>'+email+'</div>'
+      + '</div>'
+      + note
+      + '<div class="meta"><span class="pill '+a.status+'">'+esc(STATUS[a.status].label)+'</span>'
+      +   '<span class="pill">Profil '+(a.profile || "—")+'</span>'
+      +   '<span class="last">'+esc(lastOpenedText(a.lastOpened))+'</span></div>'
+      + '<div class="status-row"><label for="st-'+esc(a.id)+'">Ubah status</label>'
+      +   '<select id="st-'+esc(a.id)+'" data-act="status" data-id="'+esc(a.id)+'">'+statusOptions(a.status)+'</select></div>'
+      + '<div class="card-actions">'
+      +   '<a class="btn btn-sea btn-sm" href="'+MUSE_URL+'" target="_blank" rel="noopener" data-act="open" data-id="'+esc(a.id)+'">'
+      +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>'
+      +     'Buka Muse</a>'
+      +   '<button type="button" class="btn btn-ghost btn-sm" data-act="otp" data-id="'+esc(a.id)+'">Ambil OTP</button>'
+      +   copyBtn
+      +   '<button type="button" class="icon-btn" data-act="edit" data-id="'+esc(a.id)+'" title="Ubah akun" aria-label="Ubah akun '+esc(a.name)+'">'
+      +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>'
+      +   '<button type="button" class="icon-btn danger" data-act="delete" data-id="'+esc(a.id)+'" title="Hapus akun" aria-label="Hapus akun '+esc(a.name)+'">'
+      +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>'
+      + '</div></article>';
+  }
+
+  function render(){
+    renderStats();
+    renderChips();
+    var list = visibleAccounts();
+    grid.innerHTML = list.map(cardHtml).join("");
+    var searching = searchInput.value.trim() !== "" || filter !== "semua";
+    if(list.length === 0){
+      emptyState.classList.remove("hidden");
+      if(accounts.length === 0){
+        document.getElementById("emptyTitle").textContent = "Belum ada akun";
+        document.getElementById("emptyText").textContent =
+          "Tambahkan akun Muse pertamamu. Cukup nama dan emailnya saja — kata sandi tidak perlu dan jangan disimpan di sini.";
+        document.getElementById("btnAddEmpty").textContent = "Tambah akun pertama";
+      }else{
+        document.getElementById("emptyTitle").textContent = "Tidak ketemu";
+        document.getElementById("emptyText").textContent =
+          "Tidak ada akun yang cocok dengan pencarian atau saringan status ini. Coba kata lain, atau tampilkan semua akun.";
+        document.getElementById("btnAddEmpty").textContent = "Tampilkan semua akun";
+      }
+    }else{
+      emptyState.classList.add("hidden");
+    }
+    bindCardEvents();
+  }
+
+  function findAccount(id){
+    for(var i=0;i<accounts.length;i++) if(accounts[i].id===id) return accounts[i];
+    return null;
+  }
+
+  function bindCardEvents(){
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-act]"), function(el){
+      var act = el.getAttribute("data-act");
+      var id = el.getAttribute("data-id");
+      if(act === "status"){
+        el.addEventListener("change", function(){
+          var a = findAccount(id); if(!a) return;
+          a.status = el.value; save(); render();
+          toast("Status “"+a.name+"” sekarang: "+STATUS[a.status].label);
+        });
+      }else if(act === "open"){
+        el.addEventListener("click", function(ev){
+          var a = findAccount(id); if(!a) return;
+          if(window.HerryAndroid && HerryAndroid.openAccount){
+            ev.preventDefault();
+            if(!a.profile){ toast("Profil penuh. Hapus satu akun dulu, maksimal "+MAX_PROFILES+" akun."); return; }
+            HerryAndroid.openAccount(a.profile, a.name, a.email || "");
+          }
+          a.lastOpened = Date.now();
+          if(a.status === "perlu-login"){ a.status = "aktif"; }
+          save();
+          setTimeout(render, 50);
+          toast("Membuka profil "+a.profile+" untuk “"+a.name+"”.");
+        });
+      }else if(act === "otp"){
+        el.addEventListener("click", function(){
+          var a = findAccount(id); if(!a) return;
+          if(a.email) copyText(a.email, "Email tersalin. Tempel di emailqu untuk ambil OTP.");
+          if(window.HerryAndroid && HerryAndroid.openOtp && a.profile){
+            HerryAndroid.openOtp(a.profile, a.name, a.email || "");
+          }else{
+            window.open("https://emailqu.com/", "_blank", "noopener");
+          }
+        });
+      }else if(act === "copy"){
+        el.addEventListener("click", function(){
+          var a = findAccount(id); if(!a || !a.email) return;
+          copyText(a.email, "Email “"+a.name+"” tersalin.");
+        });
+      }else if(act === "edit"){
+        el.addEventListener("click", function(){ openForm(id); });
+      }else if(act === "delete"){
+        el.addEventListener("click", function(){
+          var a = findAccount(id); if(!a) return;
+          askConfirm("Hapus akun ini?",
+            "Akun “"+a.name+"” akan dihapus dari daftar Herry Ai di perangkat ini. Akun Muse-nya sendiri tidak ikut terhapus.",
+            "Ya, hapus",
+            function(){
+              accounts = accounts.filter(function(x){ return x.id !== id; });
+              save(); render();
+              toast("Akun “"+a.name+"” sudah dihapus dari daftar.");
+            });
+        });
+      }
+    });
+  }
+
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast(okMsg); }
+      catch(e){ toast("Gagal menyalin. Salin manual: " + text); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    }else fallback();
+  }
+
+  /* ---------- Form tambah / ubah ---------- */
+  var formBackdrop = document.getElementById("formBackdrop");
+  var formError = document.getElementById("formError");
+
+  function setFormColor(color){
+    formColor = color;
+    document.getElementById("swPink").setAttribute("aria-pressed", color === "pink" ? "true" : "false");
+    document.getElementById("swSea").setAttribute("aria-pressed", color === "sea" ? "true" : "false");
+  }
+  document.getElementById("swPink").addEventListener("click", function(){ setFormColor("pink"); });
+  document.getElementById("swSea").addEventListener("click", function(){ setFormColor("sea"); });
+
+  function openForm(id){
+    editingId = id || null;
+    formError.classList.remove("show");
+    var a = id ? findAccount(id) : null;
+    document.getElementById("formTitle").textContent = a ? "Ubah akun" : "Tambah akun";
+    document.getElementById("btnSaveForm").textContent = a ? "Simpan perubahan" : "Simpan akun";
+    document.getElementById("fName").value = a ? a.name : "";
+    document.getElementById("fEmail").value = a ? a.email : "";
+    document.getElementById("fNote").value = a ? a.note : "";
+    document.getElementById("fStatus").value = a ? a.status : "aktif";
+    setFormColor(a ? a.color : (accounts.length % 2 === 0 ? "pink" : "sea"));
+    formBackdrop.classList.remove("hidden");
+    setTimeout(function(){ document.getElementById("fName").focus(); }, 60);
+  }
+  function closeForm(){ formBackdrop.classList.add("hidden"); editingId = null; }
+
+  document.getElementById("accountForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    if(!name){
+      formError.textContent = "Nama akun wajib diisi, misalnya “Akun utama”.";
+      formError.classList.add("show");
+      document.getElementById("fName").focus();
+      return;
+    }
+    var email = document.getElementById("fEmail").value.trim();
+    var duplicate = accounts.some(function(a){
+      return a.id !== editingId && email !== "" && a.email.toLowerCase() === email.toLowerCase();
+    });
+    if(duplicate){
+      formError.textContent = "Email itu sudah ada di daftar. Pakai email lain, atau ubah akun yang sudah ada.";
+      formError.classList.add("show");
+      document.getElementById("fEmail").focus();
+      return;
+    }
+    var data = {
+      name: name,
+      email: email,
+      note: document.getElementById("fNote").value.trim(),
+      color: formColor,
+      status: document.getElementById("fStatus").value
+    };
+    if(editingId){
+      var a = findAccount(editingId);
+      if(a){ Object.assign(a, data); toast("Akun “"+name+"” sudah diubah."); }
+    }else{
+      if(accounts.length >= MAX_PROFILES){
+        formError.textContent = "Maksimal "+MAX_PROFILES+" akun supaya tiap akun punya sesi terpisah.";
+        formError.classList.add("show");
+        return;
+      }
+      accounts.push(normalize(Object.assign({ id: makeId(), createdAt: Date.now(), lastOpened: null }, data)));
+      toast("Akun “"+name+"” sudah ditambahkan.");
+    }
+    assignProfiles(); save(); closeForm(); render();
+  });
+  document.getElementById("btnCancelForm").addEventListener("click", closeForm);
+  formBackdrop.addEventListener("click", function(ev){ if(ev.target === formBackdrop) closeForm(); });
+
+  /* ---------- Konfirmasi ---------- */
+  var confirmBackdrop = document.getElementById("confirmBackdrop");
+  function askConfirm(title, text, okLabel, action){
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmText").textContent = text;
+    document.getElementById("btnDoConfirm").textContent = okLabel;
+    confirmAction = action;
+    confirmBackdrop.classList.remove("hidden");
+    setTimeout(function(){ document.getElementById("btnCancelConfirm").focus(); }, 60);
+  }
+  function closeConfirm(){ confirmBackdrop.classList.add("hidden"); confirmAction = null; }
+  document.getElementById("btnCancelConfirm").addEventListener("click", closeConfirm);
+  document.getElementById("btnDoConfirm").addEventListener("click", function(){
+    var action = confirmAction; closeConfirm();
+    if(action) action();
+  });
+  confirmBackdrop.addEventListener("click", function(ev){ if(ev.target === confirmBackdrop) closeConfirm(); });
+
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape"){
+      if(!formBackdrop.classList.contains("hidden")) closeForm();
+      if(!confirmBackdrop.classList.contains("hidden")) closeConfirm();
+    }
+  });
+
+  /* ---------- Tombol utama ---------- */
+  document.getElementById("btnAddTop").addEventListener("click", function(){ openForm(null); });
+  document.getElementById("btnAddEmpty").addEventListener("click", function(){
+    if(accounts.length === 0){ openForm(null); }
+    else{
+      searchInput.value = ""; filter = "semua"; render();
+    }
+  });
+  searchInput.addEventListener("input", render);
+  sortSelect.addEventListener("change", render);
+
+  /* ---------- Cadangan ---------- */
+  document.getElementById("btnExport").addEventListener("click", function(){
+    if(accounts.length === 0){ toast("Belum ada akun untuk dicadangkan."); return; }
+    var payload = {
+      app: "Herry Ai",
+      exportedAt: new Date().toISOString(),
+      accounts: accounts
+    };
+    var text = JSON.stringify(payload, null, 2);
+    if(window.HerryAndroid && HerryAndroid.saveFile){
+      HerryAndroid.saveFile("herry-ai-cadangan-akun.json", text);
+      toast("Cadangan "+accounts.length+" akun tersimpan di folder Unduhan.");
+      return;
+    }
+    var blob = new Blob([text], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "herry-ai-cadangan-akun.json";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    toast("Cadangan "+accounts.length+" akun terunduh.");
+  });
+
+  var importFile = document.getElementById("importFile");
+  document.getElementById("btnImport").addEventListener("click", function(){ importFile.click(); });
+  importFile.addEventListener("change", function(){
+    var file = importFile.files && importFile.files[0];
+    importFile.value = "";
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var data = JSON.parse(String(reader.result));
+        var list = Array.isArray(data) ? data : data.accounts;
+        if(!Array.isArray(list)) throw new Error("format");
+        var incoming = list.filter(isValidAccount).map(normalize);
+        if(incoming.length === 0) throw new Error("kosong");
+        var apply = function(){
+          accounts = incoming; assignProfiles(); save(); filter = "semua"; searchInput.value = ""; render();
+          toast(incoming.length + " akun dimuat dari cadangan.");
+        };
+        if(accounts.length > 0){
+          askConfirm("Ganti daftar akun?",
+            "Daftar sekarang ("+accounts.length+" akun) akan diganti dengan isi cadangan ("+incoming.length+" akun).",
+            "Ya, ganti", apply);
+        }else apply();
+      }catch(e){
+        toast("File itu bukan cadangan Herry Ai yang bisa dibaca.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("btnClear").addEventListener("click", function(){
+    if(accounts.length === 0){ toast("Daftar akun memang sudah kosong."); return; }
+    askConfirm("Hapus semua akun?",
+      "Semua "+accounts.length+" akun akan dihapus dari daftar di perangkat ini. Akun Muse-nya sendiri tidak ikut terhapus. Unduh cadangan dulu kalau masih diperlukan.",
+      "Ya, hapus semua",
+      function(){
+        accounts = []; save(); render();
+        toast("Semua akun sudah dihapus dari daftar.");
+      });
+  });
+
+  document.getElementById("btnOpenGeneric").addEventListener("click", function(ev){
+    if(window.HerryAndroid && HerryAndroid.openAccount){
+      ev.preventDefault();
+      toast("Pilih Buka Muse pada kartu akun supaya sesinya terpisah.");
+    }
+  });
+
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var SEED = [];
+  var mode = "parallel";
+  var running = false;
+  var membersBox = document.getElementById("groupMembers");
+  var msgBox = document.getElementById("groupMessage");
+  var logBox = document.getElementById("groupLog");
+  var progress = document.getElementById("groupProgress");
+  var btnSend = document.getElementById("btnGroupSend");
+  var btnStop = document.getElementById("btnGroupStop");
+  var LABEL = {
+    "menunggu":"Menunggu","mengirim":"Mengirim…","thinking":"Thinking…","typing":"Typing…",
+    "selesai":"Selesai","gagal":"Gagal","perlu-login":"Perlu login dulu",
+    "waktu-habis":"Waktu habis","berhenti":"Berhenti","siap":"Siap"
+  };
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function loadAccounts(){
+    try{
+      var raw = localStorage.getItem("herry-ai-accounts-v1");
+      if(raw){
+        var data = JSON.parse(raw);
+        if(Array.isArray(data) && data.length){
+          return data.filter(function(a){ return a && a.name; }).map(function(a,i){
+            return { name:String(a.name), email:String(a.email||""),
+                     profile:(a.profile>=1 && a.profile<=12) ? a.profile : (i+1) };
+          });
+        }
+      }
+    }catch(e){}
+    return SEED.slice();
+  }
+
+  function renderMembers(){
+    var list = loadAccounts();
+    membersBox.innerHTML = list.map(function(a){
+      return '<label class="group-member">'
+        + '<input type="checkbox" class="gm-check" value="'+a.profile+'" checked '
+        +   'data-name="'+esc(a.name)+'" data-email="'+esc(a.email)+'">'
+        + '<span><b>'+esc(a.name)+'</b>'
+        + (a.email ? '<span class="gm-email">'+esc(a.email)+'</span><br>' : '')
+        + '<span class="gstatus siap" id="gstatus-'+a.profile+'">Siap · Profil '+a.profile+'</span>'
+        + '</span></label>';
+    }).join("");
+  }
+
+  function selected(){
+    var out = [];
+    Array.prototype.forEach.call(membersBox.querySelectorAll(".gm-check"), function(c){
+      if(c.checked) out.push({ profile:Number(c.value), name:c.getAttribute("data-name"),
+                               email:c.getAttribute("data-email") || "" });
+    });
+    return out;
+  }
+
+  function setStatus(profile, status){
+    var el = document.getElementById("gstatus-"+profile);
+    if(el){
+      el.className = "gstatus " + status;
+      el.textContent = (LABEL[status] || status) + " · Profil " + profile;
+    }
+  }
+
+  function addLog(title, detail){
+    var div = document.createElement("div");
+    div.className = "glog";
+    var time = new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    var html = '<span class="glog-time">'+esc(time)+'</span><b>'+esc(title)+'</b>';
+    if(detail){
+      if(detail.length > 220){
+        html += '<details><summary>Lihat hasil ('+detail.length+' huruf)</summary><pre>'
+              + esc(detail) + '</pre></details>';
+      }else{
+        html += '<div>'+esc(detail)+'</div>';
+      }
+    }
+    div.innerHTML = html;
+    logBox.insertBefore(div, logBox.firstChild);
+  }
+
+  function setRunning(on){
+    running = on;
+    btnSend.disabled = on;
+    btnSend.style.opacity = on ? ".55" : "";
+    btnStop.classList.toggle("hidden", !on);
+    if(!on) progress.textContent = "";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".group-mode"), function(b){
+    b.addEventListener("click", function(){
+      mode = b.getAttribute("data-gmode");
+      Array.prototype.forEach.call(document.querySelectorAll(".group-mode"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+    });
+  });
+
+  btnSend.addEventListener("click", function(){
+    if(running) return;
+    var members = selected();
+    var message = msgBox.value.trim();
+    if(!members.length){ addLog("Pilih anggota dulu", "Centang minimal satu akun untuk ikut grup."); return; }
+    if(!message){ addLog("Pesan masih kosong", "Tulis pesan untuk grup dulu, lalu ketuk Kirim ke grup."); msgBox.focus(); return; }
+    if(mode === "commander" && members.length < 2){
+      addLog("Mode Commander butuh minimal 2 akun", "Akun pertama jadi commander, akun lain yang mengerjakan.");
+      return;
+    }
+    members.forEach(function(m){ setStatus(m.profile, "menunggu"); });
+    var modeName = mode === "parallel" ? "Parallel" : (mode === "review" ? "Review" : "Commander");
+    addLog("Grup " + modeName + " dimulai (" + members.length + " akun)", message);
+    if(window.HerryAndroid && HerryAndroid.sendGroup){
+      setRunning(true);
+      progress.textContent = "Mengirim ke " + members.length + " akun…";
+      HerryAndroid.sendGroup(JSON.stringify({ mode:mode, message:message, members:members }));
+    }else{
+      addLog("Mode grup hanya jalan di aplikasi APK Herry Ai",
+        "Di browser biasa sesi tiap akun tidak terpisah. Buka aplikasi Herry Ai di HP untuk memakai grup ini.");
+    }
+  });
+
+  btnStop.addEventListener("click", function(){
+    if(window.HerryAndroid && HerryAndroid.stopGroup) HerryAndroid.stopGroup();
+    setRunning(false);
+    addLog("Grup dihentikan", "Pengiriman yang belum jalan dibatalkan.");
+  });
+
+  document.getElementById("btnGroupClear").addEventListener("click", function(){
+    logBox.innerHTML = "";
+    renderMembers();
+  });
+
+  /* Dipanggil dari aplikasi Android */
+  window.HerryGroupStatus = function(profile, status, detail){
+    setStatus(profile, status);
+    var list = loadAccounts();
+    var name = "Profil " + profile;
+    list.forEach(function(a){ if(a.profile === profile) name = a.name; });
+    if(status === "selesai"){
+      addLog(name + " — Selesai", detail || "");
+    }else if(status === "gagal" || status === "perlu-login" || status === "waktu-habis"){
+      addLog(name + " — " + (LABEL[status] || status),
+        detail || "Buka akun itu lewat tombol Buka Muse untuk memeriksa loginnya, lalu coba lagi.");
+    }else{
+      progress.textContent = name + ": " + (LABEL[status] || status);
+    }
+  };
+  window.HerryGroupEvent = function(text){
+    addLog(text, "");
+    if(/selesai semua|dihentikan/i.test(text)) setRunning(false);
+  };
+
+  renderMembers();
+  window.addEventListener("focus", function(){ if(!running) renderMembers(); });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  /* PWA: hanya aktif saat dibuka lewat http/https (bukan di dalam APK file://) */
+  if(!/^https?:$/.test(location.protocol)) return;
+  var head = document.head;
+  if(document.querySelector('link[rel="manifest"]')){ /* manifest sudah statis */ } else { var manifest = document.createElement("link");
+  manifest.rel = "manifest";
+  manifest.href = "manifest.webmanifest";
+  head.appendChild(manifest); }
+  var icon = document.createElement("link");
+  icon.rel = "apple-touch-icon";
+  icon.href = "icon-192.svg";
+  head.appendChild(icon);
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+  var deferred = null;
+  var btn = document.getElementById("btnInstallPwa");
+  window.addEventListener("beforeinstallprompt", function(ev){
+    ev.preventDefault();
+    deferred = ev;
+    if(btn) btn.classList.remove("hidden");
+  });
+  if(btn){
+    btn.addEventListener("click", function(){
+      if(!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function(){
+        deferred = null;
+        btn.classList.add("hidden");
+      });
+    });
+  }
+  window.addEventListener("appinstalled", function(){
+    if(btn) btn.classList.add("hidden");
+  });
+})();
+</script>
+</body>
+</html>

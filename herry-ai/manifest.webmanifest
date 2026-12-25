@@ -1,0 +1,32 @@
+{
+  "background_color": "#ffffff",
+  "description": "Semua akun Muse Herry dalam satu tempat: daftar akun, ambil OTP, dan mode grup Parallel, Review, Commander.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "id",
+  "name": "Herry Ai — Grup Seluruh Asisten",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Herry Ai",
+  "start_url": "./index.html",
+  "theme_color": "#2563eb"
+}
