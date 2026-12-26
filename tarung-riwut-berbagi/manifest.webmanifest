@@ -4,7 +4,7 @@
   "description": "Portal game edukasi dan perangkat ajar gratis SMP Tarung Riwut, Luwuk Kanan, Kab. Katingan.",
   "lang": "id",
   "id": "/tarung-riwut-berbagi/",
-  "start_url": "/tarung-riwut-berbagi/",
+  "start_url": "/tarung-riwut-berbagi/?v=20261226",
   "scope": "/tarung-riwut-berbagi/",
   "display": "standalone",
   "orientation": "portrait",

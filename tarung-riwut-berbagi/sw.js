@@ -1,10 +1,16 @@
-// Service worker Tarung Riwut Berbagi — aman & selalu segar.
-// HTML: network-first (update portal langsung masuk, cache hanya cadangan offline).
-// Aset shell (manifest/ikon): cache-first. Database/API & situs lain: tidak disentuh.
-var CACHE='tarung-riwut-berbagi-v1';
-var SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg'];
+// Service worker Tarung Riwut Berbagi v2 (26 Des 2026) — tampilan baru langsung masuk.
+// HTML: network-first TANPA cache HTTP (no-store), cache hanya cadangan offline.
+// Aset shell: cache-first. Database/API & situs lain: tidak disentuh.
+var CACHE='tarung-riwut-berbagi-v2-20261226';
+var SHELL=['./manifest.webmanifest?v=20261226','./icon.svg','./icon-maskable.svg'];
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(CACHE).then(function(c){
+    return Promise.all(SHELL.map(function(u){
+      return fetch(u,{cache:'no-store'}).then(function(r){if(r.ok)return c.put(u,r)}).catch(function(){});
+    })).then(function(){
+      return fetch('./index.html',{cache:'no-store'}).then(function(r){if(r.ok)return c.put('./index.html',r)}).catch(function(){});
+    });
+  }).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(keys){
@@ -15,13 +21,11 @@ self.addEventListener('fetch',function(e){
   var req=e.request;
   if(req.method!=='GET')return;
   var url=new URL(req.url);
-  // Jangan cache database Apps Script, API, atau origin lain.
   if(url.origin!==self.location.origin)return;
-  // Hanya tangani scope portal ini.
   if(url.pathname.indexOf('/tarung-riwut-berbagi/')!==0)return;
   var isHTML=req.mode==='navigate'||url.pathname.endsWith('/')||url.pathname.endsWith('/index.html');
   if(isHTML){
-    e.respondWith(fetch(req).then(function(res){
+    e.respondWith(fetch(req.url,{cache:'no-store'}).then(function(res){
       var copy=res.clone();
       caches.open(CACHE).then(function(c){c.put('./index.html',copy)});
       return res;
