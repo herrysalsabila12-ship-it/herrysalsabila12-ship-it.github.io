@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05030f">
+<title>Tata Surya 3D</title>
+<meta name="claude:search" content="Halaman 3D interaktif tata surya untuk pelajaran IPA SMP. Matahari dan delapan planet berputar di orbit bercahaya neon di atas latar bintang; geser untuk memutar, cubit untuk zoom, dan ketuk planet untuk melihat kartu fakta. Ada tombol percepat waktu, putar otomatis, label, layar penuh, dan kuis 10 soal pilihan ganda dengan skor. Mirip planetarium atau model tata surya digital bergaya futuristik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#05030f;--ink:#eaf6ff;--dim:#9fb3d1;--cy:#22e6ff;--mg:#ff3df2;--yl:#ffe14d;--panel:rgba(12,10,34,.86);--line:rgba(34,230,255,.35)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse 90% 60% at 80% 10%,#2a0b4a 0,transparent 60%),radial-gradient(ellipse 80% 60% at 10% 90%,#062b45 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 "Exo 2","Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--c);background:rgba(5,3,15,.6);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:34px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 0 10px var(--c);text-shadow:0 0 6px var(--c)}
+.lb::before{content:"";position:absolute;left:-12px;top:-12px;right:-12px;bottom:-12px}
+#labels.off .lb{display:none}
+body.pre #hud,body.pre #bar,body.pre #labels{visibility:hidden}
+#credit{position:fixed;z-index:60;top:0;left:0;right:0;padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));text-align:center;font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--yl);text-shadow:0 0 8px rgba(255,225,77,.7);background:linear-gradient(rgba(5,3,15,.9),rgba(5,3,15,0));pointer-events:none}
+#hud{position:fixed;z-index:20;top:calc(30px + env(safe-area-inset-top));left:12px;right:12px;pointer-events:none}
+#hud h1{margin:0;font:800 18px/1.1 Orbitron,sans-serif;color:var(--cy);text-shadow:0 0 10px var(--cy)}
+#hud p{margin:2px 0 0;font-size:13px;color:var(--dim)}
+#hint{transition:opacity .8s}
+#bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:linear-gradient(rgba(5,3,15,0),rgba(5,3,15,.92) 35%)}
+#bar button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:rgba(16,12,44,.85);font-weight:700;font-size:14px;line-height:1.15;padding:4px 6px;box-shadow:inset 0 0 12px rgba(34,230,255,.12)}
+#bar button.on{border-color:var(--mg);color:#fff;box-shadow:0 0 14px rgba(255,61,242,.55),inset 0 0 12px rgba(255,61,242,.25)}
+#bar button.q{border-color:var(--yl);color:var(--yl);box-shadow:0 0 12px rgba(255,225,77,.35)}
+@media(max-width:560px){#bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#card{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(140px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;max-height:46vh;overflow:auto;background:var(--panel);border:1.5px solid var(--c,var(--cy));border-radius:18px;padding:14px 16px;box-shadow:0 0 22px var(--c,var(--cy));backdrop-filter:blur(6px);transform:translateY(20px);opacity:0;pointer-events:none;transition:.3s}
+#card.show{transform:none;opacity:1;pointer-events:auto}
+@media(min-width:561px){#card{bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media(min-width:900px){#card{left:auto;right:16px;width:400px;bottom:calc(84px + env(safe-area-inset-bottom))}}
+#card header{display:flex;align-items:center;gap:10px}
+#card h2{margin:0;flex:1;font:800 22px/1.1 Orbitron,sans-serif;color:var(--c);text-shadow:0 0 10px var(--c)}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:22px;line-height:1}
+#rows{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 8px;font-size:15px}
+#rows dt{color:var(--dim)}#rows dd{margin:0;font-weight:700}
+#fact{margin:0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:15px}
+#fact b{color:var(--yl)}
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:52px 16px 24px;overflow:auto}
+.ov[hidden]{display:none}
+#title{background:radial-gradient(circle at 50% 45%,rgba(5,3,15,.35),rgba(5,3,15,.85))}
+.tbox{text-align:center;max-width:520px}
+.tbox h1{margin:0 0 6px;font:800 clamp(38px,11vw,64px)/1.02 Orbitron,sans-serif;color:#fff;text-shadow:0 0 12px var(--cy),0 0 30px var(--mg)}
+.tbox p{margin:8px auto 22px;color:var(--dim);font-size:17px;max-width:30ch}
+.big{min-height:60px;min-width:200px;padding:10px 28px;border-radius:999px;border:2px solid var(--cy);background:rgba(34,230,255,.12);color:#fff;font:800 20px Orbitron,sans-serif;letter-spacing:1px;box-shadow:0 0 18px var(--cy),inset 0 0 14px rgba(34,230,255,.35)}
+.big.alt{border-color:var(--mg);box-shadow:0 0 18px var(--mg),inset 0 0 14px rgba(255,61,242,.3);font-size:17px}
+.small{font-size:13px;color:var(--dim);margin-top:18px}
+#quiz{background:rgba(5,3,15,.9)}
+.qbox{width:100%;max-width:520px;background:var(--panel);border:1.5px solid var(--yl);border-radius:20px;padding:18px;box-shadow:0 0 24px rgba(255,225,77,.35)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:var(--yl)}
+#qbar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin:10px 0 14px;overflow:hidden}
+#qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--mg));transition:width .4s}
+#qtext{margin:0 0 14px;font:700 19px/1.35 "Exo 2",sans-serif}
+#qopts{display:grid;gap:10px}
+#qopts button{min-height:54px;text-align:left;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);font-size:16px;font-weight:600;display:flex;gap:10px;align-items:center}
+#qopts button span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--cy);color:var(--cy);font-weight:800;font-size:14px}
+#qopts button.ok{border-color:#3dff8a;background:rgba(61,255,138,.15);box-shadow:0 0 14px rgba(61,255,138,.45)}
+#qopts button.no{border-color:#ff4d6d;background:rgba(255,77,109,.15)}
+#qopts button:disabled{cursor:default}
+#qfb{min-height:24px;margin:12px 0 0;font-size:15px}
+.qnav{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.qnav button{min-height:50px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--cy);background:rgba(34,230,255,.12);font-weight:700}
+.qnav .ghost{border-color:var(--line);background:transparent}
+#qend{text-align:center}
+#qend h2{margin:6px 0;font:800 48px Orbitron,sans-serif;color:var(--yl);text-shadow:0 0 16px var(--yl)}
+#fallback{background:var(--bg);align-items:flex-start}
+.fb{max-width:640px;width:100%}
+.fb h2{font:800 24px/1.2 Orbitron,sans-serif;color:var(--cy);margin:8px 0}
+.fb ul{list-style:none;padding:0;display:grid;gap:10px}
+.fb li{border:1px solid var(--c);border-radius:14px;padding:10px 12px;box-shadow:0 0 10px var(--c)}
+.fb li b{color:var(--c)}
+#toast{position:fixed;z-index:70;left:50%;top:84px;transform:translate(-50%,-10px);background:var(--panel);border:1px solid var(--cy);border-radius:999px;padding:8px 16px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="pre">
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="credit">Dipersembahkan oleh HERRY GUNAWAN</div>
+
+<div id="hud">
+  <h1>Tata Surya 3D</h1>
+  <p id="hint">Geser untuk memutar, cubit untuk zoom, ketuk planet untuk faktanya.</p>
+  <p>Ukuran dan jarak diperkecil, tidak sesuai skala asli.</p>
+</div>
+
+<div id="card" role="dialog" aria-live="polite">
+  <header><div class="dot"></div><h2 id="cname">Bumi</h2><button class="x" id="cclose" aria-label="Tutup">&times;</button></header>
+  <dl id="rows"></dl>
+  <p id="fact"></p>
+</div>
+
+<nav id="bar">
+  <button id="bTime">Waktu 1×</button>
+  <button id="bReset">Reset kamera</button>
+  <button id="bAuto">Putar otomatis</button>
+  <button id="bLabel" class="on">Label</button>
+  <button id="bFull">Layar penuh</button>
+  <button id="bQuiz" class="q">Kuis</button>
+</nav>
+
+<section id="title" class="ov">
+  <div class="tbox">
+    <h1>Tata Surya</h1>
+    <p>Jelajahi Matahari dan delapan planet dalam ruang 3D, lalu uji pemahamanmu dengan kuis.</p>
+    <button class="big" id="bStart">Mulai</button>
+    <div class="small" id="loadMsg">Menyiapkan ruang angkasa...</div>
+  </div>
+</section>
+
+<section id="quiz" class="ov" hidden>
+  <div class="qbox">
+    <div id="qplay">
+      <div class="qtop"><span id="qnum">Soal 1 dari 10</span><span id="qscore">Skor 0</span></div>
+      <div id="qbar"><i></i></div>
+      <p id="qtext"></p>
+      <div id="qopts"></div>
+      <p id="qfb"></p>
+      <div class="qnav"><button class="ghost" id="qclose">Tutup</button><button id="qnext" hidden>Lanjut</button></div>
+    </div>
+    <div id="qend" hidden>
+      <div>Skor akhir</div>
+      <h2 id="qfinal">0/10</h2>
+      <p id="qmsg"></p>
+      <div class="qnav" style="justify-content:center"><button class="ghost" id="qclose2">Kembali ke tata surya</button><button id="qagain">Ulangi kuis</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="fallback" class="ov" hidden>
+  <div class="fb">
+    <h2>Tampilan 3D belum bisa dibuka</h2>
+    <p id="fbWhy">Perangkat atau koneksi ini belum bisa memuat tampilan 3D. Coba muat ulang halaman, atau buka di Chrome versi terbaru. Fakta dan kuis tetap bisa dipakai di bawah ini.</p>
+    <div class="qnav" style="justify-content:flex-start"><button id="fbQuiz">Buka kuis</button><button class="ghost" id="fbRetry">Muat ulang</button></div>
+    <ul id="fbList"></ul>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script nomodule>
+document.getElementById('fallback').hidden=false;document.getElementById('title').hidden=true;
+</script>
+
+<script type="module">
+{
+const $=id=>document.getElementById(id);
+
+const SUN={id:'matahari',name:'Matahari',neon:'#ffd84d',r:4,
+  rows:[['Jenis','Bintang, pusat tata surya'],['Ukuran','1,39 juta km, 109× Bumi'],['Suhu permukaan','Sekitar 5.500°C'],['Cahaya ke Bumi','Sekitar 8 menit 20 detik']],
+  fact:'Matahari menyimpan <b>lebih dari 99%</b> massa seluruh tata surya. Gravitasinya yang membuat semua planet tetap di orbit.'};
+
+const P=[
+ {id:'merkurius',tilt:0,name:'Merkurius',base:'#a39a92',neon:'#ffb86b',r:.55,d:9,per:.241,kind:'rock',
+  rows:[['Jarak dari Matahari','Sekitar 58 juta km'],['Ukuran','4.879 km, 0,38× Bumi'],['Jumlah bulan','0'],['Setahun','88 hari Bumi']],
+  fact:'Planet terkecil dan terdekat. Siangnya bisa <b>sekitar 430°C</b>, malamnya turun sampai sekitar −180°C.'},
+ {id:'venus',tilt:177,name:'Venus',base:'#e8c06a',neon:'#ff8ae2',r:.95,d:12.5,per:.615,kind:'cloud',
+  rows:[['Jarak dari Matahari','Sekitar 108 juta km'],['Ukuran','12.104 km, 0,95× Bumi'],['Jumlah bulan','0'],['Setahun','225 hari Bumi']],
+  fact:'Planet <b>terpanas</b>, sekitar 465°C, karena awan tebalnya memerangkap panas. Satu harinya (243 hari Bumi) lebih lama dari setahunnya.'},
+ {id:'bumi',tilt:23.4,name:'Bumi',base:'#2f7dff',neon:'#22e6ff',r:1,d:16.5,per:1,kind:'earth',
+  rows:[['Jarak dari Matahari','Sekitar 150 juta km'],['Ukuran','12.742 km'],['Jumlah bulan','1'],['Setahun','365 hari']],
+  fact:'Satu-satunya planet yang diketahui memiliki kehidupan. Sekitar <b>71% permukaannya</b> tertutup air.'},
+ {id:'mars',tilt:25,name:'Mars',base:'#d9542e',neon:'#ff5a3d',r:.7,d:21,per:1.881,kind:'mars',
+  rows:[['Jarak dari Matahari','Sekitar 228 juta km'],['Ukuran','6.779 km, 0,53× Bumi'],['Jumlah bulan','2 (Phobos dan Deimos)'],['Setahun','687 hari Bumi']],
+  fact:'Dijuluki <b>Planet Merah</b>. Gunung Olympus Mons di Mars tingginya sekitar 22 km, kira-kira 2,5 kali Gunung Everest.'},
+ {id:'jupiter',tilt:3,name:'Jupiter',base:'#d9a066',neon:'#ff9f43',r:2.4,d:29,per:11.86,kind:'jupiter',
+  rows:[['Jarak dari Matahari','Sekitar 778 juta km'],['Ukuran','139.820 km, 11× Bumi'],['Jumlah bulan','Lebih dari 90'],['Setahun','Sekitar 12 tahun Bumi']],
+  fact:'Planet <b>terbesar</b>. Bintik Merah Besarnya adalah badai raksasa yang lebih lebar dari Bumi.'},
+ {id:'saturnus',name:'Saturnus',base:'#e6cf8f',neon:'#ffe14d',r:2,d:38,per:29.46,kind:'gas',ring:[1.35,2.3],tilt:27,
+  rows:[['Jarak dari Matahari','Sekitar 1,43 miliar km'],['Ukuran','116.460 km, 9× Bumi'],['Jumlah bulan','Lebih dari 270'],['Setahun','Sekitar 29 tahun Bumi']],
+  fact:'Cincinnya tersusun dari bongkahan es dan batu. Massa jenis Saturnus <b>lebih kecil dari air</b>.'},
+ {id:'uranus',name:'Uranus',base:'#8fe7ea',neon:'#4dfff0',r:1.4,d:46,per:84,kind:'gas',ring:[1.5,1.9],tilt:98,
+  rows:[['Jarak dari Matahari','Sekitar 2,87 miliar km'],['Ukuran','50.724 km, 4× Bumi'],['Jumlah bulan','28'],['Setahun','84 tahun Bumi']],
+  fact:'Porosnya <b>miring sekitar 98°</b>, jadi Uranus seperti menggelinding saat mengelilingi Matahari.'},
+ {id:'neptunus',tilt:28,name:'Neptunus',base:'#3d5cff',neon:'#7a6bff',r:1.35,d:53,per:164.8,kind:'gas',
+  rows:[['Jarak dari Matahari','Sekitar 4,5 miliar km'],['Ukuran','49.244 km, 3,9× Bumi'],['Jumlah bulan','16'],['Setahun','Sekitar 165 tahun Bumi']],
+  fact:'Planet <b>terjauh</b>. Anginnya paling kencang di tata surya, lebih dari 2.000 km/jam.'}
+];
+const BODIES=[SUN,...P];
+
+const Q=[
+ ['Planet yang paling dekat dengan Matahari adalah...',['Venus','Merkurius','Bumi','Mars'],1,'Merkurius mengorbit hanya sekitar 58 juta km dari Matahari.'],
+ ['Planet terbesar di tata surya adalah...',['Saturnus','Neptunus','Jupiter','Uranus'],2,'Diameter Jupiter sekitar 11 kali diameter Bumi.'],
+ ['Planet terpanas di tata surya adalah...',['Merkurius','Venus','Mars','Jupiter'],1,'Venus lebih panas dari Merkurius karena awan tebalnya memerangkap panas.'],
+ ['Planet yang dijuluki Planet Merah adalah...',['Mars','Jupiter','Venus','Merkurius'],0,'Tanah Mars mengandung besi oksida (karat) yang membuatnya tampak merah.'],
+ ['Planet yang porosnya miring sekitar 98° sehingga seperti menggelinding adalah...',['Neptunus','Saturnus','Bumi','Uranus'],3,'Kemiringan poros Uranus hampir tegak lurus terhadap orbitnya.'],
+ ['Cahaya Matahari sampai ke Bumi dalam waktu sekitar...',['8 detik','8 menit','8 jam','8 hari'],1,'Cahaya menempuh sekitar 150 juta km dalam kira-kira 8 menit 20 detik.'],
+ ['Planet yang paling jauh dari Matahari adalah...',['Uranus','Saturnus','Neptunus','Jupiter'],2,'Sejak 2006 Pluto digolongkan planet kerdil, jadi Neptunus yang terjauh.'],
+ ['Matahari termasuk jenis benda langit...',['Planet','Bintang','Satelit','Komet'],1,'Matahari adalah bintang yang memancarkan cahaya dan panasnya sendiri.'],
+ ['Gerak Bumi mengelilingi Matahari selama sekitar 365 hari disebut...',['Rotasi','Revolusi','Gravitasi','Evolusi'],1,'Rotasi adalah perputaran pada poros (sehari), revolusi adalah mengelilingi Matahari (setahun).'],
+ ['Planet yang terkenal dengan cincin terindah dan massa jenisnya lebih kecil dari air adalah...',['Saturnus','Jupiter','Uranus','Venus'],0,'Cincin Saturnus tersusun dari bongkahan es dan batu.']
+];
+
+const S={started:false,tsI:0,labels:true,auto:false,qOpen:false,qI:0,qScore:0,qDone:false};
+const TS=[1,5,20,0],TSN=['Waktu 1×','Waktu 5×','Waktu 20×','Waktu jeda'];
+let G=null; // 3D engine once ready
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+
+/* ---------- Kartu fakta ---------- */
+function showCard(b){
+  const c=$('card');c.style.setProperty('--c',b.neon);
+  $('cname').textContent=b.name;
+  $('rows').innerHTML=b.rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('fact').innerHTML=b.fact;
+  c.classList.add('show');G?.shift(true);
+}
+function hideCard(){$('card').classList.remove('show');G?.select(null);G?.shift(false)}
+$('cclose').onclick=hideCard;
+
+/* ---------- Kuis ---------- */
+const L='ABCD';
+function qRender(){
+  $('qplay').hidden=S.qDone;$('qend').hidden=!S.qDone;
+  if(S.qDone){
+    $('qfinal').textContent=S.qScore+'/10';
+    $('qmsg').textContent=S.qScore>=9?'Luar biasa! Kamu ahli tata surya.':S.qScore>=7?'Bagus sekali! Tinggal sedikit lagi.':S.qScore>=5?'Lumayan! Jelajahi planetnya lagi, lalu coba ulang.':'Ayo ketuk planet-planetnya untuk belajar, lalu coba lagi.';
+    return;
+  }
+  const [t,o]=Q[S.qI];
+  $('qnum').textContent=`Soal ${S.qI+1} dari ${Q.length}`;
+  $('qscore').textContent='Skor '+S.qScore;
+  $('qbar').firstElementChild.style.width=(S.qI/Q.length*100)+'%';
+  $('qtext').textContent=t;
+  $('qopts').innerHTML=o.map((x,i)=>`<button data-i="${i}"><span>${L[i]}</span>${x}</button>`).join('');
+  $('qfb').textContent='';$('qnext').hidden=true;
+}
+$('qopts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const i=+b.dataset.i,[,o,a,why]=Q[S.qI],bs=$('qopts').querySelectorAll('button');
+  bs.forEach(x=>x.disabled=true);bs[a].classList.add('ok');
+  if(i===a){S.qScore++;$('qfb').innerHTML='<b style="color:#3dff8a">Benar!</b> '+why}
+  else{b.classList.add('no');$('qfb').innerHTML=`<b style="color:#ff4d6d">Belum tepat.</b> Jawabannya ${L[a]}. ${o[a]}. ${why}`}
+  $('qscore').textContent='Skor '+S.qScore;
+  $('qnext').hidden=false;$('qnext').textContent=S.qI===Q.length-1?'Lihat skor':'Lanjut';$('qnext').focus();
+});
+$('qnext').onclick=()=>{if(S.qI<Q.length-1)S.qI++;else S.qDone=true;qRender()};
+function openQuiz(){S.qOpen=true;$('quiz').hidden=false;qRender()}
+function closeQuiz(){S.qOpen=false;$('quiz').hidden=true}
+$('qclose').onclick=closeQuiz;$('qclose2').onclick=closeQuiz;
+$('qagain').onclick=()=>{S.qI=0;S.qScore=0;S.qDone=false;qRender()};
+$('bQuiz').onclick=openQuiz;$('fbQuiz').onclick=openQuiz;
+$('fbRetry').onclick=()=>location.reload();
+
+/* ---------- Layar cadangan ---------- */
+function fallback(why){
+  if(!$('fallback').hidden)return;document.body.classList.remove('pre');
+  if(why)$('fbWhy').textContent=why;
+  $('fbList').innerHTML=BODIES.map(b=>`<li style="--c:${b.neon}"><b>${b.name}</b><br>${b.rows.map(r=>r.join(': ')).join('<br>')}<br>${b.fact}</li>`).join('');
+  $('fallback').hidden=false;$('title').hidden=true;$('bar').hidden=true;$('hud').hidden=true;
+}
+
+/* ---------- Tombol ---------- */
+function applyUI(){
+  $('bTime').textContent=TSN[S.tsI];$('bTime').classList.toggle('on',S.tsI>0);
+  $('bAuto').classList.toggle('on',S.auto);
+  $('bLabel').classList.toggle('on',S.labels);$('labels').classList.toggle('off',!S.labels);
+  G?.setAuto(S.auto);
+}
+$('bTime').onclick=()=>{S.tsI=(S.tsI+1)%TS.length;applyUI()};
+$('bAuto').onclick=()=>{S.auto=!S.auto;applyUI()};
+$('bLabel').onclick=()=>{S.labels=!S.labels;applyUI()};
+$('bReset').onclick=()=>{hideCard();G?.home(true)};
+$('bFull').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else{const r=document.documentElement;await (r.requestFullscreen||r.webkitRequestFullscreen).call(r)}
+  }catch(e){toast('Layar penuh tidak didukung di tampilan ini. Coba buka halaman di tab browser.')}
+};
+document.addEventListener('fullscreenchange',()=>$('bFull').classList.toggle('on',!!document.fullscreenElement));
+
+let phase='loading',want=false;
+$('bStart').onclick=()=>{
+  S.started=true;$('title').hidden=true;document.body.classList.remove('pre');
+  if(G)G.intro();else if(phase==='fail')fallback();else{want=true;toast('Sedang memuat tampilan 3D...')}
+  setTimeout(()=>{$('hint').style.opacity=.55},7000);
+};
+
+/* ---------- Mesin 3D ---------- */
+async function load3D(started){
+  const test=document.createElement('canvas');
+  if(!(test.getContext('webgl2')||test.getContext('webgl')))throw new Error('Perangkat ini tidak mendukung WebGL, jadi tampilan 3D tidak bisa dibuka. Fakta dan kuis tetap bisa dipakai di bawah ini.');
+  const THREE=await import('three');
+  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+  return build(THREE,OrbitControls,started);
+}
+
+function build(THREE,OrbitControls,started){
+  const stage=$('stage');
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  stage.appendChild(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('Tampilan 3D berhenti karena memori perangkat penuh. Muat ulang halaman untuk mencoba lagi.')});
+
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,3000);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=3;controls.maxDistance=420;controls.autoRotateSpeed=.6;controls.enabled=false;
+
+  scene.add(new THREE.AmbientLight(0x8888cc,.55));
+  const sunLight=new THREE.PointLight(0xffffff,3,0,0);scene.add(sunLight);
+
+  // acak berbiji agar tekstur selalu sama
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const shade=(hex,l)=>{const c=new THREE.Color(hex);c.offsetHSL(0,0,l);return '#'+c.getHexString()};
+  const mkCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
+  const toTex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+
+  function planetTex(p){
+    const [c,x]=mkCanvas(512,256);x.fillStyle=p.base;x.fillRect(0,0,512,256);
+    const blob=(col,n,rmin,rmax,ymin=0,ymax=256)=>{x.fillStyle=col;for(let i=0;i<n;i++){x.beginPath();x.ellipse(rnd()*512,ymin+rnd()*(ymax-ymin),rmin+rnd()*(rmax-rmin),(rmin+rnd()*(rmax-rmin))*.6,rnd()*3,0,7);x.fill()}};
+    if(p.kind==='rock'){blob(shade(p.base,-.12),90,3,14);blob(shade(p.base,.1),50,2,8)}
+    else if(p.kind==='cloud'){for(let y=0;y<256;y+=6){x.fillStyle=shade(p.base,(rnd()-.5)*.14);x.fillRect(0,y,512,6+rnd()*6)}blob(shade(p.base,.08),40,10,40)}
+    else if(p.kind==='earth'){blob('#1fa86b',14,18,46,40,216);blob('#2fc27c',30,6,18,40,216);x.fillStyle='#eaf6ff';x.fillRect(0,0,512,16);x.fillRect(0,240,512,16);x.globalAlpha=.55;blob('#ffffff',40,4,20)}
+    else if(p.kind==='mars'){blob(shade(p.base,-.15),40,6,26);blob(shade(p.base,.08),40,4,14);x.fillStyle='#fff3ee';x.fillRect(0,0,512,10);x.fillRect(0,248,512,8)}
+    else{let y=0;while(y<256){const h=4+rnd()*18;x.fillStyle=shade(p.base,(rnd()-.5)*(p.kind==='jupiter'?.3:.12));x.fillRect(0,y,512,h);y+=h}
+      if(p.kind==='jupiter'){x.fillStyle='#c4472c';x.beginPath();x.ellipse(330,170,30,15,0,0,7);x.fill();x.strokeStyle='#ffcf9e';x.lineWidth=3;x.stroke()}}
+    x.globalAlpha=1;return toTex(c);
+  }
+  function glowTex(){const [c,x]=mkCanvas(128,128);const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+  const GLOW=glowTex();
+  const glow=(color,size,op)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(size,size,1);return s};
+  const rimMat=color=>new THREE.ShaderMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,uniforms:{c:{value:new THREE.Color(color)}},
+    vertexShader:'varying vec3 n;varying vec3 v;void main(){vec4 m=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',
+    fragmentShader:'uniform vec3 c;varying vec3 n;varying vec3 v;void main(){float f=pow(1.0-max(dot(n,v),0.0),2.2);gl_FragColor=vec4(c*1.4,f);}'});
+
+  // bintang
+  {const N=2600,pos=new Float32Array(N*3),col=new Float32Array(N*3),pal=[[1,1,1],[.6,.95,1],[1,.6,.97],[1,.95,.6]];
+   for(let i=0;i<N;i++){const r=500+rnd()*700,t=rnd()*Math.PI*2,u=rnd()*2-1,s=Math.sqrt(1-u*u);pos.set([r*s*Math.cos(t),r*u,r*s*Math.sin(t)],i*3);col.set(pal[i%4],i*3)}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+   scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:7,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true})))}
+
+  // Matahari
+  const sun=new THREE.Group();scene.add(sun);
+  {const [c,x]=mkCanvas(512,256);const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#ffb300');g.addColorStop(.5,'#fff176');g.addColorStop(1,'#ffb300');x.fillStyle=g;x.fillRect(0,0,512,256);
+   for(let i=0;i<260;i++){x.fillStyle=rnd()<.5?'rgba(255,120,0,.35)':'rgba(255,255,200,.35)';x.beginPath();x.arc(rnd()*512,rnd()*256,2+rnd()*9,0,7);x.fill()}
+   const m=new THREE.Mesh(new THREE.SphereGeometry(SUN.r,64,32),new THREE.MeshBasicMaterial({map:toTex(c)}));sun.add(m);SUN.mesh=m;
+   sun.add(new THREE.Mesh(new THREE.SphereGeometry(SUN.r*1.12,48,24),rimMat('#ff8a00')));
+   sun.add(glow(0xffc23d,SUN.r*5,.9),glow(0xff3df2,SUN.r*9,.25))}
+  SUN.obj=sun;
+
+  // planet dan orbit
+  const hits=[];
+  const ringGeo=(a,b)=>new THREE.RingGeometry(a,b,256,1);
+  for(const [i,p] of P.entries()){
+    const nc=new THREE.Color(p.neon);
+    for(const [w,op] of [[.07,.85],[.6,.12]]){const m=new THREE.Mesh(ringGeo(p.d-w/2,p.d+w/2),new THREE.MeshBasicMaterial({color:nc,transparent:true,opacity:op,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;scene.add(m)}
+    const pivot=new THREE.Group();scene.add(pivot);
+    const body=new THREE.Group();body.position.x=p.d;pivot.add(body);
+    const tilt=new THREE.Group();tilt.rotation.z=THREE.MathUtils.degToRad(p.tilt);body.add(tilt);
+    const mesh=new THREE.Mesh(new THREE.SphereGeometry(p.r,48,24),new THREE.MeshStandardMaterial({map:planetTex(p),roughness:.85,metalness:0,emissive:nc,emissiveIntensity:.08}));tilt.add(mesh);
+    tilt.add(new THREE.Mesh(new THREE.SphereGeometry(p.r*1.08,40,20),rimMat(p.neon)));
+    tilt.add(new THREE.Mesh(new THREE.IcosahedronGeometry(p.r*1.16,2),new THREE.MeshBasicMaterial({color:nc,wireframe:true,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false})));
+    if(p.ring){
+      const [a,b]=p.ring,[c,x]=mkCanvas(512,512);
+      for(let k=0;k<70;k++){const rr=256*(a/b+(1-a/b)*k/70);x.strokeStyle=p.id==='saturnus'?`rgba(${230-k},${205-k},${150-k},${.25+rnd()*.6})`:`rgba(120,255,240,${.1+rnd()*.25})`;x.lineWidth=256*(1-a/b)/70+1;x.beginPath();x.arc(256,256,rr,0,7);x.stroke()}
+      const ring=new THREE.Mesh(ringGeo(p.r*a,p.r*b),new THREE.MeshBasicMaterial({map:toTex(c),transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+      ring.rotation.x=-Math.PI/2;tilt.add(ring);
+      const edge=new THREE.Mesh(ringGeo(p.r*b-.03,p.r*b+.03),new THREE.MeshBasicMaterial({color:nc,transparent:true,opacity:.8,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));edge.rotation.x=-Math.PI/2;tilt.add(edge);
+    }
+    if(p.id==='bumi'){const moon=new THREE.Mesh(new THREE.SphereGeometry(.27,24,12),new THREE.MeshStandardMaterial({color:0xcfd6e6,roughness:1}));const mp=new THREE.Group();mp.add(moon);moon.position.x=1.9;body.add(mp);p.moon=mp}
+    const hit=new THREE.Mesh(new THREE.SphereGeometry(Math.max(p.r*2,1.6),12,8),new THREE.MeshBasicMaterial({visible:false}));hit.userData.b=p;body.add(hit);hits.push(hit);
+    p.pivot=pivot;p.obj=body;p.mesh=mesh;p.a0=i*1.7+.4;
+  }
+  {const hit=new THREE.Mesh(new THREE.SphereGeometry(SUN.r*1.3,12,8),new THREE.MeshBasicMaterial({visible:false}));hit.userData.b=SUN;sun.add(hit);hits.push(hit)}
+
+  // label
+  for(const b of BODIES){const e=document.createElement('button');e.className='lb';e.textContent=b.name;e.style.setProperty('--c',b.neon);e.onclick=()=>select(b);$('labels').appendChild(e);b.lab=e}
+
+  // kamera
+  const V=new THREE.Vector3(),W=new THREE.Vector3();
+  function homePos(){const a=camera.aspect,hh=Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*a);const d=Math.max(44/Math.tan(hh),70)*(a<1?1:.9);return new THREE.Vector3(0,a<1?.95:.55,1).normalize().multiplyScalar(d)}
+  let tw=null,sel=null,last=new THREE.Vector3();
+  const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+  function flyTo(camFn,tgtFn,dur,done){tw={t:0,dur,c0:camera.position.clone(),g0:controls.target.clone(),camFn,tgtFn,done};controls.enabled=false}
+  function home(anim){sel=null;const h=homePos();if(anim)flyTo(()=>h,()=>new THREE.Vector3(),1.4);else{camera.position.copy(h);controls.target.set(0,0,0)}}
+  function intro(){const h=homePos();camera.position.copy(h).multiplyScalar(4.5).setY(h.y*7);controls.target.set(0,0,0);flyTo(()=>h,()=>new THREE.Vector3(),3.6)}
+  function select(b){
+    if(!b){sel=null;return}
+    sel=b;showCard(b);b.obj.getWorldPosition(V);
+    const off=camera.position.clone().sub(controls.target).normalize().multiplyScalar(b.r*(b===SUN?5:7)+4);if(off.y<b.r*1.5)off.y=b.r*1.5+1;
+    flyTo(()=>b.obj.getWorldPosition(W).clone().add(off),()=>b.obj.getWorldPosition(W).clone(),1.3,()=>b.obj.getWorldPosition(last));
+  }
+
+  // ketuk planet
+  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+  renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});
+  renderer.domElement.addEventListener('pointerup',e=>{
+    if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>10||performance.now()-down.t>500)return;
+    ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);
+    const h=ray.intersectObjects(hits,false)[0];if(h)select(h.object.userData.b);
+  });
+
+  function resize(){camera.aspect=innerWidth/innerHeight;off.x=off.y=0;camera.clearViewOffset();camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight)}
+  addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));
+
+  const clock=new THREE.Clock();let simT=0,shiftOn=false;const off={x:0,y:0};
+  const PRI=['matahari','jupiter','saturnus','bumi','mars','uranus','neptunus','venus','merkurius'].map(id=>BODIES.find(b=>b.id===id));
+  function frame(){
+    const dt=Math.min(clock.getDelta(),.05);simT+=dt*TS[S.tsI];
+    for(const p of P){p.pivot.rotation.y=p.a0+simT*(Math.PI*2/(p.per*20));p.mesh.rotation.y+=dt*(TS[S.tsI]?1:0)*.6*(p.id==='venus'?.15:1);if(p.moon)p.moon.rotation.y=simT*2.2}
+    SUN.mesh.rotation.y+=dt*.05;
+    if(tw){tw.t+=dt/tw.dur;const k=ease(Math.min(tw.t,1));camera.position.lerpVectors(tw.c0,tw.camFn(),k);controls.target.lerpVectors(tw.g0,tw.tgtFn(),k);
+      if(tw.t>=1){const d=tw.done;tw=null;controls.enabled=true;d&&d()}}
+    else if(sel&&sel!==SUN){sel.obj.getWorldPosition(V);W.copy(V).sub(last);camera.position.add(W);controls.target.add(W);last.copy(V)}
+    const w=innerWidth,h=innerHeight,wide=w>=900;
+    const tx=shiftOn&&wide?w*.18:0,ty=shiftOn&&!wide?h*.2:0;
+    if(Math.abs(off.x-tx)+Math.abs(off.y-ty)>.5){off.x+=(tx-off.x)*.12;off.y+=(ty-off.y)*.12;camera.setViewOffset(w,h,off.x,off.y,w,h)}
+    else if(off.x||off.y){if(!tx&&!ty&&Math.abs(off.x)+Math.abs(off.y)<=.5){off.x=off.y=0;camera.clearViewOffset()}}
+    controls.update();renderer.render(scene,camera);
+    if(S.labels){const placed=[];const order=sel?[sel,...PRI.filter(b=>b!==sel)]:PRI;
+      for(const b of order){b.obj.getWorldPosition(V);V.y+=b.r*1.25+.3;V.project(camera);
+      let on=V.z<1&&Math.abs(V.x)<1.1&&Math.abs(V.y)<1.1;
+      const x=(V.x*.5+.5)*w,y=(-V.y*.5+.5)*h,lw=(b.lw||=b.lab.offsetWidth||80)/2+4,lh=38;
+      if(on&&placed.some(r=>Math.abs(r[0]-x)<r[2]+lw&&Math.abs(r[1]-y)<lh))on=false;
+      b.lab.style.display=on?'':'none';
+      if(on){placed.push([x,y,lw]);b.lab.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`}}}
+  }
+  controls.addEventListener('start',()=>{tw=null;controls.enabled=true});
+  if(started)home(false);else{const h=homePos();camera.position.copy(h).multiplyScalar(4.5).setY(h.y*7)}
+  const run=()=>{clock.getDelta();renderer.setAnimationLoop(frame)};
+  document.addEventListener('visibilitychange',()=>document.hidden?renderer.setAnimationLoop(null):run());
+  run();
+  return {intro,home,select,shift:v=>{shiftOn=v},setAuto:v=>{controls.autoRotate=v},ready:()=>{controls.enabled=true}};
+}
+
+/* ---------- Mulai ---------- */
+async function start(d){
+  Object.assign(S,d||{});S.qOpen=!!S.qOpen;
+  applyUI();
+  const slow=setTimeout(()=>{if(!G){phase='fail';fallback('Koneksi terlalu lambat untuk memuat tampilan 3D. Coba muat ulang halaman saat sinyal lebih baik. Fakta dan kuis tetap bisa dipakai di bawah ini.')}},25000);
+  try{G=await load3D(S.started);clearTimeout(slow);phase='ok';$('loadMsg').textContent='Siap dijelajahi.'}
+  catch(e){clearTimeout(slow);phase='fail';console.warn(e);fallback(e&&e.message&&e.message.startsWith('Perangkat')?e.message:undefined);if(S.qOpen)openQuiz();return}
+  applyUI();
+  if(want)G.intro();
+  else if(S.started){$('title').hidden=true;document.body.classList.remove('pre');G.ready()}
+  if(S.qOpen)openQuiz();
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
