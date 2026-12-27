@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Situs SMP Konoha</title>
+<meta name="claude:search" content="Contoh situs sekolah untuk SMP Konoha, sekolah rekaan. Pengunjung bisa melihat profil dan guru, alur SPMB dengan hitung mundur dan daftar syarat, ekskul, agenda, berita, serta menyusun pesan ke sekolah. Beranda dibuka dengan tur 3D: kamera terbang keliling sekolah saat layar digulir. Tampilannya kuning marigold dan merah bata.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1210);--ink:light-dark(#2b1512,#fcefe6);--dim:light-dark(#6a4b44,#d3b8ac);--soft:light-dark(#fff0c9,#33201a);--line:light-dark(#ecd9bd,#533830);--bata:#a9301f;--link:light-dark(#a02a1a,#ffb59f);--kuning:#ffc53d;--biru:light-dark(#1f4e9e,#24457f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.03rem/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,3.3rem);font-weight:800}h2{font-size:clamp(1.65rem,3.6vw,2.4rem);font-weight:800}h3{font-size:1.2rem;font-weight:600}
+p{margin:0;max-width:66ch}a{color:var(--link)}ul,ol{margin:0;padding:0;list-style:none}
+.band{padding:clamp(36px,5vw,68px) max(16px,calc((100% - 1160px)/2),5vw)}.soft{background:var(--soft)}.bata{background:var(--bata);color:#fff}
+.stack2{display:grid;gap:14px}.head{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:end;margin-bottom:24px}.dim{color:var(--dim)}
+button,.btn{font:600 1rem Figtree,sans-serif;min-height:44px;border-radius:12px;border:0;cursor:pointer;color:inherit;background:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;background:var(--bata);color:#fff;text-decoration:none}.btn.k{background:var(--kuning);color:#2b1512}
+:focus-visible{outline:3px solid #2f7de0;outline-offset:3px}[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.chips button{padding:8px 16px;background:var(--soft);border-radius:99px}.chips [aria-pressed=true]{background:var(--bata);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px;padding:8px max(16px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:800 1.2rem Gabarito,sans-serif;margin-right:auto;min-height:44px}
+header nav{display:flex}header nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 11px;border-radius:10px}header nav a[aria-current]{background:var(--kuning);color:#2b1512}
+header button{padding:8px 14px;background:var(--soft);display:flex;gap:8px;align-items:center}
+.bawah{display:none}
+@media(max-width:900px){header nav,#bTampil{display:none}footer.band{padding-bottom:110px}
+.bawah{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bawah>*{display:grid;place-items:center;align-content:center;gap:3px;min-height:62px;font:600 .82rem Figtree,sans-serif;text-decoration:none;color:var(--dim);border-radius:0}.bawah [aria-current]{color:var(--link);box-shadow:inset 0 3px var(--link)}.bawah svg{width:23px;height:23px}}
+</style>
+<header><a class="logo" href="#beranda"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#a9301f"/><circle cx="19" cy="19" r="9" fill="#ffc53d"/><path d="M4 27q8-6 15 0 8-6 15 0v4q-7 3-15 3T4 31z" fill="#fff"/></svg>SMP Konoha</a>
+<nav aria-label="Menu utama" id="navAtas"></nav>
+<button id="bCari" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>Cari</button>
+<button id="bTampil" type="button">Tampilan</button></header>
+
+<main>
+<div data-v="beranda">
+<style>
+.tur{height:760vh;position:relative;background:#ffd27a}.tur .layar{position:sticky;top:61px;height:calc(100vh - 61px);height:calc(100svh - 61px);overflow:hidden}.tur canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tur .cap{position:absolute;left:max(16px,calc((100% - 1160px)/2));bottom:clamp(24px,9vh,90px);width:min(400px,calc(100% - 32px));background:var(--bg);color:var(--ink);border-radius:20px;padding:22px 24px;display:grid;gap:8px;visibility:hidden;opacity:0;transform:perspective(900px) translateY(50px) rotateX(-28deg);transform-origin:50% 100%;transition:opacity .35s,transform .5s,visibility .35s}
+.tur .cap.on{visibility:visible;opacity:1;transform:none}.tur .cap h2{font-size:clamp(1.5rem,3vw,2rem)}.tur .cap:first-of-type{background:none;padding:0;bottom:auto;top:clamp(22px,5vh,56px);width:min(620px,calc(100% - 32px));color:#2b1512;gap:12px;transform-origin:50% 0}
+.tur .aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.tur .garis{position:absolute;inset:auto 0 0;height:6px;background:#0002}.tur .garis i{display:block;height:100%;background:var(--bata);transform-origin:0 50%;transform:scaleX(0)}
+.tur #lewati{position:absolute;right:16px;top:14px;background:#2b1512;color:#fff;padding:8px 16px;font-size:.93rem}
+@media(max-width:900px){.tur .layar{height:calc(100vh - 123px);height:calc(100svh - 123px)}.tur .cap{bottom:22px;padding:16px 18px}}@media(max-width:600px){.tur #lewati{top:auto;bottom:20px}.tur.jalan #lewati{bottom:auto;top:12px}}
+.tur.diam{height:auto}
+@media (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes tegak{from{transform:perspective(900px) rotateX(-26deg) translateY(46px)}to{transform:none}}.angka>div,.berita article,.eks li,.huruf button{animation:tegak linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}}
+</style>
+<section class="tur" id="tur" aria-label="Tur 3D SMP Konoha" hidden><div class="layar"><canvas id="gl" role="img" aria-label="Model 3D SMP Konoha: gerbang, halaman upacara, kelas, kebun, dan lapangan"></canvas>
+<div class="cap on"><h1>Tempat anak tumbuh dan berani mencoba</h1><p><b>Gulir ke bawah</b> untuk berkeliling SMP Konoha.</p></div>
+<div class="cap"><h2>Pagi dimulai di gerbang</h2><p>Guru menyambut murid satu per satu sebelum pukul 07.00.</p></div>
+<div class="cap"><h2>Satu halaman, satu barisan</h2><p>Upacara menjadi latihan disiplin. Petugasnya bergiliran dari setiap kelas.</p></div>
+<div class="cap"><h2>Kita buka atap kelasnya</h2><p>Ada 32 meja untuk 32 murid. Guru masih sempat menghampiri semuanya.</p></div>
+<div class="cap"><h2>Satu murid, satu bibit</h2><p>Sebanyak 96 bibit dirawat kelas 7 sampai panen.</p></div>
+<div class="cap"><h2>Bel pulang, lapangan ramai</h2><p>Enam ekskul berjalan pukul 14.00 sampai 15.30.</p></div>
+<div class="cap"><h2>Besok, giliranmu datang</h2><p>Lihat jadwal dan syarat masuk, atau kenali guru kami dulu.</p><div class="aksi"><a class="btn" href="#spmb">Info SPMB</a><a class="btn k" href="#profil">Kenali sekolah</a></div></div>
+<button type="button" id="lewati">Lewati tur</button><div class="garis"><i id="garis"></i></div></div></section>
+<style>
+.hero{--a:light-dark(#ffc53d,#251a3d);--b:light-dark(#ffe6a6,#6a3350);--h1:light-dark(#f3b45c,#48294a);--h2:light-dark(#8fae62,#2f3d3f);--h3:light-dark(#4f8a4b,#23403a);--wall:light-dark(#fff8ea,#b99aa0);--wall2:light-dark(#ecd6b4,#8d6f7d);--win:light-dark(#4b7fc4,#ffd36b);--sun:light-dark(#fff3cf,#fdeccb);--yard:light-dark(#e2a769,#5b3a40);background:linear-gradient(var(--a),var(--b) 75%);position:relative}
+.hero .t{padding:clamp(28px,4.5vw,56px) max(16px,calc((100% - 1160px)/2),5vw) 0;display:grid;gap:14px;position:relative;z-index:1}.hero h1{max-width:15ch}.hero p{max-width:46ch;font-size:1.1rem}
+.hero .aksi{display:flex;flex-wrap:wrap;gap:10px}.hero .btn+.btn{background:var(--bg);color:var(--ink)}
+.hero>svg{display:block;width:100%;height:clamp(270px,40vw,470px);margin-top:-10px}@media(min-width:900px){.hero>svg{margin-top:-70px}}
+</style>
+<section class="hero"><div class="t"><h1>Tempat anak tumbuh dan berani mencoba</h1><p>SMP Konoha membiasakan membaca, menanam, dan berkarya setiap hari, bersama guru yang mengenal nama setiap murid.</p><div class="aksi"><a class="btn" href="#spmb">Lihat info SPMB</a><a class="btn" href="#profil">Kenali sekolah</a></div></div>
+<svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Halaman SMP Konoha saat pagi: gedung beratap merah, bendera, pohon besar, dan murid yang datang">
+<defs><clipPath id="kp"><path d="M330 208h540v172H330z"/></clipPath>
+<g id="anak"><ellipse cx="0" cy="92" rx="22" ry="5" fill="#0003"/><path d="M-9 60h8v30h-8zM2 60h8v30H2z" fill="#d79a70"/><path d="M-10 86h10v6h-12zM2 86h10v6H0z" fill="#2b1512"/><path d="M-13 46h27l2 24h-30z" fill="#1f4e9e"/><path d="M-14 22q14-8 28 0l2 27h-32z" fill="#fff"/><path d="M5 20q7 0 9 2l2 27H7z" fill="#dfe3ee"/><path d="M-20 24h8v23h-6q-5-10-2-23z" fill="#a9301f"/><circle cy="7" r="12" fill="#e0a67d"/></g></defs>
+<circle cx="830" cy="150" r="74" fill="var(--sun)"/><circle cx="830" cy="150" r="112" fill="var(--sun)" opacity=".28"/>
+<path d="M0 270q140-120 300-40t300-30 330 10 270-30v290H0z" fill="var(--h1)"/>
+<path d="M0 320q170-90 360-30t420-30 420 20v190H0z" fill="var(--h2)"/>
+<path d="M0 375q200-40 600-22t600-8v125H0z" fill="var(--h3)"/>
+<path d="M300 380h600l300 60v30H0v-30z" fill="var(--yard)"/>
+<path d="M330 236h540v150H330z" fill="var(--wall)"/><g clip-path="url(#kp)"><path d="M330 236h540v20H330zM700 236h170v150H700z" fill="var(--wall2)"/></g>
+<path d="M300 242l54-62h492l54 62z" fill="#b83a26"/><path d="M700 180h146l54 62H722z" fill="#8f2618"/><path d="M300 242h600v8H300z" fill="#7a1f13"/>
+<g fill="var(--win)" stroke="#7a1f13" stroke-width="4"><path d="M356 278h54v48h-54zM432 278h54v48h-54zM714 278h54v48h-54zM790 278h54v48h-54z"/><path d="M383 278v48M459 278v48M741 278v48M817 278v48"/></g>
+<path d="M510 226h180v160H510z" fill="var(--wall)"/><path d="M488 232l112-88 112 88z" fill="#c9442d"/><path d="M600 144l112 88H600z" fill="#97291a"/><path d="M488 232h224v8H488z" fill="#7a1f13"/>
+<rect x="526" y="248" width="148" height="28" rx="4" fill="#1f4e9e"/><text x="600" y="268" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="19" fill="#fff">SMP KONOHA</text>
+<path d="M556 386v-60q0-34 44-34t44 34v60z" fill="#7a1f13"/><path d="M566 386v-58q0-26 34-26v84z" fill="var(--win)"/><path d="M600 302q34 0 34 26v58h-34z" fill="#5c170e"/><path d="M540 386h120l14 12H526z" fill="var(--wall2)"/>
+<path d="M756 120h5v290h-5z" fill="#fff"/><path d="M744 404h30v12h-30z" fill="#7a1f13"/><path d="M761 124q24-10 44 0t34 0v22q-16 8-34 0t-44 0z" fill="#d6281c"/><path d="M761 146q24-10 44 0t34 0v22q-16 8-34 0t-44 0z" fill="#fff"/>
+<path d="M196 420q22-80 6-150l26-6q0 34 14 54 6-26 32-44l12 14q-40 40-32 132z" fill="#6b3a26"/>
+<path d="M60 236q-10-54 48-66 14-60 84-52 56-40 104 6 66 4 64 64 34 50-32 64-60 26-124 6-70 26-108-2-32 0-36-20z" fill="#3e7a3f"/><path d="M96 200q10-44 62-40 30-42 84-14 48-10 60 26-60-18-96 8-56-14-110 20z" fill="#7fb355"/>
+<path d="M1010 420v-120h12v120z" fill="#6b3a26"/><path d="M950 300q-4-60 66-92 72 34 66 92-6 34-66 34t-66-34z" fill="#3e7a3f"/><path d="M968 280q6-42 48-58 10 40-48 58z" fill="#7fb355"/>
+<g fill="#4c8c46"><path d="M330 392q10-24 34-14 14-18 36-4 26-12 40 14 26-8 34 10H330zM730 398q8-22 32-14 16-18 40-2 26-12 38 8 24-4 30 8z"/></g>
+<path d="M548 398h104l66 72H470z" fill="light-dark(#f6cd93,#7a5358)"/>
+<g transform="translate(500 372)"><use href="#anak"/><path d="M-12 6q0-14 12-14t12 14q-6-6-12-6t-12 6z" fill="#2b1512"/></g>
+<g transform="translate(560 366)"><path d="M-15 8q0-20 15-20t15 20l3 22q-18 8-36 0z" fill="#fff"/><use href="#anak"/><path d="M-14 6q0-17 14-17T14 6l3 22Q0 34-17 28zM-9 7q0 11 9 11t9-11-9-9-9 9z" fill="#f4f1ff" fill-rule="evenodd"/></g>
+<g transform="translate(690 374) scale(-1 1)"><use href="#anak"/><path d="M-12 8q-1-17 12-17T12 5l3 16-6 1-1-14q-9 2-14-4-3 6-6 6z" fill="#2b1512"/></g>
+<g transform="translate(330 368) scale(.95)"><use href="#anak"/><path d="M-12 6q0-14 12-14t12 14q-6-6-12-6t-12 6z" fill="#4a2416"/></g>
+<g transform="translate(900 368) scale(-.95 .95)"><use href="#anak"/><path d="M-14 6q0-17 14-17T14 6l3 22Q0 34-17 28zM-9 7q0 11 9 11t9-11-9-9-9 9z" fill="#f4f1ff" fill-rule="evenodd"/></g>
+</svg></section>
+
+<style>
+.siapa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--bata);color:#fff}.siapa a{color:#fff;text-decoration:none;padding:24px clamp(16px,3vw,40px);display:grid;gap:4px;align-content:start}.siapa a+a{border-left:1px solid #ffffff40}.siapa b{font:800 1.3rem Gabarito,sans-serif}.siapa a:hover{background:#8f2618}
+@media(max-width:600px){.siapa{grid-template-columns:1fr}.siapa a{padding:15px 16px}.siapa a+a{border-left:0;border-top:1px solid #ffffff40}}
+.info{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:var(--kuning);color:#2b1512;padding:14px max(16px,calc((100% - 1160px)/2),5vw)}.info a{color:inherit;font-weight:700;padding:8px 0}
+</style>
+<nav class="siapa" aria-label="Anda datang sebagai siapa"><a href="#spmb"><b>Calon murid</b><span>Jadwal, syarat, dan cara daftar</span></a><a href="#agenda"><b>Murid</b><span>Jam sekolah dan agenda terdekat</span></a><a href="#kontak"><b>Orang tua</b><span>Kirim izin atau tanya sekolah</span></a></nav>
+<div class="info"><span id="terdekat"></span><a href="#agenda">Buka agenda</a></div>
+
+<style>
+.huruf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,1vw,12px);margin:22px 0 0}.huruf button{font:800 clamp(1.9rem,7vw,4.6rem)/1 Gabarito,sans-serif;padding:.32em 0;background:var(--soft);border-radius:14px 14px 0 0;border-bottom:6px solid var(--line)}.huruf [aria-selected=true]{background:var(--kuning);color:#2b1512;border-color:var(--bata)}
+.arti{background:var(--soft);padding:clamp(18px,3vw,32px);border-radius:0 0 14px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 40px;min-height:170px}.arti h3{font-size:1.6rem;font-weight:800;margin-bottom:6px}.arti li{padding:7px 0;border-bottom:1px solid var(--line)}
+</style>
+<section class="band"><h2>Visi kami satu kata: TUMBUH</h2><p class="dim" style="margin-top:8px">Ketuk hurufnya untuk melihat arti dan contohnya di sekolah.</p><div class="huruf" role="tablist" aria-label="Arti TUMBUH" id="huruf"></div><div class="arti" role="tabpanel" id="arti"></div></section>
+
+<style>.angka{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.angka b{display:block;font:800 clamp(2.8rem,8vw,5.4rem)/1 Gabarito,sans-serif;color:var(--kuning)}@media(max-width:600px){.angka{grid-template-columns:1fr 1fr}}</style>
+<section class="band bata"><h2 style="margin-bottom:22px">Sekolah kecil, sehingga semua saling kenal</h2><div class="angka"><div><b>288</b>murid</div><div><b>9</b>kelas, masing-masing 32 murid</div><div><b>16</b>guru</div><div><b>6</b>ekstrakurikuler</div></div></section>
+
+<style>
+.berita h3{margin:4px 0 6px}.berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px}.berita article{display:grid;grid-template-rows:auto 1fr;gap:12px}.gbr{border-radius:16px;display:grid;place-items:center;height:170px;overflow:hidden}.gbr svg{width:134px;height:134px}.berita small{font-size:.88rem;color:var(--dim)}.berita details{margin-top:6px}.berita summary{cursor:pointer;font-weight:700;color:var(--link);padding:9px 0}
+</style>
+<section class="band"><div class="head"><h2>Kabar terbaru</h2><a href="#berita">Semua berita</a></div><div class="berita" id="beritaHome"></div></section>
+
+<style>.geser{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.geser>a{flex:0 0 min(62vw,210px);scroll-snap-align:start;border-radius:18px;padding:18px;color:#2b1512;text-decoration:none;display:grid;gap:6px;justify-items:start}.geser svg{width:104px;height:104px;justify-self:center}.panah{display:flex;gap:8px}.panah button{width:44px;background:var(--bg);font-size:1.3rem}</style>
+<section class="band soft"><div class="head"><h2>Pulang sekolah, lanjut berkarya</h2><div class="panah"><button type="button" id="kiri" aria-label="Geser ke kiri">←</button><button type="button" id="kanan" aria-label="Geser ke kanan">→</button></div></div><div class="geser" id="geser" tabindex="0" aria-label="Daftar ekskul"></div></section>
+</div>
+
+<div data-v="profil" hidden>
+<style>.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px}.guru{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 28px}.guru li{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.guru i{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 1.1rem Gabarito,sans-serif;color:#2b1512}.guru b{display:block;line-height:1.25}.misi li{padding:12px 0;border-bottom:1px solid var(--line)}</style>
+<section class="band soft dua"><div class="stack2"><h1>Belajar dekat dengan keseharian</h1><p>SMP Konoha percaya pelajaran paling diingat adalah yang pernah dicoba. Pecahan dihitung dari hasil panen kebun, laporan IPA ditulis dari kolam sekolah, dan karya terbaik dipajang di koridor.</p></div><div class="stack2"><h2>Sambutan kepala sekolah</h2><p>Selamat datang di rumah belajar kami. Setiap anak datang dengan laju tumbuh yang berbeda. Tugas kami menyediakan tempat yang aman, guru yang sabar, dan cukup banyak kesempatan untuk mencoba lagi.</p><p><b>Ratih Kusumawardani, M.Pd.</b><br><span class="dim">Kepala SMP Konoha</span></p></div></section>
+<section class="band"><h2>Yang kami kerjakan</h2><ul class="misi dua" style="gap:0 56px;margin-top:14px"><li>Membuka hari dengan 20 menit membaca</li><li>Mengajar lewat proyek yang bisa dilihat hasilnya</li><li>Menangani perundungan sejak laporan pertama</li><li>Memilah sampah dan merawat kebun tiap kelas</li><li>Melibatkan orang tua dalam rapat tiap semester</li><li>Memakai teknologi seperlunya dan bertanggung jawab</li></ul></section>
+<section class="band soft"><h2 style="margin-bottom:18px">Guru kami</h2><div class="chips" id="fGuru" aria-label="Pilih bidang"></div><ul class="guru" id="guru"></ul></section>
+</div>
+
+<div data-v="spmb" hidden>
+<style>.hitung{display:flex;gap:clamp(14px,4vw,40px);margin-top:18px}.hitung b{display:block;font:800 clamp(2.8rem,11vw,5.6rem)/1 Gabarito,sans-serif;color:var(--kuning);font-variant-numeric:tabular-nums}
+.alur li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:16px;padding-bottom:22px;position:relative}.alur li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--bata);margin-top:2px;z-index:1}.alur li:not(:last-child)::after{content:"";position:absolute;left:9px;top:12px;bottom:-6px;width:4px;background:var(--line)}.alur .lewat{opacity:.62}.alur .kini::before{background:var(--kuning)}
+.cek button{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:12px 0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}.cek button::before{content:"";flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--dim)}.cek [aria-checked=true]::before{content:"✓";background:var(--bata);border-color:var(--bata);color:#fff;display:grid;place-items:center;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0 6px}.bar i{display:block;height:100%;background:var(--bata);transition:width .25s}.jalur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 32px}.faq details{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:700;padding:15px 0}.faq p{padding-bottom:16px}</style>
+<section class="band bata"><h1>SPMB tahun ajaran 2027/2028</h1><p style="margin-top:12px;font-size:1.1rem" id="hTeks"></p><div class="hitung" id="hitung"></div></section>
+<section class="band dua"><div><h2 style="margin-bottom:22px">Lima langkah masuk</h2><ol class="alur" id="alur"></ol></div><div><h2>Siapkan berkasnya</h2><div class="bar"><i id="bar"></i></div><p class="dim" id="cekTeks" aria-live="polite"></p><div class="cek" id="cek"></div><p class="dim" style="margin-top:10px">Centang tersimpan di HP ini saja.</p></div></section>
+<section class="band soft"><h2 style="margin-bottom:20px">Pilih jalur yang sesuai</h2><div class="jalur"><div><h3>Domisili</h3><p>Untuk calon murid yang tinggal di wilayah penerimaan sekolah.</p></div><div><h3>Afirmasi</h3><p>Untuk keluarga kurang mampu dan penyandang disabilitas.</p></div><div><h3>Prestasi</h3><p>Untuk prestasi akademik maupun nonakademik.</p></div><div><h3>Mutasi</h3><p>Untuk anak yang ikut orang tua pindah tugas dan anak guru.</p></div></div></section>
+<section class="band faq"><h2 style="margin-bottom:10px">Yang sering ditanyakan</h2><div id="faq"></div><p style="margin-top:22px"><a class="btn" href="#kontak">Tanya hal lain</a></p></section>
+</div>
+
+<div data-v="ekskul" hidden>
+<style>.eks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}.eks li{border-radius:20px;padding:20px;color:#2b1512;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}.eks svg{width:104px;height:104px}</style>
+<section class="band"><h1>Enam ekskul, pilih yang kamu suka</h1><p class="dim" style="margin:12px 0 22px">Semua dimulai pukul 14.00 dan selesai pukul 15.30. Saring menurut hari kosongmu.</p><div class="chips" id="fEks" aria-label="Pilih hari"></div><ul class="eks" id="eks"></ul></section>
+</div>
+
+<div data-v="agenda" hidden>
+<style>.tgl li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.tgl time{background:var(--bata);color:#fff;border-radius:12px;text-align:center;padding:8px 2px;font-size:.88rem}.tgl time b{display:block;font:800 1.8rem/1 Gabarito,sans-serif;color:var(--kuning)}.jam li{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:14px;padding:12px;border-radius:10px;font-variant-numeric:tabular-nums}.jam li.r{background:var(--soft)}</style>
+<section class="band dua"><div><h1 style="margin-bottom:16px">Agenda sekolah</h1><ul class="tgl" id="tgl"></ul></div><div><h2 style="margin-bottom:16px">Jam sekolah, Senin sampai Jumat</h2><ul class="jam" id="jam"></ul></div></section>
+</div>
+
+<div data-v="berita" hidden><section class="band"><h1 style="margin-bottom:22px">Berita sekolah</h1><div class="chips" id="fBerita" aria-label="Pilih jenis berita"></div><div class="berita" id="beritaSemua"></div></section></div>
+
+<div data-v="kontak" hidden>
+<style>.form{display:grid;gap:14px}.form label{display:grid;gap:5px;font-weight:600}.form input,.form select,.form textarea,dialog input{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;width:100%}.pesan{background:var(--soft);border-radius:4px 18px 18px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}.data dt{color:var(--dim);font-size:.93rem}.data dd{margin:0 0 16px;font-size:1.1rem;font-weight:600}</style>
+<section class="band dua"><div class="stack2" style="align-content:start"><h1>Tulis pesan ke sekolah</h1><p class="dim">Isi singkat, pesan sopan tersusun sendiri. Tinggal salin atau buka di WhatsApp.</p><div class="form"><label for="perlu">Keperluan<select id="perlu"><option>Izin tidak masuk</option><option>Tanya SPMB</option><option>Pindah sekolah</option><option>Urusan surat</option></select></label><label for="nama">Nama murid<input id="nama" autocomplete="off" placeholder="Contoh: Dimas Arya"></label><label for="kelas">Kelas atau asal sekolah<input id="kelas" autocomplete="off" placeholder="Contoh: 7B"></label><label for="ket">Keterangan<textarea id="ket" rows="2" placeholder="Contoh: demam sejak semalam"></textarea></label></div></div>
+<div class="stack2" style="align-content:start"><h2>Hasil pesan</h2><div class="pesan" id="pesan"></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" type="button" id="salin">Salin pesan</button><a class="btn k" id="wa" target="_blank" rel="noopener">Buka WhatsApp</a></div><p class="dim" id="waNota" aria-live="polite"></p><dl class="data" style="margin:14px 0 0"><dt>Alamat</dt><dd>Jalan Contoh Nomor 1, Kota Konoha</dd><dt>Surel</dt><dd>halo@smpkonoha.example</dd><dt>Layanan tata usaha</dt><dd>Senin sampai Jumat, 07.00–14.00</dd></dl></div></section>
+</div>
+</main>
+
+<style>footer{background:#3a130c;color:#ffeede;display:flex;flex-wrap:wrap;gap:16px 60px;justify-content:space-between}footer a{color:#ffd98a;display:inline-block;padding:9px 16px 9px 0}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:82vh;padding:20px;margin-top:8vh}dialog::backdrop{background:#1d0c08b8}.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh button{padding:8px 14px;background:var(--soft)}dialog li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600}dialog li small{display:block;color:var(--dim);font-weight:400;font-size:.88rem}#dMenu ul{columns:2;margin-bottom:18px}#dMenu .chips{margin:8px 0 16px}</style>
+<footer class="band"><div class="stack2"><b style="font:800 1.5rem Gabarito,sans-serif">SMP Konoha</b><p>Sekolah rekaan. Semua nama, angka, tanggal, dan berita di situs ini hanya contoh.</p><p>Dipersembahkan oleh HERRY GUNAWAN</p></div><nav aria-label="Menu bawah" id="navKaki" style="max-width:340px"></nav></footer>
+<nav class="bawah" aria-label="Menu cepat"><a href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Beranda</a><a href="#spmb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>SPMB</a><a href="#berita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5h14v15H5l-2-2zM17 9h4v9l-2 2h-2M6 9h8v4H6zM6 16h8"/></svg>Berita</a><a href="#kontak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 4h18v13H10l-5 4v-4H3z"/></svg>Kontak</a><button type="button" id="bMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button></nav>
+
+<dialog id="dCari" aria-label="Cari di situs"><div class="dh"><h2>Cari</h2><button type="button" data-tutup>Tutup</button></div><input id="q" type="search" placeholder="Guru, ekskul, berita, atau pertanyaan" aria-label="Kata yang dicari" autocomplete="off"><ul id="hasil" style="margin-top:10px"></ul><p id="kosong" class="dim" hidden style="padding:14px 0">Belum ketemu. Coba kata yang lebih pendek.</p></dialog>
+<dialog id="dMenu" aria-label="Menu dan tampilan"><div class="dh"><h2>Menu</h2><button type="button" data-tutup>Tutup</button></div><ul id="navMenu"></ul><h3>Ukuran huruf</h3><div class="chips" id="fHuruf"></div><h3>Warna layar</h3><div class="chips" id="fTema"></div></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="a-tenda" viewBox="0 0 120 120"><path d="M8 100L60 22l52 78z" fill="#a9301f"/><path d="M60 22l52 78H76z" fill="#7a1f13"/><path d="M60 46L38 100h38z" fill="#fff3cf"/><path d="M60 46v54H38z" fill="#2b1512"/><path d="M4 100h112v7H4z" fill="#4f8a4b"/><path d="M60 22V8l18 6-18 6" fill="#ffc53d"/></symbol>
+<symbol id="a-bola" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="38" ry="6" fill="#0002"/><circle cx="60" cy="58" r="46" fill="#fff"/><path d="M60 104a46 46 0 0 0 40-68q-2 48-40 68z" fill="#d9dced"/><path d="M60 38l20 15-8 23H48l-8-23zM60 12l14 8-14 9-14-9zM15 50l12-7 3 15-12 9zM105 50l-12-7-3 15 12 9zM34 95l5-14 13 9-3 12zM86 95l-5-14-13 9 3 12z" fill="#1f4e9e"/></symbol>
+<symbol id="a-kipas" viewBox="0 0 120 120"><path d="M60 104L6 52Q26 14 60 14t54 38z" fill="#a9301f"/><path d="M60 104L30 24Q44 14 60 14zM60 104l30-80 24 28z" fill="#d8573f"/><path d="M6 52Q26 14 60 14t54 38l-10 9Q86 28 60 28T16 61z" fill="#ffc53d"/><circle cx="60" cy="100" r="8" fill="#2b1512"/></symbol>
+<symbol id="a-robot" viewBox="0 0 120 120"><path d="M58 8h4v16h-4z" fill="#2b1512"/><circle cx="60" cy="9" r="6" fill="#a9301f"/><rect x="26" y="24" width="68" height="46" rx="12" fill="#1f4e9e"/><path d="M80 24h2q12 0 12 12v22q0 12-12 12h-2z" fill="#163a78"/><circle cx="46" cy="46" r="9" fill="#ffc53d"/><circle cx="74" cy="46" r="9" fill="#ffc53d"/><path d="M34 76h52v30H34zM14 76h14v22H14zM92 76h14v22H92z" fill="#fff"/><path d="M44 84h32v6H44z" fill="#a9301f"/></symbol>
+<symbol id="a-rebana" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="#7a3c1f"/><circle cx="60" cy="57" r="40" fill="#fff3dc"/><path d="M60 97a40 40 0 0 0 38-52q-6 40-38 52z" fill="#ead3a8"/><g fill="#ffc53d" stroke="#2b1512" stroke-width="2"><circle cx="16" cy="74" r="8"/><circle cx="104" cy="74" r="8"/><circle cx="60" cy="110" r="8"/></g></symbol>
+<symbol id="a-koran" viewBox="0 0 120 120"><path d="M14 20h76v82H14z" fill="#fff"/><path d="M90 40h16v54q0 8-8 8h-8z" fill="#d9dced"/><path d="M24 30h56v10H24z" fill="#a9301f"/><path d="M24 48h26v26H24z" fill="#1f4e9e"/><path d="M56 50h24v5H56zM56 60h24v5H56zM56 70h24v5H56zM24 82h56v5H24z" fill="#2b1512"/></symbol>
+<symbol id="a-tunas" viewBox="0 0 120 120"><path d="M58 90V46h6v44z" fill="#3e7a3f"/><path d="M61 52Q24 54 18 20q38-4 43 32z" fill="#4f8a4b"/><path d="M61 60q4-34 42-32-2 34-42 32z" fill="#7fb355"/><path d="M26 84h70l-9 26H35z" fill="#a9301f"/><path d="M74 84h22l-9 26H70z" fill="#7a1f13"/></symbol>
+<symbol id="a-buku" viewBox="0 0 120 120"><path d="M8 28q28-10 52 6v66q-24-14-52-6z" fill="#fff"/><path d="M112 28q-28-10-52 6v66q24-14 52-6z" fill="#e4e6f2"/><path d="M18 44q18-5 32 3v5q-14-8-32-3zM18 60q18-5 32 3v5q-14-8-32-3zM102 44q-18-5-32 3v5q14-8 32-3zM102 60q-18-5-32 3v5q14-8 32-3z" fill="#1f4e9e"/><path d="M84 24h12v34l-6-6-6 6z" fill="#a9301f"/></symbol>
+</defs></svg>
+
+<script>
+/* ==== DATA SEKOLAH: ubah isi di sini ==== */
+const NOMOR_WA=''; // isi dengan format 628..., kosong = pengunjung memilih kontak sendiri
+const HALAMAN=[['beranda','Beranda'],['profil','Profil'],['spmb','SPMB'],['ekskul','Ekskul'],['agenda','Agenda'],['berita','Berita'],['kontak','Kontak']];
+const VISI=[['T','Takwa','Iman terlihat dari sikap sehari-hari.',['Doa bersama sebelum belajar','Salat zuhur berjamaah','Saling menghormati keyakinan']],['U','Ulet','Gagal sekali berarti mencoba cara lain.',['Boleh memperbaiki tugas','Jurnal belajar mingguan','Proyek sampai selesai']],['M','Mandiri','Murid mengurus tanggung jawabnya sendiri.',['Piket kelas bergiliran','Mengatur jadwal belajar','Kantin jujur']],['B','Berbudi','Sopan kepada siapa pun, termasuk di internet.',['Salam di gerbang pagi','Kelas tanpa perundungan','Etika memakai HP']],['U','Unggul','Setiap anak punya bidang yang bisa diasah.',['Klinik membaca dan berhitung','Pameran karya','Pendampingan lomba']],['H','Hijau','Merawat lingkungan dimulai dari halaman sekolah.',['Kebun tiap kelas','Bank sampah','Hari tanpa plastik']]];
+const WARNA=['#ffc53d','#ffb199','#a9cdf5','#bcd99a','#f5c7de','#ffdc94'];
+const GURU=[['Ratih Kusumawardani, M.Pd.','Kepala sekolah','Pimpinan'],['Bagus Prasetyo, S.Pd.','Matematika, wakil kurikulum','MIPA'],['Laila Nurhasanah, S.Pd.','Matematika, wali kelas 7A','MIPA'],['Yohanes Adi Wibowo, S.Si.','IPA, wali kelas 8A','MIPA'],['Mega Puspitasari, S.Pd.','IPA, wali kelas 9B','MIPA'],['Fajar Ramadhan, S.Kom.','Informatika, wali kelas 8C','MIPA'],['Sri Wahyuningsih, S.Pd.','Bahasa Indonesia, wali kelas 7B','Bahasa'],['Teguh Santosa, S.Pd.','Bahasa Indonesia, wali kelas 9A','Bahasa'],['Anisa Maharani, S.Pd.','Bahasa Inggris, wali kelas 8B','Bahasa'],['Hendra Gunadi, S.Pd.','IPS, wakil kesiswaan','Sosial dan agama'],['Dewi Lestariningsih, S.Pd.','IPS, wali kelas 7C','Sosial dan agama'],['Ahmad Fauzan, S.Pd.I.','Pendidikan Agama Islam','Sosial dan agama'],['Maria Kristanti, S.Pd.','Pendidikan Pancasila, wali kelas 9C','Sosial dan agama'],['Rizky Firmansyah, S.Pd.','PJOK','Seni dan olahraga'],['Putu Ayu Larasati, S.Sn.','Seni Budaya','Seni dan olahraga'],['Nadia Safitri, S.Psi.','Bimbingan dan konseling','Konseling']];
+const EKSKUL=[['Pramuka','Jumat','tenda','Berkemah, tali-temali, dan memimpin regu.'],['Futsal','Selasa','bola','Main bola sambil belajar kompak dan sportif.'],['Tari','Rabu','kipas','Tari tradisional dan kreasi untuk pentas sekolah.'],['Robotik','Kamis','robot','Merakit dan memprogram robot sederhana.'],['Hadrah','Senin','rebana','Salawat dan rebana dalam satu irama.'],['Jurnalistik','Rabu','koran','Menulis, memotret, dan mengisi majalah dinding.']];
+const BERITA=[['2026-12-18','Kegiatan','buku','Pameran karya menutup semester ganjil','Karya dari sembilan kelas memenuhi koridor sekolah.','Setiap kelas memilih satu proyek terbaiknya. Orang tua berkeliling, bertanya langsung kepada murid, lalu menempelkan catatan apresiasi di papan kelas.'],['2026-12-09','Prestasi','bola','Tim futsal menjuarai laga persahabatan','Kemenangan datang lewat gol pada menit terakhir.','Pertandingan antarsekolah ini menjadi ajang latihan sebelum musim lomba. Pelatih memuji pemain cadangan yang siap saat diturunkan.'],['2026-11-28','Lingkungan','tunas','Kelas 7 menanam 96 bibit cabai dan tomat','Satu murid merawat satu bibit sampai panen.','Pertumbuhan tanaman dicatat setiap pekan sebagai bahan pelajaran IPA dan matematika. Hasil panennya dijual di kantin jujur.'],['2026-11-10','Kegiatan','koran','Majalah dinding edisi Hari Pahlawan terbit','Murid mewawancarai orang yang berjasa di sekitar mereka.','Tim jurnalistik memilih penjaga sekolah, bidan, dan petani sebagai tokoh. Tulisan lengkapnya bisa dibaca di koridor utama.'],['2026-10-24','Prestasi','robot','Robot pemilah sampah tampil di pameran sains','Robot buatan ekskul membedakan botol dan kertas.','Murid memakai kardus bekas untuk badannya. Versi berikutnya direncanakan bisa mengenali kaleng.']];
+const AGENDA=[['2027-01-04','Semester genap dimulai','Upacara pukul 07.00, lalu pembagian jadwal'],['2027-01-16','Tanam pohon bersama','Bawa sarung tangan dan botol minum'],['2027-01-27','Rapat orang tua kelas 9','Persiapan ujian dan pilihan sekolah lanjutan'],['2027-03-22','Penilaian tengah semester','Berlangsung lima hari'],['2027-06-05','Hari Lingkungan Hidup','Panen kebun dan pasar barang bekas'],['2027-06-14','SPMB dibuka','Pendaftaran sampai 18 Juni']];
+const JAM=[['07.00–07.20','Membaca bersama'],['07.20–09.20','Jam pelajaran 1 sampai 3'],['09.20–09.40','Istirahat pertama',1],['09.40–11.40','Jam pelajaran 4 sampai 6'],['11.40–12.20','Istirahat, salat, dan makan',1],['12.20–13.40','Jam pelajaran 7 dan 8'],['14.00–15.30','Ekskul sesuai pilihan',1]];
+const SPMB=[['2027-06-14','2027-06-18','Isi formulir','Formulir dari panitia, bisa daring atau di sekolah.'],['2027-06-21','2027-06-23','Verifikasi berkas','Panitia mencocokkan berkas dengan aslinya.'],['2027-06-25','2027-06-25','Lihat pengumuman','Hasil tampil pukul 10.00 di situs dan papan sekolah.'],['2027-06-28','2027-06-30','Daftar ulang','Serahkan berkas dan ukur seragam.'],['2027-07-12','2027-07-12','Hari pertama sekolah','Datang pukul 06.45 dan kenali kelas barumu.']];
+const SYARAT=['Akta kelahiran','Kartu keluarga','Ijazah SD atau surat keterangan lulus','Rapor kelas 4 sampai 6','Pas foto 3 × 4, dua lembar','Bukti jalur: sertifikat, kartu bantuan, atau surat tugas'];
+const FAQ=[['Bagaimana kalau ijazah belum terbit?','Pakai surat keterangan lulus dari SD. Ijazah asli menyusul saat daftar ulang.'],['Bolehkah mendaftar tanpa internet?','Boleh. Datang pada jam layanan, panitia membantu mengisi formulir.'],['Apakah ada tes masuk?','Tidak ada tes baca, tulis, dan hitung. Penerimaan mengikuti jalur yang dipilih.'],['Bagaimana kalau tidak diterima?','Panitia memberi tahu sekolah lain yang masih punya tempat dan cara mendaftarnya.']];
+{
+const $=i=>document.getElementById(i),simpan=(k,v)=>{try{localStorage.setItem('konoha-'+k,v)}catch{}},ambil=k=>{try{return localStorage.getItem('konoha-'+k)}catch{return null}};
+const tgl=s=>new Date(s+'T00:00:00+07:00'),fmt=(s,o)=>new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',...o}).format(tgl(s)),penuh=s=>fmt(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const kini=()=>Date.now(),akhir=s=>+tgl(s)+864e5,gbr=a=>`<svg aria-hidden="true"><use href="#a-${a}"/></svg>`;
+const tautan=HALAMAN.map(([h,n])=>`<a href="#${h}">${n}</a>`);
+$('navAtas').innerHTML=$('navKaki').innerHTML=tautan.join('');$('navMenu').innerHTML=tautan.map(x=>`<li>${x}</li>`).join('');
+const buka=()=>{const h=HALAMAN.some(x=>x[0]===location.hash.slice(1))?location.hash.slice(1):'beranda';document.querySelectorAll('[data-v]').forEach(v=>v.hidden=v.dataset.v!==h);document.querySelectorAll('header nav a,.bawah a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('dialog[open]').forEach(d=>d.close());scrollTo(0,0)};
+addEventListener('hashchange',buka);buka();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash)buka()});
+const saring=(id,list,fn,awal=0)=>{const el=$(id),pilih=i=>{el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));fn(list[i])};el.innerHTML=list.map(x=>`<button type="button">${x}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)pilih([...el.children].indexOf(b))};pilih(awal)};
+// visi
+const visi=i=>{const[,n,k,c]=VISI[i];[...$('huruf').children].forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$('arti').innerHTML=`<div><h3>${n}</h3><p>${k}</p></div><ul>${c.map(x=>`<li>${x}</li>`).join('')}</ul>`};
+$('huruf').innerHTML=VISI.map(v=>`<button type="button" role="tab" aria-controls="arti" aria-label="${v[0]}, ${v[1]}">${v[0]}</button>`).join('');
+$('huruf').onclick=e=>{const i=[...$('huruf').children].indexOf(e.target);if(i>=0)visi(i)};
+$('huruf').onkeydown=e=>{const g={ArrowRight:1,ArrowLeft:5}[e.key];if(g){const i=([...$('huruf').children].indexOf(e.target)+g)%6;visi(i);$('huruf').children[i].focus()}};visi(0);
+// berita
+const kartu=([d,j,a,t,r,l])=>`<article><div class="gbr" style="background:${WARNA[BERITA.findIndex(b=>b[3]===t)]}">${gbr(a)}</div><div><small>${j}, ${fmt(d,{day:'numeric',month:'long',year:'numeric'})}</small><h3>${t}</h3><p>${r}</p><details><summary>Baca lengkap</summary><p>${l}</p></details></div></article>`;
+$('beritaHome').innerHTML=BERITA.slice(0,3).map(kartu).join('');
+saring('fBerita',['Semua','Kegiatan','Prestasi','Lingkungan'],f=>$('beritaSemua').innerHTML=BERITA.filter(b=>f==='Semua'||b[1]===f).map(kartu).join(''));
+// ekskul
+$('geser').innerHTML=EKSKUL.map(([n,h,a],i)=>`<a href="#ekskul" style="background:${WARNA[i]}">${gbr(a)}<h3>${n}</h3><span>${h}</span></a>`).join('');
+const geser=n=>$('geser').scrollBy({left:n*224,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('kiri').onclick=()=>geser(-1);$('kanan').onclick=()=>geser(1);
+saring('fEks',['Semua hari','Senin','Selasa','Rabu','Kamis','Jumat'],f=>$('eks').innerHTML=EKSKUL.map((e,i)=>[e,i]).filter(([e])=>f==='Semua hari'||e[1]===f).map(([[n,h,a,k],i])=>`<li style="background:${WARNA[i]}">${gbr(a)}<div><h3>${n}</h3><p>${k}</p><b>${h}</b></div></li>`).join(''));
+// guru
+saring('fGuru',['Semua',...new Set(GURU.map(g=>g[2]))],f=>$('guru').innerHTML=GURU.map((g,i)=>[g,i]).filter(([g])=>f==='Semua'||g[2]===f).map(([[n,p],i])=>`<li><i style="background:${WARNA[i%6]}">${n.split(' ').slice(0,2).map(x=>x[0]).join('')}</i><div><b>${n}</b><span class="dim">${p}</span></div></li>`).join(''));
+// agenda
+const nanti=AGENDA.filter(a=>akhir(a[0])>kini());
+$('tgl').innerHTML=nanti.map(([d,n,k])=>`<li><time datetime="${d}"><b>${fmt(d,{day:'numeric'})}</b>${fmt(d,{month:'short',year:'numeric'})}</time><div><h3>${n}</h3><span class="dim">${fmt(d,{weekday:'long'})}. ${k}</span></div></li>`).join('')||'<li>Agenda berikutnya segera diumumkan.</li>';
+$('terdekat').innerHTML=nanti[0]?`<b>${nanti[0][1]}</b>, ${penuh(nanti[0][0])}`:'Agenda berikutnya segera diumumkan.';
+$('jam').innerHTML=JAM.map(([j,n,r])=>`<li class="${r?'r':''}"><b>${j}</b><span>${n}</span></li>`).join('');
+// spmb
+const tik=()=>{const n=kini(),i=SPMB.findIndex(s=>akhir(s[1])>n);
+$('alur').innerHTML=SPMB.map(([a,b,t,k],j)=>`<li class="${i<0||j<i?'lewat':j===i?'kini':''}"><div><h3>${t}</h3><b>${a===b?penuh(a):fmt(a,{day:'numeric'})+'–'+fmt(b,{day:'numeric',month:'long',year:'numeric'})}</b><p class="dim">${k}</p></div></li>`).join('');
+if(i<0){$('hTeks').textContent='Penerimaan tahun ini sudah selesai.';$('hitung').innerHTML='';return}
+const [a,b,t]=SPMB[i],mulai=+tgl(a)>n,s=(mulai?+tgl(a):akhir(b))-n;
+$('hTeks').textContent=mulai?`${i?t:'Pendaftaran'} dibuka ${penuh(a)}. Waktu tersisa:`:`${t} sedang berlangsung. Berakhir dalam:`;
+$('hitung').innerHTML=[[s/864e5,'hari'],[s/36e5%24,'jam'],[s/6e4%60,'menit']].map(([v,l])=>`<div><b>${Math.floor(v)}</b>${l}</div>`).join('')};tik();setInterval(tik,3e4);
+let cek=new Set((ambil('syarat')||'').split('|').filter(x=>SYARAT.includes(x)));
+$('cek').innerHTML=SYARAT.map(s=>`<button type="button" role="checkbox">${s}</button>`).join('');
+const gCek=()=>{[...$('cek').children].forEach((b,i)=>b.setAttribute('aria-checked',cek.has(SYARAT[i])));$('bar').style.width=cek.size/SYARAT.length*100+'%';$('cekTeks').textContent=cek.size===SYARAT.length?'Lengkap. Berkasmu siap dibawa.':`${cek.size} dari ${SYARAT.length} berkas siap`};
+$('cek').onclick=e=>{const s=SYARAT[[...$('cek').children].indexOf(e.target)];if(s){cek.has(s)?cek.delete(s):cek.add(s);simpan('syarat',[...cek].join('|'));gCek()}};gCek();
+$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+// pesan
+const pesan=()=>{const p=$('perlu').value,n=$('nama').value.trim()||'(nama murid)',k=$('kelas').value.trim()||'(kelas)',t=$('ket').value.trim();
+const isi={'Izin tidak masuk':`Saya orang tua dari ${n}, kelas ${k}. Hari ini anak saya izin tidak masuk sekolah${t?' karena '+t:''}.`,'Tanya SPMB':`Saya orang tua dari ${n}, dari ${k}. Saya ingin bertanya tentang SPMB${t?': '+t:''}.`,'Pindah sekolah':`Saya orang tua dari ${n}, dari ${k}. Saya ingin menanyakan cara pindah sekolah${t?'. Keterangan: '+t:''}.`,'Urusan surat':`Saya orang tua dari ${n}, dari ${k}. Saya ingin mengurus surat${t?': '+t:''}.`}[p];
+const s=`Selamat pagi, Bapak/Ibu Guru SMP Konoha.\n\n${isi}\n\nTerima kasih.`;$('pesan').textContent=s;$('wa').href=`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(s)}`};
+for(const i of['perlu','nama','kelas','ket'])$(i).addEventListener('input',pesan);pesan();
+$('waNota').textContent=NOMOR_WA?'':'Situs contoh ini belum punya nomor sekolah, jadi WhatsApp akan meminta memilih kontak.';
+$('salin').onclick=async()=>{try{await navigator.clipboard.writeText($('pesan').textContent);$('waNota').textContent='Pesan tersalin.'}catch{getSelection().selectAllChildren($('pesan'));$('waNota').textContent='Pesan sudah disorot. Tekan lama untuk menyalin.'}};
+// cari
+const INDEKS=[...GURU.map(g=>[g[0],g[1],'profil']),...EKSKUL.map(e=>[e[0],`Ekskul hari ${e[1]}. ${e[3]}`,'ekskul']),...BERITA.map(b=>[b[3],b[4],'berita']),...AGENDA.map(a=>[a[1],penuh(a[0]),'agenda']),...FAQ.map(f=>[f[0],f[1],'spmb']),...SYARAT.map(s=>[s,'Berkas SPMB','spmb']),['Alamat dan jam layanan','Kontak sekolah','kontak'],['Izin tidak masuk','Susun pesan untuk sekolah','kontak']];
+const cari=()=>{const q=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),r=q.length?INDEKS.filter(x=>q.every(w=>(x[0]+' '+x[1]).toLowerCase().includes(w))):INDEKS.slice(-2);$('hasil').innerHTML=r.slice(0,12).map(x=>`<li><a href="#${x[2]}">${x[0]}<small>${x[1]}</small></a></li>`).join('');$('kosong').hidden=r.length>0};
+$('q').addEventListener('input',cari);$('bCari').onclick=()=>{cari();$('dCari').showModal();$('q').focus()};
+$('bMenu').onclick=$('bTampil').onclick=()=>$('dMenu').showModal();
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-tutup]'))d.close()}));
+// tampilan
+const U=['Normal','Besar','Sangat besar'],T=['Ikuti HP','Terang','Gelap'],akar=document.documentElement,asal=akar.dataset.theme;
+saring('fHuruf',U,u=>{akar.style.fontSize=[100,112,125][U.indexOf(u)]+'%';simpan('huruf',U.indexOf(u))},Math.min(2,+ambil('huruf')||0));
+let siap=false;saring('fTema',T,t=>{const i=T.indexOf(t);if(i)akar.dataset.theme=['','light','dark'][i];else if(siap){asal?akar.dataset.theme=asal:delete akar.dataset.theme}simpan('tema',i);siap=true},Math.min(2,+ambil('tema')||0));
+}
+</script>
+<script>
+/* ==== TUR 3D: WebGL murni, tanpa pustaka luar ==== */
+{
+const $=i=>document.getElementById(i),tur=$('tur'),cv=$('gl'),gl=cv.getContext('webgl',{antialias:true,stencil:true});
+const diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mulai=()=>{
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nor=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),hal=t=>t*t*(3-2*t),jepit=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let acak=7;const R=()=>(acak=acak*16807%2147483647)/2147483647;
+/* bentuk: tiap titik = posisi, arah muka, warna, nyala malam */
+const tri=(o,a,b,c,w,p,g=0)=>{let n=nor(cross(sub(b,a),sub(c,a)));if(p&&dot(n,sub(a.map((v,i)=>(v+b[i]+c[i])/3),p))<0)n=n.map(v=>-v);for(const q of[a,b,c])o.push(...q,...n,...w,g)};
+const quad=(o,a,b,c,d,w,p,g)=>{tri(o,a,b,c,w,p,g);tri(o,a,c,d,w,p,g)};
+const box=(o,x,y,z,w,h,d,c,r=0,g=0)=>{c=hex(c);const s=Math.sin(r),k=Math.cos(r),P=[];for(const Y of[y,y+h])for(const[i,j]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const a=i*w/2,b=j*d/2;P.push([x+a*k+b*s,Y,z-a*s+b*k])}const m=[x,y+h/2,z];for(const f of[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])quad(o,...f.map(i=>P[i]),c,m,g)};
+const kerucut=(o,x,y,z,r0,r1,h,n,c)=>{c=hex(c);const m=[x,y+h/2,z],t=(i,r,Y)=>[x+Math.cos(i/n*6.2832)*r,Y,z+Math.sin(i/n*6.2832)*r];for(let i=0;i<n;i++){quad(o,t(i,r0,y),t(i+1,r0,y),t(i+1,r1,y+h),t(i,r1,y+h),c,m);tri(o,t(i,r1,y+h),t(i+1,r1,y+h),[x,y+h,z],c,m)}};
+const atap=(o,x,y,z,w,d,h,s,c)=>{c=hex(c);const a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],e=[x+w/2,y,z+d/2],f=[x-w/2,y,z+d/2],m=[x,y,z];let p,q;if(w>=d){p=[x-w/2+s,y+h,z];q=[x+w/2-s,y+h,z];quad(o,f,e,q,p,c,m);quad(o,a,b,q,p,c,m);tri(o,a,f,p,c,m);tri(o,b,e,q,c,m)}else{p=[x,y+h,z-d/2+s];q=[x,y+h,z+d/2-s];quad(o,a,f,q,p,c,m);quad(o,b,e,q,p,c,m);tri(o,a,b,p,c,m);tri(o,f,e,q,c,m)}};
+const gumpal=(o,x,y,z,r,c,py=.85,n=2)=>{c=hex(c);const V=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],j={},geser=v=>{const k=v.map(t=>t.toFixed(3)).join();j[k]??=n>1?1+(R()-.5)*.16:1;return[x+v[0]*r*j[k],y+v[1]*r*py*j[k],z+v[2]*r*j[k]]};
+const bagi=(a,b,d,l)=>{if(!l)return tri(o,geser(a),geser(b),geser(d),c,[x,y,z]);const e=nor(mix(a,b,.5)),f=nor(mix(b,d,.5)),g=nor(mix(a,d,.5));bagi(a,e,g,l-1);bagi(e,b,f,l-1);bagi(g,f,d,l-1);bagi(e,f,g,l-1)};
+for(const i of[0,1])for(const k of[2,3])for(const l of[4,5])bagi(V[i],V[k],V[l],Math.min(n,2))};
+const HURUF={S:'01111 10000 01110 00001 11110',M:'10001 11011 10101 10001 10001',P:'11110 10001 11110 10000 10000',K:'10010 10100 11000 10100 10010',O:'01110 10001 10001 10001 01110',N:'10001 11001 10101 10011 10001',H:'10001 10001 11111 10001 10001',A:'01110 10001 11111 10001 10001',' ':'0'};
+const tulis=(o,s,x,y,z,u,c)=>{let X=x-(s.length*6-1)*u/2+u/2;for(const h of s){HURUF[h].split(' ').forEach((b,j)=>[...b].forEach((v,i)=>v==='1'&&box(o,X+i*u,y+(4-j)*u,z,u,u,.12,'#ffffff')));X+=6*u}};
+const anak=(o,x,z,r=0,j=0,lari=0,y=0,guru=0)=>{const t=[],k=['#d79a70','#c98a5e','#e0a67d'][j%3];box(t,-.17,.1,lari,.2,.6,.2,k);box(t,.17,.1,-lari,.2,.6,.2,k);box(t,-.17,0,lari+.05,.24,.14,.36,'#2b1512');box(t,.17,0,-lari+.05,.24,.14,.36,'#2b1512');box(t,0,.55,0,.68,.5,.44,guru?'#5b4636':'#1f4e9e');const bj=guru?'#e0a040':'#ffffff';box(t,0,1,0,.72,.72,.46,bj);box(t,-.45,.95,lari,.17,.7,.2,bj);box(t,.45,.95,-lari,.17,.7,.2,bj);if(!lari&&!guru)box(t,0,1.05,-.34,.52,.6,.26,'#a9301f');
+if(j%2){gumpal(t,0,2.02,-.03,.42,'#f6f3ff',1.05,1);box(t,0,1.55,.02,.78,.3,.56,'#f6f3ff');box(t,0,1.88,.3,.36,.34,.16,k)}else{gumpal(t,0,2,0,.37,k,1.05,1);box(t,0,2.16,-.04,.7,.26,.66,'#2b1512')}
+const s=Math.sin(r),c=Math.cos(r),z0=guru?1.18:1;for(let i=0;i<t.length;i+=10){const[a,b,d]=t.slice(i,i+3).map(q=>q*z0),[e,f,g]=t.slice(i+3,i+6);o.push(x+a*c+d*s,b+y,z-a*s+d*c,e*c+g*s,f,-e*s+g*c,...t.slice(i+6,i+10))}};
+const pohon=(o,x,z,s)=>{kerucut(o,x,0,z,.45*s,.28*s,3.2*s,6,'#6b3a26');gumpal(o,x,4.6*s,z,2.3*s,'#3e7a3f');gumpal(o,x+1.2*s,5.6*s,z+.5*s,1.6*s,'#5c9a4a');gumpal(o,x-1.3*s,5.3*s,z+.6*s,1.4*s,'#7fb355')};
+const jendela=(o,x,z,y=2,r=0)=>{box(o,x,y-.15,z,r?.16:2.2,2.3,r?2.2:.16,'#7a1f13');for(const i of[-.5,.5])box(o,x+(r?0:i),y,z+(r?i:0),r?.24:.88,2,r?.88:.24,'#5b93d6',0,1)};
+const rata=(o,x,z,w,d,c)=>{const y=0;quad(o,[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2],hex(c),[x,-1,z])};
+/* tanah */
+const T=[];rata(T,0,0,900,900,'#7dab54');rata(T,0,48,900,14,'#6d6470');for(let x=-120;x<=120;x+=8)rata(T,x,48,4,.35,'#ffffff');rata(T,0,4,84,60,'#8dba5e');rata(T,0,12,24,46,'#e6b077');rata(T,0,20,6,42,'#f6d3a0');rata(T,26,-1,20,17,'#8b5a3a');rata(T,-26,14,14,4,'#f6d3a0');rata(T,-17,10,8,3,'#f6d3a0');
+rata(T,25,24,24,13,'#c9552f');rata(T,25,24,22.4,11.4,'#ffffff');rata(T,25,24,22,11,'#2f8f6b');rata(T,25,24,.25,11,'#ffffff');for(let i=0;i<28;i++){const a=i/28*6.2832,b=(i+1)/28*6.2832;quad(T,[25+Math.cos(a)*2,0,24+Math.sin(a)*2],[25+Math.cos(b)*2,0,24+Math.sin(b)*2],[25+Math.cos(b)*1.8,0,24+Math.sin(b)*1.8],[25+Math.cos(a)*1.8,0,24+Math.sin(a)*1.8],hex('#ffffff'),[25,-1,24])}
+/* bangunan dan benda diam */
+const B=[];box(B,0,0,-14,42,.5,14,'#cbb08a');box(B,0,.5,-14,40,5.5,12,'#fff4dd');box(B,0,.5,-7.95,40,1,.12,'#c9442d');atap(B,0,6,-14,44,16,5,7,'#b83a26');box(B,0,5.8,-14,44,.3,16,'#7a1f13');
+for(const x of[-17.5,-13.8,-10.1,10.1,13.8,17.5])jendela(B,x,-7.95);for(const x of[-7,7])box(B,x,.5,-7.9,1.7,3.6,.2,'#7a1f13');
+box(B,0,0,-6,11,.6,6,'#cbb08a');for(const x of[-4.4,4.4])box(B,x,.6,-4,.7,5.6,.7,'#ffffff');box(B,0,.6,-7.6,3.6,4,.5,'#7a1f13');box(B,-.8,.7,-7.3,1.4,3.6,.2,'#c9743a',0,1);box(B,.8,.7,-7.3,1.4,3.6,.2,'#c9743a',0,1);box(B,0,6.2,-5.8,11.4,1.5,5.4,'#1f4e9e');tulis(B,'SMP KONOHA',0,6.45,-3.02,.17,'#fff');atap(B,0,7.7,-5.8,12.8,6.6,3.4,5,'#c9442d');
+/* kelas tanpa atap */
+box(B,-26,0,4,13,.3,18,'#d9b98c');for(const z of[-4.6,12.6])box(B,-26,.3,z,12.4,4.4,.3,'#fff4dd');box(B,-32.05,.3,4,.3,4.4,17.4,'#ffe9bd');for(const[z,d]of[[-1.2,7],[9.6,6.2]])box(B,-19.95,.3,z,.3,4.4,d,'#ffe9bd');box(B,-19.95,3.6,4.4,.3,1.1,4.4,'#ffe9bd');
+for(const z of[-2.5,.6,9.8])jendela(B,-19.8,z,1.8,1);box(B,-26,1.6,-4.38,6.6,2,.14,'#7a1f13');box(B,-26,1.75,-4.3,6.2,1.7,.14,'#ffffff');for(const[x,w]of[[-28,1.6],[-26.4,1],[-24.6,1.8]])box(B,x,2.6,-4.2,w,.12,.06,'#1f4e9e');box(B,-29.8,.3,-2.6,1.8,.9,.9,'#8f5a34');
+for(let i=0;i<8;i++)for(let j=0;j<4;j++){const x=-30.6+j*3,z=-.8+i*1.65;box(B,x,.95,z,1.4,.12,.8,'#d98f4e');for(const a of[-.55,.55])box(B,x+a,.3,z,.1,.65,.6,'#6d6470');box(B,x+.2,1.07,z,.5,.05,.36,['#a9cdf5','#ffc53d','#ffb199'][(i+j)%3]);if((i*4+j)%5!==4)anak(B,x,z+.85,Math.PI,i+j,.001,-.1)}
+anak(B,-24,-3,0,1,0,.3,1);
+/* gerbang dan pagar */
+for(const x of[-5,5]){box(B,x,0,38,1.6,6,1.6,'#a9301f');box(B,x,6,38,2,.4,2,'#ffc53d')}box(B,0,6.2,38,13,1.9,1,'#1f4e9e');tulis(B,'SMP KONOHA',0,6.55,38.56,.21,'#fff');atap(B,0,8.1,38,14.4,2.6,1.5,2,'#c9442d');
+for(const s of[-1,1]){for(let x=8;x<=41;x+=5.5)box(B,s*x,0,38,.7,2.4,.7,'#a9301f');box(B,s*23.5,0,38,35.5,.9,.4,'#fff4dd');box(B,s*23.5,1.9,38,35.5,.16,.16,'#7a1f13');for(let x=6.6;x<41;x+=.9)box(B,s*x,.9,38,.12,1.1,.12,'#7a1f13');box(B,s*41.3,0,8,.4,1.5,60,'#fff4dd')}
+/* tiang, barisan, guru */
+box(B,0,0,4,3.6,.4,3.6,'#ffffff');box(B,0,.4,4,2.4,.4,2.4,'#a9301f');box(B,0,.8,4,.18,12,.18,'#ffffff');gumpal(B,0,12.9,4,.22,'#ffc53d',1,1);
+const Up=[],Mn=[];for(let i=0;i<4;i++)for(let j=0;j<5;j++)for(const s of[-1,1])anak(Up,s*(4+i*1.5),11+j*1.7,Math.PI,i+j+(s>0),.001);anak(Up,-1.6,7,0,0,.001);anak(Up,1.6,7,0,1,.001);anak(Up,0,8.2,Math.PI,2,.001);
+for(const[x,r]of[[-3.3,1.2],[3.3,-1.2]])anak(B,x,40,r+(x>0?.6:-.6),x>0?1:0,0,0,1);
+/* kebun */
+for(let i=0;i<4;i++){const x=19+i*4.7;box(B,x,0,-1,3.2,.45,15.4,'#a86a3d');box(B,x,.45,-1,2.8,.08,15,'#4a2d1e')}anak(B,16.4,2,1.5,1);anak(B,35.6,-3,-1.5,2);anak(B,21.4,5.6,-1,4);box(B,30.8,0,8.4,1,.9,1,'#1f4e9e');
+/* lapangan */
+for(const s of[-1,1]){const x=25+s*11;for(const z of[22.3,25.7])box(B,x,0,z,.16,2.1,.16,'#ffffff');box(B,x,2,24,.16,.16,3.5,'#ffffff');for(let z=22.7;z<25.6;z+=.45)box(B,x+s*.7,0,z,.05,2,.05,'#e8eef2')}
+[[20,22,1.2],[22,26.4,1.9],[28.4,21.8,-1.4],[30.4,26,-1.8],[26.6,24.8,-1.2],[16,24,1.57],[34.4,24,-1.57]].forEach(([x,z,r],i)=>anak(Mn,x,z,r,i*2,i<5?.24:.05));
+atap(B,13.2,0,31.4,3.6,4,2.8,0,'#ffc53d');for(let x=16;x<35;x+=4.5){box(B,x,.5,33,3.4,.14,.7,'#d98f4e');for(const a of[-1.3,1.3])box(B,x+a,0,33,.16,.5,.5,'#7a1f13')}
+/* pohon, semak, bukit */
+[[-36,24,1.35],[-37,-12,1.2],[37,-16,1.4],[-14,-26,1.6],[12,-27,1.5],[27,-26,1.2],[-28,-24,1.3],[-38,10,1]].forEach(p=>pohon(B,...p));for(let i=0;i<46;i++){const a=R()*6.28,r=66+R()*70,x=Math.cos(a)*r,z=Math.sin(a)*r;if(z<30)pohon(B,x,z,1+R())}
+for(const x of[-18.5,-14,14,18.5])gumpal(B,x,.5,-5.6,1.2,'#4c8c46',.7);for(let i=0;i<8;i++)gumpal(B,(i%2?1:-1)*(12.6),.4,(i>>1)*4+.5,.7,i%3?'#ffb199':'#5c9a4a',.7,1);
+const H=[];for(let i=0;i<15;i++){const a=3.3+i/14*2.8,r=190+R()*50;gumpal(H,Math.cos(a)*r,-8,Math.sin(a)*r,45+R()*30,i%2?'#6fa25a':'#5f9560',.7)}
+for(let i=0;i<14;i++){const x=(i-7)*13+R()*6,z=62+R()*12;if(Math.abs(x)>34){box(B,x,0,z,7,4,6,['#ffe9bd','#d8e8f5','#ffd9c9'][i%3]);atap(B,x,4,z,8.4,7.4,2.6,2.4,'#b83a26')}}
+/* benda bergerak */
+const A=[];atap(A,0,0,0,14.6,19.6,3.6,5,'#b83a26');box(A,0,-.25,0,14.4,.3,19.4,'#7a1f13');
+const S=[];for(let i=0;i<4;i++)for(let j=0;j<12;j++)for(const a of[-.7,.7]){const x=19+i*4.7+a,z=-7.6+j*1.2;box(S,x,0,z,.09,1.5,.09,'#3e7a3f');gumpal(S,x-.2,.85,z,.38,'#4f8a4b',.6,1);gumpal(S,x+.16,1.35,z+.1,.4,'#7fb355',.7,1);if((i+j)%2)gumpal(S,x+.36,.95,z+.3,.17,i%2?'#d6281c':'#ff7a3d',1,1)}
+const G=[];for(let x=.4;x<4.2;x+=.62)box(G,x,.2,0,.12,3.4,.12,'#7a1f13');for(const y of[.4,2,3.4])box(G,2.1,y,0,4.2,.16,.16,'#7a1f13');
+const K=[0,1,2,3].map(i=>{const o=[];anak(o,0,0,Math.PI,i,.2);return o}),L0=[];gumpal(L0,0,0,0,.42,'#ffffff',1,2);
+const W=[];for(const[x,y,z,s]of[[-50,40,-60,7],[-41,38,-60,5],[-58,38,-58,5],[30,48,-80,8],[41,46,-80,6],[70,36,-50,6],[62,35,-52,5],[-5,52,-100,8],[6,50,-100,6]])gumpal(W,x,y,z,s,'#ffffff',.55);
+
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x},prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('link');return p};
+const P1=prog(`attribute vec3 p,n,c;attribute float g;uniform mat4 V;uniform vec4 M;uniform mediump vec3 Q,L;uniform vec3 E;uniform float Y;varying vec3 vn,vc;varying float vg;varying vec3 vd;
+void main(){vec3 a=p;a.y*=M.w;float s=sin(Y),k=cos(Y);a=vec3(a.x*k+a.z*s,a.y,-a.x*s+a.z*k)+M.xyz;a.y=max(a.y,0.);vn=vec3(n.x*k+n.z*s,n.y,-n.x*s+n.z*k);if(Q.x>0.){a.xz-=L.xz/L.y*max(a.y,0.);a.y=0.;}vc=c;vg=g;vd=(a-E)*.01;gl_Position=V*vec4(a,1.);}`,
+`precision mediump float;varying vec3 vn,vc,vd;varying float vg;uniform vec3 Q,L,F,U;uniform float N;void main(){if(Q.x>0.){gl_FragColor=vec4(.12,.05,.12,Q.y);return;}vec3 n=normalize(vn);float d=max(dot(n,normalize(L)),0.);vec3 a=mix(vec3(.50,.45,.47),vec3(.62,.64,.70),n.y*.5+.5)*(1.-.35*N);vec3 c=vc*(a+U*d*.52);c=mix(c,vec3(1.,.80,.38),vg*N);c=mix(c,F,clamp((length(vd)-.95)/1.9,0.,.92)*Q.z);gl_FragColor=vec4(c,1.);}`);
+const P2=prog('attribute vec2 p;varying float y;void main(){y=p.y;gl_Position=vec4(p,1.,1.);}','precision mediump float;varying float y;uniform float H;uniform vec3 A,B;void main(){gl_FragColor=vec4(mix(B,A,smoothstep(0.,1.1,y-H)),1.);}');
+const loc=(p,s)=>Object.fromEntries(s.split(',').map(n=>[n,gl.getUniformLocation(p,n)])),u=loc(P1,'V,M,Q,L,E,Y,F,U,N'),v=loc(P2,'H,A,B'),at=['p','n','c','g'].map(n=>gl.getAttribLocation(P1,n));
+const buf=(o,m=gl.STATIC_DRAW)=>{const b=gl.createBuffer(),d=new Float32Array(o);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,m);return{b,n:d.length/10}};
+const bT=buf(T),bB=buf(B),bH=buf(H),bA=buf(A),bS=buf(S),bG=buf(G),bK=K.map(k=>buf(k)),bU=buf(Up),bM=buf(Mn),bL=buf(L0),bW=buf(W),bF=buf(new Array(12*2*6*10).fill(0),gl.DYNAMIC_DRAW),bQ=buf([-1,-1,3,-1,-1,3]);
+const gambar=(m,x=0,y=0,z=0,sy=1,r=0)=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.b);[[3,0],[3,12],[3,24],[1,36]].forEach(([n,o],i)=>{gl.enableVertexAttribArray(at[i]);gl.vertexAttribPointer(at[i],n,gl.FLOAT,false,40,o)});gl.uniform4f(u.M,x,y,z,sy);gl.uniform1f(u.Y,r);gl.drawArrays(gl.TRIANGLES,0,m.n)};
+/* satu baris = satu adegan: kamera, sasaran, langit atas, langit bawah, arah cahaya, warna cahaya, malam */
+const D=[[[0,30,86],[0,4,4],'#ffb52e','#ffe7ab',[.75,.6,.6],'#fff0d0',0],[[8,4.6,60],[0,4,36],'#ffc24a','#ffefc6',[.7,.7,.6],'#fff2d8',0],[[-13,6.5,27],[0,5.6,7],'#58aee8','#dff1fa',[.55,.9,.6],'#ffffff',0],[[-11,24,23],[-26,1,4],'#4aa5e4','#dcf0fb',[.35,1,.35],'#ffffff',0],[[39,10,15],[26.4,1,-1],'#5cb0e8','#e3f3fa',[.2,1,.5],'#fffaf0',0],[[17,9,45],[25,1,24],'#ff9f4d','#ffe0ab',[-.7,.8,.5],'#ffe6bd',.1],[[-30,20,72],[0,4,4],'#38225c','#f58a5b',[-.9,.5,.65],'#ffb58a',.95]].map(d=>[d[0],d[1],hex(d[2]),hex(d[3]),d[4],hex(d[5]),[d[6]]]);
+let t=0,w=0,h=0;
+const ukur=()=>{const r=Math.min(devicePixelRatio||1,1.75);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*r|0;cv.height=h*r|0;gl.viewport(0,0,cv.width,cv.height)};
+const lukis=ms=>{
+const i=Math.min(5,Math.floor(t)),f=hal(jepit((t-i-.22)/.56)),s=D[i].map((a,k)=>mix(a,D[i+1][k],f)),asp=w/h,tegak=asp<1,mlm=s[6][0];
+const mt=(a,b)=>hal(jepit((t-a)/(b-a))),k=tegak?1.12+(1-asp)*.75:1,X=s[1],e=X.map((q,j)=>q+(s[0][j]-q)*k),goyang=diam?0:Math.sin(ms/2600)*.35;e[0]+=goyang;e[1]=Math.max(e[1],2.4);
+const zb=nor(sub(e,X)),xb=nor(cross([0,1,0],zb)),yb=cross(zb,xb),fl=1/Math.tan(tegak?.5:.42),awal=1-mt(.2,.8),sx=tegak?0:.26*(1-awal),sy=tegak?.22-awal*.62:-.34*awal;
+const pr=[fl/asp,0,0,0,0,fl,0,0,-sx,-sy,-1.004,-1,0,0,-2.004,0],vw=[xb[0],yb[0],zb[0],0,xb[1],yb[1],zb[1],0,xb[2],yb[2],zb[2],0,-dot(xb,e),-dot(yb,e),-dot(zb,e),1],V=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let q=0;q<4;q++)V[c*4+r]+=pr[q*4+r]*vw[c*4+q];
+const ho=nor([-zb[0],0,-zb[2]]),wz=-dot(zb,ho),hor=fl*dot(yb,ho)/wz+sy;
+gl.clear(gl.DEPTH_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);gl.useProgram(P2);for(const a of at)if(a>0)gl.disableVertexAttribArray(a);gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ARRAY_BUFFER,bQ.b);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.uniform1f(v.H,hor);gl.uniform3fv(v.A,s[2]);gl.uniform3fv(v.B,s[3]);gl.drawArrays(gl.TRIANGLES,0,3);
+gl.useProgram(P1);gl.uniformMatrix4fv(u.V,false,V);gl.uniform3fv(u.L,s[4]);gl.uniform3fv(u.E,e);gl.uniform3fv(u.F,s[3]);gl.uniform3fv(u.U,s[5]);gl.uniform1f(u.N,mlm);
+/* bendera berkibar */
+const F=[],fy=(x,b)=>[.1+x*.36,b+Math.sin(x*.75-ms/260)*.055*x,4+Math.sin(x*.7-ms/230)*.06*x];for(let x=0;x<12;x++)for(const[b,c]of[[11.3,'#d6281c'],[10,'#ffffff']])quad(F,fy(x,b),fy(x+1,b),fy(x+1,b+1.3),fy(x,b+1.3),hex(c),[2,b,-9]);gl.bindBuffer(gl.ARRAY_BUFFER,bF.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Array(F));
+const buka=mt(2.35,2.95)*(1-mt(3.2,3.75)),tumbuh=.12+.95*mt(3.6,4.3),pintu=1.75*mt(.4,1.05);
+const semua=()=>{gambar(bB);if(t<3.5)gambar(bU);if(t>3.5)gambar(bM);gambar(bF);gambar(bA,-26-buka*13,4.7+buka*11,4-buka*9,1,buka*.5);gambar(bS,0,.5,0,tumbuh);gambar(bG,-4.2,0,38,1,pintu);gambar(bG,4.2,0,38,1,Math.PI-pintu);
+const j=(ms/1000*1.1)%26;bK.forEach((m,n)=>{const z=52-(j+n*6.5)%26;gambar(m,(n%2?1.3:-1.3)*(z>50?1.6:1),Math.abs(Math.sin(ms/150+n))*.1,z)});const q=ms/900;if(t>3.5)gambar(bL,25+Math.sin(q)*3.4,.45+Math.abs(Math.sin(q*2))*1.5,24+Math.cos(q*.7)*2.4,1,q)};
+gl.uniform3f(u.Q,0,0,1);gambar(bT);
+gl.uniform3f(u.Q,1,.26-.08*mlm,1);gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.EQUAL,0,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.INCR);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE);semua();gl.disable(gl.BLEND);gl.disable(gl.STENCIL_TEST);
+gl.enable(gl.DEPTH_TEST);gl.uniform3f(u.Q,0,0,1);gambar(bH);semua();gl.uniform3f(u.Q,0,0,.6);gambar(bW,(ms/900)%60-20,awal*70,0)};
+const cap=[...tur.querySelectorAll('.cap')];let tuju=0,aktif=0,jalan=false,akhirMs=0;
+const gulir=()=>{if(tur.offsetParent===null)return;const r=tur.getBoundingClientRect(),L=tur.offsetHeight-cv.clientHeight-61;tuju=diam?0:jepit((61-r.top)/L)*6;const n=Math.round(tuju);if(n!==aktif){cap.forEach((c,i)=>c.classList.toggle('on',i===n));aktif=n;tur.classList.toggle('jalan',n>0)}$('garis').style.transform=`scaleX(${tuju/6})`};
+const putar=ms=>{if(!jalan)return;const d=Math.min(60,ms-akhirMs);akhirMs=ms;t+=(tuju-t)*(1-Math.exp(-d/130));lukis(ms);if(!diam)requestAnimationFrame(putar)};
+const nyala=b=>{if(b&&!jalan){jalan=true;akhirMs=performance.now();ukur();gulir();t=tuju;requestAnimationFrame(putar)}else if(!b)jalan=false};
+tur.hidden=false;document.querySelector('.hero').hidden=true;if(diam){tur.classList.add('diam');tur.querySelector('.cap p').textContent='SMP Konoha membiasakan membaca, menanam, dan berkarya setiap hari.';$('lewati').hidden=true}
+let tampak=false;const lihat=new IntersectionObserver(a=>{tampak=a[a.length-1].isIntersecting;nyala(tampak&&!document.hidden)});lihat.observe(tur);
+document.addEventListener('visibilitychange',()=>nyala(tampak&&!document.hidden));addEventListener('scroll',gulir,{passive:true});
+const besar=new ResizeObserver(()=>{if(cv.clientWidth){ukur();gulir();lukis(performance.now())}});besar.observe(cv);
+$('lewati').onclick=()=>scrollTo({top:tur.offsetTop+tur.offsetHeight-61,behavior:'auto'});
+cv.addEventListener('webglcontextlost',()=>{jalan=false;lihat.disconnect();besar.disconnect();tur.hidden=true;document.querySelector('.hero').hidden=false})};
+if(gl)try{mulai()}catch(e){console.warn(e);tur.hidden=true;document.querySelector('.hero').hidden=false}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
