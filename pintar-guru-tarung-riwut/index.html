@@ -1,0 +1,57 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pintar Guru Tarung Riwut</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff7fa;color:#17324a}
+header{background:#ff5c8a;color:#fff;padding:22px 18px}header h1{margin:0;font-size:28px}header p{margin:6px 0 0}
+nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#fff;position:sticky;top:0}button{border:0;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer;background:#e8f4fb;color:#075985;min-height:48px}
+button.aktif{background:#0284c7;color:#fff}main{max-width:860px;margin:auto;padding:16px}
+.kartu{background:#fff;border:2px solid #ffd3df;border-radius:18px;padding:18px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.angka{font-size:32px;font-weight:800;color:#0284c7}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:2px solid #bae6fd;border-radius:12px;font:inherit}
+.utama{background:#ff5c8a;color:#fff;width:100%;margin-top:16px}.biru{background:#0284c7;color:#fff;width:100%;margin-top:10px}
+pre{white-space:pre-wrap;background:#f0f9ff;border-radius:14px;padding:16px;line-height:1.55}.label{display:inline-block;background:#ffe4ec;color:#9d174d;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
+section{display:none}section.tampil{display:block}footer{text-align:center;padding:24px;color:#526b7d}
+</style></head><body>
+<header><h1>📚 Pintar Guru Tarung Riwut</h1><p>Mengajar lebih terarah, persiapan lebih ringan.</p></header>
+<nav>
+<button class="aktif" onclick="buka('dasbor',this)">Dasbor</button>
+<button onclick="buka('modul',this)">Modul Ajar</button>
+<button onclick="buka('soal',this)">Buat Soal</button>
+<button onclick="buka('lkpd',this)">LKPD</button>
+</nav><main>
+<section id="dasbor" class="tampil">
+<div class="kartu"><span class="label">Contoh tampilan — data contoh</span><h2>Halo, Herry 👋</h2><p>Pilih menu di atas untuk mencoba membuat draf. Draf dibuat di HP ini saja, belum tersambung AI dan belum tersimpan online.</p></div>
+<div class="grid">
+<div class="kartu"><div class="angka">3</div>Alat siap dicoba<br><small>Modul, soal, LKPD</small></div>
+<div class="kartu"><div class="angka">7</div>Kelas contoh<br><small>SMP Tarung Riwut</small></div>
+<div class="kartu"><div class="angka">1</div>Langkah mulai<br><small>Isi topik, lalu buat draf</small></div>
+</div></section>
+
+<section id="modul"><div class="kartu"><h2>Buat Draf Modul Ajar</h2>
+<label>Mata pelajaran</label><input id="mapel" value="IPS">
+<label>Kelas</label><select id="kelas"><option>7</option><option>8</option><option>9</option></select>
+<label>Topik</label><input id="topik" value="Sungai Katingan dan kehidupan masyarakat">
+<label>Tujuan pembelajaran</label><textarea id="tujuan" rows="3">Siswa dapat menjelaskan manfaat sungai bagi masyarakat sekitar.</textarea>
+<button class="utama" onclick="buatModul()">Buat Draf Modul</button>
+<pre id="hasilModul">Hasil draf akan muncul di sini.</pre>
+<button class="biru" onclick="salin('hasilModul')">Salin Draf</button></div></section>
+
+<section id="soal"><div class="kartu"><h2>Buat Draf Soal</h2>
+<label>Topik soal</label><input id="topikSoal" value="Manfaat Sungai Katingan">
+<label>Jumlah soal</label><select id="jumlah"><option>3</option><option>5</option><option>10</option></select>
+<button class="utama" onclick="buatSoal()">Buat Draf Soal</button>
+<pre id="hasilSoal">Hasil draf akan muncul di sini.</pre>
+<button class="biru" onclick="salin('hasilSoal')">Salin Draf</button></div></section>
+
+<section id="lkpd"><div class="kartu"><h2>Buat Draf LKPD</h2>
+<label>Kegiatan siswa</label><textarea id="kegiatan" rows="3">Amati gambar sungai, diskusikan manfaatnya, lalu tuliskan kesimpulan kelompok.</textarea>
+<button class="utama" onclick="buatLkpd()">Buat Draf LKPD</button>
+<pre id="hasilLkpd">Hasil draf akan muncul di sini.</pre>
+<button class="biru" onclick="salin('hasilLkpd')">Salin Draf</button></div></section>
+</main><footer>Herry Gunawan, S.Pd — SMP Tarung Riwut<br><small>Contoh awal, belum dipublish. Periksa isi draf sebelum dipakai.</small></footer>
+<script>
+function buka(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('tampil'));document.getElementById(id).classList.add('tampil');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('aktif'));btn.classList.add('aktif');window.scrollTo(0,0)}
+function buatModul(){hasilModul.textContent=`MODUL AJAR ${mapel.value.toUpperCase()} KELAS ${kelas.value}\nTopik: ${topik.value}\n\nTujuan:\n${tujuan.value}\n\nPembuka:\nGuru menyapa siswa dan mengaitkan topik dengan kehidupan di sekitar SMP Tarung Riwut.\n\nKegiatan inti:\n1. Siswa mengamati contoh atau gambar.\n2. Siswa berdiskusi dalam kelompok.\n3. Setiap kelompok menyampaikan hasil diskusi.\n\nPenutup:\nGuru dan siswa membuat kesimpulan, lalu refleksi singkat.\n\nCatatan: ini draf awal, sesuaikan dengan CP dan kondisi kelas.`}
+function buatSoal(){let n=+jumlah.value,s=`DRAF SOAL: ${topikSoal.value}\n`;for(let i=1;i<=n;i++)s+=`\n${i}. Jelaskan satu hal penting tentang ${topikSoal.value.toLowerCase()} dan beri contohnya.`;hasilSoal.textContent=s+`\n\nCatatan: periksa tingkat kesulitan dan kunci jawaban sebelum dipakai.`}
+function buatLkpd(){hasilLkpd.textContent=`LKPD SMP TARUNG RIWUT\nNama: ....................  Kelas: .......\n\nPetunjuk:\n${kegiatan.value}\n\nHasil pengamatan:\n................................................\n\nKesimpulan:\n................................................`}
+async function salin(id){try{await navigator.clipboard.writeText(document.getElementById(id).textContent);alert('Draf tersalin ✅')}catch(e){alert('Pilih teks drafnya lalu salin manual ya')}}
+</script></body></html>
