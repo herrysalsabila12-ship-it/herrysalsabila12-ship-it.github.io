@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pilot IPS: Jelajah ASEAN</title>
+<meta name="claude:search" content="Game kuis IPS tentang ASEAN untuk siswa SMP. Pemain menerbangkan pesawat naik atau turun untuk menabrak awan berisi jawaban yang benar, dengan tiga nyawa dan bintang. Tampilan langit cerah dengan tombol besar.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#7fd0ff;--sky2:#d9f3ff;--ink:#10324f;--card:#fff;--hot:#ff6b2c;--sun:#ffd23f;--land:#3bb56b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#0b1f44;--sky2:#2a4a80;--ink:#eef6ff;--card:#17335e;--land:#1f6b45;color-scheme:dark}}
+:root[data-theme=dark]{--sky:#0b1f44;--sky2:#2a4a80;--ink:#eef6ff;--card:#17335e;--land:#1f6b45;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sky),var(--sky2));overflow:hidden;touch-action:manipulation;user-select:none}
+#app{height:100%;max-width:640px;margin:auto;display:flex;flex-direction:column;gap:8px;padding:10px}
+#hud{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:800}
+#q{background:var(--card);border-radius:18px;padding:10px 14px;font-size:clamp(18px,5vw,24px);font-weight:800;line-height:1.25;text-align:center}
+#field{flex:1;position:relative;overflow:hidden;border-bottom:14px solid var(--land);min-height:0}
+.cloud{position:absolute;height:22%;width:48%;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border-radius:999px;font-weight:800;font-size:clamp(15px,4.4vw,21px);padding:4px 12px;line-height:1.15}
+#plane{position:absolute;left:2%;width:27%;max-width:130px;transform:translateY(-50%);transition:top .25s}
+.ctl{display:flex;gap:10px}
+button{font:800 24px 'Baloo 2',system-ui,sans-serif;border:0;border-radius:20px;padding:14px;background:var(--hot);color:#fff;box-shadow:0 5px 0 #b8430f;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b8430f}
+.ctl button{flex:1;min-height:76px}
+#snd{font-size:15px;padding:4px 12px}
+#modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:#0007}
+#box{background:var(--card);border-radius:26px;padding:22px;max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;font-size:18px}
+#box h1{font-size:34px;line-height:1.1}
+small{font-size:15px}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="hud"><span id="lives"></span><span id="no"></span><span id="stars"></span><button id="snd">Suara: nyala</button></div>
+ <div id="q">Siap terbang?</div>
+ <div id="field">
+  <svg id="plane" viewBox="0 0 120 80" aria-label="pesawat">
+   <path d="M8 14h16l16 22H20z" fill="#ff6b2c"/>
+   <path d="M14 38q4-8 30-8h46q26 2 26 14t-26 13H40Q14 54 14 38z" fill="#fff" stroke="#10324f" stroke-width="4"/>
+   <path d="M50 46h28L58 74H44z" fill="#ffd23f" stroke="#10324f" stroke-width="4"/>
+   <circle cx="88" cy="40" r="6" fill="#10324f"/><circle cx="70" cy="40" r="5" fill="#7fd0ff"/>
+  </svg>
+ </div>
+ <div class="ctl"><button id="up">▲ Naik</button><button id="down">▼ Turun</button></div>
+</div>
+<div id="modal"><div id="box"></div></div>
+<script>
+// [soal, jawaban benar, salah 1, salah 2, penjelasan]
+const SOAL=[
+["Ibu kota Thailand adalah …","Bangkok","Hanoi","Manila","Bangkok adalah ibu kota Thailand."],
+["ASEAN didirikan pada tahun …","1967","1945","1980","ASEAN berdiri pada 8 Agustus 1967."],
+["Sekretariat ASEAN berada di kota …","Jakarta","Singapura","Kuala Lumpur","Kantor Sekretariat ASEAN ada di Jakarta."],
+["Ibu kota Filipina adalah …","Manila","Vientiane","Phnom Penh","Manila adalah ibu kota Filipina."],
+["Negara ASEAN yang tidak punya laut adalah …","Laos","Vietnam","Kamboja","Seluruh wilayah Laos dikelilingi daratan."],
+["Deklarasi berdirinya ASEAN disebut Deklarasi …","Bangkok","Bali","Manila","Deklarasi Bangkok ditandatangani lima negara pendiri."],
+["Ibu kota Vietnam adalah …","Hanoi","Bangkok","Yangon","Hanoi adalah ibu kota Vietnam."],
+["Negara ASEAN yang tidak pernah dijajah bangsa Eropa adalah …","Thailand","Myanmar","Malaysia","Thailand tetap merdeka pada masa penjajahan Eropa."],
+["Anggota ke-11 ASEAN, bergabung tahun 2025, adalah …","Timor-Leste","Papua Nugini","Brunei","Timor-Leste resmi menjadi anggota pada Oktober 2025."],
+["AFTA adalah kerja sama ASEAN di bidang …","Perdagangan bebas","Olahraga","Pertahanan","AFTA adalah kawasan perdagangan bebas ASEAN."]];
+const $=id=>document.getElementById(id),field=$('field'),plane=$('plane');
+let list,i,lives,stars,lane=1,x,clouds=[],run=false,last,sound=true,ac;
+const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+function beep(fs){if(!sound)return;try{ac=ac||new AudioContext();ac.resume();fs.forEach((f,n)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+n*.12;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+function move(d){lane=Math.max(0,Math.min(2,lane+d));plane.style.top=(17+lane*33)+'%'}
+function hud(){$('lives').textContent='❤️'.repeat(lives);$('stars').textContent='⭐ '+stars;$('no').textContent='Soal '+(i+1)+'/'+list.length}
+function modal(html,label,fn){$('box').innerHTML=html;const b=document.createElement('button');b.textContent=label;b.onclick=()=>{$('modal').style.display='none';fn()};$('box').append(b);$('modal').style.display='flex'}
+function ask(){const s=list[i];$('q').textContent=s[0];hud();clouds.forEach(c=>c.remove());
+ clouds=mix([s[1],s[2],s[3]]).map((t,n)=>{const c=document.createElement('div');c.className='cloud';c.textContent=t;c.style.top=(6+n*33)+'%';field.append(c);return c});
+ x=52;place();run=true;last=0}
+function place(){clouds.forEach(c=>c.style.left=x+'%')}
+function loop(t){if(run){const dt=last?Math.min(t-last,50):0;last=t;x-=dt*.0035;place();if(x<=27)hit()}requestAnimationFrame(loop)}
+function hit(){run=false;const s=list[i],ok=clouds[lane].textContent===s[1];
+ if(ok){stars++;beep([523,659,784])}else{lives--;beep([300,200])}hud();
+ modal('<h1>'+(ok?'Benar! ⭐':'Belum tepat')+'</h1><p>'+(ok?'':'Jawabannya: <b>'+s[1]+'</b>.<br>')+s[4]+'</p>','Lanjut terbang',()=>{i++;(lives&&i<list.length)?ask():end()})}
+function end(){let best=stars;try{best=Math.max(stars,+localStorage.getItem('pilotips')||0);localStorage.setItem('pilotips',best)}catch(e){}
+ modal('<h1>'+(lives?'Mendarat selamat! 🛬':'Nyawa habis')+'</h1><p>Bintangmu: <b>'+stars+' dari '+list.length+'</b><br>Terbaik: '+best+'</p><small>Dipersembahkan oleh HERRY GUNAWAN</small>','Main lagi',start)}
+function start(){list=mix(SOAL);i=0;lives=3;stars=0;lane=1;move(0);ask()}
+$('up').onclick=()=>move(-1);$('down').onclick=()=>move(1);
+$('snd').onclick=e=>{sound=!sound;e.target.textContent='Suara: '+(sound?'nyala':'mati')};
+addEventListener('keydown',e=>{if(e.key==='ArrowUp')move(-1);if(e.key==='ArrowDown')move(1)});
+move(0);requestAnimationFrame(loop);
+modal('<h1>Pilot IPS:<br>Jelajah ASEAN ✈️</h1><p>Tekan <b>Naik</b> atau <b>Turun</b>. Arahkan pesawat ke awan berisi jawaban yang benar. Kamu punya 3 nyawa.</p><small>Dipersembahkan oleh HERRY GUNAWAN</small>','Mulai terbang',start);
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body>
+</html>

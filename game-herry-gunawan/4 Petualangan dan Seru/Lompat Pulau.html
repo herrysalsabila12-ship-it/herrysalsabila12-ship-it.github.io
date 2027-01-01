@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lompat Pulau</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none}
+body{display:flex;align-items:center;justify-content:center}
+canvas{width:min(100vw,calc(100vh*540/960));height:auto;display:block}
+</style></head><body>
+<canvas id="c" width="540" height="960"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=540,H=960,G=1500;
+let islands=[],pl,cam=0,win=0,lose=0,best=1,charge=0,charging=false,msg='',msgT=0,clouds=[];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function gen(){const l=islands[islands.length-1];islands.push({x:l.x+rnd(240,340),y:640+rnd(-30,30),w:rnd(150,190),n:l.n+1})}
+function reset(){islands=[{x:150,y:640,w:180,n:1}];for(let i=0;i<8;i++)gen();pl={x:150,y:640,vx:0,vy:0,air:false,on:islands[0],t:0};cam=0;best=1;
+ clouds=[];for(let i=0;i<14;i++)clouds.push({x:rnd(0,1400),y:rnd(80,900),s:rnd(.6,1.6)})}
+reset();
+const power=()=>{const f=charge%2;return f<1?f:2-f};
+function down(){if(!pl.air){charging=true;charge=0}}
+function up(){if(charging&&!pl.air){const p=power();pl.vx=150+p*360;pl.vy=-640;pl.air=true}charging=false}
+c.addEventListener('pointerdown',down);addEventListener('pointerup',up);
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat)down()});addEventListener('keyup',e=>{if(e.code==='Space')up()});
+function say(t){msg=t;msgT=1}
+function update(dt){
+ if(charging)charge+=dt*1.4;
+ if(pl.air){const py=pl.y;pl.vy+=G*dt;pl.x+=pl.vx*dt;pl.y+=pl.vy*dt;
+  if(pl.vy>0)for(const i of islands){if(py<=i.y&&pl.y>=i.y&&Math.abs(pl.x-i.x)<=i.w/2+8){
+    pl.y=i.y;pl.air=false;pl.vx=pl.vy=0;pl.on=i;pl.t=.25;
+    if(i.n>best){best=i.n;win++;say('MANTAP!');while(islands.length<best+8)gen()}break}}
+  if(pl.y>H+150){lose++;say('JATUH!');const i=pl.on;pl={x:i.x,y:i.y,vx:0,vy:0,air:false,on:i,t:0}}}
+ pl.t=Math.max(0,pl.t-dt);msgT=Math.max(0,msgT-dt*1.2);
+ cam+=(pl.x-170-cam)*Math.min(1,dt*5);
+}
+function cloud(cx,cy,s){x.beginPath();for(const [dx,dy,r] of [[0,0,34],[34,-10,40],[72,0,32],[36,12,36]])x.arc(cx+dx*s,cy+dy*s,r*s,0,7);x.fill()}
+function island(i){const sx=i.x-cam,y=i.y,hw=i.w/2;
+ x.fillStyle='#7a5c45';x.beginPath();x.moveTo(sx-hw,y);x.lineTo(sx+hw,y);x.lineTo(sx+hw*.55,y+70);x.lineTo(sx+hw*.15,y+130);x.lineTo(sx-hw*.3,y+80);x.lineTo(sx-hw*.6,y+60);x.closePath();x.fill();
+ x.fillStyle='#5e4533';x.fillRect(sx-hw*.3,y+20,hw*.25,40);
+ x.fillStyle='#6fc23a';x.beginPath();x.ellipse(sx,y,hw+6,14,0,0,7);x.fill();
+ x.fillStyle='#8fe04e';x.beginPath();x.ellipse(sx,y-4,hw-4,9,0,0,7);x.fill();
+ x.font='bold 34px sans-serif';x.textAlign='center';x.lineWidth=5;x.strokeStyle='#1d4f8a';x.fillStyle='#fff';
+ x.strokeText(i.n,sx,y-34);x.fillText(i.n,sx,y-34)}
+function girl(){const px=pl.x-cam;let sq=charging?1-power()*.25:1;if(pl.t>0)sq=.85;
+ x.save();x.translate(px,pl.y);x.scale(1/sq,sq);
+ if(pl.air)x.rotate(Math.max(-.3,Math.min(.3,pl.vy/2500)));
+ x.fillStyle='#e03c3c';x.beginPath();x.moveTo(-14,-34);x.lineTo(14,-34);x.lineTo(22,-12);x.lineTo(-22,-12);x.fill();
+ x.fillStyle='#fff';x.fillRect(-9,-12,6,8);x.fillRect(3,-12,6,8);
+ x.fillStyle='#c22';x.fillRect(-11,-5,10,5);x.fillRect(1,-5,10,5);
+ x.fillStyle='#8a4a2a';x.beginPath();x.arc(0,-56,28,0,7);x.fill();
+ x.beginPath();x.arc(-30,-62,11,0,7);x.arc(30,-62,11,0,7);x.fill();
+ x.fillStyle='#e03c6c';x.fillRect(-34,-56,8,6);x.fillRect(26,-56,8,6);
+ x.fillStyle='#ffe0c8';x.beginPath();x.arc(0,-52,23,0,7);x.fill();
+ x.fillStyle='#8a4a2a';x.beginPath();x.arc(0,-68,22,Math.PI,0);x.fill();
+ x.fillStyle='#222';x.beginPath();x.arc(-8,-52,3.5,0,7);x.arc(8,-52,3.5,0,7);x.fill();
+ x.strokeStyle='#c33';x.lineWidth=2;x.beginPath();x.arc(0,-44,5,.1,Math.PI-.1);x.stroke();
+ x.restore()}
+function draw(){
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f7fe0');g.addColorStop(.6,'#8cc6f5');g.addColorStop(1,'#eaf6ff');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.55)';for(const k of clouds){cloud(((k.x-cam*.3)%1500+1500)%1500-200,k.y,k.s)}
+ x.fillStyle='rgba(255,255,255,.8)';x.fillRect(0,H-120,W,120);
+ for(const i of islands)if(i.x-cam>-150&&i.x-cam<W+150)island(i);
+ girl();
+ x.font='bold 56px sans-serif';x.textAlign='left';x.lineWidth=8;x.strokeStyle='#000';x.fillStyle='#fff';
+ x.strokeText('WIN : '+win,24,80);x.fillText('WIN : '+win,24,80);
+ x.strokeText('LOSE : '+lose,24,144);x.fillText('LOSE : '+lose,24,144);
+ if(charging){x.fillStyle='rgba(0,0,0,.4)';x.fillRect(120,880,300,22);x.fillStyle='#ff4f8b';x.fillRect(122,882,296*power(),18)}
+ else if(!pl.air&&win+lose===0){x.font='bold 28px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#1d4f8a';x.lineWidth=5;
+  x.strokeText('Tahan lalu lepas untuk melompat',W/2,900);x.fillText('Tahan lalu lepas untuk melompat',W/2,900)}
+ if(msgT>0){x.globalAlpha=Math.min(1,msgT*2);x.font='bold 70px sans-serif';x.textAlign='center';x.lineWidth=9;x.strokeStyle='#1d4f8a';x.fillStyle='#ffd23f';
+  x.strokeText(msg,W/2,400-(1-msgT)*60);x.fillText(msg,W/2,400-(1-msgT)*60);x.globalAlpha=1}
+}
+let last=performance.now();
+(function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)})(last);
+</script><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body></html>
