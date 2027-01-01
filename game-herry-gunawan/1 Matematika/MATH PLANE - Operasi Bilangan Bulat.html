@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#3a8dff"><meta name="mobile-web-app-capable" content="yes">
+<title>MATH PLANE - Operasi Bilangan Bulat</title><link rel="icon" href="data:,">
+<style>
+:root{--f:'Arial Rounded MT Bold','Trebuchet MS',Verdana,sans-serif;--d:#2b3a8f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a8dff;font-family:var(--f);font-weight:900;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 0;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:center;z-index:3}
+.row{display:flex;gap:8px;width:100%;max-width:640px;align-items:center;justify-content:space-between}
+.pill{background:#fff;border:4px solid var(--d);border-radius:20px;box-shadow:0 5px 0 var(--d);padding:3px 12px;color:var(--d);font-size:clamp(15px,4.5vw,22px);white-space:nowrap}
+#q{width:100%;text-align:center;background:#fff7c2;font-size:clamp(19px,5.6vw,32px);padding:8px 10px;line-height:1.2}
+#q b{color:#e8338a;display:inline-block}
+button{pointer-events:auto;font:inherit;cursor:pointer;border:4px solid var(--d);border-radius:20px;background:#ffd23f;color:var(--d);box-shadow:0 5px 0 var(--d);padding:4px 14px;font-size:clamp(14px,4vw,20px)}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+button.on{background:#7dff8a}button.pk{background:#ff8fc0}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,50,140,.5);z-index:5;padding:16px}
+.card{background:#fff;border:6px solid var(--d);border-radius:32px;box-shadow:0 10px 0 var(--d);padding:22px 20px;text-align:center;max-width:420px;width:100%;color:var(--d)}
+.card h1{margin:0;font-size:clamp(34px,11vw,52px);color:#ff4f9a;text-shadow:0 4px 0 var(--d),3px 3px 0 var(--d);letter-spacing:1px}
+.card h2{margin:6px 0 10px;font-size:clamp(18px,5vw,24px)}.card p{margin:8px 0 14px;font-size:15px;line-height:1.4}
+.card button{margin:4px;font-size:20px;padding:8px 22px}
+footer{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);width:100%;text-align:center;color:#fff;text-shadow:0 2px 0 var(--d),0 0 6px var(--d);font-size:12px;pointer-events:none;z-index:2}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" style="display:none">
+ <div class="row"><div class="pill" id="sc">⭐ 0</div><div class="pill" id="lv2">❤️❤️❤️</div><button id="bp">⏸ Jeda</button></div>
+ <div class="pill" id="q"></div>
+ <div class="row"><div class="pill" id="lvl" style="font-size:14px">Level 1/20</div><div style="display:flex;gap:8px"><button id="bf">♾ Bebas</button><button id="bm">🔊</button></div></div>
+</div>
+<div id="ov"></div>
+<footer>Hery Edu - SDN 4 Tanah Hevea</footer>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
+let W,H,D;
+function rs(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0)}
+addEventListener('resize',rs);rs();
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+let st='menu',score=0,lives=3,level=1,free=false,Q=null,clouds=[],parts=[],shake=0,t=0,wait=0,last=0;
+const P={x:innerWidth/2,tx:innerWidth/2,vx:0},keys={};
+const f=n=>n<0?`(${n})`:`${n}`;
+/* ---------- SOAL ---------- */
+function genQ(L){
+ const m=L<=4?10:20,n=L<=8?2:3;
+ for(;;){
+  const ts=[],ops=[];
+  for(let i=0;i<n;i++){let v=R(-m,m);if(!v)v=3;ts.push(v)}
+  for(let i=1;i<n;i++)ops.push(L<=4?'+':L<=8?'-':Math.random()<.5?'+':'-');
+  if(!ts.some(v=>v<0))continue;
+  let r=ts[0];for(let i=1;i<n;i++)r+=ops[i-1]=='+'?ts[i]:-ts[i];
+  if(Math.abs(r)>20)continue;
+  let s=f(ts[0]);for(let i=1;i<n;i++)s+=(ops[i-1]=='+'?' + ':' − ')+f(ts[i]);
+  let c=[r+1,r-1,r+2,r-2,-r,r+10,r-10,r+3,r-3].filter((v,i,a)=>v!==r&&Math.abs(v)<=30&&a.indexOf(v)==i);
+  c.sort(()=>Math.random()-.5);
+  return{s,r,o:[r,...c.slice(0,3)].sort(()=>Math.random()-.5)};
+ }
+}
+function newQ(){Q=genQ(level);clouds=[];spawn();hud();$('q').innerHTML='Hasil dari <b>'+Q.s+'</b> adalah...'}
+function spawn(){
+ const sl=[0,1,2,3].sort(()=>Math.random()-.5),cw=Math.min(W/4.1,115),sw=W/4,sp=70+level*5;
+ Q.o.forEach((v,i)=>clouds.push({bx:sl[i]*sw+sw/2+R(-6,6),x:0,y:-60-R(0,260),v:sp*(.85+Math.random()*.4),val:v,ok:v===Q.r,ph:Math.random()*6,cw,dead:0}));
+}
+/* ---------- HUD ---------- */
+function hud(){
+ $('sc').textContent='⭐ '+score;
+ $('lv2').textContent=free?'♾':'❤️'.repeat(Math.max(0,lives))+'🖤'.repeat(3-Math.max(0,lives));
+ $('lvl').textContent='Level '+Math.min(level,20)+'/20';
+ $('bf').className=free?'on':'';
+}
+function ov(h){$('ov').innerHTML=h?'<div class="card">'+h+'</div>':'';$('ov').style.display=h?'flex':'none'}
+function menu(){st='menu';$('hud').style.display='none';ov('<h1>MATH PLANE</h1><h2>Operasi Bilangan Bulat ✈️</h2><p>Gerakkan pesawat <b>kiri-kanan</b> (geser jari / tombol ← →) dan tabrak <b>awan dengan jawaban yang benar</b>!<br>Benar +10 ⭐ · Salah -1 ❤️<br>20 level penjumlahan &amp; pengurangan bilangan bulat.</p><button class="pk" onclick="start()">▶ MAIN</button><br><button onclick="free=true;start()">♾ Mode Bebas</button>')}
+function start(){ainit();score=0;lives=3;level=1;wait=0;parts=[];ov('');$('hud').style.display='flex';st='play';newQ()}
+function pause(){if(st!='play')return;st='pause';ov('<h2>⏸ Jeda</h2><p>Skor: '+score+' · Level '+level+'</p><button class="pk" onclick="resume()">▶ Lanjut</button><button onclick="menu()">🏠 Menu</button>')}
+function resume(){ov('');st='play'}
+function over(){st='over';ov('<h1 style="font-size:40px">GAME OVER</h1><h2>Skor akhir: '+score+' ⭐</h2><p>Level tercapai: '+level+' / 20. Semangat, coba lagi ya!</p><button class="pk" onclick="start()">🔄 Main Lagi</button><button onclick="menu()">🏠 Menu</button>')}
+function win(){st='over';sfx('win');for(let i=0;i<6;i++)setTimeout(()=>boom(R(40,W-40),R(120,H/2),1),i*250);ov('<h1 style="font-size:38px">🏆 HEBAT!</h1><h2>Semua 20 level selesai!</h2><p>Skor akhir: '+score+' ⭐</p><button class="pk" onclick="start()">🔄 Main Lagi</button><button onclick="menu()">🏠 Menu</button>')}
+$('bp').onclick=pause;$('bf').onclick=()=>{free=!free;hud()};
+$('bm').onclick=()=>{ainit();mute=!mute;mg.gain.value=mute?0:.5;$('bm').textContent=mute?'🔇':'🔊'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+/* ---------- AUDIO ---------- */
+let AC,mg,mute=false,eng,engG,mi=0;
+function ainit(){
+ if(AC){AC.resume&&AC.resume();return}
+ try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ mg=AC.createGain();mg.gain.value=mute?0:.5;mg.connect(AC.destination);
+ eng=AC.createOscillator();eng.type='sawtooth';eng.frequency.value=62;engG=AC.createGain();engG.gain.value=0;
+ const lp=AC.createBiquadFilter();lp.frequency.value=260;eng.connect(lp);lp.connect(engG);engG.connect(mg);eng.start();
+ const N=[523,659,784,659,880,784,659,523,587,698,880,698,784,659,587,494],B=[131,131,175,175,196,196,131,131];
+ setInterval(()=>{if(st!='play')return;tone(N[mi%16],.2,'triangle',.07);if(mi%2==0)tone(B[(mi/2|0)%8],.4,'square',.035);mi++},230);
+}
+function tone(fr,d,ty='sine',v=.2,w=0,sl){
+ if(!AC)return;const o=AC.createOscillator(),gn=AC.createGain(),T=AC.currentTime+w;
+ o.type=ty;o.frequency.setValueAtTime(fr,T);if(sl)o.frequency.exponentialRampToValueAtTime(sl,T+d);
+ gn.gain.setValueAtTime(v,T);gn.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(gn);gn.connect(mg);o.start(T);o.stop(T+d+.05);
+}
+function sfx(k){
+ if(!AC)return;
+ if(k=='ok'){tone(660,.15,'square',.12);tone(880,.15,'square',.12,.1);tone(1175,.3,'square',.12,.2);noise(.35,.25)}
+ else if(k=='bad'){tone(220,.4,'sawtooth',.2,0,70);noise(.25,.15)}
+ else if(k=='win')[523,659,784,1047,784,1047,1319].forEach((n,i)=>tone(n,.25,'square',.12,i*.15));
+}
+function noise(d,v){
+ const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);
+ for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);
+ const s=AC.createBufferSource(),gn=AC.createGain();gn.gain.value=v;s.buffer=b;s.connect(gn);gn.connect(mg);s.start();
+}
+/* ---------- INPUT ---------- */
+addEventListener('keydown',e=>{keys[e.key]=1;if(e.key==' '||e.key=='p'||e.key=='Escape'){st=='play'?pause():st=='pause'&&resume()}});
+addEventListener('keyup',e=>keys[e.key]=0);
+let dn=0,sx=0,stx=0;
+cv.addEventListener('pointerdown',e=>{dn=1;sx=e.clientX;stx=P.tx;ainit()});
+addEventListener('pointermove',e=>{if(dn&&st=='play')P.tx=cl(stx+(e.clientX-sx)*1.4,40,W-40)});
+addEventListener('pointerup',()=>dn=0);
+/* ---------- EFEK ---------- */
+function boom(x,y,good){
+ const C=good?['#ffd23f','#ff8fc0','#7dff8a','#fff','#ff9a3c']:['#888','#555','#ff5a5a','#bbb'];
+ for(let i=0;i<34;i++){const a=Math.random()*6.28,s=80+Math.random()*260;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,r:3+Math.random()*7,c:C[R(0,C.length-1)],star:good&&i%3==0})}
+ parts.push({x,y,ring:1,l:1,c:good?'#ffd23f':'#999'});
+}
+function txt(x,y,s,c){parts.push({x,y,tx:s,c,l:1,vy:-70})}
+function hit(c){
+ c.dead=1;
+ if(c.ok){
+  score+=10;boom(c.x,c.y,1);sfx('ok');txt(c.x,c.y-30,'+10','#2ecc40');
+  $('q').innerHTML=Q.s+' = <b>'+Q.r+'</b> ✔';clouds=[];level++;
+  if(level>20){hud();win();return}
+  wait=1.3;
+ }else{
+  boom(c.x,c.y,0);sfx('bad');shake=1;if(navigator.vibrate)try{navigator.vibrate(200)}catch(e){}
+  txt(c.x,c.y-30,free?'Coba lagi!':'-1 ❤️','#ff3b3b');
+  if(!free){lives--;if(lives<=0){hud();over();return}}
+ }
+ hud();
+}
+/* ---------- GAMBAR ---------- */
+const bgc=[];for(let i=0;i<20;i++){const z=Math.random();bgc.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z})}
+function puff(x,y,r){
+ g.beginPath();
+ [[0,0,1],[-.95,.2,.72],[.95,.2,.76],[-.4,-.45,.75],[.45,-.4,.7]].forEach(p=>{g.moveTo(x+p[0]*r+r*p[2],y+p[1]*r);g.arc(x+p[0]*r,y+p[1]*r,r*p[2],0,6.29)});
+}
+function drawBg(dt){
+ let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2f7df0');gr.addColorStop(.4,'#8fd3ff');gr.addColorStop(.75,'#ffd1a0');gr.addColorStop(1,'#ff8f5a');
+ g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const sg=g.createRadialGradient(W*.72,H*.74,5,W*.72,H*.74,H*.4);sg.addColorStop(0,'rgba(255,245,180,1)');sg.addColorStop(.12,'rgba(255,214,120,.9)');sg.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=sg;g.fillRect(0,0,W,H);
+ bgc.sort((a,b)=>a.z-b.z);
+ for(const c of bgc){
+  if(st=='play'||st=='menu'){c.y+=(25+c.z*150)*dt;c.x+=(c.z-.5)*14*dt}
+  const r=22+c.z*55;if(c.y>H+r*2){c.y=-r*2;c.x=Math.random()*W}
+  const a=.35+c.z*.5,warm=c.y>H*.6;
+  g.fillStyle=warm?`rgba(255,222,190,${a})`:`rgba(255,255,255,${a})`;puff(c.x,c.y,r);g.fill();
+ }
+}
+function drawCloud(c){
+ const s=.55+.65*cl(c.y/H,0,1),r=c.cw*.3*s;
+ g.save();g.translate(c.x,c.y);
+ g.fillStyle='rgba(60,60,120,.18)';g.beginPath();g.ellipse(8*s,r*1.7,r*1.6,r*.25,0,0,6.29);g.fill();
+ g.fillStyle='#2b3a8f';puff(0,0,r+4);g.fill();
+ const gr=g.createLinearGradient(0,-r,0,r*1.2);gr.addColorStop(0,'#fff');gr.addColorStop(.6,'#fff');gr.addColorStop(1,'#bfe0ff');
+ g.fillStyle=gr;puff(0,0,r);g.fill();
+ g.font=`900 ${Math.round(r*1.05)}px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif`;g.textAlign='center';g.textBaseline='middle';
+ g.lineWidth=4;g.strokeStyle='#fff';g.strokeText(c.val,0,r*.1);g.fillStyle='#2b3a8f';g.fillText(c.val,0,r*.1);
+ g.restore();
+}
+function wing(){
+ g.beginPath();g.moveTo(-8,-6);g.lineTo(-52,8);g.quadraticCurveTo(-58,17,-48,20);g.lineTo(-8,14);g.closePath();
+ const gr=g.createLinearGradient(-50,0,-8,0);gr.addColorStop(0,'#ffb3d6');gr.addColorStop(.35,'#fff');gr.addColorStop(1,'#e3ecff');
+ g.fillStyle=gr;g.fill();g.stroke();
+ g.beginPath();g.moveTo(-52,8);g.quadraticCurveTo(-58,17,-48,20);g.lineTo(-40,17);g.lineTo(-44,11);g.closePath();g.fillStyle='#ff4f9a';g.fill();
+}
+function drawPlane(){
+ const sc=Math.min(W/380,1.15),bank=cl(P.vx/450,-1,1),y=H-Math.max(110,H*.16);
+ g.fillStyle='rgba(60,40,90,.22)';g.beginPath();g.ellipse(P.x+26,y+48,48*sc,16*sc,0,0,6.29);g.fill();
+ g.save();g.translate(P.x,y);g.rotate(bank*.3);g.scale(sc*(1-Math.abs(bank)*.08),sc);
+ g.lineWidth=3;g.lineJoin='round';g.strokeStyle='#2b3a8f';
+ const fl=8+Math.random()*10;g.fillStyle='#ff9a3c';g.beginPath();g.moveTo(-7,38);g.lineTo(0,38+fl+8);g.lineTo(7,38);g.fill();
+ g.fillStyle='#ffd23f';g.beginPath();g.moveTo(-4,38);g.lineTo(0,38+fl);g.lineTo(4,38);g.fill();
+ // ekor
+ g.save();for(let i=0;i<2;i++){g.beginPath();g.moveTo(-4,26);g.lineTo(-24,38);g.quadraticCurveTo(-26,43,-18,43);g.lineTo(-4,38);g.closePath();g.fillStyle='#fff';g.fill();g.stroke();g.scale(-1,1)}g.restore();
+ g.save();wing();g.scale(-1,1);wing();g.restore();
+ // badan
+ const bg=g.createLinearGradient(-16,0,16,0);bg.addColorStop(0,'#ff8fc0');bg.addColorStop(.5,'#ff5fa6');bg.addColorStop(1,'#d93a85');
+ g.fillStyle=bg;g.beginPath();g.ellipse(0,0,16,40,0,0,6.29);g.fill();g.stroke();
+ g.fillStyle='#fff';g.beginPath();g.ellipse(0,14,6,20,0,0,6.29);g.fill();
+ g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(-8,-12,3.5,15,0,0,6.29);g.fill();
+ // kokpit
+ g.fillStyle='#9ee7ff';g.beginPath();g.ellipse(0,-4,9,12,0,0,6.29);g.fill();g.stroke();
+ g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(-3,-8,2.5,5,0,0,6.29);g.fill();
+ // wajah imut
+ g.fillStyle='#2b3a8f';g.beginPath();g.arc(-6,-24,2.8,0,6.29);g.arc(6,-24,2.8,0,6.29);g.fill();
+ g.fillStyle='#fff';g.beginPath();g.arc(-5,-25,1,0,6.29);g.arc(7,-25,1,0,6.29);g.fill();
+ g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(-11,-19,3,2,0,0,6.29);g.ellipse(11,-19,3,2,0,0,6.29);g.fill();
+ g.lineWidth=2;g.beginPath();g.arc(0,-21,3,.15,3);g.stroke();
+ // baling-baling
+ g.fillStyle='#ffd23f';g.lineWidth=2.5;g.beginPath();g.arc(0,-41,5,0,6.29);g.fill();g.stroke();
+ g.save();g.translate(0,-41);g.rotate(t*40);g.fillStyle='rgba(60,70,150,.45)';g.beginPath();g.ellipse(0,0,28,4,0,0,6.29);g.fill();g.restore();
+ g.restore();
+}
+function drawParts(dt){
+ for(const p of parts){
+  p.l-=dt*(p.tx?.7:1.4);
+  g.globalAlpha=Math.max(0,p.l);
+  if(p.ring){g.strokeStyle=p.c;g.lineWidth=8*p.l;g.beginPath();g.arc(p.x,p.y,(1-p.l)*120,0,6.29);g.stroke()}
+  else if(p.tx){p.y+=p.vy*dt;g.font="900 30px 'Arial Rounded MT Bold',sans-serif";g.textAlign='center';g.lineWidth=6;g.strokeStyle='#fff';g.strokeText(p.tx,p.x,p.y);g.fillStyle=p.c;g.fillText(p.tx,p.x,p.y)}
+  else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;g.fillStyle=p.c;g.beginPath();
+   if(p.star){g.save();g.translate(p.x,p.y);g.rotate(p.l*8);for(let i=0;i<10;i++){const a=i*Math.PI/5,r=i%2?p.r*.5:p.r*1.4;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill();g.restore()}
+   else{g.arc(p.x,p.y,p.r*p.l+1,0,6.29);g.fill()}}
+ }
+ g.globalAlpha=1;parts=parts.filter(p=>p.l>0);
+}
+/* ---------- LOOP ---------- */
+function loop(ts){
+ const dt=Math.min((ts-last)/1000||0,.05);last=ts;t+=dt;
+ if(st=='play'){
+  const dir=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0);
+  if(dir)P.tx=cl(P.tx+dir*560*dt,40,W-40);
+  const ox=P.x;P.x+=(P.tx-P.x)*Math.min(1,dt*10);P.vx=(P.x-ox)/dt;
+  if(wait>0){wait-=dt;if(wait<=0)newQ()}
+  else{
+   const py=H-Math.max(110,H*.16);
+   for(const c of clouds){
+    const s=.55+.65*cl(c.y/H,0,1);c.y+=c.v*dt*(.6+s*.5);c.x=c.bx+Math.sin(t*1.3+c.ph)*12;
+    if(!c.dead&&Math.abs(c.x-P.x)<c.cw*.5*s+16&&Math.abs(c.y-py)<c.cw*.3*s+24){hit(c);if(st!='play'||wait>0)break}
+   }
+   if(st=='play'&&wait<=0){clouds=clouds.filter(c=>!c.dead&&c.y<H+120);if(!clouds.length)spawn()}
+  }
+ }else P.vx*=.9;
+ if(engG)engG.gain.value=st=='play'&&!mute?.06:0;
+ if(eng)eng.frequency.value=62+Math.abs(P.vx)*.05;
+ shake=Math.max(0,shake-dt*2.2);
+ g.save();if(shake>0)g.translate((Math.random()-.5)*shake*22,(Math.random()-.5)*shake*22);
+ drawBg(dt);
+ [...clouds].sort((a,b)=>a.y-b.y).forEach(drawCloud);
+ drawPlane();drawParts(dt);
+ g.restore();
+ requestAnimationFrame(loop);
+}
+/* ---------- PWA ---------- */
+try{
+ const ic=document.createElement('canvas');ic.width=ic.height=512;const x=ic.getContext('2d');
+ const gr=x.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#3a8dff');gr.addColorStop(1,'#ff8f5a');x.fillStyle=gr;x.fillRect(0,0,512,512);
+ x.font='300px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('✈️',256,270);
+ const url=ic.toDataURL('image/png');
+ const m={name:'MATH PLANE - Operasi Bilangan Bulat',short_name:'MATH PLANE',start_url:location.href,display:'standalone',orientation:'portrait',background_color:'#3a8dff',theme_color:'#3a8dff',icons:[{src:url,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+ const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}catch(e){}
+menu();requestAnimationFrame(loop);
+</script><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body></html>

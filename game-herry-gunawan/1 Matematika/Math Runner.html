@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Runner</title>
+<style>
+html,body{height:100%;margin:0;background:#0b1020;font-family:system-ui,-apple-system,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+#wrap{position:relative;height:100%;max-width:480px;margin:0 auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:6px;align-items:center}
+.pill{background:rgba(20,26,48,.88);color:#fff;border-radius:18px;padding:6px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+#hearts{flex:1;text-align:center}
+#pause{cursor:pointer}
+#panel{position:absolute;left:8px;right:8px;top:calc(56px + env(safe-area-inset-top,0px));background:rgba(18,24,46,.92);border-radius:18px;padding:10px 12px 12px;color:#fff}
+#meta{display:flex;justify-content:space-between;font-size:13px;opacity:.8}
+#q{text-align:center;font-size:34px;font-weight:800;margin:4px 0 8px}
+#opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.o{border-radius:12px;padding:10px 4px;text-align:center;font-weight:800;font-size:22px;color:#fff;cursor:pointer;border:3px solid transparent;transition:transform .1s}
+.o small{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:rgba(0,0,0,.25);font-size:12px;margin-right:4px;vertical-align:middle}
+.o.sel{border-color:#fff;transform:scale(1.07)}
+#bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+#fill{height:100%;width:100%;background:#2ecc4f}
+#msg{position:absolute;left:0;right:0;top:48%;text-align:center;font-size:44px;font-weight:900;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.6);pointer-events:none}
+#over{position:absolute;inset:0;background:rgba(5,8,20,.8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#over h1{margin:0;font-size:32px}
+#over button{font-size:20px;font-weight:800;padding:12px 28px;border:0;border-radius:24px;background:#2ecc4f;color:#fff;cursor:pointer}
+</style></head><body>
+<div id="wrap">
+<canvas id="c"></canvas>
+<div class="hud"><div class="pill">⭐ <span id="stars">0</span></div><div class="pill">🌙 <span id="moons">0</span></div><div class="pill" id="hearts">❤️❤️❤️</div><div class="pill" id="pause">⏸</div></div>
+<div id="panel"><div id="meta"><span id="sn">Soal 1</span><span id="tm">0 dtk</span></div><div id="q"></div><div id="opts"></div><div id="bar"><div id="fill"></div></div></div>
+<div id="msg"></div>
+<div id="over"><h1>Math Runner</h1><div>Geser kiri/kanan, ketuk tombol jawaban, atau pakai panah keyboard untuk memilih jalur yang benar.</div><button id="go">Main</button></div>
+</div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const COL=['#e74c3c','#3b82f6','#22c55e','#f59e0b'],LET='ABCD';
+let W,H,dpr;
+function rs(){dpr=devicePixelRatio||1;W=cv.width=cv.clientWidth*dpr;H=cv.height=cv.clientHeight*dpr}
+addEventListener('resize',rs);rs();
+let st,lane,pl,q,tLeft,T,off,fb,paused,run=false,last=0;
+const optEls=[];
+for(let i=0;i<4;i++){const d=document.createElement('div');d.className='o';d.style.background=COL[i];d.onclick=()=>setLane(i);$('opts').appendChild(d);optEls.push(d)}
+function setLane(i){lane=Math.max(0,Math.min(3,i));optEls.forEach((e,k)=>e.classList.toggle('sel',k==lane))}
+function start(){st={stars:0,moons:0,hearts:3,n:0};lane=1;pl=1;off=0;fb=0;paused=false;$('over').style.display='none';run=true;upd();next()}
+function upd(){$('stars').textContent=st.stars;$('moons').textContent=st.moons;$('hearts').textContent='❤️'.repeat(st.hearts)+'🖤'.repeat(3-st.hearts)}
+function next(){
+ st.n++;const a=2+Math.floor(Math.random()*(st.n>6?9:8)),b=2+Math.floor(Math.random()*(st.n>6?9:8)),prod=a*b;
+ const hide=Math.random()<.5;
+ q={ans:hide?b:a,text:hide?`${a} × ? = ${prod}`:`? × ${b} = ${prod}`};
+ if(hide)q.text=`? × ${a} = ${prod}`,q.ans=b;
+ const s=new Set([q.ans]);
+ [a,prod,q.ans+1,q.ans-1,q.ans+2,q.ans*2].sort(()=>Math.random()-.5).forEach(v=>{if(s.size<4&&v>0&&!s.has(v))s.add(v)});
+ let k=1;while(s.size<4){if(!s.has(q.ans+k))s.add(q.ans+k);k++}
+ q.opts=[...s].sort(()=>Math.random()-.5);
+ T=Math.max(5,9-st.n*.2);tLeft=T;
+ $('sn').textContent='Soal '+st.n;$('q').textContent=q.text;
+ optEls.forEach((e,i)=>e.innerHTML=`<small>${LET[i]}</small>${q.opts[i]}`);
+ setLane(lane);
+}
+function resolve(){
+ const ok=q.opts[lane]===q.ans;
+ if(ok){st.stars+=10;st.moons++;flash('Benar! +10','#7CFC9A')}
+ else{st.hearts--;flash('Salah! Jawaban: '+q.ans,'#ff8a8a')}
+ upd();fb=1;
+ if(st.hearts<=0){run=false;setTimeout(()=>{$('over').querySelector('h1').textContent='Game Selesai ⭐ '+st.stars;$('go').textContent='Main lagi';$('over').style.display='flex'},900)}
+}
+function flash(t,c){const m=$('msg');m.textContent=t;m.style.color=c;setTimeout(()=>m.textContent='',900)}
+$('pause').onclick=()=>{if(run){paused=!paused;$('pause').textContent=paused?'▶':'⏸'}};
+$('go').onclick=start;
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')setLane(lane-1);if(e.key==='ArrowRight')setLane(lane+1)});
+let sx=null;
+cv.addEventListener('pointerdown',e=>{sx=e.clientX});
+cv.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>25)setLane(lane+(dx>0?1:-1));else setLane(lane+(e.clientX>innerWidth/2?1:-1));sx=null});
+
+function draw(){
+ const hz=H*.3,by=H*.82,lw=W*.2,cx=W/2;
+ const P=d=>1/(1+d*.07),Y=d=>hz+(by-hz)*P(d),X=(l,d)=>cx+(l-2)*lw*P(d);
+ let g=ctx.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#9ec9e8');g.addColorStop(1,'#dbe9f4');ctx.fillStyle=g;ctx.fillRect(0,0,W,hz);
+ ctx.fillStyle='#8a9096';ctx.fillRect(0,hz,W,H-hz);
+ // buildings
+ for(let k=12;k>=0;k--){const d=((k*5-off)%60+60)%60,p=P(d),h=260*p*dpr+20*dpr,w=lw*1.4*p,y=Y(d);
+  ctx.fillStyle=k%2?'#5b6b82':'#76879e';
+  ctx.fillRect(cx-2.7*lw*p-w,y-h,w,h);ctx.fillRect(cx+2.7*lw*p,y-h,w,h)}
+ // track bed
+ ctx.fillStyle='#6b6f75';ctx.beginPath();ctx.moveTo(X(0,60),hz);ctx.lineTo(X(4,60),hz);ctx.lineTo(X(4,0),H);ctx.lineTo(X(0,0),H);ctx.fill();
+ // sleepers
+ ctx.fillStyle='#7a4e2d';
+ for(let k=0;k<30;k++){const d=((k*2-off*2)%60+60)%60,p=P(d);ctx.fillRect(X(0,d),Y(d),lw*4*p,Math.max(1,7*p*dpr))}
+ // rails
+ ctx.strokeStyle='#cfd3d8';ctx.lineWidth=2*dpr;
+ for(let i=0;i<4;i++)for(const o of[.3,.7]){const l=i+o;ctx.beginPath();ctx.moveTo(X(l,60),hz);ctx.lineTo(X(l,0),H);ctx.stroke()}
+ // gates
+ if(!fb&&q){const d=60*tLeft/T;
+  for(let i=0;i<4;i++){const p=P(d),y=Y(d),w=lw*.8*p,h=110*p*dpr,x=X(i+.5,d)-w/2;
+   ctx.fillStyle=COL[i];ctx.globalAlpha=.92;ctx.fillRect(x,y-h,w,h);ctx.globalAlpha=1;
+   ctx.strokeStyle=i===lane?'#fff':'rgba(0,0,0,.35)';ctx.lineWidth=(i===lane?4:2)*dpr*Math.max(p,.4);ctx.strokeRect(x,y-h,w,h);
+   ctx.fillStyle='#fff';ctx.font=`800 ${Math.max(8,46*p*dpr)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText(q.opts[i],x+w/2,y-h/2)}}
+ // player
+ const px=X(pl+.5,0),bob=Math.sin(off*6)*6*dpr;
+ ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(px,by+8*dpr,26*dpr,8*dpr,0,0,7);ctx.fill();
+ ctx.fillStyle='#2b6cb0';ctx.fillRect(px-16*dpr,by-70*dpr+bob,32*dpr,44*dpr);
+ ctx.fillStyle='#f1c27d';ctx.beginPath();ctx.arc(px,by-84*dpr+bob,15*dpr,0,7);ctx.fill();
+ ctx.fillStyle='#d33';ctx.fillRect(px-16*dpr,by-98*dpr+bob,32*dpr,9*dpr);
+ const lg=Math.sin(off*10)*10*dpr;ctx.fillStyle='#223';ctx.fillRect(px-13*dpr,by-26*dpr+bob,10*dpr,26*dpr+lg);ctx.fillRect(px+3*dpr,by-26*dpr+bob,10*dpr,26*dpr-lg);
+}
+function loop(t){
+ const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ if(run&&!paused){
+  off+=dt*8;pl+=(lane-pl)*Math.min(1,dt*12);
+  if(fb){fb-=dt*1.4;if(fb<=0&&st.hearts>0){fb=0;next()}}
+  else if(q){tLeft-=dt;if(tLeft<=0){tLeft=0;resolve()}
+   $('tm').textContent=tLeft.toFixed(1)+' dtk';$('fill').style.width=(100*tLeft/T)+'%';$('fill').style.background=tLeft/T<.3?'#e74c3c':'#2ecc4f'}
+ }
+ draw();requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body></html>
