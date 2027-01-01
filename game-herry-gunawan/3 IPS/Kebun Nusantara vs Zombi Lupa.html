@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Kebun Nusantara vs Zombi Lupa</title>
+<meta name="claude:search" content="Game edukasi IPS SMP berbahasa Indonesia bergaya pertahanan jalur (tower defense). Siswa menjawab soal untuk mendapat cahaya ilmu, menanam matahari, cabai, kelapa, bambu, dan durian, lalu menahan zombi pada lima jalur. Tiga level untuk kelas 7, 8, dan 9 dengan 45 soal, bos, musik, dan nilai akhir. Dimainkan di HP atau laptop.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--daun:#14532d;--cabai:#c92a1b;--kunyit:#ffc52e;--tinta:#1c2a1e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color-scheme:light;background:#9fdcf2;color:var(--tinta);font:600 16px/1.4 Nunito,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--kunyit);outline-offset:2px}
+[hidden]{display:none!important}h1,h2,p{margin:0}h1,h2{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;line-height:1.05}
+.btn{min-height:52px;padding:8px 20px;border-radius:14px;background:var(--cabai);color:#fff;font-weight:900;font-size:19px;box-shadow:0 5px 0 #7d150b}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7d150b}.btn:disabled{background:#8b938c;box-shadow:0 5px 0 #636b64;cursor:default}
+.layar{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow-y:auto}
+.kartu{width:min(100%,540px);background:#fff;padding:18px;border-radius:22px 22px 0 0;max-height:92vh;overflow-y:auto}
+@media(min-width:700px){.layar{justify-content:center}.kartu{border-radius:22px}}
+.kecil{font-size:14px;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Kebun dengan lima jalur"></canvas>
+<style>
+#mulai h1{color:#fff;font-size:clamp(38px,11vw,60px);text-align:center;margin:auto 10px 0;padding:14px 0;text-shadow:0 4px 0 var(--daun),0 0 14px #14532dcc}
+@media(min-width:700px){#mulai h1{margin:0}}
+#nama{width:100%;height:50px;margin:12px 0;border:3px solid var(--daun);border-radius:12px;padding:0 14px;font-size:18px;background:#fff;user-select:text;-webkit-user-select:text}
+#kelas{display:grid;gap:9px;margin-bottom:12px}
+#kelas button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;min-height:68px;padding:6px 14px;border-radius:16px;color:#fff;line-height:1.2}
+#kelas i{font:400 44px/1 'Lilita One',Nunito;color:var(--kunyit)}#kelas b{display:block;font-size:18px;font-weight:900}#kelas small{font-size:14px}#kelas strong{font:400 26px/1 'Lilita One',Nunito}
+</style>
+<section class="layar" id="mulai"><h1>Kebun Nusantara vs Zombi Lupa</h1><div class="kartu">
+<p>Zombi Lupa ingin menghapus ingatanmu. Jawab soal IPS, tanam pasukan kebun, dan jaga rumahmu!</p>
+<input id="nama" maxlength="16" autocomplete="off" placeholder="Nama pemain" aria-label="Nama pemain">
+<div id="kelas"></div>
+<p class="kecil"><b>Dipersembahkan oleh HERRY GUNAWAN</b></p></div></section>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+#atas{display:flex;gap:6px;padding:8px;align-items:center;width:100%;max-width:1000px;margin:0 auto;pointer-events:auto}
+#atas>div{background:var(--daun);color:#fff;border-radius:12px;height:44px;padding:0 12px;display:flex;align-items:center;gap:7px;font-weight:900;font-size:19px}
+#cahaya{color:var(--kunyit)!important}#gel{flex:1;font-size:14px!important;line-height:1.15;text-align:center;justify-content:center;white-space:pre-line;padding:0 4px!important}
+#atas button{height:44px;min-width:44px;padding:0 9px;border-radius:12px;background:#fff;font-weight:900;font-size:14px}
+#bawah{width:100%;max-width:1000px;margin:0 auto;padding:0 8px 10px;display:grid;gap:8px;pointer-events:auto}
+#pesan{background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;line-height:1.25;text-align:center;justify-self:center}
+#utama{width:100%;max-width:420px;justify-self:center}
+#maju{height:14px;border-radius:9px;background:#ffffffb0;overflow:hidden;border:2px solid #fff}#maju i{display:block;height:100%;width:0;background:var(--cabai)}
+#bibit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#bibit button{background:#fff8e2;border-radius:12px;border:3px solid #a66a34;padding:2px 0 3px;font-size:13px;font-weight:900;line-height:1.1;position:relative;overflow:hidden}
+#bibit canvas{display:block;width:100%;height:48px}#bibit button.pilih{border-color:var(--cabai);background:var(--kunyit)}#bibit button.kurang{filter:grayscale(.9) opacity(.62)}
+#bibit span{display:block;color:#7d2a10}#bibit u{position:absolute;left:0;right:0;bottom:0;background:#1c2a1e80;height:0}
+@media(max-height:480px){#bibit canvas{height:30px}#bawah{gap:4px;padding-bottom:4px}#atas{padding:4px 8px}#pesan{font-size:13px;padding:2px 10px}.btn#utama{min-height:44px;padding:2px 14px}}
+</style>
+<section id="hud" hidden><div id="atas"><div id="cahaya"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc52e" d="M12 0l3 8 9 1-7 5 2 9-7-5-7 5 2-9-7-5 9-1z"/></svg><span id="nC" aria-label="Cahaya ilmu"></span></div><div id="gel"></div><button id="cepat">1x</button><button id="bunyi">Suara</button><button id="jeda">Jeda</button></div>
+<div id="bawah"><p id="pesan" aria-live="polite"></p><div id="maju" hidden><i></i></div><button class="btn" id="utama"></button><div id="bibit"></div></div></section>
+<style>
+#soal header{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;color:#8c2413;min-height:44px}#baca{height:44px;padding:0 14px;border-radius:10px;background:#eaf1ea;font-weight:900}
+#tanya{font:900 20px/1.25 Nunito,sans-serif;margin:6px 0 12px}#pilihan{display:grid;gap:8px}
+#pilihan button{min-height:50px;padding:8px 14px;border-radius:12px;background:#fff3cf;text-align:left;font-weight:800;line-height:1.25}
+#pilihan .salah{background:#ffd8d0;text-decoration:line-through}#pilihan .benar{background:#1c7a3f;color:#fff}
+#bahas{margin:12px 0;padding:10px 14px;border-radius:12px;background:#e6f3e8;line-height:1.35}#terus{width:100%}
+</style>
+<section class="layar" id="soal" role="dialog" aria-modal="true" aria-labelledby="tanya" hidden><div class="kartu"><header><span id="ket"></span><button id="baca" hidden>Bacakan</button></header><h2 id="tanya"></h2><div id="pilihan"></div><p id="bahas" hidden aria-live="polite"></p><button class="btn" id="terus" hidden>Lanjut</button></div></section>
+<style>
+#info .kartu{display:grid;gap:12px}#info h2{font-size:32px}#nilai{display:flex;gap:16px;align-items:center;background:var(--daun);color:#fff;border-radius:16px;padding:12px 16px;line-height:1.3}#nilai b{flex:none;font:400 58px/1 'Lilita One',Nunito;color:var(--kunyit)}
+#info ol{margin:4px 0 0;padding-left:24px}#dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}#dua button{min-height:48px;border-radius:12px;background:#e6f3e8;font-weight:900}#bin svg{width:44px;height:44px}
+</style>
+<section class="layar" id="info" role="dialog" aria-modal="true" hidden><div class="kartu"><h2 id="iJudul"></h2><p id="iTeks"></p><div id="iHasil"><div id="bin"></div><div id="nilai"><b id="nN"></b><span id="rinci"></span></div><div id="ulas"></div><div><b>Papan skor level ini di perangkat ini</b><ol id="papan"></ol></div></div>
+<button class="btn" id="iUtama"></button><div id="dua"><button id="iUlang">Ulangi level</button><button id="iKelas">Pilih kelas</button></div><p class="kecil"><b>Dipersembahkan oleh HERRY GUNAWAN</b></p></div></section>
+<script id="data" type="application/json">[{"kelas": 7, "nama": "Kebun Desa", "materi": "Letak Indonesia, interaksi sosial, kebutuhan", "bos": "malas", "namaBos": "Zombi Malas Baca", "kuat": 1, "soal": [{"t": "Di antara dua benua apakah Indonesia berada?", "o": ["Asia dan Australia", "Asia dan Afrika", "Eropa dan Australia", "Amerika dan Asia"], "b": "Letak geografis Indonesia berada di antara Benua Asia dan Benua Australia."},
+{"t": "Di antara dua samudra apakah Indonesia berada?", "o": ["Hindia dan Pasifik", "Hindia dan Atlantik", "Pasifik dan Arktik", "Atlantik dan Pasifik"], "b": "Indonesia diapit Samudra Hindia dan Samudra Pasifik, sehingga ramai dilalui jalur pelayaran."},
+{"t": "Apa yang termasuk kebutuhan primer?", "o": ["Makanan, pakaian, dan tempat tinggal", "Televisi, kipas angin, dan sepeda", "Perhiasan, mobil mewah, dan vila", "Liburan, konser, dan permainan"], "b": "Kebutuhan primer adalah kebutuhan pokok yang harus dipenuhi untuk hidup layak."},
+{"t": "Manakah letak astronomis Indonesia?", "o": ["6° LU-11° LS dan 95° BT-141° BT", "11° LU-6° LS dan 95° BT-141° BT", "6° LU-11° LS dan 95° BB-141° BB", "6° LU-11° LU dan 59° BT-114° BT"], "b": "Letak astronomis ditentukan garis lintang dan garis bujur. Indonesia berada di bujur timur dan dilalui khatulistiwa."},
+{"t": "Di Jakarta pukul 07.00 WIB. Pukul berapa di Jayapura?", "o": ["09.00 WIT", "08.00 WIT", "05.00 WIT", "10.00 WIT"], "b": "WIT lebih cepat 2 jam daripada WIB, sedangkan WITA lebih cepat 1 jam."},
+{"t": "Apa dua syarat terjadinya interaksi sosial?", "o": ["Kontak sosial dan komunikasi", "Persaingan dan pertentangan", "Kekayaan dan kedudukan", "Tempat tinggal dan pekerjaan"], "b": "Interaksi sosial terjadi bila ada kontak sosial dan komunikasi antara dua pihak atau lebih."},
+{"t": "Skala peta 1 : 100.000. Jarak dua kota pada peta 5 cm. Berapa jarak sebenarnya?", "o": ["5 km", "50 km", "500 m", "500 km"], "b": "5 cm x 100.000 = 500.000 cm, sama dengan 5 km."},
+{"t": "Garis pada peta yang menghubungkan tempat berketinggian sama disebut apa?", "o": ["Garis kontur", "Garis bujur", "Garis lintang", "Garis pantai"], "b": "Garis kontur yang rapat menunjukkan lereng curam, sedangkan yang renggang menunjukkan lereng landai."},
+{"t": "Mengapa terjadi kelangkaan?", "o": ["Kebutuhan tidak terbatas, alat pemuasnya terbatas", "Kebutuhan terbatas, alat pemuasnya tidak terbatas", "Semua barang dibagikan gratis kepada masyarakat", "Semua orang berhenti membeli barang di pasar"], "b": "Kelangkaan muncul karena sumber daya tidak cukup untuk memenuhi semua kebutuhan manusia."},
+{"t": "Tanaman apa yang cocok ditanam di dataran tinggi yang sejuk?", "o": ["Teh dan sayuran", "Kelapa dan bakau", "Tebu dan kelapa", "Bakau dan padi pasang surut"], "b": "Udara sejuk dataran tinggi cocok untuk teh, kopi arabika, dan sayuran seperti kubis dan wortel."},
+{"t": "Proses seseorang mempelajari nilai dan norma masyarakat disebut apa?", "o": ["Sosialisasi", "Urbanisasi", "Produksi", "Migrasi"], "b": "Melalui sosialisasi, seseorang belajar berperilaku sesuai nilai dan norma di masyarakatnya."},
+{"t": "Lembaga sosial apa yang pertama kali dikenal seorang anak?", "o": ["Keluarga", "Sekolah", "Pasar", "Partai politik"], "b": "Keluarga adalah tempat sosialisasi pertama seorang anak."},
+{"t": "Angin muson barat umumnya membawa pengaruh apa bagi Indonesia?", "o": ["Musim hujan", "Musim kemarau", "Musim gugur", "Musim salju"], "b": "Angin muson barat melewati perairan luas dan membawa banyak uap air, sehingga curah hujan meningkat."},
+{"t": "Manakah contoh interaksi sosial disosiatif?", "o": ["Persaingan antarkelompok", "Kerja bakti warga", "Musyawarah desa", "Pertukaran budaya antardaerah"], "b": "Proses disosiatif mengarah pada perpecahan atau persaingan. Kerja sama dan musyawarah termasuk asosiatif."},
+{"t": "Rani memilih membeli buku sehingga batal membeli jajanan. Jajanan yang dikorbankan disebut apa?", "o": ["Biaya peluang", "Biaya produksi", "Modal usaha", "Laba bersih"], "b": "Biaya peluang adalah nilai pilihan terbaik lain yang dikorbankan saat kita mengambil keputusan."}]}, {"kelas": 8, "nama": "Pelabuhan Rempah", "materi": "Penjelajahan, penjajahan, pergerakan, perdagangan", "bos": "kompeni", "namaBos": "Zombi Kompeni", "kuat": 1.2, "soal": [{"t": "Hasil bumi Nusantara apa yang paling dicari bangsa Eropa pada abad ke-16?", "o": ["Cengkih, pala, dan lada", "Jagung, gandum, dan anggur", "Batu bara, nikel, dan bauksit", "Karet, kelapa sawit, dan teh"], "b": "Rempah berharga mahal di Eropa karena dipakai sebagai bumbu, obat, dan pengawet."},
+{"t": "Apa akibat jatuhnya Konstantinopel pada tahun 1453 bagi bangsa Eropa?", "o": ["Mencari jalur baru menuju sumber rempah", "Berhenti berdagang dengan bangsa di Asia", "Memindahkan pusat rempah ke benua Afrika", "Menyerahkan semua kapalnya kepada Asia"], "b": "Setelah dikuasai Turki Usmani, perdagangan rempah menjadi lebih sulit dan mahal bagi bangsa Eropa."},
+{"t": "Semboyan gold, glory, dan gospel berkaitan dengan apa?", "o": ["Kekayaan, kejayaan, dan penyebaran agama", "Kekayaan, kesehatan, dan pendidikan rakyat", "Kebebasan, persamaan, dan persaudaraan", "Pertanian, pelayaran, dan perikanan laut"], "b": "Semboyan itu menggambarkan tujuan penjelajahan samudra bangsa Eropa."},
+{"t": "Bangsa Eropa apa yang menguasai Malaka pada tahun 1511?", "o": ["Portugis", "Belanda", "Inggris", "Prancis"], "b": "Portugis di bawah Afonso de Albuquerque merebut Malaka pada tahun 1511."},
+{"t": "Apa tujuan utama Belanda mendirikan VOC pada tahun 1602?", "o": ["Memonopoli perdagangan rempah", "Menyatukan kerajaan Nusantara", "Membangun sekolah bagi rakyat", "Menghapus kerja paksa di Jawa"], "b": "VOC adalah kongsi dagang Belanda yang diberi hak monopoli dan hak istimewa lainnya."},
+{"t": "Jalan Raya Pos Anyer-Panarukan dibangun pada masa siapa?", "o": ["Herman Willem Daendels", "Thomas Stamford Raffles", "Jan Pieterszoon Coen", "Cornelis de Houtman"], "b": "Daendels memerintah tahun 1808-1811. Pembangunan jalan itu memakan banyak korban rakyat."},
+{"t": "Siapa penggagas sistem tanam paksa di Jawa pada tahun 1830?", "o": ["Johannes van den Bosch", "Herman Willem Daendels", "Thomas Stamford Raffles", "Cornelis de Houtman"], "b": "Tanam paksa mewajibkan rakyat menanam tanaman ekspor untuk mengisi kas Belanda."},
+{"t": "Siapa pemimpin Perang Jawa tahun 1825-1830?", "o": ["Pangeran Diponegoro", "Sultan Hasanuddin", "Tuanku Imam Bonjol", "Kapitan Pattimura"], "b": "Pangeran Diponegoro memimpin perlawanan besar yang menguras biaya dan tenaga Belanda."},
+{"t": "Apa tiga program Politik Etis?", "o": ["Irigasi, edukasi, dan emigrasi", "Irigasi, industri, dan investasi", "Edukasi, ekspor, dan ekspedisi", "Emigrasi, energi, dan ekonomi"], "b": "Program itu dikenal sebagai Trias van Deventer. Bidang edukasi ikut melahirkan kaum terpelajar."},
+{"t": "Berdirinya Budi Utomo pada 20 Mei 1908 diperingati sebagai hari apa?", "o": ["Hari Kebangkitan Nasional", "Hari Pendidikan Nasional", "Hari Sumpah Pemuda", "Hari Pahlawan"], "b": "Budi Utomo dipandang sebagai awal pergerakan nasional melalui organisasi modern."},
+{"t": "Apa isi pokok Sumpah Pemuda 28 Oktober 1928?", "o": ["Satu tanah air, satu bangsa, satu bahasa", "Satu partai, satu daerah, satu agama", "Satu kerajaan, satu raja, satu tentara", "Satu sekolah, satu guru, satu pelajaran"], "b": "Sumpah Pemuda menguatkan persatuan: bertanah air, berbangsa, dan berbahasa persatuan Indonesia."},
+{"t": "Apa ciri perjuangan bangsa Indonesia setelah tahun 1908?", "o": ["Memakai organisasi modern", "Bergantung pada satu raja", "Hanya memakai senjata tajam", "Bersifat kedaerahan saja"], "b": "Sebelum 1908 perjuangan umumnya kedaerahan. Sesudahnya digerakkan organisasi berwawasan nasional."},
+{"t": "Mengapa terjadi perdagangan antarpulau?", "o": ["Hasil produksi tiap wilayah berbeda", "Semua wilayah menghasilkan barang sama", "Setiap pulau memakai mata uang berbeda", "Penduduk pulau tidak punya kebutuhan"], "b": "Perbedaan sumber daya membuat setiap wilayah saling melengkapi."},
+{"t": "Apa manfaat perdagangan antardaerah bagi masyarakat?", "o": ["Memperoleh barang yang tidak dihasilkan sendiri", "Menghilangkan semua pekerjaan di pelabuhan", "Membuat harga semua barang selalu naik", "Menghentikan kegiatan produksi di daerah"], "b": "Perdagangan antardaerah memenuhi kebutuhan, memperluas pasar, dan membuka lapangan kerja."},
+{"t": "Apa peran utama pelabuhan dalam perdagangan antarpulau?", "o": ["Tempat bongkar muat barang", "Tempat menanam bahan pangan", "Tempat menambang batu bara", "Tempat mencetak uang negara"], "b": "Pelabuhan menghubungkan angkutan laut dan darat, sehingga barang dapat disalurkan ke wilayah lain."}]}, {"kelas": 9, "nama": "Kota Modern", "materi": "Perubahan sosial, globalisasi, ASEAN, ekspor-impor", "bos": "hoaks", "namaBos": "Zombi Hoaks", "kuat": 1.45, "soal": [{"t": "Petani beralih dari bajak kerbau ke traktor. Ini contoh apa?", "o": ["Modernisasi", "Westernisasi", "Transmigrasi", "Sosialisasi"], "b": "Modernisasi adalah perubahan menuju cara yang lebih maju, misalnya memakai teknologi yang lebih efisien."},
+{"t": "Apa sikap yang tepat saat menerima pesan yang belum jelas kebenarannya?", "o": ["Memeriksa sumber sebelum membagikan", "Membagikan dahulu lalu memeriksa", "Mempercayai bila judulnya menarik", "Mengubah isinya supaya lebih ramai"], "b": "Bandingkan dengan sumber tepercaya. Menahan jari sebelum membagikan dapat memutus penyebaran hoaks."},
+{"t": "Apa arti ekspor?", "o": ["Menjual barang ke luar negeri", "Membeli barang dari luar negeri", "Menjual barang antarkampung", "Menyimpan barang di gudang"], "b": "Ekspor adalah kegiatan menjual barang atau jasa ke negara lain. Kebalikannya adalah impor."},
+{"t": "Perubahan sosial yang berlangsung lambat dan bertahap disebut apa?", "o": ["Evolusi", "Revolusi", "Reformasi", "Invasi"], "b": "Evolusi berlangsung lama lewat perubahan kecil. Revolusi berlangsung cepat dan mendasar."},
+{"t": "Apa yang dapat mendorong perubahan sosial?", "o": ["Kontak dengan budaya lain", "Masyarakat yang sangat tertutup", "Pendidikan yang terhambat", "Prasangka terhadap hal baru"], "b": "Bertemu budaya lain membawa gagasan dan teknologi baru. Tiga pilihan lainnya justru menghambat."},
+{"t": "Di kota mana Deklarasi ASEAN ditandatangani pada 8 Agustus 1967?", "o": ["Bangkok", "Jakarta", "Manila", "Singapura"], "b": "Deklarasi Bangkok ditandatangani lima negara pendiri: Indonesia, Malaysia, Filipina, Singapura, dan Thailand."},
+{"t": "Siapa wakil Indonesia yang menandatangani Deklarasi Bangkok?", "o": ["Adam Malik", "Mohammad Hatta", "Ali Sastroamidjojo", "Sutan Sjahrir"], "b": "Adam Malik adalah Menteri Luar Negeri Indonesia pada saat itu."},
+{"t": "Di kota mana Sekretariat ASEAN berada?", "o": ["Jakarta", "Bangkok", "Kuala Lumpur", "Hanoi"], "b": "Sekretariat ASEAN berkedudukan di Jakarta, Indonesia."},
+{"t": "Negara ASEAN mana yang tidak memiliki wilayah laut?", "o": ["Laos", "Kamboja", "Vietnam", "Myanmar"], "b": "Laos dikelilingi daratan, berbatasan dengan Tiongkok, Myanmar, Thailand, Kamboja, dan Vietnam."},
+{"t": "Apa yang dimaksud dengan globalisasi?", "o": ["Makin terhubungnya masyarakat di seluruh dunia", "Makin tertutupnya negara dari pengaruh luar", "Berpindahnya semua penduduk desa ke kota", "Berubahnya semua negara menjadi satu negara"], "b": "Kemajuan komunikasi dan transportasi membuat orang, barang, dan informasi mudah melintasi batas negara."},
+{"t": "Bagaimana sikap yang tepat terhadap budaya asing?", "o": ["Menyaringnya sesuai nilai Pancasila", "Menerima semuanya tanpa berpikir", "Menolak semuanya tanpa alasan", "Menggantikan seluruh budaya daerah"], "b": "Ambil yang bermanfaat, tinggalkan yang bertentangan dengan nilai bangsa, dan tetap rawat budaya sendiri."},
+{"t": "Mengapa negara-negara melakukan perdagangan internasional?", "o": ["Sumber daya tiap negara berbeda", "Kebutuhan semua negara sama", "Semua negara mampu memenuhi kebutuhannya", "Mata uang semua negara sama"], "b": "Tidak ada negara yang mampu menghasilkan semua kebutuhannya dengan efisien."},
+{"t": "Alat pembayaran luar negeri yang dimiliki suatu negara disebut apa?", "o": ["Devisa", "Subsidi", "Inflasi", "Deposito"], "b": "Devisa antara lain diperoleh dari ekspor, wisatawan asing, dan kiriman pekerja di luar negeri."},
+{"t": "Apa tujuan pemerintah mengenakan bea masuk pada barang impor?", "o": ["Melindungi industri dalam negeri", "Menghentikan seluruh kegiatan ekspor", "Membuat barang impor lebih murah", "Menutup semua pabrik di dalam negeri"], "b": "Bea masuk menaikkan harga barang impor sehingga produk lokal lebih mampu bersaing."},
+{"t": "Pemuda menjual batik rancangannya lewat toko daring. Bidang apa yang ia kembangkan?", "o": ["Ekonomi kreatif", "Industri pertambangan", "Pertanian subsisten", "Perdagangan barter"], "b": "Ekonomi kreatif mengandalkan ide dan keterampilan. Internet memperluas pasarnya sampai ke luar negeri."}]}]</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),R=Math.random,TAU=Math.PI*2,COL=7,ROW=5;
+// ===== ATURAN MAIN: ubah angka di sini untuk mengatur kesulitan =====
+const TAN={matahari:{n:'Matahari',h:50,hp:200,k:'Memberi 25 cahaya setiap 8 detik'},cabai:{n:'Cabai',h:100,hp:220,k:'Menembak api lurus ke depan'},bambu:{n:'Bambu',h:50,hp:1100,k:'Pagar kuat penahan zombi'},kelapa:{n:'Kelapa',h:150,hp:220,k:'Melempar kelapa berat, kena beberapa zombi'},durian:{n:'Durian',h:125,hp:999,k:'Meledak, kena semua zombi di sekitarnya',cd:14}};
+const ZOM={biasa:{hp:100,v:.23,g:45,s:1},cepat:{hp:75,v:.42,g:45,s:.92},bantal:{hp:270,v:.2,g:50,s:1.05},bos:{hp:1500,v:.105,g:170,s:1.75}};
+const GEL=[{jalur:[1,3],z:{biasa:3},j:7},{jalur:[1,2,3],z:{biasa:4,cepat:1},j:5.2},{jalur:[0,1,2,3,4],z:{biasa:5,cepat:1,bantal:1},j:4.8},{jalur:[0,1,2,3,4],z:{biasa:6,cepat:3,bantal:2},j:3.7},{jalur:[0,1,2,3,4],z:{biasa:6,cepat:3,bantal:3,bos:1},j:3.7}];
+const HADIAH=[75,40,20],POIN=[20,10,5];
+const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem('kebun-'+k))||d}catch(e){return d}},simpan=(k,v)=>{try{localStorage.setItem('kebun-'+k,JSON.stringify(v))}catch(e){}};
+let S=null,cek=null,L=D[0],Z=[],P=[],F=[],J=[],antre=[],tG=0,tot=1,pilih=null,cd={},laju=1,mode='judul',jam=0,tJ=0,goyang=0,hot=-1;
+const salin=o=>JSON.parse(JSON.stringify(o));
+
+// ===== SUARA =====
+let ac,gM,gS,derau,bis=0,lt=0,lk=0;
+function hidup(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}ac.resume();const k=ac.createDynamicsCompressor();k.connect(ac.destination);[gM,gS]=[.5,1].map(v=>{const g=ac.createGain();g.gain.value=v;g.connect(k);return g});derau=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=derau.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;atur()}
+function nada(f,t=0,d=.15,v=.1,w='triangle',f2=f,o=gS){if(!ac)return;const s=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;s.type=w;s.frequency.setValueAtTime(f,n);if(f2!==f)s.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+Math.min(.02,d/4));g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(g).connect(o);s.start(n);s.stop(n+d+.02)}
+function desis(t,d,v,f,y='bandpass',o=gS){if(!ac)return;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime+t;s.buffer=derau;s.loop=true;q.type=y;q.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(q).connect(g).connect(o);s.start(n,R()*.5);s.stop(n+d+.02)}
+const B={tanam(){desis(0,.12,.3,500,'lowpass');nada(280,.02,.12,.12,'sine',520)},api(){desis(0,.12,.07,1600);nada(620,0,.09,.03,'square',260)},lempar(){nada(260,0,.25,.07,'sine',560)},kena(){desis(0,.05,.09,900)},bum(){desis(0,.7,.6,260,'lowpass');nada(130,0,.5,.3,'sine',38);desis(.05,.3,.2,2200)},gigit(){desis(0,.07,.14,1100);desis(.09,.05,.1,800)},cahaya(){nada(1047,0,.08,.07);nada(1568,.07,.2,.07)},benar(){[523,659,784,1047].forEach((f,i)=>nada(f,i*.08,.24,.12))},salah(){nada(230,0,.2,.06,'square',170);nada(170,.16,.3,.06,'square',110)},zombi(){const f=85+R()*35;nada(f,0,.55,.09,'sawtooth',f*.7);nada(f*1.5,.05,.5,.03,'sawtooth',f)},gerobak(){desis(0,.9,.25,420);for(let i=0;i<8;i++)nada(170,i*.1,.05,.08,'square')},gelombang(){nada(196,0,.4,.13,'sawtooth',220);nada(196,.45,.7,.13,'sawtooth',294)},bos(){[98,92,87,65].forEach((f,i)=>nada(f,i*.32,.5,.17,'sawtooth',f*.92))},menang(){[392,392,392,523,659,587,523,587,659,784].forEach((f,i)=>{nada(f,i*.15,.34,.14);nada(f/2,i*.15,.34,.07,'square')});for(let i=0;i<12;i++)desis(1.5+R()*1.4,.22,.1,1200+R()*3000)},kalah(){[392,370,349,262].forEach((f,i)=>nada(f,i*.25,.4,.12,'triangle'))}};
+const LAGU=[{t:116,n:[60,0,64,67,69,0,67,64,65,0,69,67,64,0,0,0,60,0,64,67,72,0,69,67,65,64,62,64,60,0,0,0],b:[48,45,41,48,48,45,43,48]},{t:108,n:[62,0,65,69,74,0,72,69,70,0,69,67,69,0,0,0,62,65,69,74,77,0,74,72,70,69,67,64,62,0,0,0],b:[50,50,46,45,50,46,43,50]},{t:126,n:[64,64,0,67,0,71,69,0,67,0,64,62,64,0,0,0,64,64,0,67,0,74,71,0,69,67,0,66,64,0,0,0],b:[40,40,45,47,40,43,45,40]}],hz=m=>440*2**((m-69)/12);
+function musik(){if(!ac||bis||ac.state!=='running'||!S)return;const m=LAGU[S.lv],tegang=mode==='main',d=60/m.t/(tegang?2.2:2);if(lt<ac.currentTime-.4)lt=ac.currentTime+.05;while(lt<ac.currentTime+.25){const i=lk++,t=lt-ac.currentTime,n=m.n[i%32],b=m.b[(i>>2)%8];if(n)nada(hz(n),t,d*1.6,.07,S.lv===2?'square':'triangle',hz(n),gM);if(i%4===0||i%8===6)nada(hz(b),t,d*2,.13,'triangle',hz(b),gM);if(tegang){if(i%4===0)nada(120,t,.12,.2,'sine',45,gM);if(i%4===2)desis(t,.09,.09,1800,'bandpass',gM);if(i%2)desis(t,.03,.04,6000,'highpass',gM)}lt+=d}}
+function atur(){$('bunyi').textContent=['Suara','Efek','Mati'][bis];if(ac){gM.gain.value=bis?0:.5;gS.gain.value=bis>1?0:1}if(bis>1)window.speechSynthesis?.cancel()}
+$('bunyi').onclick=()=>{bis=(bis+1)%3;atur()};$('bunyi').setAttribute('aria-label','Ganti suara: penuh, efek saja, atau mati');
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ac?.suspend();if(mode==='main')jeda()}else ac?.resume()});
+
+// ===== GAMBAR =====
+const cv=$('c'),ctx=cv.getContext('2d');let g=ctx,W,H,bx,by,cw,rh,u,latar=document.createElement('canvas'),dpr;
+const GR='#22301f';
+function el(x,y,a,b,c,r=0,o=1){g.beginPath();g.ellipse(x,y,a,b,r,0,TAU);g.fillStyle=c;g.fill();if(o){g.stroke()}}
+function po(c,p,o=1){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=c;g.fill();if(o)g.stroke()}
+function ko(x,y,w,h,r,c,o=1){g.beginPath();r=Math.min(r,w/2,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=c;g.fill();if(o)g.stroke()}
+function ga(p,w,c){g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.save();g.lineCap=g.lineJoin='round';g.lineWidth=w+.05;g.strokeStyle=GR;g.stroke();g.lineWidth=w;g.strokeStyle=c;g.stroke();g.restore()}
+function pada(x,y,s,f){g.save();g.translate(x,y);g.scale(s,s);g.lineWidth=.035;g.strokeStyle=GR;g.lineJoin='round';f();g.restore()}
+const bayang=(w=.36)=>el(0,0,w,.09,'#0003',0,0);
+function pot(){po('#c98a48',[[-.27,-.28],[.27,-.28],[.21,0],[-.21,0]]);g.save();g.lineWidth=.02;g.beginPath();for(const i of[-.16,-.05,.06,.17]){g.moveTo(i,-.28);g.lineTo(i*.8,0)}g.moveTo(-.25,-.15);g.lineTo(.25,-.15);g.stroke();g.restore();ko(-.3,-.34,.6,.09,.04,'#e0a55f')}
+const mata=(x,y,s=1)=>{el(x,y,.055*s,.07*s,'#fff',0,0);el(x+.015*s,y+.01*s,.032*s,.042*s,'#1b120c',0,0)};
+const TG={
+matahari(t,a){pot();const w=Math.sin(t*2)*.03;ga([[0,-.3],[w,-.66]],.07,'#3f9a45');el(-.15,-.42,.13,.06,'#57b34f',.5);el(.16,-.46,.13,.06,'#57b34f',-.5);if(a>.8)el(w,-.76,.42*a,.42*a,'#fff3a066',0,0);for(let i=0;i<12;i++){const q=i/12*TAU+t*.15;el(w+Math.cos(q)*.21,-.76+Math.sin(q)*.21,.12,.06,i%2?'#ffc52e':'#ffad14',q)}el(w,-.76,.16,.16,'#7a431c');g.fillStyle='#4a2610';for(let i=0;i<9;i++){const q=i*2.4,r=.035*Math.sqrt(i);g.beginPath();g.arc(w+Math.cos(q)*r,-.76+Math.sin(q)*r,.013,0,TAU);g.fill()}},
+cabai(t,a){pot();ga([[0,-.3],[-.05,-.55]],.07,'#3f9a45');el(-.2,-.42,.15,.07,'#4aa548',.4);el(.14,-.4,.14,.065,'#57b34f',-.3);g.save();g.translate(-.02-a*.08,-.66+Math.sin(t*3)*.012);g.beginPath();g.moveTo(-.26,-.12);g.bezierCurveTo(-.1,-.27,.18,-.2,.4,.0);g.bezierCurveTo(.42,.05,.36,.05,.32,.04);g.bezierCurveTo(.12,.16,-.2,.2,-.27,.05);g.closePath();g.fillStyle='#d9301f';g.fill();g.stroke();g.save();g.globalAlpha=.4;el(-.02,-.1,.14,.03,'#fff',.15,0);g.restore();po('#3f9a45',[[-.24,-.14],[-.36,-.12],[-.44,-.22],[-.4,-.05],[-.36,.06],[-.25,.07]]);ko(-.17,-.2,.1,.17,.02,'#fff',0);ko(-.17,-.2,.1,.085,.02,'#c92a1b',0);mata(.03,-.03);mata(.15,-.02);g.restore();if(a>.5)el(.45,-.64,.1*a,.07*a,'#ffb52e',0,0)},
+bambu(t,a,h=1){const n=h>.66?4:h>.33?3:2;for(let i=0;i<n;i++){const x=-.24+i*.16,m=(1-h)*(i%2?.12:-.1);ga([[x,0],[x+m,-.92+(i%2)*.1]],.12,i%2?'#7fb93c':'#94cc4b');g.save();g.lineWidth=.03;for(const y of[-.22,-.45,-.68]){g.beginPath();g.moveTo(x-.07+m*-y,y);g.lineTo(x+.07+m*-y,y);g.stroke()}g.restore()}ko(-.33,-.36,.62,.07,.03,'#d3a45a');if(h>.33)ko(-.33,-.64,.62,.07,.03,'#d3a45a');el(.3,-.86,.14,.045,'#57b34f',-.5)},
+kelapa(t,a){pot();g.save();g.translate(0,-.3);g.rotate(-a*.35);ga([[0,0],[.03,-.25],[-.02,-.48]],.1,'#a3713d');for(let i=0;i<6;i++){const q=-Math.PI*(.02+i*.192)+Math.sin(t*2+i)*.04;g.beginPath();g.moveTo(-.02,-.5);g.quadraticCurveTo(-.02+Math.cos(q)*.28,-.56+Math.sin(q)*.24,-.02+Math.cos(q)*.42,-.43+Math.sin(q)*.2);g.quadraticCurveTo(-.02+Math.cos(q)*.2,-.44+Math.sin(q)*.1,-.02,-.5);g.fillStyle=i%2?'#3f9a45':'#57b34f';g.fill();g.stroke()}el(-.1,-.42,.085,.085,'#8a5a2b');if(a<.5)el(.08,-.42,.085,.085,'#8a5a2b');g.restore()},
+durian(t,a){const s=1+Math.max(0,a)*.35+Math.sin(t*22)*.03*(a>0);g.save();g.translate(0,-.36);g.scale(s,s);const p=[];for(let i=0;i<32;i++){const q=i/32*TAU,r=i%2?.27:.38;p.push([Math.cos(q)*r,Math.sin(q)*r*.94])}po(a>.6?'#ffb52e':'#8fae34',p);for(let i=0;i<9;i++){const q=i*.7+.2,x=Math.cos(q)*.17,y=Math.sin(q)*.16-.02;po('#a9c64a',[[x-.05,y+.03],[x,y-.06],[x+.05,y+.03]])}ga([[0,-.34],[.04,-.46]],.06,'#7a5228');mata(-.08,-.02,1.2);mata(.1,-.02,1.2);g.lineWidth=.03;g.beginPath();g.moveTo(-.05,.12);g.lineTo(.09,.12);g.stroke();g.restore()}};
+function zombi(j,t,o){const b=j==='bos',w=Math.sin(t*(j==='cepat'?11:5)),mk=o.makan,kulit=b?'#8fb0a0':'#9cc4b2';
+ const baju=b?{malas:'#6f8fd0',kompeni:'#27407a',hoaks:'#7a3f96'}[L.bos]:{biasa:'#e08b4a',cepat:'#3fa3a0',bantal:'#c86a8c'}[j];bayang(.34);
+ g.save();if(j==='cepat')g.rotate(-.14);
+ ga([[.06,-.38],[.06+w*.1,-.04]],.13,'#4d5a6b');ga([[-.06,-.38],[-.06-w*.1,-.04]],.13,'#5d6b7d');ko(-.17-w*.1,-.08,.2,.09,.04,'#8a4a2a');ko(-.05+w*.1,-.08,.2,.09,.04,'#8a4a2a');
+ g.save();g.rotate(Math.sin(t*2.5)*.03);ko(-.2,-.75,.4,.42,.12,baju);
+ if(b&&L.bos==='kompeni'){ko(-.06,-.74,.09,.4,.02,'#f2ead2',0);for(const y of[-.66,-.56,-.46])el(-.01,y,.022,.022,'#ffc52e',0,0);ko(-.21,-.46,.42,.06,.02,'#d8b04a')}else{g.save();g.globalAlpha=.35;for(const y of[-.68,-.57,-.46])ko(-.19,y,.38,.045,.01,'#fff',0);g.restore()}
+ // kepala
+ const hy=-.95+Math.sin(t*3)*.012;el(-.03,hy,.225,.235,kulit);el(.17,hy+.02,.045,.06,kulit);
+ el(-.13,hy-.03,.068,.075,'#fff');el(.04,hy-.03,.075,.085,'#fff');g.save();g.lineWidth=.022;for(const x of[-.13,.04]){g.beginPath();for(let i=0;i<16;i++){const q=i*.62+t*2,r=.0035*i;g.lineTo(x+Math.cos(q)*r,hy-.03+Math.sin(q)*r)}g.stroke()}g.restore();
+ ko(-.14,hy+.09,.17,mk?.05+Math.abs(Math.sin(t*12))*.06:.05,.02,'#5a2230');ko(-.09,hy+.09,.035,.03,.005,'#fff',0);ko(-.01,hy+.09,.035,.03,.005,'#fff',0);
+ if(b&&L.bos==='kompeni'){po('#1d2433',[[-.36,hy-.14],[-.2,hy-.32],[.02,hy-.36],[.22,hy-.32],[.34,hy-.14],[0,hy-.2]]);ga([[-.33,hy-.14],[0,hy-.2],[.31,hy-.14]],.025,'#ffc52e')}
+ else if(b&&L.bos==='hoaks'){po('#2c2140',[[-.24,hy-.13],[-.16,hy-.34],[.14,hy-.34],[.2,hy-.13]]);ko(-.32,hy-.17,.62,.06,.03,'#2c2140');ko(-.2,hy-.22,.37,.06,.01,'#d9301f',0)}
+ else if(j==='cepat'){ko(-.25,hy-.16,.45,.08,.03,'#ffc52e');for(let i=0;i<4;i++)ga([[-.12+i*.08,hy-.2],[-.08+i*.1,hy-.3]],.03,'#4b3a30')}
+ else{g.beginPath();g.moveTo(-.24,hy-.11);g.quadraticCurveTo(-.05,hy-.42,.2,hy-.2);g.quadraticCurveTo(.38,hy-.12,.36,hy+.08);g.quadraticCurveTo(.26,hy-.08,.19,hy-.09);g.closePath();g.fillStyle=b?'#3f5fa8':baju;g.fill();g.stroke();ko(-.26,hy-.17,.47,.08,.04,'#fff');el(.36,hy+.1,.055,.055,'#fff')}
+ // tangan
+ const a=mk?Math.sin(t*12)*.08:w*.03;
+ if(b&&L.bos==='hoaks'){ga([[.02,-.66],[-.24,-.68+a]],.1,baju);po('#ffc52e',[[-.26,-.74+a],[-.26,-.62+a],[-.5,-.5+a],[-.5,-.86+a]]);el(-.5,-.68+a,.05,.18,'#d9301f')}
+ else{ga([[.02,-.66],[-.32,-.64+a]],.1,baju);el(-.36,-.64+a,.06,.055,kulit);ga([[-.08,-.6],[-.38,-.54-a]],.09,baju);el(-.42,-.54-a,.06,.055,kulit)}
+ if((j==='bantal'&&o.h>.45)||(b&&L.bos==='malas'&&o.h>.4)){g.save();g.translate(-.36,-.55);g.rotate(.12);ko(-.13,-.3,.26,.58,.1,'#fdf6e6');g.lineWidth=.02;ko(-.08,-.18,.16,.05,.02,'#e58fa8',0);ko(-.08,.08,.16,.05,.02,'#e58fa8',0);g.restore()}
+ g.restore();g.restore();
+ g.font="400 .26px 'Lilita One',Nunito";g.fillStyle='#fff';g.lineWidth=.07;const s=b&&L.bos==='malas'?'Zz':'?';g.strokeText(s,.16,-1.3+Math.sin(t*2)*.04);g.fillText(s,.16,-1.3+Math.sin(t*2)*.04)}
+function gerobak(){bayang(.4);ko(-.34,-.42,.6,.26,.04,'#c98a48');g.lineWidth=.02;for(const x of[-.15,.02])ga([[x,-.4],[x,-.18]],.01,'#8a5a2b');ga([[-.34,-.38],[-.46,-.5]],.05,'#8a5a2b');for(let i=0;i<3;i++)el(-.2+i*.17,-.46,.1,.08,['#ffc52e','#57b34f','#d9301f'][i]);el(.02,-.12,.13,.13,'#c92a1b');el(.02,-.12,.04,.04,'#fff')}
+const bintang=(x,y,r,c)=>{const p=[];for(let i=0;i<10;i++){const q=-Math.PI/2+i*Math.PI/5,k=i%2?r*.48:r;p.push([x+Math.cos(q)*k,y+Math.sin(q)*k])}po(c,p)};
+
+const TEMA=[{l:['#5fc3ee','#c9eefa'],a:'#8ed05a',b:'#7cc04b',t:'#5d9e38'},{l:['#5b5fa6','#ff9f61','#ffe0a0'],a:'#c99558',b:'#bb8649',t:'#8f6232'},{l:['#0f1a4a','#3c3f8f','#7a5fa8'],a:'#5f8f86',b:'#54827a',t:'#38615b'}];
+function gambarLatar(){latar.width=W*dpr;latar.height=H*dpr;g=latar.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const lv=S?S.lv:0,T=TEMA[lv],q=g.createLinearGradient(0,0,0,Math.max(by,60));T.l.forEach((c,i)=>q.addColorStop(i/(T.l.length-1),c));g.fillStyle=q;g.fillRect(0,0,W,H);
+ const s=Math.max(40,Math.min(by*.62,130)),n=Math.ceil(W/s)+1;
+ pada(0,by,s,()=>{const w=W/s;g.lineWidth=.02;if(lv===0){el(w*.8,-1.15,.22,.22,'#fff2a8',0,0);el(w*.25,.1,w*.35,.75,'#6cae7a',0,0);el(w*.75,.15,w*.4,.95,'#57986b',0,0);for(let i=0;i<n;i++){const x=i*1.05+.3;if(i%3===1){po('#f4e3bd',[[x-.3,0],[x-.3,-.36],[x+.3,-.36],[x+.3,0]]);po('#c0472a',[[x-.42,-.34],[x-.2,-.66],[x+.2,-.66],[x+.42,-.34]]);ko(x-.08,-.25,.16,.25,.01,'#7b4a1f')}else{ga([[x,0],[x+.04,-.45]],.07,'#8a5a2b');el(x,-.6,.27,.25,'#3f9a45');el(x+.16,-.48,.18,.16,'#57b34f')}}}
+ else if(lv===1){el(w*.55,-.42,.3,.3,'#fff0b0',0,0);ko(0,-.42,w,.45,0,'#3a76a8',0);g.save();g.globalAlpha=.5;for(let i=0;i<n*2;i++)ko(i*.6+(i%2)*.2,-.34+(i%3)*.1,.3,.02,.01,'#ffe0a0',0);g.restore();for(let i=0;i<n;i+=2){const x=i*1.15+.9;po('#7b4524',[[x-.5,-.3],[x+.55,-.3],[x+.36,-.06],[x-.36,-.06]]);ga([[x,-.3],[x,-1.05]],.035,'#5b3218');po('#fdf3dc',[[x-.02,-1],[x+.42,-.42],[x-.02,-.38]]);po('#e4553a',[[x-.06,-.92],[x-.4,-.4],[x-.06,-.38]])}for(let i=0;i<n;i++){const x=i*1.2+.1;ko(x,-.2,.26,.2,.02,'#b87a3e');ga([[x+.02,-.18],[x+.24,-.02]],.015,'#7b4a1f')}}
+ else{el(w*.82,-1.1,.17,.17,'#fdf6d8',0,0);for(let i=0;i<40;i++)el((i*.77)%w,-1.7+((i*.37)%1.2),.012,.012,'#fff',0,0);for(let i=0;i<n*1.7;i++){const x=i*.62,h=.5+((i*37)%10)/12;ko(x,-h,.52,h,.02,i%2?'#2a2f66':'#363b7c',0);for(let a=0;a<3;a++)for(let b=.1;b<h-.12;b+=.17)if((i*7+a*3+Math.round(b*10))%3)ko(x+.07+a*.15,-h+b,.08,.09,0,(i+a)%4?'#ffd977':'#7fe0ff',0)}}});
+ // papan kebun
+ g.fillStyle=T.t;g.fillRect(0,by,W,H-by);for(let r=0;r<ROW;r++)for(let c=-1;c<=COL+4;c++){g.fillStyle=(r+c)%2?T.a:T.b;const x=bx+c*cw;g.fillRect(x,by+r*rh,cw+1,rh+1);if(lv===1){g.fillStyle='#00000018';g.fillRect(x,by+r*rh+rh*.5,cw,1.5)}else if(lv===0){g.strokeStyle='#4f8f2f88';g.lineWidth=2;for(let k=0;k<3;k++){const a=x+((k*37+r*13+c*29+99)%100)/100*cw,b=by+r*rh+rh*(.35+((k*53+r*31)%50)/100);g.beginPath();g.moveTo(a-3,b-5);g.lineTo(a,b);g.lineTo(a+3,b-6);g.stroke()}}else{g.strokeStyle='#ffffff14';g.lineWidth=2;g.strokeRect(x+2,by+r*rh+2,cw-4,rh-4)}}
+ if(bx-cw>0){g.fillStyle=T.t;g.fillRect(0,by,bx-cw,ROW*rh)}
+ // rumah di kiri
+ g.fillStyle='#f4e3bd';g.fillRect(0,by,Math.max(0,bx-cw*.72),ROW*rh);g.fillStyle='#c0472a';g.fillRect(Math.max(0,bx-cw*.72)-7,by,7,ROW*rh);
+ g.fillStyle='#0002';g.fillRect(0,by+ROW*rh,W,8);g=ctx}
+function ukur(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;const a=S&&mode!=='judul'?$('atas').offsetHeight:0,b=S&&mode!=='judul'?$('bawah').offsetHeight:0;
+ if(mode==='judul'){const k=document.querySelector('#mulai .kartu').getBoundingClientRect(),h=W<700?Math.max(180,k.top):H;cw=Math.min(W/7.6,150);rh=Math.min(cw*1.35,h/6);by=h*.5;bx=cw*.6;if(W>=700){by=H*.42;rh=H*.12}}
+ else{const lebar=Math.min(W,1060);cw=lebar/(COL+.85);bx=(W-lebar)/2+cw*.8;const av=H-a-b-8;rh=Math.min(cw*1.68,av/(ROW+.45));by=Math.max(a+rh*.45,a+(av-rh*ROW)*.62);}
+ u=Math.min(cw*1.22,rh*.93);gambarLatar();document.querySelectorAll('#bibit canvas').forEach(k=>{const w=k.offsetWidth||50,h=k.offsetHeight||48;k.width=w*2;k.height=h*2;g=k.getContext('2d');g.setTransform(2,0,0,2,0,0);const n=k.dataset.t;pada(w/2,h-3,Math.min(h/1.17,w),()=>n==='cabut'?cangkul():TG[n](1,0));g=ctx})}
+function cangkul(){ga([[-.2,-.1],[.18,-.78]],.07,'#a3713d');po('#aebac4',[[.05,-.8],[.34,-.72],[.3,-.45],[.12,-.62]])}
+addEventListener('resize',()=>{ukur()});
+const X=x=>bx+x*cw,Y=r=>by+(r+.9)*rh;
+
+function lukis(){g=ctx;g.setTransform(dpr,0,0,dpr,0,0);const gx=goyang>0?(R()-.5)*goyang*14:0,gy=goyang>0?(R()-.5)*goyang*10:0;g.translate(gx,gy);g.drawImage(latar,0,0,W,H);
+ if(mode==='judul'){const t=jam;[['matahari',.4],['cabai',1.6],['kelapa',2.7]].forEach(([n,x])=>pada(X(x),by+rh*1.05,u*1.5,()=>{bayang();TG[n](t,n==='cabai'?Math.max(0,Math.sin(t*3)):0)}));[['biasa',4.3],['bantal',5.4],['cepat',6.5]].forEach(([n,x])=>pada(X(x)+Math.sin(t+x)*5,by+rh*1.05,u*1.4,()=>zombi(n,t+x,{h:1})));return}
+ if(pilih&&pilih!=='cabut'){for(let r=0;r<ROW;r++)for(let c=0;c<COL;c++)if(!S.petak[r*COL+c]){g.fillStyle='#ffffff38';g.strokeStyle='#ffffffb0';g.lineWidth=1.5;g.beginPath();g.rect(X(c)+3,by+r*rh+3,cw-6,rh-6);g.fill();g.stroke()}}
+ if(mode==='siap'){const j=GEL[S.gel].jalur;j.forEach(r=>{pada(X(COL-.35)+Math.sin(jam*5)*4,by+(r+.5)*rh,u*.5,()=>{po('#c92a1b',[[-.45,0],[.05,-.42],[.05,-.17],[.42,-.17],[.42,.17],[.05,.17],[.05,.42]])})})}
+ for(let r=0;r<ROW;r++){if(S.gerobak[r])pada(X(-.3),Y(r),u*.66,gerobak);
+  for(let c=0;c<COL;c++){const p=S.petak[r*COL+c];if(p)pada(X(c+.5),Y(r),u*Math.min(1,.3+(p.u??1)*3),()=>{if(p.j!=='bambu')bayang();TG[p.j](jam+c,p.a||0,p.hp/TAN[p.j].hp);if(pilih==='cabut'){g.globalAlpha=.8;ga([[-.12,-.6],[.12,-.36]],.06,'#c92a1b');ga([[.12,-.6],[-.12,-.36]],.06,'#c92a1b')}})}
+  Z.filter(z=>z.r===r).sort((a,b)=>b.x-a.x).forEach(z=>{const d=ZOM[z.j];if(z.p>0)g.filter='brightness(1.7)';pada(X(z.x),Y(r),u*d.s*(z.j==='bos'?Math.min(1,rh*1.9/(u*1.75*1.3)):1),()=>zombi(z.j,z.t,{h:z.hp/z.mx,makan:z.makan}));g.filter='none';if(z.hp<z.mx){const w=u*(z.j==='bos'?1.2:.6),y=Y(r)-u*d.s*1.27;g.fillStyle='#0008';g.fillRect(X(z.x)-w/2,y,w,5);g.fillStyle=z.j==='bos'?'#ff7a2e':'#8be04e';g.fillRect(X(z.x)-w/2,y,w*Math.max(0,z.hp/z.mx),5)}});
+  P.filter(p=>p.r===r).forEach(p=>{const y=p.j==='api'?Y(r)-u*.64:Y(r)-u*(.5+Math.sin(Math.min(1,p.k)*Math.PI)*1.1);pada(X(p.x),y,u,()=>{if(p.j==='api'){el(-.09,0,.15,.06,'#ff7a1a',0,0);el(0,0,.085,.08,'#ffc52e',0,0);el(.02,0,.04,.04,'#fff',0,0)}else el(0,0,.12,.12,'#8a5a2b')})})}
+ J.forEach(j=>{const y=by+(j.r+.5)*rh-Math.max(0,1-j.t*1.2)*rh*3;pada(X(j.c+.5),y,u*(j.t>6?.6+Math.sin(jam*18)*.08:1),()=>{el(0,0,.36+Math.sin(jam*4)*.03,.36,'#fff3a077',0,0);bintang(0,0,.27,'#ffc52e');g.fillStyle='#7a431c';g.font="400 .16px 'Lilita One',Nunito";g.textAlign='center';g.fillText('25',0,.06)})});
+ F.forEach(f=>{const k=f.t/f.d;g.save();if(f.j==='teks'){g.globalAlpha=1-k*k;g.font=`400 ${Math.max(16,u*.32)}px 'Lilita One',Nunito`;g.textAlign='center';g.lineWidth=5;g.lineJoin='round';g.strokeStyle='#3b2408';g.strokeText(f.s,X(f.x),by+f.y*rh-k*u*.6);g.fillStyle=f.c||'#ffc52e';g.fillText(f.s,X(f.x),by+f.y*rh-k*u*.6)}
+  else if(f.j==='bum'){g.globalAlpha=1-k;pada(X(f.x),by+f.y*rh,u,()=>{el(0,0,.5+k*1.5,.45+k*1.4,'#ffb52e',0,0);el(0,0,.3+k*.9,.3+k*.85,'#fff3a0',0,0)})}
+  else if(f.j==='bit'){g.globalAlpha=1-k;g.fillStyle=f.c;const z=u*.09;g.fillRect(X(f.x+f.a*f.t)-z/2,by+(f.y+f.b*f.t+1.6*f.t*f.t)*rh,z,z)}
+  else if(f.j==='gerobak')pada(X(f.x),Y(f.r)-Math.abs(Math.sin(jam*20))*4,u*.95,gerobak);g.restore()})}
+const bit=(x,y,c,n=8)=>{for(let i=0;i<n;i++)F.push({j:'bit',x,y,a:(R()-.5)*3,b:-R()*1.8,c:c[i%c.length],t:0,d:.7})},teks=(x,y,s,c)=>F.push({j:'teks',x,y,s,c,t:0,d:1.1});
+
+// ===== PERTARUNGAN =====
+function luka(z,n){z.hp-=n;z.p=.08;if(z.hp<=0&&!z.mati){z.mati=1;bit(z.x,z.r+.4,['#9cc4b2','#e08b4a','#fff'],z.j==='bos'?40:10);teks(z.x,z.r+.3,'Ingat!','#fff');desis(0,.2,.2,500);S.usir++;if(z.j==='bos'){B.bum();goyang=.8;Z.forEach(q=>{if(q!==z)luka(q,9999)});antre=[]}}}
+function spawn(j,r,x=COL+.35){const d=ZOM[j],hp=d.hp*(j==='bos'?L.kuat:1+(L.kuat-1)*.7);Z.push({j,r,x,hp,mx:hp,t:R()*9,v:d.v*(.92+R()*.16),p:0,s:0});if(j==='bos'){B.bos();goyang=.6;pesan('Awas! '+L.namaBos+' datang!')}else if(R()<.6)B.zombi()}
+function langkah(dt){tG+=dt;while(antre.length&&antre[0].t<=tG){const a=antre.shift();spawn(a.j,a.r)}
+ for(const k in cd)cd[k]=Math.max(0,cd[k]-dt);
+ tJ-=dt;if(tJ<=0){tJ=8.5;J.push({c:R()*COL|0,r:R()*ROW|0,t:0})}J.forEach(j=>j.t+=dt);J=J.filter(j=>j.t<8);
+ S.petak.forEach((p,i)=>{if(!p)return;const r=i/COL|0,c=i%COL;p.w=(p.w||0)+dt;p.a=Math.max(0,(p.a||0)-dt*3);
+  if(p.j==='matahari'){if(p.w>7)p.a=(p.w-7);if(p.w>=8){p.w=0;p.a=0;S.cahaya+=25;teks(c+.5,r+.2,'+25');nada(1319,0,.12,.04)}}
+  else if(p.j==='cabai'){if(p.w>1.4&&Z.some(z=>z.r===r&&z.x>c+.3&&z.x<COL+.1)){p.w=0;p.a=1;P.push({j:'api',r,x:c+.85,n:20});B.api()}}
+  else if(p.j==='kelapa'){if(p.w>2.7){const t=Z.filter(z=>z.r===r&&z.x>c+.3&&z.x<COL+.1).sort((a,b)=>a.x-b.x)[0];if(t){p.w=0;p.a=1;P.push({j:'kelapa',r,x:c+.5,o:c+.5,k:0,z:t,tx:t.x,n:55});B.lempar()}}}
+  else if(p.j==='durian'){p.a=p.w/1;if(p.w>=1){S.petak[i]=null;F.push({j:'bum',x:c+.5,y:r+.5,t:0,d:.5});goyang=.5;B.bum();bit(c+.5,r+.5,['#8fae34','#ffb52e','#fff3a0'],22);Z.forEach(z=>{if(Math.abs(z.r-r)<=1&&Math.abs(z.x-c-.5)<=1.6)luka(z,400)})}}});
+ P.forEach(p=>{if(p.j==='api'){p.x+=5.2*dt;const z=Z.filter(z=>!z.mati&&z.r===p.r&&Math.abs(z.x-p.x)<.28)[0];if(z){luka(z,p.n);p.x=99;B.kena();bit(z.x-.1,z.r+.4,['#ffb52e'],2)}}else{p.k+=dt/.85;if(!p.z.mati)p.tx=p.z.x;p.x=p.o+(p.tx-p.o)*Math.min(1,p.k);if(p.k>=1){Z.forEach(z=>{if(z.r===p.r&&Math.abs(z.x-p.x)<.75)luka(z,p.n)});bit(p.x,p.r+.5,['#8a5a2b','#fff'],8);B.kena();p.x=99}}});P=P.filter(p=>p.x<COL+.6);
+ for(const z of Z){if(z.mati)continue;z.t+=dt;z.p-=dt;let c=-1;for(let k=0;k<COL;k++){const q=S.petak[z.r*COL+k];if(q&&q.j!=='durian'&&z.x-k-.5<.55&&z.x-k-.5>-.35)c=k}z.makan=c>=0;
+  if(c>=0){const q=S.petak[z.r*COL+c];q.hp-=ZOM[z.j].g*dt;z.b=(z.b||0)-dt;if(z.b<0){z.b=.55;B.gigit();bit(c+.6,z.r+.5,['#57b34f'],2)}if(q.hp<=0){S.petak[z.r*COL+c]=null;bit(c+.5,z.r+.5,['#57b34f','#c98a48'],12)}}else z.x-=z.v*dt;
+  if(z.j==='bos'){z.s+=dt;if(z.s>9){z.s=0;const r=(z.r+1+(R()*4|0))%5;spawn(R()<.35?'cepat':'biasa',r);pesan(L.namaBos+' memanggil bantuan!')}}
+  if(z.x<-.2){if(S.gerobak[z.r]){S.gerobak[z.r]=0;F.push({j:'gerobak',x:-.42,r:z.r,t:0,d:1.6});B.gerobak()}else if(z.x<-.55)return kalah()}}
+ F.forEach(f=>{if(f.j!=='gerobak')return;f.x+=6*dt;Z.forEach(z=>{if(z.r===f.r&&!z.mati&&Math.abs(z.x-f.x)<.5){if(z.j==='bos'){if(!f.b){f.b=1;luka(z,500);z.x=Math.min(6,z.x+2.5)}}else luka(z,9999)}})});
+ Z=Z.filter(z=>!z.mati);if(!antre.length&&!Z.length)selesaiGel()}
+let tundaMenang=0;
+function selesaiGel(){J=[];P=[];if(S.gel===4){mode='usai';tundaMenang=setTimeout(menang,1300);return}S.gel++;S.jawabGel=0;mode='siap';cd={};B.benar();S.cahaya+=25;simpanCek();pesan('Gelombang berhasil ditahan! Jawab 3 soal untuk modal berikutnya.');hud();ukur()}
+function simpanCek(){cek=salin(S)}
+function mulaiGel(){simpanCek();const G=GEL[S.gel],d=[];for(const j in G.z)if(j!=='bos')for(let i=0;i<G.z[j]+(j==='biasa'&&S.gel>1?S.lv:0);i++)d.push(j);
+ for(let i=d.length-1;i>0;i--){const k=R()*(i+1)|0;[d[i],d[k]]=[d[k],d[i]]}if(S.gel<3)d.sort((a,b)=>(a==='bantal')-(b==='bantal'));let ur=[];antre=d.map((j,i)=>{if(!ur.length)ur=[...G.jalur].sort(()=>R()-.5);return{t:2+i*G.j,j,r:ur.pop()}});if(G.z.bos){antre.push({t:2+d.length*G.j*.55,j:'bos',r:2});antre.sort((a,b)=>a.t-b.t)}
+ tG=0;tot=antre.length;tJ=4;Z=[];P=[];J=[];mode='main';B.gelombang();pesan(S.gel===4?'Gelombang terakhir. Bertahanlah!':'Zombi Lupa datang! Ketuk bintang untuk tambahan cahaya.');hud();ukur()}
+function kalah(){mode='kalah';B.kalah();bukaInfo('Zombi masuk rumah!','Tenang, ingatanmu masih bisa diselamatkan. Ulangi gelombang ini dengan bonus 100 cahaya. Coba pasang bambu di depan dan cabai di setiap jalur bertanda panah.','Coba gelombang ini lagi',()=>{S=salin(cek);S.ulang++;S.cahaya+=100;cek=salin(S);Z=[];P=[];J=[];F=[];mode='siap';tutup();pesan('Atur lagi kebunmu, lalu mulai.');hud();ukur()})}
+function menang(){mode='usai';B.menang();const n=Math.round(S.jawab.reduce((a,x)=>a+(x==null?0:POIN[Math.min(2,x)]),0)/3),gr=S.gerobak.filter(Boolean).length,b=Math.max(1,(gr>=4?3:gr>=2?2:1)-(S.ulang?1:0)),nl=ambil('nilai',{});nl[S.lv]=Math.max(n,nl[S.lv]||0);simpan('nilai',nl);
+ const sk=n*10+gr*50;let r=ambil('skor-'+L.kelas,[]);r.push({n:S.nama,s:sk,v:n});r.sort((a,b)=>b.s-a.s);r=r.slice(0,5);simpan('skor-'+L.kelas,r);
+ $('papan').replaceChildren(...r.map(x=>{const e=document.createElement('li');e.textContent=`${x.n}: ${x.s} poin, nilai ${x.v}`;return e}));$('nN').textContent=n;const bn=S.jawab.filter(x=>x===0).length;
+ $('rinci').textContent=`${S.nama}, nilaimu ${n} dari 100. ${bn} dari 15 soal benar sekali jawab, ${S.usir} zombi diusir, ${gr} gerobak tersisa.`;
+ $('bin').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path fill="${i<b?'#ffc52e':'#d9ddd9'}" stroke="#22301f" d="M12 1l3 7 8 1-6 5 2 9-7-5-7 5 2-9-6-5 8-1z"/></svg>`).join('');$('bin').setAttribute('aria-label',b+' dari 3 bintang');
+ const u=$('ulas');u.replaceChildren();const sl=L.soal.filter((_,i)=>S.jawab[i]>0);if(sl.length){const e=document.createElement('b');e.textContent='Pelajari lagi';const l=document.createElement('ol');sl.forEach(q=>{const k=document.createElement('li');k.textContent=q.t+' '+q.o[0]+'.';l.append(k)});u.append(e,l)}
+ bukaInfo('Rumah selamat!',`${L.namaBos} kabur. Ingatan kelas ${L.kelas} kembali utuh.`,S.lv<2?`Lanjut kelas ${L.kelas+1}`:'Pilih kelas',()=>S.lv<2?mulaiLevel(S.lv+1):kePilih(),1)}
+function bukaInfo(j,t,b,f,h){$('iJudul').textContent=j;$('iTeks').textContent=t;$('iUtama').textContent=b;$('iUtama').onclick=f;$('iHasil').hidden=!h;$('info').hidden=false;$('info').querySelector('.kartu').scrollTop=0}
+const tutup=()=>['mulai','soal','info'].forEach(i=>$(i).hidden=true);
+let sblm='';function jeda(){if(!['main','siap'].includes(mode))return;sblm=mode;mode='jeda';bukaInfo('Jeda','Permainan berhenti sementara. Tanaman: matahari memberi cahaya, cabai menembak, bambu menahan, kelapa kena beberapa zombi, durian meledak.','Lanjut main',()=>{mode=sblm;tutup()})}
+$('jeda').onclick=jeda;$('iUlang').onclick=()=>mulaiLevel(S.lv);$('iKelas').onclick=()=>kePilih();
+$('cepat').onclick=()=>{laju=laju===1?2:1;$('cepat').textContent=laju+'x'};$('cepat').setAttribute('aria-label','Ubah kecepatan');
+
+// ===== KUIS =====
+let aktif=0,coba=0;
+function bukaSoal(){aktif=S.gel*3+S.jawabGel;coba=0;const q=L.soal[aktif];$('ket').textContent=`Soal ${aktif+1} dari 15`;$('tanya').textContent=q.t;$('bahas').hidden=$('terus').hidden=true;const a=[0,1,2,3];for(let k=3;k>0;k--){const j=R()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}
+ $('pilihan').replaceChildren(...a.map(k=>{const b=document.createElement('button');b.textContent=q.o[k];b.dataset.k=k;b.onclick=()=>jawab(k,b);return b}));$('soal').hidden=false;$('soal').querySelector('.kartu').scrollTop=0}
+function jawab(k,b){window.speechSynthesis?.cancel();const h=$('bahas'),q=L.soal[aktif];h.hidden=false;if(k){b.className='salah';b.disabled=true;coba++;h.textContent='Belum tepat. Baca lagi soalnya, lalu coba jawaban lain.';B.salah();return}
+ const n=HADIAH[Math.min(2,coba)];S.jawab[aktif]=coba;S.jawabGel++;S.cahaya+=n;b.className='benar';[...$('pilihan').children].forEach(x=>x.disabled=true);h.textContent=`Benar, +${n} cahaya. ${q.b}`;$('terus').textContent=S.jawabGel<3?'Soal berikutnya':'Ke kebun';$('terus').hidden=false;B.benar();setTimeout(B.cahaya,350);hud();$('terus').scrollIntoView({block:'end'})}
+$('terus').onclick=()=>{if(S.jawabGel<3)return bukaSoal();$('soal').hidden=true;pesan(S.gel===0?'Pilih tanaman di bawah, lalu ketuk petak kebun. Jaga jalur bertanda panah merah!':'Tambah tanaman di jalur bertanda panah, lalu mulai.');hud()};
+let sv=null;if(window.speechSynthesis){const f=()=>{sv=speechSynthesis.getVoices().find(v=>/^(id|in)\b/i.test(v.lang))||null;$('baca').hidden=!sv};f();speechSynthesis.addEventListener?.('voiceschanged',f)}
+$('baca').onclick=()=>{speechSynthesis.cancel();const v=new SpeechSynthesisUtterance($('tanya').textContent+' '+[...$('pilihan').children].map((b,i)=>`Pilihan ${i+1}. ${b.textContent}`).join('. '));v.voice=sv;v.lang='id-ID';if(gM){gM.gain.value=.07;v.onend=v.onerror=atur}speechSynthesis.speak(v)};
+
+// ===== KENDALI =====
+const pesan=t=>{$('pesan').textContent=t};
+function hud(){if(!S)return;$('nC').textContent=S.cahaya;$('gel').textContent=`Kelas ${L.kelas}\nGel. ${S.gel+1}/5`;const m=mode==='main';$('maju').hidden=!m;$('utama').hidden=m;if(!m){const s=S.jawabGel<3;$('utama').textContent=s?`Jawab soal (${S.jawabGel}/3)`:S.gel===4?'Lawan bos!':'Mulai gelombang '+(S.gel+1);$('utama').onclick=()=>{if(mode!=='siap')return;s?bukaSoal():S.petak.some(Boolean)?mulaiGel():pesan('Tanam dulu minimal satu tanaman.')}}
+ document.querySelectorAll('#bibit button').forEach(b=>{const n=b.dataset.t;b.classList.toggle('pilih',pilih===n);b.setAttribute('aria-pressed',pilih===n);if(TAN[n])b.classList.toggle('kurang',S.cahaya<TAN[n].h)})}
+[...Object.keys(TAN),'cabut'].forEach(n=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span'),v=document.createElement('u');b.dataset.t=c.dataset.t=n;s.textContent=TAN[n]?TAN[n].h:'Cabut';b.append(c,s,v);b.setAttribute('aria-label',TAN[n]?`${TAN[n].n}, ${TAN[n].h} cahaya. ${TAN[n].k}`:'Cabut tanaman');
+ b.onclick=()=>{pilih=pilih===n?null:n;pesan(!pilih?'Pilih tanaman, lalu ketuk petak kebun.':TAN[n]?`${TAN[n].n}: ${TAN[n].k}.`:'Ketuk tanaman untuk mencabutnya. Setengah harga kembali.');hud()};$('bibit').append(b)});
+function tanam(c,r){const i=r*COL+c,p=S.petak[i];if(pilih==='cabut'){if(p){S.petak[i]=null;S.cahaya+=Math.floor(TAN[p.j].h/2*p.hp/TAN[p.j].hp);desis(0,.15,.25,600);bit(c+.5,r+.5,['#c98a48','#57b34f']);pilih=null;hud()}return}
+ if(!pilih)return;const T=TAN[pilih];if(p){pesan('Petak ini sudah terisi.');return}if(cd[pilih]>0){pesan(T.n+' belum siap, tunggu sebentar.');return}if(S.cahaya<T.h){pesan(`Cahaya belum cukup. ${T.n} perlu ${T.h}.`);B.salah();return}
+ if(pilih==='durian'&&mode!=='main'){pesan('Durian langsung meledak. Pakai saat zombi sudah dekat.');return}
+ S.cahaya-=T.h;S.petak[i]={j:pilih,hp:T.hp,w:pilih==='durian'?0:R()*.6,u:0};if(T.cd)cd[pilih]=T.cd;B.tanam();bit(c+.5,r+.8,['#8a5a2b','#c98a48'],6);if(S.cahaya<T.h)pilih=null;hud()}
+cv.addEventListener('pointerdown',e=>{if(!S||!['main','siap'].includes(mode))return;const x=(e.clientX-bx)/cw,y=(e.clientY-by)/rh,k=J.findIndex(j=>Math.abs(j.c+.5-x)<.62&&Math.abs(j.r+.5-y)<.62);if(k>=0){const j=J.splice(k,1)[0];S.cahaya+=25;teks(j.c+.5,j.r+.5,'+25');B.cahaya();hud();return}
+ const c=Math.floor(x),r=Math.floor(y);if(c<0||c>=COL||r<0||r>=ROW)return;pilih?tanam(c,r):pesan('Pilih tanaman di bawah dulu.')});
+addEventListener('keydown',e=>{if(!S||!['main','siap'].includes(mode)||!$('soal').hidden)return;const n=Object.keys(TAN)[e.key-1];if(n){pilih=n;pesan(`${TAN[n].n}: ${TAN[n].k}.`);hud()}if(e.key==='Escape')jeda()});
+addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume()});
+
+function kePilih(){clearTimeout(tundaMenang);const n=S?.nama;mode='judul';S=null;L=D[0];tutup();$('hud').hidden=true;$('mulai').hidden=false;if(n)$('nama').value=n;kelas();ukur()}
+function kelas(){const nl=ambil('nilai',{});$('kelas').replaceChildren(...D.map((l,i)=>{const b=document.createElement('button');b.style.background=['#1c7a3f','#8a4a1f','#3a3f8f'][i];const a=document.createElement('i'),s=document.createElement('span'),t=document.createElement('b'),m=document.createElement('small'),n=document.createElement('strong');a.textContent=l.kelas;t.textContent='Kelas '+l.kelas+': '+l.nama;m.textContent=l.materi;n.textContent=nl[i]??'';s.append(t,m);b.append(a,s,n);b.onclick=()=>mulaiLevel(i);return b}))}
+function mulaiLevel(i){clearTimeout(tundaMenang);hidup();const n=S?.nama||$('nama').value.trim()||'Penjaga Kebun';$('nama').blur();S={v:1,lv:i,nama:n,gel:0,jawabGel:0,cahaya:50,petak:Array(35).fill(null),gerobak:[1,1,1,1,1],jawab:Array(15).fill(null),usir:0,ulang:0};L=D[i];Z=[];P=[];F=[];J=[];pilih=null;cd={};mode='siap';simpanCek();tutup();$('hud').hidden=false;B.benar();pesan('Jawab 3 soal dulu untuk mengumpulkan cahaya ilmu.');hud();ukur()}
+let tl=0,ts='';
+function putar(ms){requestAnimationFrame(putar);const t=ms/1000,dt=Math.min(.05,Math.max(0,t-tl));tl=t;jam+=dt;goyang=Math.max(0,goyang-dt);if(mode==='main'&&$('soal').hidden)for(let i=0;i<laju&&mode==='main';i++)langkah(dt);if(mode!=='jeda'){F.forEach(f=>f.t+=dt);F=F.filter(f=>f.t<f.d);if(S)S.petak.forEach(p=>{if(p&&(p.u??1)<1)p.u=Math.min(1,p.u+dt*3)})}
+ if(S&&mode==='main'){const k=S.cahaya+'|'+Object.values(cd).map(Math.ceil);if(k!==ts){ts=k;hud()}$('maju').firstElementChild.style.width=Math.round((1-(antre.length+Z.length*.5)/tot)*100)+'%';document.querySelector('#bibit [data-t=durian] u').style.height=(cd.durian||0)/14*100+'%'}
+ if(mode!=='jeda')musik();if(W)lukis()}
+function mulai(d){if(d&&d.v===1&&D[d.lv]){S=d;L=D[S.lv];mode='siap';simpanCek();tutup();$('hud').hidden=false;pesan('Permainan dilanjutkan dari awal gelombang.');hud()}kelas();ukur();requestAnimationFrame(putar)}
+window.claude?.hot?.snapshot?.(()=>S&&['siap','main','jeda','kalah'].includes(mode)?(mode==='siap'?salin(S):cek):null);
+document.fonts?.ready.then(ukur);
+if(location.protocol==='file:')window.uji={spawn,S:()=>S,mode:()=>mode,Z:()=>Z,J:()=>J,cd:()=>cd,TAN,langkah,pilih:n=>pilih=n,tanam,L:()=>L,GEL,mulaiGel,kotak:()=>({bx,by,cw,rh}),ambilJ(){while(J.length){J.pop();S.cahaya+=25}}};
+window.claude?.hot?.ready?window.claude.hot.ready(mulai):mulai(window.claude?.hot?.data);
+}
+</script><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body></html>
