@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Budi: Menuju Dunia Fana</title>
+<style>
+:root{--bg:#fbe9c0;--ink:#3a2410;--gold:#e8b04a;--jade:#2f9e8f;--red:#c93b3b;--panel:#fff6dc;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1426;--ink:#fbe9c0;--panel:#2c1f38}}
+:root[data-theme="dark"]{--bg:#1d1426;--ink:#fbe9c0;--panel:#2c1f38}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wrap{position:relative;width:min(100%,900px);max-height:70vh}
+canvas{width:100%;height:auto;display:block;border:3px solid var(--ink);border-radius:10px;background:#f9d98a;max-height:70vh;object-fit:contain}
+#msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(40,20,10,.72);color:#fff6dc;border-radius:10px;padding:16px}
+#msg h1{margin:0 0 8px;font-size:clamp(20px,5vw,34px)}
+#msg p{margin:4px 0 14px;font-size:clamp(13px,3vw,17px);max-width:34ch;line-height:1.4}
+button{font:inherit;cursor:pointer}
+#go{background:var(--gold);color:#3a2410;border:3px solid #3a2410;border-radius:12px;padding:10px 26px;font-weight:bold;font-size:18px}
+#go:focus-visible,.pad:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+#pads{display:flex;justify-content:space-between;width:min(100%,900px);padding:0 10px;box-sizing:border-box}
+.pad{width:78px;height:62px;border-radius:14px;border:3px solid var(--ink);background:var(--panel);color:var(--ink);font-size:26px;font-weight:bold}
+.pad:active{background:var(--gold)}
+#dir{display:flex;gap:10px}
+@media (hover:hover) and (pointer:fine){#pads{display:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="c" width="800" height="450"></canvas>
+<div id="msg"><h1>Petualangan Budi</h1><p>Lompati monster, kumpulkan batu roh, dan capai Gerbang Dunia Fana. Jatuh ke jurang = nyawa berkurang.</p><p>Panah / A D = jalan &nbsp; Spasi / W = lompat &nbsp; M = bisukan suara. 3 level menantimu.</p><button id="go">Mulai</button></div>
+</div>
+<button id="mu" class="pad" style="width:auto;height:34px;font-size:14px;padding:0 12px">Suara: nyala</button>
+<div id="pads"><div id="dir"><button class="pad" id="L" aria-label="Kiri">◀</button><button class="pad" id="R" aria-label="Kanan">▶</button></div><button class="pad" id="J" aria-label="Lompat">▲</button></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),W=800,H=450,GY=370;let WORLD=4200,lvl=0,ground,floats,LV;
+const msg=document.getElementById('msg');
+let keys={},state='menu',cam=0,score=0,lives=3,t=0,P,plats,coins,mons,parts;
+// ground segments (gaps are pits) and floating cloud platforms
+LV=[
+{w:4200,sky:['#f6b552','#fbe0a0','#fff3d4'],spd:1.2,
+ g:[[0,700],[820,1500],[1640,2300],[2440,3100],[3240,4200]],
+ f:[[420,290,120],[900,280,110],[1060,220,110],[1720,290,140],[1900,230,110],[2100,290,90],[2560,280,120],[2740,210,120],[3320,290,130],[3500,230,120]],
+ c:[[760,300],[790,280],[1580,300],[1610,280],[2370,300],[2400,280],[3170,300],[3200,280]],
+ m:[[500,420,680],[1000,880,1440],[1300,880,1440],[1800,1680,2260],[2150,1680,2260],[2600,2480,3060],[2900,2480,3060],[3400,3280,3800],[3700,3280,4000]]},
+{w:4800,sky:['#5a3a8c','#c46a8a','#f5b580'],spd:1.7,
+ g:[[0,600],[760,1250],[1400,1900],[2060,2500],[2660,3300],[3460,4000],[4160,4800]],
+ f:[[640,290,90],[1300,270,90],[1450,210,100],[1950,280,90],[2120,220,90],[2580,280,80],[2760,220,100],[3380,280,90],[3540,210,100],[4060,290,90]],
+ c:[[690,300],[720,280],[1320,300],[2000,300],[2600,300],[3400,300],[4090,300]],
+ m:[[400,320,560],[950,780,1230],[1600,1420,1880],[1750,1420,1880],[2250,2080,2480],[2900,2680,3280],[3100,2680,3280],[3700,3480,3980],[4400,4180,4780],[4600,4180,4780]]},
+{w:5400,sky:['#102a4a','#2f6f8f','#9fd8d0'],spd:2.1,
+ g:[[0,500],[680,1100],[1260,1600],[1760,2200],[2380,2700],[2880,3400],[3580,3900],[4080,4600],[4780,5400]],
+ f:[[560,290,80],[1150,280,80],[1330,210,80],[1650,280,70],[2260,290,80],[2500,210,90],[2760,280,80],[3450,290,80],[3650,210,90],[3980,280,70],[4650,290,80]],
+ c:[[600,300],[1190,300],[2300,300],[2800,300],[3490,300],[4690,300]],
+ m:[[300,200,480],[850,700,1080],[1400,1280,1580],[1950,1780,2180],[2500,2400,2680],[3100,2900,3380],[3700,3600,3880],[4300,4100,4580],[5000,4800,5380],[5200,4800,5380]]}
+];
+
+function reset(full){
+  if(full){score=0;lives=3;lvl=0}const L=LV[lvl];WORLD=L.w;ground=L.g;floats=L.f;
+  P={x:60,y:GY-48,w:30,h:48,vx:0,vy:0,on:false,face:1,inv:0};
+  plats=[...ground.map(s=>({x:s[0],y:GY,w:s[1]-s[0],h:80,g:1})),...floats.map(f=>({x:f[0],y:f[1],w:f[2],h:16}))];
+  coins=[];
+  floats.forEach(f=>{for(let i=0;i<Math.floor(f[2]/36);i++)coins.push({x:f[0]+14+i*34,y:f[1]-30,got:0})});
+  L.c.forEach(c=>coins.push({x:c[0],y:c[1],got:0}));
+  mons=L.m.map(m=>({x:m[0],y:GY-30,w:34,h:30,a:m[1],b:m[2],d:-1,dead:0}));
+  parts=[];cam=0;
+}
+function start(){initAudio();reset(state!=='next');state='play';msg.style.display='none'}
+document.getElementById('go').onclick=start;
+addEventListener('keydown',e=>{keys[e.code]=1;if(e.code==='KeyM')mute=!mute;initAudio();if(e.code==='Space')e.preventDefault();if((e.code==='Enter'||e.code==='Space')&&state!=='play'){start()}});
+addEventListener('keyup',e=>keys[e.code]=0);
+function hold(id,k){const b=document.getElementById(id);['pointerdown'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();keys[k]=1}));['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=0))}
+hold('L','Left');hold('R','Right');hold('J','Space');
+let AC,mute=false,mt=0;
+function initAudio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function tone(f,d,type,vol,slide,delay){if(!AC||mute)return;const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+(delay||0);o.type=type||'square';o.frequency.setValueAtTime(f,s);if(slide)o.frequency.exponentialRampToValueAtTime(slide,s+d);v.gain.setValueAtTime(vol||.08,s);v.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(v);v.connect(AC.destination);o.start(s);o.stop(s+d)}
+function sfx(n){({jump:()=>tone(300,.18,'square',.07,700),coin:()=>{tone(988,.08,'square',.06);tone(1319,.18,'square',.06,null,.07)},stomp:()=>tone(200,.15,'sawtooth',.09,70),hurt:()=>tone(400,.5,'sawtooth',.09,60),win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,null,i*.12)),over:()=>[400,330,260,180].forEach((f,i)=>tone(f,.3,'triangle',.1,null,i*.2))}[n]||(()=>{}))()}
+const NOTES=[[262,330,392,330,294,392,440,392],[220,262,330,262,247,330,392,330],[330,392,494,392,349,440,523,440]];
+function music(){if(!AC||mute||state!=='play')return;const n=NOTES[lvl%3][mt%8];tone(n,.22,'triangle',.05);if(mt%2===0)tone(n/2,.3,'sine',.06);mt++}
+setInterval(music,260);
+document.getElementById('mu').onclick=e=>{mute=!mute;e.target.textContent='Suara: '+(mute?'mati':'nyala');initAudio()};
+function over(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function burst(x,y,c){for(let i=0;i<10;i++)parts.push({x,y,vx:(Math.random()-.5)*6,vy:-Math.random()*5,l:30,c})}
+function die(){lives--;sfx(lives<=0?'over':'hurt');burst(P.x,P.y,'#c93b3b');if(lives<=0){state='over';show('Kultivasi Gagal','Skor: '+score+'. Coba lagi, Budi!','Main lagi')}else reset(false)}
+function show(h,p,b){msg.innerHTML='<h1>'+h+'</h1><p>'+p+'</p><button id="go">'+b+'</button>';msg.style.display='flex';document.getElementById('go').onclick=start}
+function update(){
+  t++;
+  const l=keys.ArrowLeft||keys.KeyA||keys.Left,r=keys.ArrowRight||keys.KeyD||keys.Right,j=keys.Space||keys.ArrowUp||keys.KeyW;
+  P.vx=(r?1:0)*4.2-(l?1:0)*4.2;if(P.vx)P.face=P.vx>0?1:-1;
+  if(j&&P.on){P.vy=-13.2;P.on=false;sfx('jump')}
+  P.vy+=.62;if(!j&&P.vy<-4)P.vy+=.6;
+  P.x+=P.vx;if(P.x<0)P.x=0;
+  plats.forEach(p=>{if(!p.g&&false)return;if(P.y+P.h>p.y+8&&P.y<p.y+p.h&&P.x+P.w>p.x&&P.x<p.x+p.w&&p.g){if(P.vx>0&&P.x+P.w-P.vx<=p.x+1)P.x=p.x-P.w;}});
+  P.y+=P.vy;P.on=false;
+  plats.forEach(p=>{if(P.vy>=0&&P.x+P.w>p.x+4&&P.x<p.x+p.w-4&&P.y+P.h>=p.y&&P.y+P.h-P.vy<=p.y+6){P.y=p.y-P.h;P.vy=0;P.on=true}});
+  if(P.y>H+80){die();return}
+  if(P.inv>0)P.inv--;
+  coins.forEach(c=>{if(!c.got&&Math.abs(c.x-(P.x+15))<22&&Math.abs(c.y-(P.y+24))<30){c.got=1;score+=10;sfx('coin');burst(c.x,c.y,'#3fd0ff')}});
+  mons.forEach(m=>{if(m.dead)return;m.x+=m.d*LV[lvl].spd;if(m.x<m.a||m.x>m.b)m.d*=-1;
+    if(over(P,m)){if(P.vy>1&&P.y+P.h-m.y<24){m.dead=1;P.vy=-9;score+=50;sfx('stomp');burst(m.x+17,m.y+10,'#8a5ad8')}else if(!P.inv){die();}}});
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.l--});parts=parts.filter(p=>p.l>0);
+  if(P.x>WORLD-170){sfx('win');score+=100*lives;if(lvl<LV.length-1){lvl++;state='next';show('Level '+lvl+' selesai!','Skor: '+score+'. Lanjut ke level '+(lvl+1)+'.','Lanjut')}else{state='win';show('Gerbang Dunia Fana Terbuka!','Budi mencapai Immortal Langit. Skor akhir: '+score,'Main lagi')}}
+  cam=Math.max(0,Math.min(WORLD-W,P.x-300));
+}
+function cloud(x,y,s){g.fillStyle='rgba(255,250,235,.85)';g.beginPath();g.arc(x,y,24*s,0,7);g.arc(x+26*s,y-10*s,30*s,0,7);g.arc(x+58*s,y,24*s,0,7);g.fill()}
+function draw(){
+  const gr=g.createLinearGradient(0,0,0,H);const sk=LV[lvl].sky;gr.addColorStop(0,sk[0]);gr.addColorStop(.6,sk[1]);gr.addColorStop(1,sk[2]);g.fillStyle=gr;g.fillRect(0,0,W,H);
+  // sun and far pagodas (parallax)
+  g.fillStyle='#fff1b8';g.beginPath();g.arc(620-cam*.03,90,46,0,7);g.fill();
+  for(let i=0;i<8;i++){const x=i*340-cam*.2%340*0+(-cam*.2)%340+ i*0;}
+  for(let i=-1;i<5;i++){const x=i*300-(cam*.25)%300+60;g.fillStyle='rgba(200,130,40,.35)';g.fillRect(x,GY-110,50,110);g.beginPath();g.moveTo(x-18,GY-110);g.lineTo(x+25,GY-150);g.lineTo(x+68,GY-110);g.fill();g.fillRect(x+8,GY-150,34,16)}
+  for(let i=0;i<6;i++)cloud(i*260-(cam*.5)%260,70+(i%3)*40,1);
+  g.save();g.translate(-cam,0);
+  // ground
+  plats.forEach(p=>{if(p.g){g.fillStyle='#6b4a2b';g.fillRect(p.x,p.y,p.w,p.h);g.fillStyle='#e8b04a';g.fillRect(p.x,p.y,p.w,10);g.fillStyle='#2f9e8f';g.fillRect(p.x,p.y+10,p.w,4)}else{g.fillStyle='#fffaf0';g.beginPath();g.roundRect(p.x,p.y,p.w,p.h,8);g.fill();g.strokeStyle='#e8b04a';g.lineWidth=3;g.stroke()}});
+  // coins
+  coins.forEach(c=>{if(c.got)return;const w=Math.abs(Math.sin(t*.08+c.x))*8+3;g.fillStyle='#3fd0ff';g.beginPath();g.moveTo(c.x,c.y-12);g.lineTo(c.x+w,c.y);g.lineTo(c.x,c.y+12);g.lineTo(c.x-w,c.y);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()});
+  // monsters: purple spirit blobs
+  mons.forEach(m=>{if(m.dead)return;g.fillStyle='#8a5ad8';g.beginPath();g.ellipse(m.x+17,m.y+18,18,15,0,Math.PI,0);g.fill();g.fillRect(m.x-1,m.y+16,36,12);g.fillStyle='#fff';g.fillRect(m.x+7,m.y+8,7,8);g.fillRect(m.x+21,m.y+8,7,8);g.fillStyle='#000';g.fillRect(m.x+9+m.d*2,m.y+11,3,4);g.fillRect(m.x+23+m.d*2,m.y+11,3,4)});
+  // gate
+  const gx=WORLD-120;g.fillStyle='#c93b3b';g.fillRect(gx,GY-150,14,150);g.fillRect(gx+86,GY-150,14,150);g.fillRect(gx-14,GY-166,128,16);g.fillRect(gx-4,GY-130,108,10);
+  g.fillStyle='rgba(80,200,255,'+(.5+.2*Math.sin(t*.1))+')';g.fillRect(gx+14,GY-120,72,120);
+  g.fillStyle='#3a2410';g.font='bold 14px Trebuchet MS';g.fillText('Dunia Fana',gx+8,GY-172);
+  // player
+  if(!(P.inv&&t%6<3)){const x=P.x,y=P.y;g.save();g.translate(x+15,0);g.scale(P.face,1);
+    const s=P.on&&P.vx?Math.sin(t*.4)*6:0;
+    g.fillStyle='#e9eef8';g.fillRect(-14,y+20,28,24);g.fillRect(-12+s,y+42,10,6);g.fillRect(2-s,y+42,10,6);
+    g.fillStyle='#e8b04a';g.fillRect(-14,y+32,28,4);
+    g.fillStyle='#fff';g.beginPath();g.moveTo(-11,y+2);g.lineTo(-9,y-12);g.lineTo(-2,y+1);g.lineTo(2,y+1);g.lineTo(9,y-12);g.lineTo(11,y+2);g.lineTo(11,y+20);g.lineTo(-11,y+20);g.fill();
+    g.fillStyle='#c93b3b';g.fillRect(-3,y+4,6,14);g.fillRect(-9,y+9,4,3);g.fillRect(5,y+9,4,3);
+    g.fillStyle='#111';g.fillRect(4,y+13,3,2);
+    g.restore()}
+  parts.forEach(p=>{g.fillStyle=p.c;g.globalAlpha=p.l/30;g.fillRect(p.x,p.y,5,5);g.globalAlpha=1});
+  g.restore();
+  // HUD
+  g.fillStyle='rgba(58,36,16,.8)';g.beginPath();g.roundRect(10,10,330,34,10);g.fill();
+  g.fillStyle='#fff6dc';g.font='bold 16px Trebuchet MS';g.fillText('Lv '+(lvl+1)+'   Nyawa: '+'♥'.repeat(Math.max(lives,0))+'   Batu roh: '+score,22,33);
+  g.fillStyle='rgba(58,36,16,.8)';g.fillRect(W-210,22,190,8);g.fillStyle='#3fd0ff';g.fillRect(W-210,22,190*Math.min(1,P.x/(WORLD-170)),8);
+}
+reset(true);
+(function loop(){if(state==='play')update();draw();requestAnimationFrame(loop)})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body>
+</html>

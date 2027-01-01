@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasukan Terdepan 4D</title>
+<style>
+:root{--bg:#1a0f14;--sky:#6b2e2a;--ember:#e8833a;--gold:#f2c14e;--jade:#5fd1b0;--ink:#fbeedd;--bad:#e5484d;--panel:rgba(20,12,18,.82);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:10px;gap:8px}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.top b{color:var(--gold);font-size:17px}
+#scene{flex:1;min-height:0;perspective:700px;border-radius:14px;overflow:hidden;background:linear-gradient(#3b1a22,var(--sky) 55%,#c4642f);position:relative}
+#world{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .15s ease-out}
+.layer{position:absolute;left:-10%;right:-10%;bottom:0;pointer-events:none}
+.mtn{height:45%;bottom:38%;transform:translateZ(-160px) scale(1.3);background:linear-gradient(135deg,transparent 40%,#2b1218 41%,#2b1218 60%,transparent 61%) 0 0/120px 100%;opacity:.8}
+.mtn2{height:35%;bottom:32%;transform:translateZ(-80px) scale(1.15);background:linear-gradient(135deg,transparent 40%,#42202a 41%,#42202a 60%,transparent 61%) 30px 0/90px 100%}
+.ground{height:34%;bottom:0;transform:rotateX(62deg) translateZ(-10px);transform-origin:bottom;background:repeating-linear-gradient(90deg,#7a3a24 0 2px,#a14c2b 2px 60px);box-shadow:inset 0 30px 60px #2b1218}
+.unit{position:absolute;bottom:26%;width:84px;text-align:center;transition:transform .25s,filter .25s,opacity .4s}
+.unit .sp{font-size:56px;line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.5))}
+.hp{height:6px;background:#0008;border-radius:3px;margin:4px 8px 0;overflow:hidden}
+.hp i{display:block;height:100%;width:100%;background:var(--jade);transition:width .3s}
+.nm{font-size:11px;opacity:.9}
+#hero{left:8%;transform:translateZ(60px)}
+#foe{right:8%;transform:translateZ(20px)}
+.hit{filter:brightness(2.2) saturate(.3)}
+.atkH{transform:translateZ(60px) translateX(90px) scale(1.15)!important}
+.atkF{transform:translateZ(20px) translateX(-90px) scale(1.15)!important}
+.dead{opacity:0;transform:translateZ(0) translateY(30px) rotate(20deg)!important}
+.pop{position:absolute;font-weight:700;color:var(--gold);font-size:22px;text-shadow:0 2px 0 #000;animation:up .8s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+#start{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) translateZ(80px);width:92px;height:92px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(#5b3b1a,#2a180c);color:var(--gold);font:700 20px Georgia,serif;cursor:pointer;box-shadow:0 0 24px #f2c14e66}
+#start:disabled{opacity:.35;box-shadow:none}
+#msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(15,8,20,.88);text-align:center;padding:24px;cursor:pointer;z-index:5}
+#msg h2{margin:0;font-size:34px;letter-spacing:.04em}
+#msg.win h2{color:var(--gold)}#msg.lose h2{color:var(--bad)}
+.row{display:flex;gap:8px;align-items:center}
+button.b{flex:1;padding:12px 8px;border-radius:10px;border:1px solid #f2c14e88;background:var(--panel);color:var(--ink);font:15px Georgia,serif;cursor:pointer}
+button.b:disabled{opacity:.4}
+button.b:focus-visible,#start:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+label{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap}
+#log{height:78px;overflow:hidden;background:var(--panel);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;justify-content:flex-end}
+#log div:last-child{color:var(--gold)}
+.time{color:var(--jade)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><span id="stg">Pasukan terdepan ke-1</span><span>Poin <b id="pts">0</b></span></div>
+  <div id="scene">
+    <div id="world">
+      <div class="layer mtn"></div><div class="layer mtn2"></div><div class="layer ground"></div>
+      <div class="unit" id="hero"><div class="sp"></div><div class="hp"><i></i></div><div class="nm"></div></div>
+      <div class="unit" id="foe"><div class="sp"></div><div class="hp"><i></i></div><div class="nm"></div></div>
+    </div>
+    <button id="start">Mulai</button>
+    <div id="msg"><h2></h2><div id="msgt"></div><div style="opacity:.7;font-size:14px">Ketuk di mana saja untuk melanjutkan</div></div>
+  </div>
+  <div class="row">
+    <button class="b" id="swap">Ganti Servant</button>
+    <button class="b" id="rew">Putar waktu <span id="rc">1</span>x</button>
+    <label><input type="checkbox" id="auto"> Otomatis</label>
+  </div>
+  <div id="log"></div>
+</div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const SERV=[
+ {n:"Penjaga Tua",e:"🧙",hp:420,atk:46,spd:3},
+ {n:"Pemanah Merah",e:"🏹",hp:330,atk:62,spd:5},
+ {n:"Dewi Awan",e:"🧚",hp:300,atk:74,spd:4}
+];
+const FOES=[
+ {n:"Prajurit Bayangan",e:"👹"},{n:"Ular Naga",e:"🐍"},
+ {n:"Elit Neraka",e:"👺"},{n:"Raja Xingtian",e:"🐉"}
+];
+let st={stage:0,pts:0,idx:0,busy:false,hist:[],rew:1,hero:null,foe:null};
+const hero=$("#hero"),foe=$("#foe");
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function log(t,cls){const d=document.createElement("div");d.textContent=t;if(cls)d.className=cls;const l=$("#log");l.appendChild(d);while(l.children.length>4)l.firstChild.remove()}
+function mkFoe(){const f=FOES[st.stage%4],k=1+st.stage*.55;
+ return{n:f.n,e:f.e,max:Math.round(380*k),hp:Math.round(380*k),atk:Math.round(38*k)}}
+function mkHero(){const s=SERV[st.idx];return{n:s.n,e:s.e,max:s.hp,hp:s.hp,atk:s.atk}}
+function draw(){
+ for(const[el,u]of[[hero,st.hero],[foe,st.foe]]){
+  el.querySelector(".sp").textContent=u.e;el.querySelector(".nm").textContent=u.n+" · "+u.hp;
+  el.querySelector(".hp i").style.width=Math.max(0,u.hp/u.max*100)+"%";
+  el.classList.toggle("dead",u.hp<=0)}
+ $("#stg").textContent=(st.stage>=3?"Elit terdepan ke-":"Pasukan terdepan ke-")+(st.stage+1);
+ $("#pts").textContent=st.pts;$("#rc").textContent=st.rew;
+ $("#rew").disabled=!st.busy||!st.hist.length||st.rew<1;
+ $("#swap").disabled=st.busy;$("#start").disabled=st.busy;
+}
+function setup(){st.hero=mkHero();st.foe=mkFoe();st.hist=[];st.rew=1;st.busy=false;draw()}
+function pop(el,t){const p=document.createElement("div");p.className="pop";p.textContent=t;p.style.left="50%";p.style.top="-6px";el.appendChild(p);setTimeout(()=>p.remove(),800)}
+async function strike(a,b,ael,bel,cls){
+ ael.classList.add(cls);await wait(220);
+ const crit=Math.random()<.2,d=Math.round(a.atk*(.8+Math.random()*.4)*(crit?1.8:1));
+ b.hp=Math.max(0,b.hp-d);bel.classList.add("hit");pop(bel,(crit?"✦ ":"-")+d);
+ await wait(160);bel.classList.remove("hit");ael.classList.remove(cls);draw();await wait(220);return d}
+async function battle(){
+ if(st.busy)return;st.busy=true;draw();
+ log("Pertempuran dimulai.");
+ while(st.hero.hp>0&&st.foe.hp>0&&st.busy){
+  st.hist.push(JSON.stringify([st.hero,st.foe]));if(st.hist.length>6)st.hist.shift();
+  draw();
+  const d=await strike(st.hero,st.foe,hero,foe,"atkH");
+  if(st.rewound){st.rewound=false;continue}
+  if(st.foe.hp<=0)break;
+  await strike(st.foe,st.hero,foe,hero,"atkF");
+  if(st.rewound){st.rewound=false;continue}
+ }
+ if(!st.busy)return;
+ const win=st.foe.hp>0?false:true;
+ await wait(500);result(win);
+}
+function result(win){
+ st.busy=false;const m=$("#msg");m.className=win?"win":"lose";m.style.display="flex";
+ m.querySelector("h2").textContent=win?"Menang":"Kalah";
+ if(win){const g=40+st.stage*25;st.pts+=g;$("#msgt").textContent="Anda telah berhasil mengalahkan "+st.foe.n+". Mendapatkan "+g+" poin.";log("Menang: +"+g+" poin.");st.stage++}
+ else{$("#msgt").textContent="Servant gagal mengalahkan pasukan. Coba ganti servant.";log("Kalah dari "+st.foe.n+".")}
+ draw();
+}
+$("#msg").onclick=()=>{$("#msg").style.display="none";
+ if(st.stage>=4){st.stage=0;log("Semua pasukan kalah. Mulai lagi dari ke-1.")}
+ setup();if($("#auto").checked)battle()};
+$("#start").onclick=battle;
+$("#swap").onclick=()=>{st.idx=(st.idx+1)%SERV.length;setup();log("Servant: "+SERV[st.idx].n)};
+$("#rew").onclick=()=>{
+ if(!st.busy||!st.hist.length||st.rew<1)return;
+ const [h,f]=JSON.parse(st.hist[Math.max(0,st.hist.length-2)]);
+ st.hero=h;st.foe=f;st.rew--;st.rewound=true;
+ world.style.filter="hue-rotate(160deg) saturate(1.4)";setTimeout(()=>world.style.filter="",500);
+ log("Waktu diputar mundur satu ronde.","time");draw()};
+const world=$("#world"),scene=$("#scene");
+function tilt(x,y){const r=scene.getBoundingClientRect();
+ const px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;
+ world.style.transform="rotateY("+(px*14)+"deg) rotateX("+(-py*10)+"deg)"}
+scene.addEventListener("pointermove",e=>tilt(e.clientX,e.clientY));
+scene.addEventListener("pointerleave",()=>world.style.transform="");
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;
+ world.style.transform="rotateY("+Math.max(-14,Math.min(14,e.gamma/3))+"deg) rotateX("+Math.max(-10,Math.min(10,(e.beta-45)/5))+"deg)"});
+setup();log("Tekan Mulai. Putar waktu bisa membatalkan satu ronde.");
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body>
+</html>

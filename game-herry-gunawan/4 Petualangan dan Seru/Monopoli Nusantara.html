@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Monopoli Nusantara</title>
+<style>
+:root{--bg:#efe6d2;--fg:#2a2118;--cell:#fbf6ea;--bd:#7a6a4f;--ctr:#d9e6d3;--btn:#8c1d18;--bt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a15;--fg:#f1e9d8;--cell:#2b261e;--bd:#76694f;--ctr:#22302a;--btn:#d8473f}}
+:root[data-theme="dark"]{--bg:#1d1a15;--fg:#f1e9d8;--cell:#2b261e;--bd:#76694f;--ctr:#22302a;--btn:#d8473f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif}
+body{display:flex;justify-content:center;padding:8px}
+#b{display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);width:min(100%,680px);aspect-ratio:1;border:2px solid var(--bd);background:var(--bd);gap:1px;font-size:clamp(5.5px,1.5vw,10px)}
+.c{background:var(--cell);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:1px;line-height:1.1}
+.c i{position:absolute;top:0;left:0;right:0;height:18%}
+.c span{margin-top:14%;font-weight:bold}.c small{opacity:.8}
+.c b{display:inline-block;width:1.6em;height:1.6em;border-radius:50%;border:1px solid #fff;margin:1px}
+.t{display:flex;flex-wrap:wrap;justify-content:center}
+#m{grid-area:2/2/11/11;background:var(--ctr);padding:6px;overflow:auto;display:flex;flex-direction:column;gap:5px;font-size:clamp(8px,1.9vw,13px)}
+h1{margin:0;text-align:center;font-size:2.2em;letter-spacing:.04em;color:var(--btn)}
+button{background:var(--btn);color:var(--bt);border:0;border-radius:4px;padding:.5em 1em;font:inherit;font-weight:bold;cursor:pointer;margin:2px}
+button:focus-visible{outline:3px solid var(--fg)}
+.pl{display:flex;gap:4px;flex-wrap:wrap}.pl div{padding:2px 6px;border-radius:4px;color:#fff;font-size:.9em}
+#lg{margin:0;padding-left:1.2em;opacity:.9}
+</style></head><body><div id="b"></div>
+<script>
+const S=[["MULAI","go"],["Sabang","p",60,0],["Dana Umum","c"],["Banda Aceh","p",60,0],["Pajak Penghasilan","t",200],["Stasiun Gambir","r",200],["Medan","p",100,1],["Kesempatan","c"],["Padang","p",100,1],["Bengkulu","p",120,1],
+["PENJARA","x"],["Palembang","p",140,2],["PLN","u",150],["Lampung","p",140,2],["Batam","p",160,2],["Stasiun Bandung","r",200],["Bandung","p",180,3],["Dana Umum","c"],["Semarang","p",180,3],["Yogyakarta","p",200,3],
+["Parkir Bebas","x"],["Solo","p",220,4],["Kesempatan","c"],["Malang","p",220,4],["Surabaya","p",240,4],["Stasiun Gubeng","r",200],["Pontianak","p",260,5],["Balikpapan","p",260,5],["PDAM","u",150],["Samarinda","p",280,5],
+["MASUK PENJARA","gj"],["Makassar","p",300,6],["Manado","p",300,6],["Dana Umum","c"],["Ambon","p",320,6],["Stasiun Kota","r",200],["Kesempatan","c"],["Bali","p",350,7],["Pajak Barang Mewah","t",100],["Jakarta","p",400,7]];
+const COL=["#8b5a2b","#7ec8e3","#d93f9a","#f08a24","#e03c31","#f2d024","#2e9e4f","#2457c5"];
+const PC=["#d3302a","#2457c5","#2e9e4f","#b58900"],PN=["Merah","Biru","Hijau","Kuning"];
+const K=[["Maju ke Mulai, terima 200 jt","g"],["Denda parkir liar 50 jt","m",-50],["Menang arisan +100 jt","m",100],["Ditilang! Masuk penjara","j"],["Mundur 3 petak","b"]];
+const D=[["Terima THR +150 jt","m",150],["Bayar listrik 50 jt","m",-50],["Jual rujak laris +50 jt","m",50],["Biaya dokter 100 jt","m",-100],["Warisan +200 jt","m",200]];
+let P,own=[],cur,ph,dice="",lg=[];
+const B=document.getElementById("b");
+const pos=i=>i<=10?[11,11-i]:i<20?[21-i,1]:i<=30?[1,i-19]:[i-29,11];
+const L=t=>{lg.unshift(t);lg=lg.slice(0,5)};
+function start(n){P=[];for(let i=0;i<n;i++)P.push({m:1500,pos:0,j:0,out:0});own=Array(40).fill(-1);cur=0;ph="roll";dice="";lg=[];L("Giliran "+PN[0]);R()}
+function pay(a,to){const p=P[cur];p.m-=a;if(to>=0)P[to].m+=a;if(p.m<0){p.out=1;L(PN[cur]+" bangkrut!");own=own.map(o=>o==cur?-1:o);ph=P.filter(x=>!x.out).length==1?"win":"end"}}
+function rent(i){const s=S[i],o=own[i];if(s[1]=="r"){return 25*2**(S.reduce((n,x,j)=>n+(x[1]=="r"&&own[j]==o),0)-1)}
+if(s[1]=="u"){return 4*dv*S.reduce((n,x,j)=>n+(x[1]=="u"&&own[j]==o),0)}
+const full=S.every((x,j)=>!(x[1]=="p"&&x[3]==s[3])||own[j]==o);return s[2]*.25*(full?2:1)}
+let dv=0;
+function jail(){const p=P[cur];p.pos=10;p.j=1;ph="end"}
+function move(n){const p=P[cur];p.pos+=n;if(p.pos>=40){p.pos-=40;p.m+=200;L(PN[cur]+" lewat Mulai +200 jt")}if(p.pos<0)p.pos+=40;land()}
+function land(){const p=P[cur],i=p.pos,s=S[i];ph="end";
+if("pru".includes(s[1])&&s[1]!="x"){if(own[i]<0){if(p.m>=s[2])ph="buy";else L("Uang tidak cukup untuk "+s[0])}
+else if(own[i]!=cur){const r=rent(i);L("Sewa "+r+" jt ke "+PN[own[i]]);pay(r,own[i])}}
+else if(s[1]=="t"){L(s[0]+" "+s[2]+" jt");pay(s[2],-1)}
+else if(s[1]=="gj"){L("Masuk penjara!");jail()}
+else if(s[1]=="c"){const c=(s[0]=="Kesempatan"?K:D)[Math.random()*5|0];L(s[0]+": "+c[0]);
+if(c[1]=="m"){c[2]>0?p.m+=c[2]:pay(-c[2],-1)}else if(c[1]=="g"){p.pos=0;p.m+=200}else if(c[1]=="j")jail();else move(-3)}}
+function roll(){const a=1+Math.random()*6|0,b=1+Math.random()*6|0,p=P[cur];dv=a+b;dice=a+" + "+b+" = "+dv;
+if(p.j){if(a==b){p.j=0;L("Dobel! Bebas dari penjara");move(dv)}else if(++p.j>3){p.j=0;p.m-=50;L("Bayar 50 jt, bebas");move(dv)}else{L("Masih di penjara");ph="end"}}else move(dv);R()}
+function buy(){const p=P[cur],s=S[p.pos];p.m-=s[2];own[p.pos]=cur;L(PN[cur]+" membeli "+s[0]);ph="end";R()}
+function next(){do cur=(cur+1)%P.length;while(P[cur].out);ph="roll";dice="";L("Giliran "+PN[cur]);R()}
+function R(){let h="";
+S.forEach((s,i)=>{const [r,c]=pos(i),o=own[i],tk=(P||[]).map((p,k)=>!p.out&&p.pos==i?`<b style="background:${PC[k]}"></b>`:"").join("");
+h+=`<div class="c" style="grid-area:${r}/${c};${o>=0?`box-shadow:inset 0 0 0 3px ${PC[o]}`:""}">${s[1]=="p"?`<i style="background:${COL[s[3]]}"></i>`:""}<span>${s[0]}</span>${s[2]?`<small>${s[2]} jt</small>`:""}<div class="t">${tk}</div></div>`});
+let m=`<h1>MONOPOLI NUSANTARA</h1>`;
+if(!P)m+=`<p style="text-align:center">Jelajahi Indonesia dari Sabang sampai Jakarta. Berapa pemain?</p><div style="text-align:center">${[2,3,4].map(n=>`<button onclick="start(${n})">${n} pemain</button>`).join("")}</div>`;
+else{const p=P[cur],s=S[p.pos];
+m+=`<div class="pl">${P.map((q,k)=>`<div style="background:${PC[k]};${q.out?"opacity:.4;text-decoration:line-through":""}${k==cur?";outline:2px solid var(--fg)":""}">${PN[k]}: ${q.m} jt</div>`).join("")}</div>`;
+m+=`<div style="text-align:center"><b>${ph=="win"?"":"Giliran "+PN[cur]}</b> ${dice?"🎲 "+dice:""}</div><div style="text-align:center">`;
+if(ph=="roll")m+=`<button onclick="roll()">${p.j?"Lempar dadu (di penjara)":"Lempar dadu"}</button>`;
+if(ph=="buy")m+=`<button onclick="buy()">Beli ${s[0]} (${s[2]} jt)</button><button onclick="ph='end';R()">Lewati</button>`;
+if(ph=="end")m+=`<button onclick="next()">Akhiri giliran</button>`;
+if(ph=="win")m+=`<p><b>🎉 ${PN[P.findIndex(x=>!x.out)]} menang!</b></p><button onclick="P=null;own=[];R()">Main lagi</button>`;
+m+=`</div><ul id="lg">${lg.map(x=>`<li>${x}</li>`).join("")}</ul>`}
+B.innerHTML=h+`<div id="m">${m}</div>`}
+R();
+</script><div style="position:fixed;left:8px;bottom:8px;z-index:2147483647;pointer-events:none;background:rgba(255,255,255,.85);color:#123a5c;padding:3px 9px;border-radius:999px;font:600 11px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)">Herry Gunawan, S.Pd — SMP Tarung Riwut</div></body></html>
