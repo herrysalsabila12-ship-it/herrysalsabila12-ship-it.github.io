@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Templat Landing Page Herry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff4f9a; --pink-soft:#ffe3f0; --pink-deep:#d81b72;
+  --sea:#0097c7; --sea-soft:#dff5fd; --sea-deep:#006b91;
+  --sun:#ffc531; --ink:#17324a; --muted:#5a7186;
+  --bg:#fff7fb; --card:#ffffff; --line:#f3d7e5;
+  --shadow:0 10px 28px rgba(216,27,114,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --pink:#ff6fae; --pink-soft:#3d1e30; --pink-deep:#ff8fbc;
+    --sea:#2bb7e6; --sea-soft:#12303f; --sea-deep:#7fd8f5;
+    --ink:#eef7fc; --muted:#a9c0d1;
+    --bg:#0d1c28; --card:#152a3a; --line:#27455c;
+    --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Nunito",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:var(--sea-soft);border-bottom:4px solid var(--pink)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%}
+.hero::before{width:260px;height:260px;background:#ffd0e4;top:-130px;right:-60px}
+.hero::after{width:180px;height:180px;background:#a8dff2;bottom:-110px;left:-50px}
+@media (prefers-color-scheme: dark){
+  .hero::before{background:#4a2438}
+  .hero::after{background:#1a4258}
+}
+.hero-in{position:relative;z-index:1;padding:30px 0 26px;text-align:center}
+.badge-hero{
+  display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--pink-deep);
+  font-weight:900;font-size:.82rem;padding:8px 14px;border-radius:999px;border:2px solid var(--pink);
+}
+h1{
+  font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;
+  font-size:clamp(2rem,7vw,3.4rem);margin:14px 0 8px;
+}
+h1 .p{color:var(--pink-deep)} h1 .s{color:var(--sea-deep)}
+.hero p{margin:0 auto;max-width:560px;color:var(--muted);font-weight:700;font-size:1.02rem;line-height:1.55}
+.stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.stat{
+  background:var(--card);border:2px solid var(--line);border-radius:16px;
+  padding:10px 18px;min-width:104px;box-shadow:var(--shadow);
+}
+.stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.5rem;line-height:1}
+.stat:nth-child(1) b{color:var(--pink-deep)} .stat:nth-child(2) b{color:var(--sea-deep)} .stat:nth-child(3) b{color:#b97e00}
+.stat span{font-size:.78rem;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- TOOLBAR ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+.search-row{display:flex;gap:10px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted)}
+.search input{
+  width:100%;min-height:52px;border-radius:999px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);padding:0 18px 0 44px;font-weight:700;font-size:1rem;outline:none;
+}
+.search input:focus{border-color:var(--sea)}
+select{
+  min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--card);
+  color:var(--ink);font-weight:800;padding:0 14px;outline:none;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{
+  min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:900;font-size:.9rem;
+  display:inline-flex;align-items:center;gap:7px;transition:transform .12s ease;
+}
+.chip:active{transform:scale(.96)}
+.chip .n{background:var(--sea-soft);color:var(--sea-deep);border-radius:999px;padding:1px 8px;font-size:.78rem}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.chip.on .n{background:rgba(255,255,255,.28);color:#fff}
+.chip.fav.on{background:var(--sea);border-color:var(--sea)}
+.count{margin:14px 2px 0;color:var(--muted);font-weight:800;font-size:.92rem}
+.count b{color:var(--pink-deep)}
+
+/* ---------- GRID / CARDS ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:18px;padding:16px 0 8px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{
+  background:var(--card);border:2px solid var(--line);border-radius:24px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.preview{position:relative;aspect-ratio:16/10;overflow:hidden}
+.browser{position:absolute;inset:14px 14px 0;background:#fff;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 8px 20px rgba(23,50,74,.22)}
+.browser-bar{display:flex;gap:5px;align-items:center;padding:7px 10px;background:#eef4f8;border-bottom:1px solid #dde8ef}
+.browser-bar i{width:9px;height:9px;border-radius:50%;background:#ff6fae}
+.browser-bar i:nth-child(2){background:#ffc531}.browser-bar i:nth-child(3){background:#2bb7e6}
+.browser-bar em{flex:1;height:12px;border-radius:99px;background:#fff;margin-left:6px}
+.mock{padding:12px 14px}
+.mock-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mock-logo{width:34px;height:12px;border-radius:99px}
+.mock-links{display:flex;gap:6px}.mock-links i{width:26px;height:8px;border-radius:99px;background:#dbe7ef}
+.mock-h{height:16px;border-radius:6px;margin-bottom:7px}
+.mock-h.w70{width:70%}.mock-h.w45{width:45%}
+.mock-line{height:8px;border-radius:99px;background:#e3edf4;margin-bottom:6px}
+.mock-line.w80{width:80%}.mock-line.w60{width:60%}
+.mock-btn{display:inline-block;height:24px;width:92px;border-radius:99px;margin-top:8px}
+.mock-row{display:flex;gap:8px;margin-top:12px}
+.mock-tile{flex:1;height:44px;border-radius:10px}
+.mock-center{text-align:center}
+.mock-center .mock-h,.mock-center .mock-line{margin-left:auto;margin-right:auto}
+.mock-split{display:flex;gap:12px;align-items:center}
+.mock-split .txt{flex:1.2}.mock-split .art{flex:1;height:96px;border-radius:16px;position:relative;overflow:hidden}
+.mock-split .art::after{content:"";position:absolute;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.45);right:-16px;top:-16px}
+.tag{
+  position:absolute;top:12px;left:12px;z-index:2;background:#fff;color:var(--pink-deep);
+  font-size:.72rem;font-weight:900;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(23,50,74,.2);
+}
+.fav-btn{
+  position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;
+  border:none;background:#fff;box-shadow:0 4px 12px rgba(23,50,74,.22);
+  display:grid;place-items:center;
+}
+.fav-btn svg{width:21px;height:21px;fill:none;stroke:var(--pink-deep);stroke-width:2.2}
+.fav-btn.on svg{fill:var(--pink);stroke:var(--pink)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cat{font-size:.74rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--sea-deep)}
+.stars{color:#f0a500;font-size:.85rem;letter-spacing:2px}
+.card h2{font-family:"Baloo 2",sans-serif;font-size:1.32rem;line-height:1.15;margin:0}
+.card p{margin:0;color:var(--muted);font-weight:700;line-height:1.5;font-size:.94rem}
+.feats{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.feats li{background:var(--pink-soft);color:var(--pink-deep);font-size:.76rem;font-weight:900;padding:5px 10px;border-radius:999px}
+.feats li:nth-child(even){background:var(--sea-soft);color:var(--sea-deep)}
+.card-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.btn{
+  min-height:50px;border-radius:999px;border:2px solid var(--pink);font-weight:900;font-size:.95rem;
+  padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease;text-decoration:none;
+}
+.btn:active{transform:scale(.97)}
+.btn-main{flex:1;background:var(--pink);color:#fff}
+.btn-ghost{background:transparent;color:var(--sea-deep);border-color:var(--sea)}
+.empty{
+  text-align:center;padding:44px 20px;border:2px dashed var(--line);border-radius:24px;
+  background:var(--card);color:var(--muted);font-weight:800;margin:16px 0;
+}
+.empty b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.3rem;color:var(--ink);margin-bottom:6px}
+
+/* ---------- HOW ---------- */
+.how{margin:26px 0 8px;background:var(--sea-soft);border:2px solid var(--line);border-radius:24px;padding:22px}
+.how h2{font-family:"Baloo 2",sans-serif;margin:0 0 14px;font-size:1.5rem}
+.steps{display:grid;gap:12px}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr 1fr}}
+.step{background:var(--card);border-radius:18px;padding:16px;border:2px solid var(--line)}
+.step .no{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:10px;
+}
+.step:nth-child(1) .no{background:var(--pink)} .step:nth-child(2) .no{background:var(--sea)} .step:nth-child(3) .no{background:#f0a500}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.5}
+footer{text-align:center;padding:26px 16px 34px;color:var(--muted);font-weight:800}
+footer .credit{color:var(--pink-deep);font-family:"Baloo 2",sans-serif;font-size:1.05rem}
+
+/* ---------- MODAL ---------- */
+.modal-back{
+  position:fixed;inset:0;z-index:50;background:rgba(13,28,40,.62);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.modal-back.open{display:flex}
+.modal{
+  background:var(--bg);width:100%;max-width:680px;max-height:92dvh;overflow:auto;
+  border-radius:26px 26px 0 0;padding:18px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media(min-width:700px){.modal-back{align-items:center;padding:20px}.modal{border-radius:26px}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.modal-head h2{font-family:"Baloo 2",sans-serif;margin:2px 0 0;font-size:1.6rem;line-height:1.15}
+.close-btn{
+  width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:1.15rem;font-weight:900;
+}
+.modal .preview{border-radius:18px;margin:14px 0}
+.modal p.desc{color:var(--muted);font-weight:700;line-height:1.6;margin:0 0 14px}
+.modal h3{font-family:"Baloo 2",sans-serif;margin:16px 0 8px;font-size:1.12rem}
+.sections{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+@media(min-width:560px){.sections{grid-template-columns:1fr 1fr}}
+.sections li{
+  background:var(--card);border:2px solid var(--line);border-radius:14px;padding:11px 14px;
+  font-weight:800;font-size:.92rem;display:flex;gap:9px;align-items:center;
+}
+.sections li::before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:var(--pink)}
+.sections li:nth-child(even)::before{background:var(--sea)}
+.modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+@media(min-width:560px){.modal-actions{flex-direction:row}.modal-actions .btn{flex:1}}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);z-index:60;background:var(--ink);color:#fff;
+  font-weight:900;padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);
+  transition:transform .25s ease;max-width:92vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .chip,.btn,.toast{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <span class="badge-hero">★ Koleksi Templat Siap Pakai</span>
+    <h1>Pilih Templat,<br><span class="p">Langsung Jadi</span> <span class="s">Landing Page</span></h1>
+    <p>Katalog templat landing page pink &amp; biru laut untuk toko, kuliner, sekolah, kelas, masjid, dan usaha. Ketuk kartu untuk melihat contohnya.</p>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">12</b><span>Templat</span></div>
+      <div class="stat"><b id="statCat">7</b><span>Kategori</span></div>
+      <div class="stat"><b>HP</b><span>Dulu, Rapi</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="search-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="Cari templat…" aria-label="Cari templat">
+      </label>
+      <select id="sort" aria-label="Urutkan templat">
+        <option value="pilihan">Pilihan Herry</option>
+        <option value="az">Nama A–Z</option>
+        <option value="za">Nama Z–A</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <main>
+    <section class="grid" id="grid" aria-label="Daftar templat"></section>
+    <div class="empty" id="empty" hidden>
+      <b>Belum ketemu</b>
+      Coba kata lain atau pilih kategori “Semua”.
+    </div>
+
+    <section class="how">
+      <h2>Cara Pakainya</h2>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><b>Pilih templat</b><span>Ketuk “Lihat Contoh” untuk melihat susunan halamannya.</span></div>
+        <div class="step"><div class="no">2</div><b>Salin brief</b><span>Ketuk “Salin Brief”, lalu tempel di chat bersama nama usaha dan isinya.</span></div>
+        <div class="step"><div class="no">3</div><b>Jadi landing page</b><span>Templat diisi nama, foto, harga, dan nomor WhatsApp milikmu.</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="credit">Herry Gunawan, S.Pd — SMP Tarung Riwut</div>
+  <div>Templat Landing Page Herry · Pink &amp; Biru Laut</div>
+</footer>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="cat" id="modalCat"></div>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <button class="close-btn" id="closeBtn" aria-label="Tutup contoh">✕</button>
+    </div>
+    <div class="preview" id="modalPreview"></div>
+    <p class="desc" id="modalDesc"></p>
+    <h3>Bagian di Dalamnya</h3>
+    <ul class="sections" id="modalSections"></ul>
+    <div class="modal-actions">
+      <button class="btn btn-main" id="copyBtn">Salin Brief Templat Ini</button>
+      <button class="btn btn-ghost" id="favBtn">♡ Simpan Favorit</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var TEMPLATES = [
+  {id:"kelas-ceria", name:"Kelas Herry Ceria", cat:"Pendidikan", layout:"split", a:"#ff4f9a", b:"#0097c7", bg:"#ffe3f0", pick:true,
+   desc:"Landing page kelas dan karya guru: materi, game edukasi, dan alat kelas tampil sebagai kartu berwarna yang gampang diketuk siswa.",
+   feats:["Kartu materi","Kuis kilat","Tombol WhatsApp"],
+   sections:["Judul kelas + foto guru","Kartu materi per bab","Game & kuis edukasi","Jadwal pelajaran","Galeri kegiatan","Tombol hubungi guru"]},
+  {id:"es-buah", name:"Es Buah Segara", cat:"Kuliner", layout:"center", a:"#ff4f9a", b:"#00a8a8", bg:"#dff5fd", pick:true,
+   desc:"Showcase minuman dan makanan segar dengan menu bergambar, pilihan rasa, dan pemesanan interaktif salin teks.",
+   feats:["Menu bergambar","Pesan salin teks","Harga jelas"],
+   sections:["Foto produk besar","Menu & harga","Pilihan rasa / ukuran","Cara pesan","Jam buka & lokasi","Tombol pesan sekarang"]},
+  {id:"toko-busana", name:"Toko Busana Keluarga", cat:"Toko & Usaha", layout:"tiles", a:"#d81b72", b:"#0097c7", bg:"#ffe3f0", pick:true,
+   desc:"Katalog toko pakaian keluarga: produk per kategori, ukuran, harga, dan tombol tanya stok yang ramah di HP.",
+   feats:["Katalog produk","Filter kategori","Tanya stok"],
+   sections:["Promo utama","Kategori pakaian","Kartu produk + harga","Ukuran & warna","Testimoni pembeli","Alamat & WhatsApp toko"]},
+  {id:"sekolah", name:"Sekolah Tarung Riwut", cat:"Sekolah & Masjid", layout:"split", a:"#0097c7", b:"#ff4f9a", bg:"#dff5fd", pick:true,
+   desc:"Profil sekolah lengkap: sambutan kepala sekolah, guru, kegiatan, prestasi, dan info pendaftaran siswa baru.",
+   feats:["Profil guru","Prestasi siswa","Info PPDB"],
+   sections:["Foto sekolah + motto","Sambutan kepala sekolah","Guru & tenaga pendidik","Kegiatan & ekstrakurikuler","Prestasi","Pendaftaran & kontak"]},
+  {id:"masjid", name:"Masjid Al Ghufran 3D", cat:"Sekolah & Masjid", layout:"center", a:"#0097c7", b:"#00a878", bg:"#dff5fd", pick:false,
+   desc:"Profil masjid yang hangat: jadwal sholat, kegiatan, petugas, dan info kas serta donasi yang transparan.",
+   feats:["Jadwal sholat","Kegiatan masjid","Info donasi"],
+   sections:["Nama & foto masjid","Jadwal sholat","Kegiatan rutin","Petugas & takmir","Kas & donasi","Lokasi masjid"]},
+  {id:"mi-ayam", name:"Mi Ayam Jago 3D", cat:"Kuliner", layout:"tiles", a:"#f0a500", b:"#ff4f9a", bg:"#fff3d6", pick:false,
+   desc:"Landing page kuliner bergerak: menu unggulan tampil besar, paket hemat, dan pemesanan cepat dari HP.",
+   feats:["Menu unggulan","Paket hemat","Pesan cepat"],
+   sections:["Menu andalan","Daftar menu lengkap","Paket & promo","Cara pesan","Jam buka","Lokasi warung"]},
+  {id:"servis-ac", name:"Servis AC Cepat", cat:"Jasa & Acara", layout:"split", a:"#0097c7", b:"#ffc531", bg:"#dff5fd", pick:false,
+   desc:"Halaman jasa yang meyakinkan: daftar layanan, kisaran harga, area layanan, dan tombol panggil teknisi.",
+   feats:["Daftar layanan","Kisaran harga","Panggil teknisi"],
+   sections:["Layanan utama","Harga servis","Area layanan","Keunggulan teknisi","Testimoni pelanggan","Tombol WhatsApp"]},
+  {id:"kasir-umkm", name:"Kasir & UMKM Herry", cat:"Toko & Usaha", layout:"tiles", a:"#0097c7", b:"#ff4f9a", bg:"#dff5fd", pick:false,
+   desc:"Etalase usaha kecil: produk, harga, stok contoh, dan ringkasan penjualan untuk warung dan UMKM.",
+   feats:["Etalase produk","Harga & stok","Ringkasan usaha"],
+   sections:["Nama usaha","Produk terlaris","Daftar harga","Promo hari ini","Cara order","Kontak usaha"]},
+  {id:"portofolio-guru", name:"Portofolio Guru", cat:"Pendidikan", layout:"center", a:"#ff4f9a", b:"#0097c7", bg:"#ffe3f0", pick:false,
+   desc:"Portofolio karya guru: aplikasi, game, video, dan buku digital terkumpul rapi dalam satu halaman.",
+   feats:["Galeri karya","Profil guru","Tautan karya"],
+   sections:["Foto & nama guru","Tentang saya","Karya aplikasi & game","Video pembelajaran","Buku digital","Hubungi saya"]},
+  {id:"produk-3d", name:"Produk 3D Scroll", cat:"Toko & Usaha", layout:"split", a:"#d81b72", b:"#00a8a8", bg:"#ffe3f0", pick:true,
+   desc:"Situs produk bergaya 3D yang bergerak saat digulir, lengkap dengan korsel produk dan perakit paket.",
+   feats:["Gerak saat gulir","Korsel produk","Rakit paket"],
+   sections:["Pembuka produk 3D","Keunggulan bahan","Korsel produk","Kartu menu","Rakit paket sendiri","Pesan via salin teks"]},
+  {id:"perpustakaan", name:"Perpustakaan Digital", cat:"Pendidikan", layout:"tiles", a:"#0097c7", b:"#ffc531", bg:"#dff5fd", pick:false,
+   desc:"Perpustakaan digital sekolah: katalog buku, kategori bacaan, dan buku pilihan minggu ini untuk siswa.",
+   feats:["Katalog buku","Kategori bacaan","Buku pilihan"],
+   sections:["Cari buku","Kategori bacaan","Buku terbaru","Buku pilihan minggu ini","Aturan pinjam","Jam layanan"]},
+  {id:"undangan", name:"Undangan & Acara", cat:"Jasa & Acara", layout:"center", a:"#ff4f9a", b:"#ffc531", bg:"#ffe3f0", pick:false,
+   desc:"Undangan digital dan halaman acara sekolah: hitung mundur, susunan acara, lokasi, dan konfirmasi hadir.",
+   feats:["Hitung mundur","Susunan acara","Konfirmasi hadir"],
+   sections:["Nama acara","Tanggal & hitung mundur","Susunan acara","Lokasi & peta","Galeri foto","Konfirmasi kehadiran"]}
+];
+
+var state = { cat:"Semua", q:"", sort:"pilihan", favOnly:false, favs:{}, current:null };
+var grid = document.getElementById("grid");
+var emptyEl = document.getElementById("empty");
+var countEl = document.getElementById("count");
+var chipsEl = document.getElementById("chips");
+
+function mockHTML(t){
+  var head = '<div class="mock-nav"><span class="mock-logo" style="background:'+t.a+'"></span>' +
+             '<span class="mock-links"><i></i><i></i><i></i></span></div>';
+  var body = "";
+  if(t.layout === "center"){
+    body = '<div class="mock-center">' +
+      '<div class="mock-h w70" style="background:'+t.a+'"></div>' +
+      '<div class="mock-h w45" style="background:'+t.b+'"></div>' +
+      '<div class="mock-line w80"></div><div class="mock-line w60"></div>' +
+      '<span class="mock-btn" style="background:'+t.a+'"></span></div>';
+  } else if(t.layout === "tiles"){
+    body = '<div class="mock-h w45" style="background:'+t.a+'"></div>' +
+      '<div class="mock-line w60"></div>' +
+      '<div class="mock-row">' +
+        '<div class="mock-tile" style="background:'+t.a+'33;border:2px solid '+t.a+'"></div>' +
+        '<div class="mock-tile" style="background:'+t.b+'33;border:2px solid '+t.b+'"></div>' +
+        '<div class="mock-tile" style="background:#ffc53133;border:2px solid #ffc531"></div>' +
+      '</div>' +
+      '<span class="mock-btn" style="background:'+t.b+'"></span>';
+  } else {
+    body = '<div class="mock-split"><div class="txt">' +
+      '<div class="mock-h" style="background:'+t.a+'"></div>' +
+      '<div class="mock-h w70" style="background:'+t.b+'"></div>' +
+      '<div class="mock-line w80"></div><div class="mock-line w60"></div>' +
+      '<span class="mock-btn" style="background:'+t.a+'"></span></div>' +
+      '<div class="art" style="background:'+t.b+'"></div></div>';
+  }
+  return '<div class="browser"><div class="browser-bar"><i></i><i></i><i></i><em></em></div>' +
+         '<div class="mock">' + head + body + '</div></div>';
+}
+
+function heartSVG(){
+  return '<svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>';
+}
+
+function categories(){
+  var seen = [], counts = {};
+  TEMPLATES.forEach(function(t){
+    if(!counts[t.cat]){ counts[t.cat] = 0; seen.push(t.cat); }
+    counts[t.cat]++;
+  });
+  return { list: seen, counts: counts };
+}
+
+function renderChips(){
+  var c = categories();
+  var html = '<button class="chip' + (state.cat==="Semua" && !state.favOnly ? " on" : "") + '" data-cat="Semua">Semua <span class="n">' + TEMPLATES.length + '</span></button>';
+  c.list.forEach(function(cat){
+    html += '<button class="chip' + (state.cat===cat && !state.favOnly ? " on" : "") + '" data-cat="' + cat + '">' + cat + ' <span class="n">' + c.counts[cat] + '</span></button>';
+  });
+  var favCount = Object.keys(state.favs).length;
+  html += '<button class="chip fav' + (state.favOnly ? " on" : "") + '" data-cat="__fav">♥ Favorit <span class="n">' + favCount + '</span></button>';
+  chipsEl.innerHTML = html;
+  chipsEl.querySelectorAll(".chip").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.dataset.cat === "__fav"){ state.favOnly = true; }
+      else { state.favOnly = false; state.cat = btn.dataset.cat; }
+      render();
+    });
+  });
+}
+
+function filtered(){
+  var list = TEMPLATES.filter(function(t){
+    if(state.favOnly && !state.favs[t.id]) return false;
+    if(!state.favOnly && state.cat !== "Semua" && t.cat !== state.cat) return false;
+    if(state.q){
+      var hay = (t.name + " " + t.cat + " " + t.desc + " " + t.feats.join(" ")).toLowerCase();
+      if(hay.indexOf(state.q.toLowerCase()) === -1) return false;
+    }
+    return true;
+  });
+  if(state.sort === "az") list.sort(function(x,y){ return x.name.localeCompare(y.name); });
+  else if(state.sort === "za") list.sort(function(x,y){ return y.name.localeCompare(x.name); });
+  else list.sort(function(x,y){ return (y.pick?1:0) - (x.pick?1:0); });
+  return list;
+}
+
+function render(){
+  renderChips();
+  var list = filtered();
+  countEl.innerHTML = "Menampilkan <b>" + list.length + "</b> dari " + TEMPLATES.length + " templat" +
+    (state.favOnly ? " favorit" : state.cat !== "Semua" ? " kategori " + state.cat : "");
+  emptyEl.hidden = list.length > 0;
+  grid.innerHTML = list.map(function(t){
+    return '<article class="card">' +
+      '<div class="preview" style="background:' + t.bg + '">' +
+        (t.pick ? '<span class="tag">★ Pilihan Herry</span>' : '<span class="tag">Siap Pakai</span>') +
+        '<button class="fav-btn' + (state.favs[t.id] ? " on" : "") + '" data-fav="' + t.id + '" aria-label="Simpan ' + t.name + ' sebagai favorit">' + heartSVG() + '</button>' +
+        mockHTML(t) +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-top"><span class="cat">' + t.cat + '</span><span class="stars">★★★★★</span></div>' +
+        '<h2>' + t.name + '</h2>' +
+        '<p>' + t.desc + '</p>' +
+        '<ul class="feats">' + t.feats.map(function(f){ return "<li>" + f + "</li>"; }).join("") + '</ul>' +
+        '<div class="card-actions">' +
+          '<button class="btn btn-main" data-view="' + t.id + '">Lihat Contoh</button>' +
+          '<button class="btn btn-ghost" data-copy="' + t.id + '">Salin Brief</button>' +
+        '</div>' +
+      '</div></article>';
+  }).join("");
+
+  grid.querySelectorAll("[data-view]").forEach(function(b){
+    b.addEventListener("click", function(){ openModal(b.dataset.view); });
+  });
+  grid.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){ copyBrief(find(b.dataset.copy)); });
+  });
+  grid.querySelectorAll("[data-fav]").forEach(function(b){
+    b.addEventListener("click", function(){ toggleFav(b.dataset.fav); });
+  });
+}
+
+function find(id){ return TEMPLATES.filter(function(t){ return t.id === id; })[0]; }
+
+function toggleFav(id){
+  if(state.favs[id]) delete state.favs[id]; else state.favs[id] = true;
+  render();
+  if(state.current && state.current.id === id) syncFavBtn();
+  toast(state.favs[id] ? "Disimpan ke favorit ♥" : "Dihapus dari favorit");
+}
+
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+
+function briefText(t){
+  return "Buatkan landing page pakai templat \"" + t.name + "\" (" + t.cat + "), pink dan biru laut, kredit Herry Gunawan, S.Pd — SMP Tarung Riwut.\n" +
+    "Bagian di dalamnya: " + t.sections.join(", ") + ".\n" +
+    "Nama usaha/kelas: [isi]\nIsi utama: [isi]\nHarga/menu: [isi bila ada]\nNomor WhatsApp: [isi]\nJangan publish tanpa izin saya.";
+}
+
+function copyBrief(t){
+  var text = briefText(t);
+  function done(){ toast("Brief templat \"" + t.name + "\" tersalin ✓"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("Gagal menyalin, coba lagi ya"); }
+    document.body.removeChild(ta);
+  }
+}
+
+var modalBack = document.getElementById("modalBack");
+function openModal(id){
+  var t = find(id); state.current = t;
+  document.getElementById("modalCat").textContent = t.cat + (t.pick ? " · ★ Pilihan Herry" : " · Siap Pakai");
+  document.getElementById("modalTitle").textContent = t.name;
+  var pv = document.getElementById("modalPreview");
+  pv.style.background = t.bg;
+  pv.innerHTML = mockHTML(t);
+  document.getElementById("modalDesc").textContent = t.desc;
+  document.getElementById("modalSections").innerHTML =
+    t.sections.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+  syncFavBtn();
+  modalBack.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function syncFavBtn(){
+  var t = state.current;
+  document.getElementById("favBtn").textContent =
+    state.favs[t.id] ? "♥ Sudah di Favorit" : "♡ Simpan Favorit";
+}
+function closeModal(){
+  modalBack.classList.remove("open");
+  document.body.style.overflow = "";
+  state.current = null;
+}
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+modalBack.addEventListener("click", function(e){ if(e.target === modalBack) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+document.getElementById("copyBtn").addEventListener("click", function(){
+  if(state.current) copyBrief(state.current);
+});
+document.getElementById("favBtn").addEventListener("click", function(){
+  if(state.current) toggleFav(state.current.id);
+});
+document.getElementById("q").addEventListener("input", function(e){
+  state.q = e.target.value.trim(); render();
+});
+document.getElementById("sort").addEventListener("change", function(e){
+  state.sort = e.target.value; render();
+});
+
+document.getElementById("statTotal").textContent = TEMPLATES.length;
+document.getElementById("statCat").textContent = categories().list.length;
+render();
+</script>
+</body>
+</html>
